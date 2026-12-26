@@ -6,7 +6,10 @@
 # Prerequisites: nl_hello, nl_functions
 # Expected Output: =============================================
 
-# Declare external C character classification functions
+# I use an unsafe module here to demonstrate direct calls to C.
+unsafe module nl_extern_char
+
+# I declare the C character classification functions I call below.
 extern fn isalpha(c: int) -> int
 extern fn isdigit(c: int) -> int
 extern fn isalnum(c: int) -> int

@@ -1,11 +1,11 @@
 # Features
 
-**Current public boundary:** [NanoLang 4.5](RELEASE_4.5.md) (`v4.5.0`, covering 4.1–4.5). Last public GitHub Release was `v4.0.0`.
+**Current release:** NanoLang 5.2.0 is in preparation ([what changes and what remains open](RELEASE_5.2.md)); `v5.1.0` is the latest published tag. This catalog was written at the 4.5 cut ([NanoLang 4.5](RELEASE_4.5.md), covering 4.1–4.5); later release notes record what changed since.
 
 This page is a feature catalog. Some examples still use legacy `import` forms; new code uses `module` as in the user guide. The 4.x secure runtime (NSI, capabilities, POSIX fabric, effects-to-policy, trap journal) is documented in [NSI.md](NSI.md), [NSI_FABRIC.md](NSI_FABRIC.md), [NSI_EFFECTS.md](NSI_EFFECTS.md), and the user guide [Secure Runtime](../userguide/guide/08_secure_runtime.md) chapter.
 
-**Version:** 4.5  
-**Status:** Public cut covering 4.1–4.5. I do not claim a Forth Standard System, GNU Emacs, a kernel, or that the system is internationalized.
+**Catalog written for:** 4.5 (still accurate where not superseded by the 5.x release notes)  
+**Status:** Feature catalog. I do not claim a Forth Standard System, GNU Emacs, a kernel, or that the system is internationalized.
 
 ---
 
@@ -62,14 +62,17 @@ I offer these choices so you can use the clearest notation for each situation. M
 
 ### Static Type System
 
-I require explicit type annotations for all variables and parameters.
+I require explicit type annotations for parameters and return types. A `let`
+may omit its annotation when I can infer the type locally and unambiguously
+(see [TYPE_INFERENCE.md](TYPE_INFERENCE.md)).
 
 ```nano
-let x: int = 42              # Explicit type required
+let x: int = 42              # Explicit type
+let z = 7                    # Inferred as int
 let mut y: float = 3.14      # Mutable variable
 ```
 
-My type system ensures safety by disallowing implicit conversions and type inference. I check all types at compile time so that errors are caught before your program runs.
+My type system ensures safety by disallowing implicit conversions. I check all types at compile time so that errors are caught before your program runs.
 
 ---
 
@@ -553,6 +556,38 @@ I provide several tracing flags:
 - `--trace-regex=<pattern>` - Trace by regex
 
 I use this to allow for fast iteration and detailed execution traces without a compilation step. I run shadow-tests automatically when using the interpreter.
+
+I exercise my native `bin/nano` interface with `make test-nano-cli-tracing` (#1209).
+
+```bash
+nano [options] program.nano [script args...]
+nano --trace-scope=outer program.nano
+nano --trace-var=acc --trace-function=helper program.nano
+```
+
+- I accept options only before the script path (or up to `--`). Every
+  argument after the script belongs to the script, so `nano prog.nano
+  --trace-all` passes `--trace-all` to the program. Options never shift the
+  script's view: `(get_argv 1)` is the script path either way. I refuse an
+  unknown option, an empty trace name and an invalid `--trace-regex` (POSIX
+  ERE) before loading the program.
+- Without a tracing option I print nothing extra. Trace records go to stdout
+  as `[TRACE] <time> FUNCTION_CALL|FUNCTION_DEF|VAR_DECL|VAR_READ|VAR_SET <name>:<line>:<col>`
+  followed by indented fields: `call_stack` and typed `arguments` for calls,
+  `old_value`/`new_value` for assignments (the old value is captured before
+  the assignment releases it) and the enclosing function as `scope`.
+- `--trace-function` selects calls only and `--trace-var` variable events only;
+  `--trace-regex` matches both function and variable names; `--trace-scope`
+  traces the named function and everything it calls, including events in that
+  function after a nested call returns, and stops when it returns. I accept repeated and combined flags. With `--trace-all` I trace every call,
+  including `main`, regardless of other trace filters.
+- Before any program effect I run the program's shadow tests in a supervised
+  child with nanoc's deadline (10 seconds, `NANO_SHADOW_TIMEOUT_SECONDS`
+  1-300). Shadow output goes to stderr and tracing is off inside shadows. A
+  failing assertion, a late shadow or an invalid deadline makes me exit 1
+  without running `main` (`NANO_SHADOW_TRACE=1` reports each shadow).
+  Property-test options (`--proptest`, `--proptest-n`, `--proptest-seed`,
+  `--proptest-v`) are unchanged and also run after passing shadows.
 
 ---
 

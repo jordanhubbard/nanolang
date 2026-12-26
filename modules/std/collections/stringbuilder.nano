@@ -30,7 +30,7 @@ pub struct StringBuilder {
 
 /* Create a new StringBuilder with default capacity */
 pub fn sb_new() -> StringBuilder {
-    return StringBuilder { raw: (nl_sb_new) }
+    unsafe { return StringBuilder { raw: (nl_sb_new) } }
 }
 
 shadow sb_new {
@@ -40,7 +40,7 @@ shadow sb_new {
 
 /* Create a new StringBuilder with specific initial capacity */
 pub fn sb_with_capacity(capacity: int) -> StringBuilder {
-    return StringBuilder { raw: (nl_sb_with_capacity capacity) }
+    unsafe { return StringBuilder { raw: (nl_sb_with_capacity capacity) } }
 }
 
 shadow sb_with_capacity {
@@ -110,16 +110,16 @@ shadow sb_append_char {
 
 /* Get the current content as a string */
 pub fn sb_to_string(sb: StringBuilder) -> string {
-    return (nl_sb_to_string sb.raw)
+    unsafe { return (nl_sb_to_string sb.raw) }
 }
 
 /* Get current length */
 pub fn sb_length(sb: StringBuilder) -> int {
-    return (nl_sb_length sb.raw)
+    unsafe { return (nl_sb_length sb.raw) }
 }
 
 pub fn sb_capacity(sb: StringBuilder) -> int {
-    return (nl_sb_capacity sb.raw)
+    unsafe { return (nl_sb_capacity sb.raw) }
 }
 
 /* Clear the StringBuilder (reset to empty) */

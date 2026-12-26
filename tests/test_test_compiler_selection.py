@@ -26,6 +26,8 @@ class TestCompilerSelection(unittest.TestCase):
             root = Path(tmp)
             (root / "tests/unit").mkdir(parents=True)
             shutil.copy2(ROOT / "tests/run_all_tests.sh", root / "tests/run_all_tests.sh")
+            (root / "scripts").mkdir()
+            shutil.copy2(ROOT / "scripts/test_run_contract.py", root / "scripts/test_run_contract.py")
             (root / "tests/unit/probe.nano").write_text("fn main() -> int { return 19 }\n")
             compiler = root / "compiler"
             compiler.write_text('''#!/usr/bin/env python3
@@ -43,7 +45,7 @@ output.chmod(0o700)
             self.assertIn("runtime failure", result.stdout)
             self.assertIn("I retained the runtime diagnostic", result.stderr)
             self.assertIn("I retained the runtime diagnostic",
-                          (root / ".test_output/unit_probe.nano.run.log").read_text())
+                          next((root / ".test_output").glob("run-*/unit_probe.nano.run.log")).read_text())
 
     def test_negative_runner_retains_selection_and_rejection_contract(self):
         with tempfile.TemporaryDirectory(prefix="nano negative selection ") as tmp:
@@ -87,6 +89,8 @@ output.chmod(0o700)
             (root / "tests/unit").mkdir(parents=True)
             (root / "tests/user_guide").mkdir()
             shutil.copy2(ROOT / "tests/run_all_tests.sh", root / "tests/run_all_tests.sh")
+            (root / "scripts").mkdir()
+            shutil.copy2(ROOT / "scripts/test_run_contract.py", root / "scripts/test_run_contract.py")
             corpus = {"tests/nl_types_probe.nano", "tests/test_probe.nano",
                       "tests/unit/probe.nano", "tests/user_guide/probe.nano",
                       "tests/unit/nested/deeper/probe space.nano"}

@@ -22,6 +22,7 @@ import subprocess
 import sys
 import tempfile
 
+from tests.assembler_fixture import GNU_STACK_NOTE
 from tests.test_bytecode_shadows import BytecodeShadows, ROOT
 
 
@@ -122,7 +123,7 @@ def measure(compiler, candidate=False, flat=False, debug_options=("-g",), macro_
                 if explicit_locations:
                     assembly = '.file 1 "logical source.c"\n' + assembly.replace('.text\n', '.text\n.loc 1 137 5\n')
                 if suffix == "S": assembly = '#define INSTRUCTION nop\n' + assembly
-                source.write_text(assembly)
+                source.write_text(assembly + GNU_STACK_NOTE)
                 (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                     'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
                 (module / "module.json").write_text(json.dumps({"name": "answer_native",

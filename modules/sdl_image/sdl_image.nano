@@ -49,6 +49,7 @@ pub extern fn IMG_LoadPNG_RW(_src: int) -> int
 pub extern fn IMG_LoadJPG_RW(_src: int) -> int
 pub extern fn IMG_LoadBMP_RW(_src: int) -> int
 pub extern fn IMG_LoadGIF_RW(_src: int) -> int
+# I decode a stream known to contain TGA data. The caller closes the stream.
 pub extern fn IMG_LoadTGA_RW(_src: int) -> int
 pub extern fn IMG_LoadPCX_RW(_src: int) -> int
 pub extern fn IMG_LoadTIF_RW(_src: int) -> int
@@ -76,7 +77,6 @@ pub extern fn IMG_isTIF(_src: int) -> int
 pub extern fn IMG_isPCX(_src: int) -> int
 pub extern fn IMG_isPNM(_src: int) -> int
 pub extern fn IMG_isSVG(_src: int) -> int
-pub extern fn IMG_isTGA(_src: int) -> int
 pub extern fn IMG_isWEBP(_src: int) -> int
 pub extern fn IMG_isXPM(_src: int) -> int
 pub extern fn IMG_isXV(_src: int) -> int

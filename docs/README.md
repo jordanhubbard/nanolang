@@ -102,7 +102,9 @@ How I am built:
     - Native binary generation from bytecode
     - [5.0 One IR](NANOISA_ONLY.md) — verified `.nvm` is the only compiler product; C11/LLVM/Wasm are translators. Cut A pin: `make test-nanoisa-src-nano`. I do not delete `transpiler.nano` yet.
 
-10.0. **[NanoLang 4.5](RELEASE_4.5.md)** - Current public release notes (`v4.5.0`, covering 4.1–4.5; last public GitHub Release was `v4.0.0`)
+10.0. **[NanoLang 5.2](RELEASE_5.2.md)** - The 5.2.0 hardening release in preparation (`v5.1.0` is the latest published tag); [platform matrix](PLATFORMS.md)
+    - [5.0 release contract](RELEASE_5.0.md), [5.1 scope](RELEASE_5.1_SCOPE.md) and [5.1 status](RELEASE_5.1_STATUS.md)
+    - [NanoLang 4.5](RELEASE_4.5.md) — the 4.x public release notes (`v4.5.0`, covering 4.1–4.5)
     - [4.4 product page](RELEASE_4.4.md) — landed on `main` without a public tag
     - [LinkedIn draft](LINKEDIN_4.5.md) covering changes since `v4.0.0`
     - [Developer overview](presentation/README.md)
@@ -162,7 +164,7 @@ For experienced users:
     - Automatic module building
     - [Namespace Usage](NAMESPACE_USAGE.md) - Import patterns and best practices
 
-13. **[Platform Compatibility](PLATFORM_COMPATIBILITY.md)** - Cross-platform guide
+13. **[Platform Compatibility](PLATFORMS.md)** - My release platforms, build instructions and qualification evidence
     - macOS and Linux support
     - SDL software renderer fallback
     - Troubleshooting platform issues
@@ -237,7 +239,7 @@ How to help me:
 [Extern FFI](EXTERN_FFI.md) -> [Module System](MODULE_SYSTEM.md) -> [Building Hybrid Apps](BUILDING_HYBRID_APPS.md)
 
 **I am having platform or compatibility issues:**
-[Platform Compatibility](PLATFORM_COMPATIBILITY.md) -> [Module System](MODULE_SYSTEM.md)
+[Platform Compatibility](PLATFORMS.md) -> [Module System](MODULE_SYSTEM.md)
 
 ## Planning Documents
 

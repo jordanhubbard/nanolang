@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from tests.native_process import native_compile_timeout, run_captured
 from tests import test_affine_contract_boundaries as boundaries
 from tests import test_source_borrow_emission as borrow_tests
 
@@ -21,19 +22,19 @@ class CheckedOwnerSelection(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='nano-checked-selection-')
+        cls.addClassCleanup(cls.temporary.cleanup)
         cls.work = Path(cls.temporary.name)
         source = cls.work / 'driver.nano'
         source.write_text((ROOT / 'tests/nanoisa/fixtures/checked_owner_selection_driver.nano.txt').read_text())
         cls.drivers = []
         for compiler in ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2'):
             driver = cls.work / compiler
-            cls.command(ROOT / 'bin' / compiler, source, '-o', driver, timeout=900)
+            result = run_captured([ROOT / 'bin' / compiler, source, '-o', driver],
+                                  cwd=ROOT, text=True, timeout=native_compile_timeout(default=900))
+            if result.returncode:
+                raise AssertionError(f'{compiler}: {result.returncode}\n{result.stdout}\n{result.stderr}')
             cls.drivers.append(driver)
             print(f'DRIVER {compiler} sha256={hashlib.sha256(driver.read_bytes()).hexdigest()}', file=sys.stderr, flush=True)
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.temporary.cleanup()
 
     def source(self, text):
         path = self.work / 'case.nano'

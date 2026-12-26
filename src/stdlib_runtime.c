@@ -371,8 +371,8 @@ void generate_math_utility_builtins(StringBuilder *sb) {
     sb_append(sb, "    if ((size_t)start > len) {\n");
     sb_append(sb, "        start = (int64_t)len;\n");
     sb_append(sb, "    }\n");
-    sb_append(sb, "    if ((size_t)(start + length) > len) {\n");
-    sb_append(sb, "        length = (int64_t)len - start;\n");
+    sb_append(sb, "    if ((size_t)length > len - (size_t)start) {\n");
+    sb_append(sb, "        length = (int64_t)(len - (size_t)start);\n");
     sb_append(sb, "    }\n");
     sb_append(sb, "    return nl_string_substring(str, (size_t)start, (size_t)length);\n");
     sb_append(sb, "}\n\n");
@@ -462,13 +462,12 @@ void generate_math_utility_builtins(StringBuilder *sb) {
 
     /* Bytes (array<u8>) helpers */
     sb_append(sb, "static DynArray* nl_bytes_from_string(const char* s) {\n");
-    sb_append(sb, "    DynArray* out = dyn_array_new(ELEM_U8);\n");
+    sb_append(sb, "    size_t len = s ? strlen(s) : 0;\n");
+    sb_append(sb, "    if (len > INT64_MAX) return NULL;\n");
+    sb_append(sb, "    DynArray* out = dyn_array_new_with_capacity(ELEM_U8, (int64_t)len);\n");
     sb_append(sb, "    if (!out) return NULL;\n");
-    sb_append(sb, "    if (!s) return out;\n");
-    sb_append(sb, "    size_t len = strnlen(s, 64*1024*1024);\n");
-    sb_append(sb, "    for (size_t i = 0; i < len; i++) {\n");
-    sb_append(sb, "        dyn_array_push_u8(out, (uint8_t)(unsigned char)s[i]);\n");
-    sb_append(sb, "    }\n");
+    sb_append(sb, "    if (len) memcpy(out->data, s, len);\n");
+    sb_append(sb, "    out->length = (int64_t)len;\n");
     sb_append(sb, "    return out;\n");
     sb_append(sb, "}\n\n");
 
@@ -476,7 +475,7 @@ void generate_math_utility_builtins(StringBuilder *sb) {
     sb_append(sb, "    if (!bytes) return \"\";\n");
     sb_append(sb, "    if (dyn_array_get_elem_type(bytes) != ELEM_U8) return \"\";\n");
     sb_append(sb, "    int64_t len = dyn_array_length(bytes);\n");
-    sb_append(sb, "    if (len < 0) return \"\";\n");
+    sb_append(sb, "    if (len < 0 || (uint64_t)len >= SIZE_MAX) return \"\";\n");
     sb_append(sb, "    char* out = gc_alloc_string((size_t)len);\n");
     sb_append(sb, "    if (!out) return \"\";\n");
     sb_append(sb, "    for (int64_t i = 0; i < len; i++) {\n");
@@ -657,10 +656,16 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "    return buffer;\n");
     sb_append(sb, "}\n\n");
 
-    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "static char* nl_raw_float_to_string(double x) {\n");
     sb_append(sb, "    char* buffer = gc_alloc_string(63);\n");
     sb_append(sb, "    if (!buffer) return \"\";\n");
     sb_append(sb, "    nano_rt_f64_format(buffer, 64, x);\n");
+    sb_append(sb, "    return buffer;\n");
+    sb_append(sb, "}\n\n");
+
+    sb_append(sb, "static char* float_to_string(double x) {\n");
+    sb_append(sb, "    char* buffer = nl_raw_float_to_string(x);\n");
+    sb_append(sb, "    if (!*buffer) return buffer;\n");
     sb_append(sb, "    /* Ensure at least one decimal place for whole-number floats\n");
     sb_append(sb, "     * so 0.0 -> \"0.0\" rather than \"0\" */\n");
     sb_append(sb, "    if (!strchr(buffer, '.') && !strchr(buffer, 'e')\n");
@@ -1415,6 +1420,18 @@ void generate_file_operations(StringBuilder *sb) {
     sb_append(sb, "}\n\n");
 }
 
+void generate_environment_getter(StringBuilder *sb) {
+    sb_append(sb, "static const char* nl_os_getenv(const char* name) {\n");
+    sb_append(sb, "    const char* value = getenv(name);\n");
+    sb_append(sb, "    if (!value) return \"\";\n");
+    sb_append(sb, "    size_t length = strlen(value);\n");
+    sb_append(sb, "    char* copy = gc_alloc_string(length);\n");
+    sb_append(sb, "    if (!copy) { fputs(\"I cannot allocate an environment snapshot.\\n\", stderr); abort(); }\n");
+    sb_append(sb, "    memcpy(copy, value, length + 1);\n");
+    sb_append(sb, "    return copy;\n");
+    sb_append(sb, "}\n\n");
+}
+
 /* Generate complete stdlib runtime (convenience function) */
 void generate_stdlib_runtime(StringBuilder *sb) {
     /* OS stdlib runtime library */
@@ -1442,10 +1459,7 @@ void generate_stdlib_runtime(StringBuilder *sb) {
     sb_append(sb, "    exit((int)code);\n");
     sb_append(sb, "}\n\n");
 
-    sb_append(sb, "static const char* nl_os_getenv(const char* name) {\n");
-    sb_append(sb, "    const char* value = getenv(name);\n");
-    sb_append(sb, "    return value ? value : \"\";\n");
-    sb_append(sb, "}\n\n");
+    generate_environment_getter(sb);
     
     sb_append(sb, "/* system() wrapper - stdlib system() available via stdlib.h */\n");
     sb_append(sb, "int64_t nl_exec_shell(const char* cmd) {\n");

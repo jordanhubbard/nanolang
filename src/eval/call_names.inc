@@ -2,6 +2,7 @@
 EVAL_CALL_NAME(abs)
 EVAL_CALL_NAME(acos)
 EVAL_CALL_NAME(acosh)
+EVAL_CALL_NAME(array_concat)
 EVAL_CALL_NAME(array_contains)
 EVAL_CALL_NAME(array_filter)
 EVAL_CALL_NAME(array_fold)

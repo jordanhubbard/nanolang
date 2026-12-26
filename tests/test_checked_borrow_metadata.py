@@ -346,7 +346,7 @@ shadow main { assert true }
             self.command([ROOT/'bin/nanoc_c',source,'-o',binary],build=True)
             self.command([binary])
 
-    def test_multi_helper_import_profile_remains_refused(self):
+    def test_multi_helper_imports_preserve_borrow_targets(self):
         for driver in DRIVERS:
             for reverse in (False,True):
                 with self.subTest(driver=driver,reverse=reverse),tempfile.TemporaryDirectory(prefix='nano-borrow-imports-') as directory,self.retain_failure(directory):
@@ -362,14 +362,10 @@ shadow run {{assert (== (run) {value})}}
                     if reverse:imports.reverse()
                     source=work/'main.nano';module=work/'main.nvm'
                     source.write_text('\n'.join(imports)+'\nfn main()->int{assert (== (left.run) 7) assert (== (right.run) 9) return 0}\nshadow main{assert (== (main) 0)}\n')
-                    module.write_bytes(b'prior artifact')
-                    result=run_captured([str(driver),str(source),'--emit-nvm','-o',str(module)],cwd=ROOT,text=True,timeout=180)
-                    (work/'refusal.log').write_text(result.stdout+result.stderr)
-                    self.assertNotEqual(result.returncode,0)
-                    self.assertIn('exactly main and one borrowed helper',result.stdout+result.stderr)
-                    self.assertEqual(module.read_bytes(),b'prior artifact')
+                    self.command([driver, source, '--emit-nvm', '-o', module])
+                    self.command([ROOT / 'bin/nano_vm', module])
 
-    def test_imported_helper_existing_producer_boundary(self):
+    def test_imported_helper_preserves_checked_borrow_fact(self):
         fixture=(ROOT/'tests/nanoisa/fixtures/source_borrow_exclusive.nano').read_text()
         boundary=fixture.index('fn main()')
         for driver in DRIVERS:
@@ -379,17 +375,12 @@ shadow run {{assert (== (run) {value})}}
                 source.write_text('from "owner.nano" import Counter, update\n'+fixture[boundary:])
                 module.write_bytes(b'prior artifact')
                 result=run_captured([str(driver),str(source),'--emit-nvm','-o',str(module)],cwd=ROOT,text=True,timeout=180)
-                if driver.name!='nano_virt':
-                    # I preserve the independently reproduced baseline Nano profile refusal.
-                    self.assertNotEqual(result.returncode,0)
-                    self.assertIn('exact declared borrowed helper',result.stdout+result.stderr)
-                    self.assertEqual(module.read_bytes(),b'prior artifact')
-                    continue
                 self.assertEqual(result.returncode,0,result.stdout+result.stderr)
                 canonical=self.command([ROOT/'bin/nanoisa','dump',module]);(work/'original.nasm').write_text(canonical)
                 _,_,_,facts=self.decode(canonical)
                 self.assertEqual(len(facts),1)
-                self.assertEqual(facts[0][:6],('main',2,1,'owner','',0))
+                coordinates=1 if driver.name=='nano_virt' else 2
+                self.assertEqual(facts[0][:6],('main',2,coordinates,'owner','',0))
                 self.assertEqual(Path(facts[0][6]).resolve(),source.resolve())
                 self.command([ROOT/'bin/nano_vm',module])
 

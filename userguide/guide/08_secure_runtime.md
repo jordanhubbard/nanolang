@@ -166,4 +166,5 @@ those audit fields.
 
 - Tools that speak to this runtime: [Tools and Backends](06_tools_and_backends.md).
 - Tests versus proofs: [Testing and Trust](05_testing_and_trust.md).
-- Release boundary: `docs/RELEASE_4.5.md`.
+- Release boundaries: `docs/RELEASE_4.5.md`, where these layers were
+  introduced, and `docs/RELEASE_5.2.md`, the current release.

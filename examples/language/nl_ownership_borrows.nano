@@ -1,5 +1,5 @@
 # Example: Ownership and Borrows
-# Purpose: I lend resource owners to a helper through shared and mutable borrows, keep using them, then consume each exactly once
+# Purpose: I lend a resource owner to a reader and a writer, then consume it exactly once
 # Features: resource struct, affine ownership, &T and &mut T borrows, call-scoped borrows, record destructuring, shadow tests
 # Difficulty: Intermediate
 # Category: language
@@ -8,69 +8,75 @@
 # Build: local
 # Dependencies: none
 # Tags: resource, affine, borrow, ownership, shadow-tested, native-compatible, nanoisa-compatible
-# Expected Output: no output; exit status 0 (main asserts balance 42)
-#
-# A resource struct is affine: every owner must be consumed exactly once, and a
-# consumed owner cannot be used again. A borrow lends the owner to one call
-# without consuming it:
-#   &T      shared borrow: the callee may read fields
-#   &mut T  mutable borrow: the callee may also `set` fields; the caller's
-#           owner must be declared `let mut`
-# A borrow lives only for the call that receives it, so I write it directly as
-# a call argument: (apply &mut ledger &payment). I cannot store or return it.
-#
-# I keep to one borrowed helper and a straight-line, scalar-only main. That is
-# the borrow profile NanoVirt lowers today, so this file runs unchanged
-# natively, in the interpreter and in nano_vm.
+# Expected Output: balance 42
 
 resource struct Ledger {
     id: int,
     balance: int
 }
 
-resource struct Payment {
-    amount: int
+fn open(id: int, balance: int) -> Ledger {
+    return Ledger { id: id, balance: balance }
 }
 
-# I read the payment through a shared borrow (&) and update the ledger through
-# a mutable borrow (&mut), then report the new balance. The caller still owns
-# both values when I return.
-fn apply(ledger: &mut Ledger, payment: &Payment) -> int {
-    set ledger.balance (+ ledger.balance payment.amount)
+shadow open {
+    let ledger: Ledger = (open 7 2)
+    let Ledger { id, balance } = ledger
+    assert (== id 7)
+    assert (== balance 2)
+}
+
+# I lend a shared borrow for one call. The caller keeps the ledger.
+fn balance_of(ledger: &Ledger) -> int {
     return ledger.balance
 }
 
-shadow apply {
-    let mut ledger: Ledger = Ledger { id: 1, balance: 5 }
-    let payment: Payment = Payment { amount: 7 }
-    assert (== (apply &mut ledger &payment) 12)
-    assert (== (apply &mut ledger &payment) 19)
-    # Destructuring consumes each owner; the shadow must not leak either one.
+shadow balance_of {
+    let ledger: Ledger = (open 1 5)
+    assert (== (balance_of &ledger) 5)
     let Ledger { id, balance } = ledger
-    assert (== id 1)
-    assert (== balance 19)
-    let Payment { amount } = payment
-    assert (== amount 7)
+    assert (== balance 5)
+}
+
+# An exclusive borrow lets me update the balance. The caller still owns it.
+fn deposit(ledger: &mut Ledger, amount: int) -> int {
+    set ledger.balance (+ ledger.balance amount)
+    return ledger.balance
+}
+
+shadow deposit {
+    let mut ledger: Ledger = (open 1 5)
+    assert (== (deposit &mut ledger 7) 12)
+    assert (== (balance_of &ledger) 12)
+    let Ledger { id, balance } = ledger
+    assert (== balance 12)
+}
+
+# I take ownership here. Destructuring consumes the ledger.
+fn close(ledger: Ledger) -> int {
+    let Ledger { id, balance } = ledger
+    let _: int = id
+    return balance
+}
+
+shadow close {
+    let ledger: Ledger = (open 3 42)
+    assert (== (close ledger) 42)
 }
 
 fn main() -> int {
-    let mut ledger: Ledger = Ledger { id: 7, balance: 2 }
-    let payment: Payment = Payment { amount: 20 }
-    let first: int = (apply &mut ledger &payment)
-    let second: int = (apply &mut ledger &payment)
-    assert (== first 22)
-    # I consume both owners here. Any later use of `ledger` or `payment` is a
-    # compile-time ownership error, and so is forgetting either line.
-    let Ledger { id, balance } = ledger
-    let Payment { amount } = payment
-    assert (== id 7)
-    assert (== balance 42)
-    assert (== amount 20)
-    return (- second 42)
+    let mut ledger: Ledger = (open 7 2)
+    let first: int = (deposit &mut ledger 20)
+    let second: int = (deposit &mut ledger 20)
+    let observed: int = (balance_of &ledger)
+    let final_balance: int = (close ledger)
+    if (!= first 22) { return 1 }
+    if (!= second observed) { return 1 }
+    if (!= final_balance 42) { return 1 }
+    (println (+ "balance " (int_to_string final_balance)))
+    return 0
 }
 
-# My checks for main are the asserts inside it: NanoVirt's borrow profile does
-# not yet let a shadow call main, so this shadow only marks main as reviewed.
 shadow main {
-    assert true
+    assert (== (main) 0)
 }

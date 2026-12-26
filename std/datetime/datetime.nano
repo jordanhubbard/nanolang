@@ -106,6 +106,7 @@ pub fn parse_iso(datetime_str: string) -> DateTime {
     }
 }
 
+/// On Windows I accept `%Y`, `%y`, `%m`, `%d`, `%e`, `%H`, `%M`, `%S`, `%D`, `%F`, `%R`, `%T`, `%%`, `%n` and `%t`.
 pub fn parse(datetime_str: string, format_str: string) -> DateTime {
     unsafe {
         return (nl_datetime_parse_format datetime_str format_str)
@@ -346,14 +347,18 @@ shadow now {
 
 shadow parse_iso {
     let dt: DateTime = (parse_iso "2024-12-17T15:30:00")
+    assert (== (year dt) 2024)
+    assert (== (hour dt) 15)
     (free dt)
-    assert true
 }
 
 shadow parse {
-    let dt: DateTime = (parse "2024-12-17 15:30:00" "%Y-%m-%d %H:%M:%S")
+    let dt: DateTime = (parse "17/12/24 15:30" "%d/%m/%y %R")
+    assert (== (year dt) 2024)
+    assert (== (month dt) 12)
+    assert (== (day dt) 17)
+    assert (== (minute dt) 30)
     (free dt)
-    assert true
 }
 
 shadow create {

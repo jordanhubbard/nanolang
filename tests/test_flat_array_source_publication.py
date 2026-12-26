@@ -33,7 +33,7 @@ class FlatArraySourcePublication(unittest.TestCase):
             raise AssertionError(run.stdout+run.stderr)
         cls.query_library=Path(os.environ.get('NANO_FLAT_ARRAY_QUERY_LIBRARY',str(ROOT/'bin/libnanoisa_query.so')))
         if 'NANO_FLAT_ARRAY_QUERY_LIBRARY' not in os.environ:
-            build=run_captured(['make','-j1','bin/libnanoisa_query.so'],cwd=ROOT,
+            build=run_captured(['make','-j1','nanoisa-query-library'],cwd=ROOT,
                 text=True,timeout=180,build=True)
             (cls.compiler_work/'query-library-build.log').write_text(build.stdout+build.stderr)
             if build.returncode:
@@ -523,4 +523,10 @@ shadow main { assert (== (main) 0) }
 ''',[1],expected_opcode='TAIL_CALL')
 
 if __name__=='__main__':
+    # I keep Python's sanitizer runtime out of the compiler and native children.
+    previous_preload = os.environ.pop('NANO_QUERY_PREVIOUS_LD_PRELOAD', None)
+    if previous_preload:
+        os.environ['LD_PRELOAD'] = previous_preload
+    elif previous_preload == '':
+        os.environ.pop('LD_PRELOAD', None)
     unittest.main()

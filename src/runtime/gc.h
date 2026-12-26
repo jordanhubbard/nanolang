@@ -57,8 +57,8 @@ void gc_init(void);
  * other owners; a recursive gc_shutdown from a finalizer is a no-op. */
 void gc_shutdown(void);
 
-/* Allocate GC-managed object. Returns NULL on failure and while shutdown
- * finalizers run. */
+/* Allocate GC-managed object. Returns NULL on failure, size overflow, and
+ * while shutdown finalizers run. */
 void* gc_alloc(size_t size, GCObjectType type);
 
 /* Increment reference count */
@@ -94,13 +94,25 @@ static inline void* gc_header_to_ptr(GCHeader* header) {
 /* Check if pointer is GC-managed (for safety) */
 bool gc_is_managed(void* ptr);
 
+/* #1298: a sticky header bit recording that an interpreter environment binding
+ * has held this managed object. A fresh allocation starts clear; the bit is
+ * never cleared. A clear bit proves no binding holds the object, so an
+ * environment can skip its exact alias search. Callers pass a managed pointer. */
+#define GC_FLAG_ENV_BOUND 0x0001u
+static inline bool gc_env_bound_mark(void* ptr) {
+    GCHeader* header = gc_get_header(ptr);
+    bool was_bound = (header->flags & GC_FLAG_ENV_BOUND) != 0;
+    header->flags |= GC_FLAG_ENV_BOUND;
+    return was_bound;
+}
+
 /* Deprecated compatibility setting; it does not enable cycle collection. */
 void gc_set_cycle_detection_enabled(bool enabled);
 
 /* Set GC threshold (trigger collection when memory usage exceeds this) */
 void gc_set_threshold(size_t bytes);
 
-/* Allocate GC-managed string */
+/* Allocate GC-managed string. Returns NULL on failure or length overflow. */
 char* gc_alloc_string(size_t length);
 
 /* Allocate GC-managed opaque object with finalizer */

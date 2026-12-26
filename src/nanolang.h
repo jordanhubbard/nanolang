@@ -66,6 +66,11 @@ typedef struct {
     char **field_names;      /* Array of field names */
     Value *field_values;     /* Array of field values */
     int field_count;         /* Number of fields */
+    /* #1298: nonzero when struct_name and field_names (array and strings) are
+     * an interned, process-lifetime vector shared by interpreter record copies.
+     * Release paths free only owned names. Zero for records built by
+     * create_struct and for caller-initialized records. */
+    int names_shared;
 } StructValue;
 
 /* Union value (tagged union) */
@@ -181,6 +186,7 @@ struct Value {
         struct {
             char *function_name;       /* Name of the function */
             struct FunctionSignature *signature;  /* Function signature */
+            struct EvalClosure *closure;
         } function_val;  /* Function values */
         TupleValue *tuple_val;  /* Tuple values */
     } as;
@@ -265,6 +271,20 @@ typedef struct {
     TypeInfo *type_info;     /* For generic types: Result<int, string> */
 } Parameter;
 
+typedef struct {
+    char *name;
+    Type type;
+    TypeInfo *type_info;
+    bool is_mut;
+} LexicalCapture;
+
+static inline bool legacy_capture_supported(const LexicalCapture *capture) {
+    return !capture->is_mut &&
+        (capture->type == TYPE_INT || capture->type == TYPE_U8 ||
+         capture->type == TYPE_BOOL || capture->type == TYPE_FLOAT ||
+         capture->type == TYPE_STRING || capture->type == TYPE_FUNCTION);
+}
+
 /* AST node structure */
 struct ASTNode {
     ASTNodeType type;
@@ -273,6 +293,9 @@ struct ASTNode {
     /* Closing brace for parsed lexical blocks; zero for unlocated nodes. */
     int scope_end_line;
     int scope_end_column;
+    /* I own this declaration's token snapshot on REPL function bodies. */
+    Token *reload_tokens;
+    int reload_token_count;
     /* I borrow the hoisted anonymous declaration at its lexical expression.
      * The program owns that declaration; this link does not own or free it. */
     ASTNode *lambda_definition;
@@ -292,6 +315,8 @@ struct ASTNode {
             TokenType op;
             ASTNode **args;
             int arg_count;
+            bool has_exact_array_arithmetic_kind;
+            Type exact_array_arithmetic_kind;
         } prefix_op;
         struct {
             int borrow_mode;     /* Syntactic address expression: 0 ordinary, 1 shared, 2 exclusive. */
@@ -346,6 +371,8 @@ struct ASTNode {
             ASTNode *condition;
             ASTNode *then_branch;
             ASTNode *else_branch;
+            Type result_type;
+            bool result_type_checked;
         } if_stmt;
         struct {
             ASTNode **conditions;   /* Array of condition expressions */
@@ -389,6 +416,8 @@ struct ASTNode {
             bool is_pure;    /* pure fn: no mutation, no I/O, only pure callees */
             char **effect_names;  /* Algebraic effects this fn may perform: ["IO", "Err"] */
             int   effect_count;
+            LexicalCapture *captures; /* Owned checked free bindings of an anonymous function. */
+            int capture_count;
         } function;
         struct {
             char *function_name;
@@ -508,6 +537,7 @@ struct ASTNode {
         /* Opaque type declaration: opaque type TypeName */
         struct {
             char *name;            /* Type name (e.g., "GLFWwindow", "SDL_Window") */
+            char *bound_name;
         } opaque_type;
         struct {
             char *interface_id;
@@ -572,6 +602,8 @@ struct ASTNode {
             char ***handler_param_names;/* Parameter names for each handler */
             int *handler_param_counts;  /* Parameter count for each handler */
             ASTNode **handler_bodies;   /* Handler body expressions */
+            Type result_type;           /* Checked value of the handled body */
+            bool result_type_checked;
         } handle_expr;
 
         /* ── Row-poly / effect extension union fields ─────────────────────── */
@@ -669,6 +701,8 @@ typedef struct {
     ASTNode *shadow_test;
     ASTNode *lexical_scope; /* Borrowed enclosing block for named local functions. */
     bool is_extern;  /* Mark external C functions */
+    bool is_seeded_builtin; /* Placeholder installed by the C checker. */
+    bool is_generated_list_operation; /* Internal List<T> operation with a C entry point. */
     bool is_gpu;     /* @gpu annotation: function targets GPU / PTX */
     bool is_async;   /* Mark async functions (declared with `async fn`) */
     bool is_pure;    /* pure fn: no mutation, no I/O, only pure callees */
@@ -687,6 +721,14 @@ typedef struct {
     char **effect_names;
     int    effect_count;
 } Function;
+
+typedef struct EvalClosure {
+    size_t owners;
+    int count;
+    const LexicalCapture *captures;
+    Function function;
+    Value values[];
+} EvalClosure;
 
 /* Struct definition entry */
 typedef struct {
@@ -912,6 +954,8 @@ typedef struct {
     const char *profile_output_path;     /* --profile-output: write structured JSON to this file (NULL = stdout only) */
     const char *profile_flamegraph_path; /* --profile-runtime <path>: write flamegraph .nano.prof (NULL = <input>.nano.prof) */
     bool suppress_shadow_warnings;  /* Suppress missing shadow test warnings (for test harnesses) */
+    bool retain_reload_tokens;      /* Keep declaration tokens for REPL imports. */
+    bool needs_legacy_capture_ffi;   /* Native root or dependency contains a captured lambda. */
     bool gpu_target;               /* --target ptx: suppress main() requirement and shadow warnings */
 
     /* Algebraic effects registry (opaque pointer; cast to EffectRegistry* in effects.c) */
@@ -939,6 +983,10 @@ typedef struct {
     void **owned_maps;
     int owned_map_count;
     int owned_map_capacity;
+    /* #1211: typed-list record roots. A record header a List_T list still
+     * points to is adopted here when its owning binding releases it, and is
+     * freed once by free_environment. */
+    struct EnvListRoots *list_roots;
 } Environment;
 
 /* Function declarations */
@@ -960,6 +1008,7 @@ typedef struct {
     int last_error_line;
     int last_error_column;
     const char *last_error_message;
+    bool retain_reload_tokens;
     /* Lambda hoisting: anonymous functions collected during expression parsing */
     struct ASTNode **lambda_functions;
     int lambda_count;
@@ -971,8 +1020,10 @@ bool ast_has_service_declaration(const ASTNode *program);
 bool bind_service_origin(ASTNode *program, Environment *env, const char *source_file);
 bool acquire_service_input(ASTNode *program, Environment *env);
 bool ast_is_value_expression(ASTNodeType type);
+bool ast_is_value_block_tail(const ASTNode *node);
 bool ast_always_returns(const ASTNode *node);
 ASTNode *parse_repl_input(Token *tokens, int token_count);  /* REPL variant: accepts statements at top level */
+ASTNode *parse_repl_module(Token *tokens, int token_count); /* Strict module syntax with reload tokens. */
 void free_ast(ASTNode *node);
 
 /* Type Checker */
@@ -993,8 +1044,11 @@ bool run_shadow_tests(ASTNode *program, Environment *env, bool verbose);
 /* Interpreter */
 bool run_program(ASTNode *program, Environment *env);
 Value call_function(const char *name, Value *args, int arg_count, Environment *env);
+Value call_function_value(Value callable, Value *args, int arg_count, Environment *env);
 /* REPL support */
 Value repl_eval_node(ASTNode *node, Environment *env);
+/* I identify fresh callable results that the display caller must release. */
+Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *owned_callable);
 void  repl_print_value(Value val);
 
 /* C Transpiler */
@@ -1004,6 +1058,8 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
 Environment *create_environment(void);
 /* I invalidate cached names before replacing/appending symbols outside env_define_var. */
 void env_symbol_index_invalidate(Environment *env);
+/* I retire temporary checker and emitter bindings back to a saved count. */
+void env_discard_checker_symbols(Environment *env, int saved_count);
 
 /* The file whose code is currently being processed.
  *
@@ -1021,6 +1077,7 @@ bool env_release_map(Environment *env, void *map);
 /* Transfer one newly allocated checker-only block; NULL is a no-op.
  * Borrowed AST/signature blocks and runtime values must never enter this registry. */
 void *env_own_checker_allocation(Environment *env, void *allocation);
+TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info);
 bool env_import_global(Environment *env, const char *owner_file, const char *name, ASTNode *declaration);
 const GlobalImport *env_lookup_global_import(Environment *env, const char *name);
 const GlobalImport *env_lookup_global_import_at(Environment *env, const char *owner_file, const char *name);
@@ -1037,11 +1094,24 @@ void env_reclaim_static_arrays(Environment *env);
 
 /* Diagnostic: number of static-array containers reclaimed at teardown. */
 size_t env_static_array_reclaim_count(void);
+
+/* #1211: an interpreter generic list (List_T_push) keeps the raw StructValue
+ * pointer it was given. I record that root so releasing the owning binding
+ * transfers the header to this environment instead of freeing it; adopted
+ * headers are released exactly once by free_environment. Unknown pointers
+ * (caller-owned C/API records) are rooted but never adopted or freed here. */
+void env_note_list_record_root(Environment *env, StructValue *record);
+/* Diagnostics: distinct rooted headers, and how many of them the environment
+ * adopted from a released binding. */
+size_t env_list_record_root_count(const Environment *env);
+size_t env_list_record_adopted_count(const Environment *env);
 Symbol *env_get_var(Environment *env, const char *name);
 Symbol *env_get_declared_global(Environment *env, const ASTNode *declaration);
 Symbol *env_get_var_visible_at(Environment *env, const char *name, int line, int column);
 /* I assign one exact binding, for example a checked global declaration. */
 void env_set_binding(Environment *env, Symbol *binding, Value value);
+/* #1298: I record that a binding now holds a managed string value. */
+void env_note_binding_value(Value value);
 void env_set_var(Environment *env, const char *name, Value value);
 void env_define_function(Environment *env, Function func);
 Function *env_get_function(Environment *env, const char *name);
@@ -1052,6 +1122,7 @@ bool is_builtin_function(const char *name);
 void env_define_struct(Environment *env, StructDef struct_def);
 StructDef *env_get_struct(Environment *env, const char *name);
 StructDef *env_get_struct_owned(Environment *env, const char *name, const char *owner);
+bool env_record_is_private_import(Environment *env, const StructDef *record);
 bool bind_nominal_records(ASTNode *program, Environment *env);
 bool bind_service_annotations(ASTNode *program, Environment *env, const char *source);
 void env_register_namespace(Environment *env, const char *alias, const char *module_name,
@@ -1080,7 +1151,8 @@ int env_get_enum_variant(Environment *env, const char *variant_name);
 /* I take ownership of a newly registered union and its allocated metadata. */
 void env_define_union(Environment *env, UnionDef union_def);
 UnionDef *env_get_union(Environment *env, const char *name);
-void env_define_opaque_type(Environment *env, const char *name);
+UnionDef *env_get_annotation_union(Environment *env, const char *name);
+void env_define_opaque_type(Environment *env, const char *name, const char *bound_name);
 OpaqueTypeDef *env_get_opaque_type(Environment *env, const char *name);
 int env_get_union_variant_index(Environment *env, const char *union_name, const char *variant_name);
 
@@ -1091,6 +1163,7 @@ void env_register_generic_func_instance(Environment *env, const char *orig_name,
 
 /* Effect system */
 void env_define_effect(Environment *env, EffectDef effect_def);
+void env_free_effect_def(EffectDef *effect);
 EffectDef *env_get_effect(Environment *env, const char *name);
 EffectDef *env_get_effect_owned(Environment *env, const char *name, const char *owner);
 bool env_import_effect(Environment *env, const char *alias, const EffectDef *target);
@@ -1108,9 +1181,25 @@ char *nl_unescape_string(const char *raw);
 Value create_void(void);
 Value create_array(ValueType elem_type, int length, int capacity);
 Value create_struct(const char *struct_name, char **field_names, Value *field_values, int field_count);
+/* #1298: I copy a record as create_struct does (fresh field-value array, fresh
+ * STRING fields, recursively copied nested records) but share its interned
+ * name vector instead of duplicating every name. */
+Value nl_record_copy(const StructValue *record);
+/* I release the record and its cloned string and record fields. */
+void nl_record_release(StructValue *record);
+/* I release an owned record binding, adopting any subtree rooted in a typed list. */
+void env_release_record_binding(Environment *env, StructValue *record);
+/* #1298: I give a copy shell the interned names of src. */
+void nl_record_share_names(StructValue *dst, const StructValue *src);
+/* #1298: I convert a record and its nested records to owned names in place,
+ * so a host caller may free them as it frees create_struct output. */
+void nl_record_own_names(StructValue *record);
 Value create_union(const char *union_name, int variant_index, const char *variant_name, 
                    char **field_names, Value *field_values, int field_count);
 Value create_function(const char *function_name, FunctionSignature *signature);
+Value copy_function_value(Value value);
+void free_function_value(Value value);
+void release_eval_closure(EvalClosure *closure);
 
 /* Function signature helpers */
 FunctionSignature *create_function_signature(Type *param_types, int param_count, Type return_type);
@@ -1162,14 +1251,30 @@ bool process_imports(ASTNode *program, Environment *env, ModuleList *modules, co
 /* Only independently lowering File consumers may opt into retained facts. */
 bool process_imports_for_service(ASTNode *program, Environment *env, ModuleList *modules, const char *current_file);
 void clear_module_cache(void);
+int module_cache_count(void);
+ASTNode *module_cache_pop(void);
 bool compile_module_to_object(const char *module_path,
                               const char *output_obj,
                               Environment *env,
                               bool verbose,
                               char **extra_compile_flags,
                               size_t extra_compile_flags_count);
-/* I return an owned module object fragment; callers free it on success or failure. */
-bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_buffer, char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose);
+typedef struct {
+    struct ModuleBuildMetadata *metadata;
+    char *object_file;
+} NativeForeignModule;
+
+typedef struct {
+    char *link_args;
+    char directory[sizeof("obj/nano_modules/.link-XXXXXX")];
+    int slots;
+    NativeForeignModule *foreign_modules;
+    int foreign_module_count;
+} NativeModuleObjects;
+/* I take an empty object set. My caller frees it after linking or on refusal. */
+bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects *objects,
+                     char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose);
+void free_native_module_objects(NativeModuleObjects *objects);
 
 /* Module metadata for serialization */
 typedef struct {

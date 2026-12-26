@@ -1,6 +1,5 @@
 #include <SDL2/SDL.h>
 #include <assert.h>
-#include <pthread.h>
 #include <string.h>
 #include <unistd.h>
 #include "../../modules/sdl_mixer/sdl_mixer_callbacks.h"
@@ -10,10 +9,10 @@ static void post_mix(void *userdata, void *buffer, int64_t length) {
     assert(buffer && length > 0);
     SDL_AtomicAdd(userdata, 1);
 }
-static void *missing_file(void *unused) {
+static int SDLCALL missing_file(void *unused) {
     (void)unused;
     assert(!Mix_LoadWAV("examples/audio/nanolang-test-tone.wav/missing"));
-    return NULL;
+    return 0;
 }
 int main(void) {
     alarm(20);
@@ -26,12 +25,13 @@ int main(void) {
     assert(Mix_GetNumChannels() == 16);
     assert(Mix_PlayChannel(-1, NULL, 0) == -1);
     assert(strlen(Mix_GetError()) > 0);
-    assert(Mix_ClearError() == 0 && !*Mix_GetError());
+    Mix_ClearError();
+    assert(!*Mix_GetError());
     assert(Mix_AllocateChannels(INT64_MAX) == -1);
     assert(strstr(Mix_GetError(), "SDK range"));
-    pthread_t worker;
-    assert(!pthread_create(&worker, NULL, missing_file, NULL));
-    assert(!pthread_join(worker, NULL));
+    SDL_Thread *worker = SDL_CreateThread(missing_file, "mixer-error", NULL);
+    assert(worker);
+    SDL_WaitThread(worker, NULL);
     assert(strlen(Mix_GetError()) > 0);
     Mix_Chunk *chunk = Mix_LoadWAV("examples/audio/nanolang-test-tone.wav");
     assert(chunk);

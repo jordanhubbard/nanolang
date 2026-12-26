@@ -1,135 +1,116 @@
 #!/bin/bash
-# tests/test_hotreload.sh — REPL hot-reload (:reload <module>) tests
-#
-# Tests that :reload re-parses a module and rebinds its exported functions
-# in the running REPL environment without restarting.
+# I check hot reload and module export listing in a running REPL.
 
 set -euo pipefail
 
 REPL="${1:-./bin/nanolang-repl}"
-
-if [ ! -x "$REPL" ]; then
-    echo "SKIP: $REPL not found" >&2
-    exit 0
-fi
-
 PASS=0
 FAIL=0
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-# Helper: run REPL with piped input, grep for expected string
+run_repl() {
+    printf '%s\n:quit\n' "$1" |
+        perl -e 'alarm 10; exec @ARGV or die "I cannot start the REPL.\n"' "$REPL" 2>&1 |
+        sed -E 's/^(nano> )+//'
+}
+
 check() {
     local desc="$1"
     local input="$2"
-    local expected="$3"
     local actual
-    actual=$(printf '%s\n:quit\n' "$input" | timeout 10 "$REPL" 2>&1 || true)
-    if echo "$actual" | grep -qF "$expected"; then
+    shift 2
+    if actual=$(run_repl "$input") && "$@" <<< "$actual"; then
         echo "PASS: $desc"
         PASS=$((PASS + 1))
     else
         echo "FAIL: $desc"
-        echo "  Expected to contain: $expected"
-        echo "  Got: $(echo "$actual" | head -8 | tr '\n' '|')"
+        printf '%s\n' "$actual"
         FAIL=$((FAIL + 1))
     fi
 }
 
-# ── Test 1: define a module, import it, call the function ─────────────────────
 MOD1="$WORK/mod1.nano"
-cat > "$MOD1" << 'NANOEOF'
-pub fn double(x: int) -> int {
-    return x * 2
-}
-NANOEOF
-
-# nanolang uses prefix call syntax: (double 5)
+cat > "$MOD1" <<'NANO'
+pub fn double(x: int) -> int { return (* x 2) }
+shadow double { assert (== (double 5) 10) }
+NANO
 check "import and call" \
     "$(printf 'from "%s" import double\n(double 5)' "$MOD1")" \
-    "10"
-
-# ── Test 2: :reload rebinds function bodies ───────────────────────────────────
-# Phase A: triple(x) = x * 2 (wrong implementation initially)
-# Phase B: overwrite module so triple(x) = x * 3
-# After :reload, calling (triple 4) should return 12 not 8
+    grep -qxF '=> 10'
 
 MOD2="$WORK/mod2.nano"
-cat > "$MOD2" << 'NANOEOF'
-pub fn triple(x: int) -> int {
-    return x * 2
+PATCH2="$WORK/patch2.nano"
+cat > "$MOD2" <<'NANO'
+pub fn triple(x: int) -> int { return (* x 2) }
+shadow triple { assert (== (triple 4) 8) }
+pub fn keep(x: int) -> int { return x }
+shadow keep { assert (== (keep 7) 7) }
+NANO
+cat > "$PATCH2" <<'NANO'
+pub fn triple(x: int) -> int { return (* x 3) }
+shadow triple { assert (== (triple 4) 12) }
+
+# I moved this function and changed its spacing.
+pub fn keep(x: int) -> int { return  x }
+shadow keep { assert (== (keep 7) 7) }
+NANO
+
+changed_body_report() {
+    local actual
+    actual=$(cat)
+    [[ $(grep '^=> ' <<< "$actual") == $'=> 8\n=> 12' ]] &&
+        grep -qxF '; keep [unchanged]' <<< "$actual" &&
+        grep -qF '1 function(s) hot-patched, 0 new' <<< "$actual"
 }
-NANOEOF
+check ":reload patches the changed function and keeps its neighbor" \
+    "$(printf 'from "%s" import triple, keep\n(triple 4)\n:reload %s\n(triple 4)' "$MOD2" "$PATCH2")" \
+    changed_body_report
 
-# Wait to ensure mtime changes, then overwrite with correct implementation
-sleep 1
-cat > "$MOD2" << 'NANOEOF'
-pub fn triple(x: int) -> int {
-    return x * 3
-}
-NANOEOF
-
-ACTUAL_RELOAD=$(printf 'from "%s" import triple\n(triple 4)\n:reload %s\n(triple 4)\n:quit\n' \
-    "$MOD2" "$MOD2" | timeout 10 "$REPL" 2>&1 || true)
-
-# After reload the second call to (triple 4) should produce 12
-if echo "$ACTUAL_RELOAD" | grep -q "12"; then
-    echo "PASS: :reload rebinds function body"
-    PASS=$((PASS + 1))
-else
-    echo "FAIL: :reload rebinds function body"
-    echo "  Output: $(echo "$ACTUAL_RELOAD" | head -8 | tr '\n' '|')"
-    FAIL=$((FAIL + 1))
-fi
-
-# ── Test 3: :reload with unchanged file says [unchanged] ──────────────────────
 MOD3="$WORK/mod3.nano"
-cat > "$MOD3" << 'NANOEOF'
-pub fn inc(x: int) -> int {
-    return x + 1
+cat > "$MOD3" <<'NANO'
+pub fn inc(x: int) -> int { return (+ x 1) }
+shadow inc { assert (== (inc 1) 2) }
+NANO
+
+unchanged_report() {
+    local actual
+    actual=$(cat)
+    [[ $(grep -cFx '; inc [unchanged]' <<< "$actual") == 1 ]] &&
+        grep -qxF "; reload '$MOD3': 0 function(s) hot-patched, 1 new" <<< "$actual" &&
+        grep -qxF "; reload '$MOD3': 0 function(s) hot-patched, 0 new" <<< "$actual"
 }
-NANOEOF
+check "second :reload with no changes reports [unchanged]" \
+    "$(printf ':reload %s\n:reload %s' "$MOD3" "$MOD3")" \
+    unchanged_report
 
-ACTUAL_UNCHANGED=$(printf ':reload %s\n:reload %s\n:quit\n' "$MOD3" "$MOD3" \
-    | timeout 10 "$REPL" 2>&1 || true)
-
-if echo "$ACTUAL_UNCHANGED" | grep -q "unchanged"; then
-    echo "PASS: second :reload with no changes reports [unchanged]"
-    PASS=$((PASS + 1))
-else
-    echo "FAIL: second :reload should report [unchanged]"
-    echo "  Output: $(echo "$ACTUAL_UNCHANGED" | head -6 | tr '\n' '|')"
-    FAIL=$((FAIL + 1))
-fi
-
-# ── Test 4: :modules lists loaded modules ─────────────────────────────────────
 MOD4="$WORK/mod4.nano"
-cat > "$MOD4" << 'NANOEOF'
-pub fn greet(x: int) -> int {
-    return x
-}
-NANOEOF
+cat > "$MOD4" <<'NANO'
+fn private_helper(x: int) -> int { return x }
+shadow private_helper { assert (== (private_helper 1) 1) }
+pub fn greet(x: int) -> int { return (private_helper x) }
+shadow greet { assert (== (greet 4) 4) }
+pub fn farewell(x: int) -> int { return x }
+shadow farewell { assert (== (farewell 7) 7) }
+NANO
 
-check ":modules shows loaded module" \
+module_exports() {
+    [[ $(sed -n '/^Loaded modules:$/,$p' | grep '^  ') == $'  mod4\n    greet\n    farewell' ]]
+}
+check ":modules lists the module and all its public functions" \
     "$(printf 'from "%s" import greet\n:modules' "$MOD4")" \
-    "greet"
+    module_exports
 
-# ── Test 5: :help mentions :reload ────────────────────────────────────────────
-check ":help mentions :reload" ":help" ":reload"
+check ":help mentions :reload" ":help" grep -q '^:reload <file.nano>'
 
-# ── Test 6: new function added via :reload is callable ────────────────────────
 MOD5="$WORK/mod5.nano"
-cat > "$MOD5" << 'NANOEOF'
-pub fn square(x: int) -> int {
-    return x * x
-}
-NANOEOF
-
-check ":reload adds new function" \
+cat > "$MOD5" <<'NANO'
+pub fn square(x: int) -> int { return (* x x) }
+shadow square { assert (== (square 7) 49) }
+NANO
+check ":reload adds a callable function" \
     "$(printf ':reload %s\n(square 7)' "$MOD5")" \
-    "49"
+    grep -qxF '=> 49'
 
-# ── Summary ───────────────────────────────────────────────────────────────────
-echo ""
-echo "Results: $PASS passed, $FAIL failed"
+printf '\nResults: %d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]

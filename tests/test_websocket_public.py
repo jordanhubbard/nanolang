@@ -6,8 +6,12 @@ class WebSocketPublic(dispatch.WebSocketDispatch):
     fixture_source = "tests/nanoisa/test_websocket_public.c"
     dispatch_sources = ["src/nanovm/websocket_indirect_public_vm.c", "src/nanoisa/websocket_indirect_public_native.c"]
     extra_sources = ["src/nanoisa/file_host_grant.c", "src/nanoisa/websocket_host_grant.c", "src/nanoisa/websocket_indirect_public_abi.c"]
-    include_flags = ["-I" + os.environ["WEBSOCKET_PUBLIC_TEST_PREFIX"] + "/include"]
+    GRANT_FIXTURE = "tests/nanoisa/test_websocket_public_grant.c"
     policy_expression = "runtime_policy(c,&policy)"
+
+    @property
+    def include_flags(self):
+        return ["-I" + os.environ["WEBSOCKET_PUBLIC_TEST_PREFIX"] + "/include"]
 
     def driver_source(self, private_source):
         return '''#include <nanolang/websocket/nanoisa/websocket_indirect_native_public.h>
@@ -32,7 +36,7 @@ int main(int argc,char **argv){if(argc!=4)return 2;
     def test_installed_consumer(self):
         compiler, flags, ordinary, ldflags, providers, fixture = self.build_fixture()
         grant_test = self.artifacts / "grant-boundaries"
-        self.command("grant-boundaries-build", [*compiler, *flags, "tests/nanoisa/test_websocket_public_grant.c",
+        self.command("grant-boundaries-build", [*compiler, *flags, self.GRANT_FIXTURE,
             *self.dispatch_sources, *providers, *ordinary, *ldflags, "-pthread", "-o", str(grant_test)])
         self.command("grant-boundaries", [str(grant_test)])
         prefix = os.environ["WEBSOCKET_PUBLIC_TEST_PREFIX"]

@@ -18,7 +18,7 @@ import "src_nano/compiler/lexer.nano"
 import "src_nano/parser.nano"
 import "src_nano/typecheck.nano"
 from "src_nano/compiler/effect_bindings.nano" import eb_register, eb_import, eb_rewrite
-from "src_nano/compiler/native_product.nano" import publish_native_module
+from "src_nano/compiler/native_product.nano" import publish_native_module, native_shadow_build, native_shadow_cleanup
 import "src_nano/compiler/nanoisa_codegen.nano"
 module "modules/nanoisa/nanoisa.nano" as Nanoisa
 module "modules/compiler_support/compiler_support.nano" as DriverSupport
@@ -271,20 +271,24 @@ shadow parse_options {
 }
 
 fn parse_args() -> CompileOptions {
-    let count: int = (get_argc)
-    let mut args: array<string> = []
-    let mut i: int = 1
-    while (< i count) {
-        set args (array_push args (get_argv i))
-        set i (+ i 1)
+    unsafe {
+        let count: int = (get_argc)
+        let mut args: array<string> = []
+        let mut i: int = 1
+        while (< i count) {
+            set args (array_push args (get_argv i))
+            set i (+ i 1)
+        }
+        return (parse_options args)
     }
-    return (parse_options args)
 }
 
 shadow parse_args {
-    let count: int = (get_argc)
-    let opts: CompileOptions = (parse_args)
-    if (<= count 1) { assert (== opts.input_file "") }
+    unsafe {
+        let count: int = (get_argc)
+        let opts: CompileOptions = (parse_args)
+        if (<= count 1) { assert (== opts.input_file "") }
+    }
 }
 
 /* =============================================================================
@@ -545,6 +549,14 @@ shadow parse_env_int {
     assert (== (parse_env_int "___NANOLANG_TEST_ENV_INT___" 123) 123)
 }
 
+fn compiler_file_exists(path: string) -> bool {
+    unsafe { return (file_exists path) }
+}
+
+shadow compiler_file_exists {
+    assert (not (compiler_file_exists ""))
+}
+
 fn find_repo_root(start_dir: string) -> string {
     let mut dir: string = start_dir
     let mut i: int = 0
@@ -557,7 +569,7 @@ fn find_repo_root(start_dir: string) -> string {
         } else { (print "") }
         let marker1: string = (nl_path_join dir ".beads/issues.jsonl")
         let marker2: string = (nl_path_join dir "src_nano/nanoc_v06.nano")
-        if (or (file_exists marker1) (file_exists marker2)) {
+        if (or (compiler_file_exists marker1) (compiler_file_exists marker2)) {
             return dir
         } else {
             let parent: string = (nl_path_dirname dir)
@@ -575,10 +587,13 @@ fn find_repo_root(start_dir: string) -> string {
 fn compiler_tool_root() -> string {
     let configured: string = (getenv "NANOLANG_ROOT")
     if (!= configured "") { return configured }
-    let mut executable: string = (canonical (get_argv 0))
-    if (== executable "") {
-        let located: string = (nlc_str_trim (nl_exec_capture (+ "command -v -- " (native_shell_quote (get_argv 0)))))
-        if (!= located "") { set executable (canonical located) }
+    let mut executable: string = ""
+    unsafe {
+        set executable (canonical (get_argv 0))
+        if (== executable "") {
+            let located: string = (nlc_str_trim (nl_exec_capture (+ "command -v -- " (native_shell_quote (get_argv 0)))))
+            if (!= located "") { set executable (canonical located) }
+        }
     }
     if (!= executable "") {
         let installed: string = (find_repo_root (nl_path_dirname executable))
@@ -586,6 +601,11 @@ fn compiler_tool_root() -> string {
     }
     return (find_repo_root (getcwd))
 }
+
+shadow find_repo_root {
+    assert (== (find_repo_root "") "")
+}
+
 shadow compiler_tool_root {
     let root: string = (compiler_tool_root)
     if (== (getenv "NANOLANG_ROOT") "") {
@@ -819,29 +839,29 @@ fn resolve_import_path(current_file: string, import_path: string, repo_root: str
             let module_path_env: string = (getenv "NANO_MODULE_PATH")
             if (not (== module_path_env "")) {
                 let candidate: string = (nl_path_join module_path_env import_path)
-                if (file_exists candidate) {
+                if (compiler_file_exists candidate) {
                     return candidate
                 } else { (print "") }
             } else { (print "") }
             let modules_candidate: string = (nl_path_join "modules" import_path)
-            if (file_exists modules_candidate) {
+            if (compiler_file_exists modules_candidate) {
                 return modules_candidate
             } else { (print "") }
             if (!= repo_root "") {
                 let repo_candidate: string = (nl_path_join repo_root (nl_path_join "modules" import_path))
-                if (file_exists repo_candidate) {
+                if (compiler_file_exists repo_candidate) {
                     return repo_candidate
                 } else { (print "") }
             } else { (print "") }
             /* I match my C frontend for std modules that live in the top-level std/ directory
              * (datetime, http, regex) and not under modules/std. I try these only after every
              * modules/ candidate, so no import that resolves today changes its answer. */
-            if (file_exists import_path) {
+            if (compiler_file_exists import_path) {
                 return import_path
             } else { (print "") }
             if (!= repo_root "") {
                 let top_candidate: string = (nl_path_join repo_root import_path)
-                if (file_exists top_candidate) {
+                if (compiler_file_exists top_candidate) {
                     return top_candidate
                 } else { (print "") }
             } else { (print "") }
@@ -855,7 +875,7 @@ fn resolve_import_path(current_file: string, import_path: string, repo_root: str
                 } else {
                     /* I resolve bare paths beside their importer before repository fallback. */
                     let relative: string = (nl_path_join (nl_path_dirname current_file) import_path)
-                    if (file_exists relative) { return relative }
+                    if (compiler_file_exists relative) { return relative }
                     if (!= repo_root "") {
                         return (nl_path_join repo_root import_path)
                     } else {
@@ -917,7 +937,8 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
             (println path)
             return CollectResult { visited: visited2, visited_set: visited_set2, order: order, ok: false, lines_scanned: lines_scanned }
         } else { (print "") }
-        let src: string = (file_read norm_path)
+        let mut src: string = ""
+        unsafe { set src (file_read norm_path) }
         let lines: array<string> = (split_lines src)
 
         let mut order2: array<string> = order
@@ -964,7 +985,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
                     (println norm_path)
                     set ok2 false
                 } else {
-                    if (file_exists dep) {
+                    if (compiler_file_exists dep) {
                         let res: CollectResult = (collect_files_dfs dep repo_root visited2 visited_set2 order2 ok2 max_files max_lines max_lines_per_file lines_scanned2 trace)
                         set visited2 res.visited
                         set visited_set2 res.visited_set
@@ -1172,9 +1193,126 @@ shadow bind_header_lines {
     (mb_reset [])
 }
 
+fn merged_import_callable_name(imp: ASTImport, original: string) -> string {
+    if (and imp.is_selective (not imp.is_wildcard)) {
+        let mut i: int = 0
+        while (< i imp.import_symbol_count) {
+            if (== (at imp.import_symbols i) original) {
+                if (< i (array_length imp.import_aliases)) {
+                    let alias: string = (at imp.import_aliases i)
+                    if (!= alias "") { return alias }
+                }
+                return original
+            }
+            set i (+ i 1)
+        }
+        return ""
+    }
+    if (!= imp.module_name "") { return (+ imp.module_name (+ "." original)) }
+    return original
+}
+shadow merged_import_callable_name {
+    let tokens: List<LexerToken> = (tokenize_string "from \"leaf.nano\" import answer as chosen" "imports.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "imports.nano")
+    let imp: ASTImport = (parser_get_import parsed 0)
+    assert (== (merged_import_callable_name imp "answer") "chosen")
+    assert (== (merged_import_callable_name imp "other") "")
+    let qualified_tokens: List<LexerToken> = (tokenize_string "module \"leaf.nano\" as leaf" "imports.nano" (list_CompilerDiagnostic_new))
+    let qualified: Parser = (parse_program qualified_tokens (list_LexerToken_length qualified_tokens) "imports.nano")
+    assert (== (merged_import_callable_name (parser_get_import qualified 0) "answer") "leaf.answer")
+}
+
+# I forward only retained public callable identities through re-exporting
+# modules (for example std/lib.nano -> std/collections/hashmap.nano), never a
+# builtin spelling or an unrelated flattened declaration. Local bindings win.
+fn bind_public_reexports(parser: Parser, merge: MergeResult, originals: array<string>, owners: array<int>, targets: array<int>) -> bool {
+    let function_count: int = (parser_get_function_count parser)
+    if (or (!= (array_length targets) (parser_get_import_count parser)) (or (!= (array_length originals) function_count) (!= (array_length owners) function_count))) { return false }
+    let allowed: HashMap<string,int> = (map_new)
+    let mut i: int = 0
+    while (< i function_count) {
+        let owner: int = (at owners i)
+        if (or (< owner 0) (>= owner (array_length merge.files))) { return false }
+        if (mi_public_function (at merge.files owner) (at originals i)) {
+            (map_put allowed (mb_binding_key owner (parser_get_function parser i).name) 1)
+        }
+        set i (+ i 1)
+    }
+    let entries: array<ModuleBindingEntry> = (mb_entries)
+    let mut exported: array<ModuleBindingEntry> = []
+    set i 0
+    while (< i (array_length entries)) {
+        let entry: ModuleBindingEntry = (at entries i)
+        if (and (not (str_contains entry.name ".")) (map_has allowed (mb_binding_key entry.definition_owner entry.target))) {
+            set exported (array_push exported entry)
+        }
+        set i (+ i 1)
+    }
+    let mut changed: bool = true
+    while changed {
+        set changed false
+        let count: int = (array_length exported)
+        set i 0
+        while (< i (parser_get_import_count parser)) {
+            let imp: ASTImport = (parser_get_import parser i)
+            let owner: int = (mb_owner imp.line)
+            let target: int = (at targets i)
+            if (or (or (< owner 0) (>= owner (array_length merge.files))) (or (< target 0) (>= target (array_length merge.files)))) { return false }
+            let mut j: int = 0
+            while (< j count) {
+                let entry: ModuleBindingEntry = (at exported j)
+                if (== entry.owner target) {
+                    let alias: string = (merged_import_callable_name imp entry.name)
+                    if (and (!= alias "") (not (mb_has owner alias))) {
+                        (mb_add_target owner alias entry.target entry.definition_owner)
+                        if (not (str_contains alias ".")) {
+                            set exported (array_push exported ModuleBindingEntry { owner: owner, name: alias, target: entry.target, definition_owner: entry.definition_owner })
+                        }
+                        set changed true
+                    }
+                }
+                set j (+ j 1)
+            }
+            set i (+ i 1)
+        }
+    }
+    return true
+}
+shadow bind_public_reexports {
+    let source: string = "pub fn leaf_answer()->int{return 41}\nfn leaf_hidden()->int{return 9}\nimport \"leaf.nano\"\nfrom \"barrel.nano\" import answer as chosen,hidden as leaked\nfn main()->int{return 0}\n"
+    let tokens: List<LexerToken> = (tokenize_string source "binding.nano" (list_CompilerDiagnostic_new))
+    let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) "binding.nano")
+    let merge: MergeResult = MergeResult { source: source, files: ["leaf.nano", "barrel.nano", "root.nano"], file_starts: [1, 3, 4], source_files: [], source_lines: [], repo_root: "", root_line: 4 }
+    (mi_reset)
+    assert (mi_capture "pub fn answer()->int{return 41} fn hidden()->int{return 9}" "leaf.nano")
+    (mb_reset merge.file_starts)
+    (mb_set_sources merge.files)
+    (mb_add_target 0 "answer" "leaf_answer" 0)
+    (mb_add_target 0 "hidden" "leaf_hidden" 0)
+    (mb_add_target 1 "answer" "leaf_answer" 0)
+    (mb_add_target 1 "hidden" "leaf_hidden" 0)
+    assert (bind_public_reexports parsed merge ["answer", "hidden", "main"] [0, 0, 2] [0, 1])
+    assert (== (mb_lookup 2 "chosen") "leaf_answer")
+    assert (== (mb_target_owner 2 "chosen") 0)
+    # I never forward a private declaration through a re-exporting module.
+    assert (== (mb_lookup 2 "leaked") "leaked")
+    # A root-local binding keeps precedence over a forwarded public identity.
+    (mb_reset merge.file_starts)
+    (mb_set_sources merge.files)
+    (mb_add_target 1 "answer" "leaf_answer" 0)
+    (mb_add_target 2 "chosen" "root_chosen" 2)
+    assert (bind_public_reexports parsed merge ["answer", "hidden", "main"] [0, 0, 2] [0, 1])
+    assert (== (mb_lookup 2 "chosen") "root_chosen")
+    # Mismatched inventories are refused rather than partially bound.
+    assert (not (bind_public_reexports parsed merge ["answer"] [0] [0, 1]))
+    (mb_reset [])
+    (mi_reset)
+}
+
 fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
     (mb_reset merge.file_starts)
     (mb_set_sources merge.files)
+    (mb_set_tool_root (canonical (compiler_tool_root)))
     let prefix: string = (merged_binding_prefix parser)
     if (not (nb_register parser prefix)) { return false }
     if (not (eb_register parser prefix)) { (println "I require distinct effects within each module") return false }
@@ -1213,6 +1351,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
         (bind_header_lines i (DriverSupport.module_header_constants (at merge.files i)) originals owners)
         set i (+ i 1)
     }
+    let mut import_targets: array<int> = []
     set i 0
     while (< i (parser_get_import_count parser)) {
         let imp: ASTImport = (parser_get_import parser i)
@@ -1226,6 +1365,7 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
             (println (+ "I cannot bind an import outside the merged source set: " path))
             return false
         }
+        set import_targets (array_push import_targets target_owner)
         (nb_import parser imp target_owner)
         if (not (eb_import parser imp target_owner)) { (println "I cannot import a private or conflicting effect") return false }
         set global 0
@@ -1260,11 +1400,23 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
             }
             set global (+ global 1)
         }
+        let declared: bool = (mi_declared_module path)
         let mut f: int = 0
         while (< f count) {
             if (== (at owners f) target_owner) {
+                let function: ASTFunction = (parser_get_function parser f)
+                # I bind async declarations inside their defining file only.
+                if (== function.node_type ParseNodeType.PNODE_ASYNC_FN) {
+                    set f (+ f 1)
+                    continue
+                }
                 let original: string = (at originals f)
-                let target: string = (parser_get_function parser f).name
+                # I use the declaring file's public inventory for ordinary bodies.
+                if (and declared (and (>= function.body 0) (not (mi_public_function path original)))) {
+                    set f (+ f 1)
+                    continue
+                }
+                let target: string = function.name
                 if (and imp.is_selective (not imp.is_wildcard)) {
                     let mut s: int = 0
                     while (< s imp.import_symbol_count) {
@@ -1287,8 +1439,10 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
         }
         set i (+ i 1)
     }
+    if (not (bind_public_reexports parser merge originals owners import_targets)) { return false }
     (nb_rewrite parser)
     if (not (eb_rewrite parser)) { return false }
+    if (not (nb_check_visibility)) { return false }
     set i 0
     while (< i parser.shadows_count) {
         let sh: ASTShadow = (list_ASTShadow_get parser.shadows i)
@@ -1299,13 +1453,15 @@ fn bind_merged_functions(parser: Parser, merge: MergeResult) -> bool {
     return (merged_qualified_calls_valid parser)
 }
 shadow bind_merged_functions {
-    let source: string = "fn answer() -> int { return 1 }\nfn answer() -> int { return 2 }\n"
+    let source: string = "async fn answer() -> int { return 1 }\nfn answer() -> int { return 2 }\n"
     let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
     let tokens: List<LexerToken> = (tokenize_string source "binding.nano" diags)
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "binding.nano")
     let merge: MergeResult = MergeResult { source: source, files: ["first.nano", "root.nano"], file_starts: [1, 2], source_files: ["first.nano", "root.nano"], source_lines: [1, 1], repo_root: "", root_line: 2 }
     assert (bind_merged_functions parser merge)
+    assert (== (parser_get_function parser 0).node_type ParseNodeType.PNODE_ASYNC_FN)
     assert (!= (parser_get_function parser 0).name (parser_get_function parser 1).name)
+    assert (== (mb_lookup 0 "answer") (parser_get_function parser 0).name)
     assert (== (mb_lookup 1 "answer") "answer")
     (mb_reset [])
 }
@@ -1411,7 +1567,8 @@ fn merge_with_imports(input_file: string) -> MergeResult {
     while (< i (array_length files)) {
         set file_starts (array_push file_starts (+ merged_lines 1))
         if (== i (- (array_length files) 1)) { set root_line (+ merged_lines 1) }
-        let src: string = (file_read (at files i))
+        let mut src: string = ""
+        unsafe { set src (file_read (at files i)) }
         if (< i (- (array_length files) 1)) {
             if (not (mi_capture src (at files i))) {
                 return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
@@ -1603,7 +1760,24 @@ fn llm_write_diags_json(path: string, input_file: string, output_file: string, e
         set i (+ i 1)
     }
     set s (+ s "]}")
-    return (file_write path s)
+    unsafe { return (file_write path s) }
+}
+
+shadow llm_write_diags_json {
+    let directory: string = (mktemp_dir "nano_diagnostics_")
+    assert (!= directory "")
+    if (!= directory "") {
+        let path: string = (+ directory "/diagnostics.json")
+        let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+        assert (== (llm_write_diags_json path "input.nano" "output.nvm" 1 diags) 0)
+        unsafe {
+            let contents: string = (file_read path)
+            assert (str_contains contents "\"success\":false")
+            assert (str_contains contents "\"exit_code\":1")
+            assert (== (file_delete path) 0)
+            assert (== (file_delete directory) 0)
+        }
+    }
 }
 
 fn native_shell_quote(path: string) -> string {
@@ -1843,11 +2017,12 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
 
             if (parser_has_error parser) {
                 let tok: LexerToken = (parser_current parser)
-                let parse_loc: CompilerSourceLocation = (source_location_for_line source_files source_lines tok.line tok.column)
+                let mut parse_loc: CompilerSourceLocation = (source_location_for_line source_files source_lines tok.line tok.column)
                 let mut parse_message: string = (+ "unexpected token '" (+ tok.value "'"))
                 let mut json_parse_message: string = (+ "unexpected token " tok.value)
                 if (> (Diagnostics.diag_list_count parser.diagnostics) 0) {
                     let parser_diag: CompilerDiagnostic = (Diagnostics.diag_list_get parser.diagnostics 0)
+                    set parse_loc (source_location_for_line source_files source_lines parser_diag.location.line parser_diag.location.column)
                     set parse_message parser_diag.message
                     set json_parse_message parser_diag.message
                 } else { (print "") }
@@ -1983,8 +2158,19 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
             
             let mut first_shadow: int = 0
             if (not test_imports) { set first_shadow (native_shadow_start parser merge_result.root_line) }
-            let has_shadows: bool = (< first_shadow parser.shadows_count)
-            let emitted: NanoisaCheckedText = (nanoisa_check_and_emit parser source_to_compile first_shadow (and has_shadows (not emit_c)))
+            let check_shadows: bool = (and (< first_shadow parser.shadows_count) (not emit_c))
+            let mut helper_owner: int = -1
+            if (and check_shadows (or (!= (getenv "NANO_CFLAGS") "") (!= (getenv "NANO_LDFLAGS") ""))) {
+                set helper_owner (mb_owner merge_result.root_line)
+            }
+            let mut helper_directory: string = ""
+            let mut emitted: NanoisaCheckedText = (nanoisa_check_and_emit_native parser source_to_compile first_shadow check_shadows helper_owner "")
+            if emitted.native_pending {
+                set helper_directory (mktemp_dir "nano_native_helpers_")
+                if (== helper_directory "") { (println "I could not create native shadow storage") return 1 }
+                # I recheck synchronously before using fresh advisory facts.
+                set emitted (nanoisa_check_and_emit_native parser source_to_compile first_shadow check_shadows helper_owner (+ helper_directory "/helpers.so"))
+            }
             let tc: TypecheckPhaseOutput = emitted.phase
             if tc.had_error {
                 (remap_diagnostics tc.diagnostics source_files source_lines)
@@ -2010,6 +2196,7 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
                 if (not (== llm_diags_json_path "")) {
                     (llm_write_diags_json llm_diags_json_path input_file output_file 1 tc.diagnostics)
                 } else { (print "") }
+                (native_shadow_cleanup helper_directory)
                 return 1
             } else { (print "") }
             
@@ -2029,25 +2216,29 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
                 } else { (print "") }
             } else { (print "") }
 
-            # I lower once, check selected shadows, then publish the requested product.
+            # I check selected shadows before publishing the requested product.
                 let assembly: string = emitted.program
                 if (== emitted.lowering_stage 2) {
                     (println (+ "I cannot lower the selected shadows: " emitted.lowering_error))
+                    (native_shadow_cleanup helper_directory)
                     return 1
                 }
                 if (== assembly "") {
                     (println (+ "I cannot lower this checked program: " emitted.lowering_error))
+                    (native_shadow_cleanup helper_directory)
                     return 1
                 }
-                if (and has_shadows (not emit_c)) {
+                if check_shadows {
                     let shadow_assembly: string = emitted.shadows
                     if (== shadow_assembly "") {
                         (println (+ "I cannot lower the selected shadows: " emitted.lowering_error))
+                        (native_shadow_cleanup helper_directory)
                         return 1
                     }
                     let directory: string = (mktemp_dir "nano_bytecode_shadows_")
                     if (== directory "") {
                         (println "I could not create bytecode shadow storage")
+                        (native_shadow_cleanup helper_directory)
                         return 1
                     }
                     let shadow_file: string = (+ directory "/shadows.nvm")
@@ -2055,13 +2246,25 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
                     if (!= staged 0) {
                         (println (+ "I could not verify the shadow module: " (Nanoisa.last_error)))
                         (bytecode_shadow_cleanup directory)
+                        (native_shadow_cleanup helper_directory)
                         return 1
+                    }
+                    if (!= helper_directory "") {
+                        if (or (== emitted.native_c "") (!= (native_shadow_build helper_directory emitted.native_c (resolve_cc_binary)
+                            (native_product_cflags (getenv "NANO_CFLAGS"))
+                            (native_product_ldflags (getenv "NANO_LDFLAGS") (getenv "LDFLAGS")) verbose) 0)) {
+                            (bytecode_shadow_cleanup directory)
+                            (native_shadow_cleanup helper_directory)
+                            return 1
+                        }
                     }
                     let mut vm: string = (getenv "NANO_VM")
                     if (== vm "") { set vm (nl_path_join repo_root "bin/nano_vm") }
                     let command: string = (+ (native_shell_quote vm) (+ " --check-shadows " (native_shell_quote shadow_file)))
-                    let checked: int = (nl_exec_shell command)
+                    let mut checked: int = 0
+                    unsafe { set checked (nl_exec_shell command) }
                     (bytecode_shadow_cleanup directory)
+                    if (!= (native_shadow_cleanup helper_directory) 0) { return 1 }
                     if (!= checked 0) {
                         (println "I will not publish bytecode after failed shadows")
                         return 1
@@ -2086,6 +2289,7 @@ fn compile_program_inputs(input_file: string, output_file: string, verbose: bool
                     (println (+ "I could not publish the requested product: " (Nanoisa.last_error)))
                     return 1
                 }
+                if emit_c { (println "I emit C without executing shadows.") }
                 if (!= llm_diags_json_path "") {
                     (llm_write_diags_json llm_diags_json_path input_file output_file 0 diags)
                 }
@@ -2192,7 +2396,7 @@ fn main() -> int {
         (print "")
     }
     
-    if (not (file_exists opts.input_file)) {
+    if (not (compiler_file_exists opts.input_file)) {
         (print "Error: Input file not found: ")
         (println opts.input_file)
         return 1

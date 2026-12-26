@@ -73,12 +73,15 @@ fn write_json_file(path: string, j: Json) -> int {
 }
 
 shadow write_json_file {
-    let out_path: string = "/tmp/opl_cli_write_json_test.json"
+    let directory: string = (mktemp_dir "opl_cli_write_")
+    assert (!= directory "")
+    let out_path: string = (+ directory "/output.json")
     let j: Json = (new_object)
     (object_set j "a" (new_int 1))
     assert (== (write_json_file out_path j) 0)
     assert (exists out_path)
     (delete out_path)
+    (delete directory)
 }
 
 fn cmd_parse(input_path: string, out_path: string) -> int {
@@ -98,10 +101,13 @@ fn cmd_parse(input_path: string, out_path: string) -> int {
 }
 
 shadow cmd_parse {
-    let out_path: string = "/tmp/opl_cli_parse.json"
+    let directory: string = (mktemp_dir "opl_cli_parse_")
+    assert (!= directory "")
+    let out_path: string = (+ directory "/output.json")
     assert (== (cmd_parse (resolve_bundle_path "examples/opl/bundle/EXAMPLES.opl") out_path) 0)
     assert (exists out_path)
     (delete out_path)
+    (delete directory)
 }
 
 fn cmd_validate(input_path: string, out_path: string) -> int {
@@ -115,13 +121,16 @@ fn cmd_validate(input_path: string, out_path: string) -> int {
 }
 
 shadow cmd_validate {
-    let in_path: string = "/tmp/opl_cli_validate.opl"
-    let out_path: string = "/tmp/opl_cli_validate.json"
-    (write in_path "agent a { uses web.search input q:string call web.search { query: q } as r }")
+    let directory: string = (mktemp_dir "opl_cli_validate_")
+    assert (!= directory "")
+    let in_path: string = (+ directory "/input.opl")
+    let out_path: string = (+ directory "/output.json")
+    assert (== (write in_path "agent a { uses web.search input q:string call web.search { query: q } as r }") 0)
     assert (== (cmd_validate in_path out_path) 0)
     assert (exists out_path)
     (delete in_path)
     (delete out_path)
+    (delete directory)
 }
 
 fn cmd_compile(input_path: string, out_path: string) -> int {
@@ -139,10 +148,13 @@ fn cmd_compile(input_path: string, out_path: string) -> int {
 }
 
 shadow cmd_compile {
-    let out_path: string = "/tmp/opl_cli_compile.json"
+    let directory: string = (mktemp_dir "opl_cli_compile_")
+    assert (!= directory "")
+    let out_path: string = (+ directory "/output.json")
     assert (== (cmd_compile (resolve_bundle_path "examples/opl/bundle/EXAMPLES.opl") out_path) 0)
     assert (exists out_path)
     (delete out_path)
+    (delete directory)
 }
 
 fn cmd_codegen(plan_path: string, out_path: string) -> int {
@@ -162,10 +174,13 @@ fn cmd_codegen(plan_path: string, out_path: string) -> int {
 }
 
 shadow cmd_codegen {
-    let out_path: string = "/tmp/opl_cli_codegen.nano"
+    let directory: string = (mktemp_dir "opl_cli_codegen_")
+    assert (!= directory "")
+    let out_path: string = (+ directory "/output.nano")
     assert (== (cmd_codegen (resolve_bundle_path "examples/opl/bundle/EXAMPLES.expected_plan.json") out_path) 0)
     assert (exists out_path)
     (delete out_path)
+    (delete directory)
 }
 
 fn cmd_build(plan_path: string, out_bin_path: string) -> int {
@@ -310,9 +325,11 @@ shadow cmd_test {
 fn find_out_flag(argc: int) -> string {
     let mut i: int = 0
     while (< i argc) {
-        if (== (get_argv i) "--out") {
+        let mut arg: string = ""
+        unsafe { set arg (get_argv i) }
+        if (== arg "--out") {
             if (< (+ i 1) argc) {
-                return (get_argv (+ i 1))
+                unsafe { return (get_argv (+ i 1)) }
             } else {
                 return ""
             }
@@ -327,13 +344,15 @@ shadow find_out_flag {
 }
 
 fn main() -> int {
-    let argc: int = (get_argc)
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
     if (< argc 2) {
         (println "Usage: opl <parse|validate|compile|test> ...")
         return 1
     } else {}
 
-    let cmd: string = (get_argv 1)
+    let mut cmd: string = ""
+    unsafe { set cmd (get_argv 1) }
     if (== cmd "test") {
         return (cmd_test)
     } else {}
@@ -343,7 +362,8 @@ fn main() -> int {
         return 1
     } else {}
 
-    let in_path: string = (get_argv 2)
+    let mut in_path: string = ""
+    unsafe { set in_path (get_argv 2) }
     let out_path: string = (find_out_flag argc)
     if (== out_path "") {
         (println "Missing --out <path>")

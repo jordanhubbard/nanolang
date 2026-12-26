@@ -5,7 +5,9 @@
  * Reconstructs labels from jump targets for readability.
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For open_memstream() */
+#endif
 
 #include "service_bindings_module.h"
 #include "disassembler.h"

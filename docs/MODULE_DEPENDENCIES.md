@@ -311,4 +311,4 @@ make examples-available
 
 - [BUILDING_WSL2.md](BUILDING_WSL2.md) - WSL2-specific build guide
 - [MODULE_SYSTEM.md](MODULE_SYSTEM.md) - Module system architecture
-- [PLATFORM_COMPATIBILITY.md](PLATFORM_COMPATIBILITY.md) - Cross-platform notes
+- [PLATFORMS.md](PLATFORMS.md) - My platform compatibility matrix

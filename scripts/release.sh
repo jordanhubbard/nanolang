@@ -215,13 +215,15 @@ update_changelog() {
     success "CHANGELOG.md updated"
 }
 
-# Refresh root npm metadata for GitHub's dependency graph. The VS Code
-# extension owns the JavaScript dependencies; the release owns the version.
+# Refresh root npm metadata for GitHub's dependency graph, the C version
+# header, and every literate-ai version mirror declared in tools/litai/pin.json.
+# The VS Code extension owns the JavaScript dependencies; the release owns the version.
 update_package_json() {
     local version=$1
-    info "Updating package.json..."
-    python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h
-    success "package.json updated"
+    info "Updating package.json, src/version.h, and literate-ai version mirrors..."
+    python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h --litai-pin tools/litai/pin.json
+    python3 scripts/litai_sdlc.py refresh-authority
+    success "package.json, src/version.h, and literate-ai authority updated"
 }
 
 # Print the status-check contexts that protect a base branch, one per line,
@@ -319,6 +321,37 @@ release_test_target() {
     printf '%s\n' "${RELEASE_TEST_TARGET:-test-quick}"
 }
 
+stage_release_metadata() {
+    {
+        python3 scripts/litai_sdlc.py check-release-version "$1" --print-mirror-paths &&
+            printf '%s\0' CHANGELOG.md package.json src/version.h litai/docs/authority.md
+    } | git --literal-pathspecs add --pathspec-from-file=- --pathspec-file-nul
+}
+
+qualify_release_examples() (
+    local version=$1 candidate=$2 repo run_id run_url receipt_dir
+    repo=$(gh repo view --json nameWithOwner -q .nameWithOwner) || return 1
+    run_id=$(gh api --method POST \
+        -H 'X-GitHub-Api-Version: 2026-03-10' \
+        "repos/$repo/actions/workflows/pre-release-examples.yml/dispatches" \
+        -f ref=main -f "inputs[release]=v$version" --jq .workflow_run_id) || return 1
+    [[ "$run_id" =~ ^[0-9]+$ ]] || error "I require the hosted examples workflow run ID."
+    run_url=$(gh api "repos/$repo/actions/runs/$run_id" --jq "
+        select(.path == \".github/workflows/pre-release-examples.yml\"
+            and .event == \"workflow_dispatch\" and .head_branch == \"main\"
+            and .head_sha == \"$candidate\") | .html_url") || return 1
+    [[ -n "$run_url" ]] || error "I require a main examples dispatch for $candidate (run $run_id)."
+    info "I am qualifying examples at $candidate. See $run_url."
+    gh run watch "$run_id" --repo "$repo" --exit-status || error "My examples workflow failed. See $run_url."
+    receipt_dir=$(mktemp -d) || return 1
+    trap 'rm -rf -- "$receipt_dir"' EXIT
+    gh run download "$run_id" --repo "$repo" --name examples-qualification-receipt \
+        --dir "$receipt_dir" || return 1
+    python3 scripts/examples_qualification.py verify \
+        --receipt "$receipt_dir/examples-qualification-v$version.json" \
+        --release "v$version" --commit "$candidate" --run-url "$run_url"
+)
+
 # Create git tag and release notes
 create_release() {
     local version=$1
@@ -363,7 +396,7 @@ EOF
     
     # Commit release metadata (if there are changes to commit)
     info "Committing release metadata..."
-    git add CHANGELOG.md package.json src/version.h
+    stage_release_metadata "$version"
     if git diff --cached --quiet; then
         info "Release metadata already up to date, skipping commit"
     else
@@ -413,20 +446,24 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     info "Merging release PR..."
     gh pr merge "$pr_url" --squash --delete-branch
 
-    # The protected branch may use squash or merge commits. Tag the commit
-    # that actually landed instead of the now-obsolete release-branch commit.
-    # Local main still has the pre-squash release commit, so fast-forward
-    # cannot work. Reset to the landed squash commit.
+    # I qualify and tag the exact commit GitHub landed for this release PR.
+    local candidate
+    candidate=$(gh pr view "$pr_url" --json mergeCommit -q .mergeCommit.oid)
+    [[ "$candidate" =~ ^[0-9a-f]{40}$ ]] || error "I require the landed release commit."
     git fetch origin
+    [[ $(git rev-parse origin/main) == "$candidate" ]] || error "My release PR is no longer the tip of main."
     git switch main
     git reset --hard origin/main
+    python3 scripts/litai_sdlc.py check-release-version "$version"
+    qualify_release_examples "$version" "$candidate" || error "I require a passing examples receipt before tagging."
     info "Creating git tag v$version..."
-    git tag -a "v$version" -m "Release v$version"
+    git tag -a "v$version" "$candidate" -m "Release v$version"
     git push origin "v$version"
     
     # Create GitHub release
     info "Creating GitHub release..."
     gh release create "v$version" \
+        --verify-tag \
         --title "v$version" \
         --notes-file /tmp/release_notes.md
     

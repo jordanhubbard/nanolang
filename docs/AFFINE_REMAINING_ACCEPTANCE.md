@@ -40,6 +40,6 @@ collections/cycles and LLVM/Wasm remain under their original parents.
 ## My measured nine-method terminal
 
 Linux passes9 methods in78.581s and Darwin passes9 in67.801s. My [separate
-seal](evidence/affine-module-identity-3c728/README.md) retains31 reports and618
+seal](https://github.com/jordanhubbard/nanolang/blob/49e9f24abf90c28473c1c117110cdfb51d8bef7b/docs/evidence/affine-module-identity-3c728/README.md) retains31 reports and618
 artifacts across bothhosts. Each creates four module-cache files; all preexisting
 inputs and stage hashes remain exact. The generic16 and full-product holds remain.

@@ -31,20 +31,36 @@ discoveries, retired checks and counting assumptions.
      receipt artifact must say `pass` for every platform. A failed leg is
      classified build, test or infra: I fix build and test failures and re-run
      infra failures; I do not waive any of them.
+     After the release PR lands, my ordinary release script dispatches the
+     workflow on `main` and waits for its receipt. I verify the release label,
+     run identity, exact landed commit and every examples platform before tagging.
+   - Every required platform in `vteam.project.json` (linux-amd64,
+     macos-arm64, windows-arm64 for 5.2.0) must pass the
+     `release-platform-matrix.yml` legs at the candidate commit, and its
+     promotion gate job must pass. `scripts/release_platform_gate.py` refuses
+     partial-platform promotion (#1684). [`docs/PLATFORMS.md`](../../docs/PLATFORMS.md)
+     shows the current state.
+   - The pinned literate-ai 1.5.2 cycle (`litai-sdlc.yml`, or `make litai-sdlc`
+     locally) must produce a passing receipt on every required platform, and
+     `scripts/litai_sdlc.py verify --require-platforms` must accept the three
+     receipts at one commit (#1687). The authority stage checks the release
+     label against `src/version.h` and every version mirror in
+     `tools/litai/pin.json`. My release script updates the mirrors and the
+     authority review and checks the landed versions before tagging (#1694).
 3. I update changed user-facing prose and version metadata as ordinary release
    work. I use [`documentation/`](documentation/SKILL.md) and
-   [`presentation/`](presentation/SKILL.md) for authoring. Timestamp freshness,
-   link checking, API generation, slide counts and separate documentation review
-   attestations no longer block publication.
+   [`presentation/`](presentation/SKILL.md) for authoring. I keep
+   `make docs-site-check` (`mkdocs build --strict` of `docs/`) and
+   `make userguide-html` clean. I retired the separate timestamp, link-check,
+   API-generation, slide-count and documentation-review publication contexts
+   under #1360.
 4. I publish through `scripts/release.sh` only after the remaining acceptance
    requirements pass. I preserve authentication, exact candidate identity,
    non-force updates, existing-tag collision refusal and recovery checks.
    - My local release test gate is `make test-quick`, the suite CI runs on
-     every PR; `scripts/release.sh` runs it by default (#1380). The full
-     `make test` exceeds four hours and is not CI-qualified (#1378), so it is
-     not a release gate until that issue closes. I opt into it with
-     `RELEASE_TEST_TARGET=test`. On failure the script prints the last 40
-     lines of the gate's output.
+     every PR. I can select the full suite with `RELEASE_TEST_TARGET=test`.
+     I track hosted Full Suite qualification under #1378. On failure the
+     script prints the last 40 lines of the selected gate's output.
    - The script waits for the release PR's checks to register before it
      watches them: every context the `main` rulesets and branch protection
      require, or at least one check when none is required. It waits up to
@@ -217,6 +233,15 @@ matching external `SHA256SUMS`, `nanolang-5.1.1-src.tar.gz`, and
 their bytes before tagging and verify GitHub's uploaded asset digests before
 I record publication. Independent reviews establish what passed. My
 controller checks their identities and custody.
+
+I run this on Linux x86-64 from a clean checkout of the landed release
+candidate. I use a new or empty output directory and retain the command
+output and manifest with my package review.
+
+```sh
+scripts/package_release.sh --candidate "$(git rev-parse HEAD)" 5.1.1 /external/package
+(cd /external/package && sha256sum -c SHA256SUMS)
+```
 
 I revalidate, push one non-force tag refspec with follow-tags disabled,
 create the release from pinned notes and assets, and write an external

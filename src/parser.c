@@ -10,9 +10,6 @@
 /* Maximum recursion depth to prevent stack overflow */
 #define MAX_RECURSION_DEPTH 1000
 
-/* When true, parse_program accepts expressions/statements at top level (REPL mode) */
-static bool g_parse_repl_mode = false;
-
 #define MAX_PARSER_ERRORS 20
 
 static const char *s_parser_last_id = NULL;
@@ -23,6 +20,7 @@ const char *parser_last_error_id(void) {
 
 /* Forward declarations */
 static Type parse_type_with_element(Stage1Parser *p, Type *element_type_out, char **type_param_name_out, FunctionSignature **fn_sig_out, TypeInfo **type_info_out);
+static bool retain_reload_tokens(ASTNode *body, const Token *start, int count);
 
 static void parser_error(Stage1Parser *p, int line, int column, const char *fmt, ...) __attribute__((format(printf, 4, 5)));
 static void parser_error(Stage1Parser *p, int line, int column, const char *fmt, ...) {
@@ -1546,6 +1544,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
 
         case TOKEN_FN: {
             /* Lambda expression: fn(params) -> return_type { body } */
+            int start_pos = p->pos;
             int lam_line = tok->line;
             int lam_col  = tok->column;
 
@@ -1608,6 +1607,14 @@ static ASTNode *parse_primary(Stage1Parser *p) {
             lam_node->as.function.is_extern             = false;
             lam_node->as.function.is_anonymous          = true;
             lam_node->as.function.is_pub                = false;
+
+            if (p->retain_reload_tokens &&
+                !retain_reload_tokens(lam_body, p->tokens + start_pos, p->pos - start_pos)) {
+                parser_error(p, lam_line, lam_col,
+                             "I cannot retain this lambda for reload comparison.\n");
+                free_ast(lam_node);
+                return NULL;
+            }
 
             /* Hoist to program level (appended after full parse) */
             add_lambda_function(p, lam_node);
@@ -1689,9 +1696,10 @@ static ASTNode *parse_primary(Stage1Parser *p) {
             bool looks_like_spread = first_tok && second_tok &&
                 first_tok->token_type == TOKEN_DOT &&
                 second_tok->token_type == TOKEN_DOT;
-            bool looks_like_struct_literal = looks_like_spread || (first_tok && second_tok &&
-                first_tok->token_type == TOKEN_IDENTIFIER &&
-                second_tok->token_type == TOKEN_COLON);
+            bool looks_like_empty_record = first_tok && first_tok->token_type == TOKEN_RBRACE;
+            bool looks_like_struct_literal = looks_like_empty_record || looks_like_spread ||
+                (first_tok && second_tok && first_tok->token_type == TOKEN_IDENTIFIER &&
+                 second_tok->token_type == TOKEN_COLON);
             
             if (looks_like_struct_literal) {
                 /* Parse anonymous struct literal, possibly with spread: {..base, field: val} */
@@ -1750,6 +1758,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
                 }
 
                 if (!expect(p, TOKEN_RBRACE, "Expected '}' after struct literal fields")) {
+                    free_ast(spread_src);
                     for (int i = 0; i < count; i++) {
                         free(field_names[i]);
                         free_ast(field_values[i]);
@@ -1768,18 +1777,7 @@ static ASTNode *parse_primary(Stage1Parser *p) {
                 return node;
             }
             
-            /* Otherwise, this is an unexpected '{' in expression context */
-            Token *current_tok = current_token(p);
-            if (!current_tok) {
-                parser_error(p, 0, 0, "Error: Unexpected LBRACE in NULL token state\n");
-                return NULL;
-            }
-            const char *type_name = token_type_name(current_tok->token_type);
-            parser_error(p, current_tok->line, current_tok->column, "Error at line %d, column %d: Unexpected token in expression: %s (type=%d)\n",
-                    current_tok->line, current_tok->column, 
-                    type_name ? type_name : "UNKNOWN", 
-                    current_tok->token_type);
-            return NULL;
+            return parse_block(p);
         }
 
         case TOKEN_IDENTIFIER:
@@ -3157,6 +3155,9 @@ static ASTNode *parse_block(Stage1Parser *p) {
     
     Token *scope_end = current_token(p);
     if (!expect(p, TOKEN_RBRACE, "Expected '}'")) {
+        for (int i = 0; i < count; i++) {
+            free_ast(statements[i]);
+        }
         free(statements);
         p->recursion_depth--;
         return NULL;
@@ -3184,6 +3185,8 @@ static ASTNode *parse_statement(Stage1Parser *p) {
     ASTNode *node;
 
     Token *following = peek_token(p, 1);
+    if (tok->token_type == TOKEN_LBRACE && following && following->token_type == TOKEN_RBRACE)
+        return parse_block(p);
     bool is_flow = tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "flow") &&
                    following && following->token_type == TOKEN_LBRACE;
     switch (is_flow ? TOKEN_PAR : tok->token_type) {
@@ -4666,9 +4669,15 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                 break;
             }
         } else if (match(p, TOKEN_BAR)) {
-            /* Or-pattern: A | B | C => { body }  — no binding, encode as "OR:A:B:C" */
-            char or_buf[512];
-            snprintf(or_buf, sizeof(or_buf), "OR:%s", pattern_variants[count]);
+            /* I keep every alternative in one OR:A:B:C pattern. */
+            size_t group_len = 3 + strlen(pattern_variants[count]);
+            char *group = malloc(group_len + 1);
+            if (!group) {
+                free(pattern_variants[count]);
+                parser_error(p, line, column, "I could not allocate a grouped match pattern.\n");
+                break;
+            }
+            snprintf(group, group_len + 1, "OR:%s", pattern_variants[count]);
             free(pattern_variants[count]);
             while (match(p, TOKEN_BAR)) {
                 advance(p);  /* consume | */
@@ -4676,15 +4685,27 @@ static ASTNode *parse_match_expr(Stage1Parser *p) {
                     parser_error(p, current_token(p)->line, current_token(p)->column,
                         "Error at line %d, column %d: Expected variant name after '|' in or-pattern\n",
                         current_token(p)->line, current_token(p)->column);
+                    free(group);
+                    group = NULL;
                     break;
                 }
-                size_t remaining = sizeof(or_buf) - strlen(or_buf) - 1;
-                strncat(or_buf, ":", remaining);
-                remaining = sizeof(or_buf) - strlen(or_buf) - 1;
-                strncat(or_buf, current_token(p)->value, remaining);
+                const char *alternative = current_token(p)->value;
+                size_t length = strlen(alternative);
+                char *extended = realloc(group, group_len + 1 + length + 1);
+                if (!extended) {
+                    free(group);
+                    group = NULL;
+                    parser_error(p, line, column, "I could not extend a grouped match pattern.\n");
+                    break;
+                }
+                group = extended;
+                group[group_len++] = ':';
+                memcpy(group + group_len, alternative, length + 1);
+                group_len += length;
                 advance(p);
             }
-            pattern_variants[count] = strdup(or_buf);
+            if (!group) break;
+            pattern_variants[count] = group;
             pattern_bindings[count] = strdup("_");
 
             /* Optional guard: if <expr> */
@@ -5060,10 +5081,16 @@ bool ast_is_value_expression(ASTNodeType type) {
         case AST_HANDLE_EXPR:
         case AST_EFFECT_HANDLER:
         case AST_AWAIT:
+        case AST_BLOCK:
             return true;
         default:
             return false;
     }
+}
+
+bool ast_is_value_block_tail(const ASTNode *node) {
+    return node && (ast_is_value_expression(node->type) ||
+        (node->type == AST_IF && node->as.if_stmt.else_branch));
 }
 
 /* I recognize definite function exits, without assuming that loops terminate. */
@@ -5094,7 +5121,7 @@ static void inject_implicit_return(ASTNode *block) {
     ASTNode *stmt = block->as.block.statements[last];
     if (!stmt) return;
 
-    if (stmt->type != AST_MATCH && ast_is_value_expression(stmt->type)) {
+    if (stmt->type != AST_MATCH && stmt->type != AST_BLOCK && ast_is_value_expression(stmt->type)) {
         /* Wrap bare expression in return */
         ASTNode *ret = create_node(AST_RETURN, stmt->line, stmt->column);
         ret->as.return_stmt.value = stmt;
@@ -5685,7 +5712,26 @@ invalid:
     return NULL;
 }
 
-ASTNode *parse_program(Token *tokens, int token_count) {
+static bool retain_reload_tokens(ASTNode *body, const Token *start, int count) {
+    Token *copy = calloc((size_t)count, sizeof *copy);
+    if (!copy) return false;
+    for (int i = 0; i < count; i++) {
+        copy[i] = start[i];
+        if (start[i].value) {
+            copy[i].value = strdup(start[i].value);
+            if (!copy[i].value) {
+                free_tokens(copy, i + 1);
+                return false;
+            }
+        }
+    }
+    body->reload_tokens = copy;
+    body->reload_token_count = count;
+    return true;
+}
+
+static ASTNode *parse_program_internal(Token *tokens, int token_count, bool repl_input,
+                                       bool retain_tokens) {
     if (!tokens || token_count <= 0) {
         fprintf(stderr, "Error: Invalid token array\n");
         s_parser_last_id = NL_DIAG_PARSE_TOKENS;
@@ -5701,6 +5747,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
     parser.last_error_line = -1;
     parser.last_error_column = -1;
     parser.last_error_message = NULL;
+    parser.retain_reload_tokens = retain_tokens;
     parser.lambda_functions = malloc(sizeof(ASTNode*) * 8);
     parser.lambda_count = 0;
     parser.lambda_capacity = 8;
@@ -5753,6 +5800,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
             items = grown;
         }
 
+        int start_pos = parser.pos;
         ASTNode *parsed = NULL;
         /* Check for unsafe prefix before module */
         if (tok->token_type == TOKEN_IDENTIFIER && !strcmp(tok->value, "service")) {
@@ -6011,7 +6059,7 @@ ASTNode *parse_program(Token *tokens, int token_count) {
             /* Go back one token so parse_statement can handle it properly */
             parser.pos--;
             parsed = parse_statement(&parser);
-        } else if (g_parse_repl_mode) {
+        } else if (repl_input) {
             /* REPL mode: accept any statement or expression at top level */
             parsed = parse_statement(&parser);
             if (!parsed) {
@@ -6032,6 +6080,13 @@ ASTNode *parse_program(Token *tokens, int token_count) {
         
         if (parsed) {
             items[count++] = parsed;
+            if (retain_tokens && parsed->type == AST_FUNCTION && parsed->as.function.body &&
+                !retain_reload_tokens(parsed->as.function.body, tokens + start_pos,
+                                      parser.pos - start_pos)) {
+                parser_error(&parser, parsed->line, parsed->column,
+                             "I cannot retain this function for reload comparison.\n");
+                break;
+            }
         } else {
             /* Parsing failed - advance to avoid infinite loop */
             advance(&parser);
@@ -6086,18 +6141,23 @@ ASTNode *parse_program(Token *tokens, int token_count) {
     return program;
 }
 
-/* REPL variant of parse_program: also accepts statements and expressions at top level */
+ASTNode *parse_program(Token *tokens, int token_count) {
+    return parse_program_internal(tokens, token_count, false, false);
+}
+
 ASTNode *parse_repl_input(Token *tokens, int token_count) {
-    g_parse_repl_mode = true;
-    ASTNode *result = parse_program(tokens, token_count);
-    g_parse_repl_mode = false;
-    return result;
+    return parse_program_internal(tokens, token_count, true, true);
+}
+
+ASTNode *parse_repl_module(Token *tokens, int token_count) {
+    return parse_program_internal(tokens, token_count, false, true);
 }
 
 /* Free AST */
 void free_ast(ASTNode *node) {
     if (!node) return;
     free(node->contextual_func_name);
+    free_tokens(node->reload_tokens, node->reload_token_count);
 
     switch (node->type) {
         case AST_STRING:
@@ -6114,6 +6174,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_CALL:
             free(node->as.call.name);
+            free(node->as.call.concrete_func_name);
             free_function_signature(node->as.call.checked_signature);
             if (node->as.call.return_struct_type_name) {
                 free(node->as.call.return_struct_type_name);
@@ -6198,8 +6259,20 @@ void free_ast(ASTNode *node) {
             }
             free(node->as.block.statements);
             break;
+        /* I own the children beneath these syntax wrappers. */
+        case AST_ASYNC_FN:
+            free_ast(node->as.async_fn.function);
+            break;
+        case AST_AWAIT:
+            free_ast(node->as.await_expr.expr);
+            break;
         case AST_FUNCTION:
             free(node->as.function.name);
+            for (int i = 0; i < node->as.function.capture_count; i++) {
+                free(node->as.function.captures[i].name);
+                free_payload_type_info(node->as.function.captures[i].type_info);
+            }
+            free(node->as.function.captures);
             for (int i = 0; i < node->as.function.param_count; i++) {
                 free(node->as.function.params[i].name);
                 if (node->as.function.params[i].struct_type_name) {
@@ -6271,6 +6344,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_OPAQUE_TYPE:
             free(node->as.opaque_type.name);
+            free(node->as.opaque_type.bound_name);
             break;
         case AST_TUPLE_LITERAL:
             for (int i = 0; i < node->as.tuple_literal.element_count; i++) {
@@ -6385,6 +6459,7 @@ void free_ast(ASTNode *node) {
             break;
         case AST_STRUCT_LITERAL:
             free(node->as.struct_literal.struct_name);
+            free_ast(node->as.struct_literal.spread_source);
             for (int i = 0; i < node->as.struct_literal.field_count; i++) {
                 free(node->as.struct_literal.field_names[i]);
                 free_ast(node->as.struct_literal.field_values[i]);

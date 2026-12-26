@@ -22,7 +22,7 @@ fn run_post_mix() -> int {
         assert (== (Mix_GetNumChannels) 16)
         assert (== (Mix_PlayChannel -1 0 0) -1)
         assert (> (str_length (Mix_GetError)) 0)
-        assert (== (Mix_ClearError) 0)
+        (Mix_ClearError)
         assert (== (str_length (Mix_GetError)) 0)
         assert (== (Mix_AllocateChannels 9223372036854775807) -1)
         assert (> (str_length (Mix_GetError)) 0)

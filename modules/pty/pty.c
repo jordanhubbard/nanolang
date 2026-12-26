@@ -1,3 +1,4 @@
+#ifndef _WIN32
 #if defined(__APPLE__)
 #ifndef _DARWIN_C_SOURCE
 #define _DARWIN_C_SOURCE 1
@@ -190,3 +191,4 @@ int64_t nl_pty_is_alive(int64_t pid) {
     if (result < 0 && errno == EINTR) return 1;
     return 0;                    /* exited or no longer our child */
 }
+#endif

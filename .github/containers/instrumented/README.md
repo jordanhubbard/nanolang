@@ -1,13 +1,20 @@
 # My instrumented CI worker
 
 I build this image once per workflow and transfer the exact Docker archive to
-both sanitizer jobs and both coverage jobs. I pin the Ubuntu base by digest and
+my sanitizer jobs. I pin the Ubuntu base by digest and
 use only the signed `20261019T000000Z` Ubuntu snapshot. I install `python3-yaml`
-from that archive rather than running mutable pip installs. My checksum-pinned
+from that archive rather than running mutable pip installs. I use the same
+snapshot for LLVM, LLD, and Node, and verify the pinned Wasmtime release archive
+before I install its executable. My checksum-pinned
 CA bootstrap package supplies the minimal base's missing TLS trust bundle; I
 keep TLS and apt signature verification enabled. Only snapshot expiration is
 ignored, because the package archive is deliberately historical. I fail if any
 apt index cannot be fetched. [Ubuntu snapshot documentation](https://snapshot.ubuntu.com/)
+
+I use APT's SHA-256 package plan to fetch up to eight archives at a time.
+APT checks each archive against the signed index before I put it in the
+cache. I finish each download batch before installing from that cache with
+downloads disabled.
 
 `scripts/ci_container.py build` records the archive SHA256, image content ID,
 config digest and platform. Each consumer downloads the producer's exact
@@ -23,8 +30,8 @@ script with a read-only image root, a read-only identity receipt, fixed
 writable HOME under `/ci-temp`. I pass only explicit build/test environment
 variables and remap GitHub output/summary files into the temp mount. I do not
 mount a host compiler or library directory. Checkout and artifact transport
-remain on the host; compilation, checkpoint operations, tests and coverage
-reporting run inside the image. No registry publication permission is needed.
+remain on the host. I compile, manage checkpoints, and run sanitizer tests
+inside the image. No registry publication permission is needed.
 
 The checkpoint CLI now **requires this verified container receipt**. I migrate
 all existing CI callers together; this change does not promise compatibility
@@ -35,7 +42,8 @@ The outer runner's ImageOS/ImageVersion are diagnostic only. The host kernel and
 hardware remain outside this userspace image identity.
 
 `ci_container_smoke.py` exercises actual archive load, two fresh container
-invocations with different outer runner labels, sanitizer and coverage programs,
+invocations with different outer runner labels, sanitizer programs, native and
+Wasm runtime IR verification, a Wasm link and execution in Wasmtime and Node,
 provider archive restoration, read-only root refusal, changed identity/flags,
 step output mapping and nonzero exit propagation. These bounded controls do not
-replace the complete hosted amd64 bootstrap, sanitizer and coverage gates.
+replace the complete hosted amd64 bootstrap and sanitizer gates.

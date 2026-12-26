@@ -37,16 +37,39 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.inlinehilite
   - admonition
+  - attr_list
   - toc:
       permalink: true
+      # GitHub-compatible heading ids, so one in-page link works on GitHub
+      # and on the published site.
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
 
 plugins:
   - search
+
+# scripts/mkdocs_repo_links.py points links that leave docs/ (for example
+# ../examples/README.md) at their GitHub URLs; a missing target still fails.
+hooks:
+  - scripts/mkdocs_repo_links.py
+
+# `make docs-site-check` builds with --strict, so every broken file link,
+# missing anchor and unresolvable relative link fails the build.
+validation:
+  nav:
+    omitted_files: info
+  links:
+    not_found: warn
+    anchors: warn
+    unrecognized_links: warn
 
 nav:
   - Home: README.md
   - Getting Started: GETTING_STARTED.md
   - Quick Reference: QUICK_REFERENCE.md
+  - Platforms: PLATFORMS.md
+  - Release 5.2.0: RELEASE_5.2.md
   - Standard Library:
     - Overview: STDLIB.md
     - stdlib/index.md

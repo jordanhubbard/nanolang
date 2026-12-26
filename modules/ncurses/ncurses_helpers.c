@@ -1,4 +1,10 @@
+#ifdef _WIN32
+#define NCURSES_STATIC 1
+#define NCURSES_WIDECHAR 1
+#include <ncursesw/ncurses.h>
+#else
 #include <ncurses.h>
+#endif
 #include <stdint.h>
 #include <stdlib.h>
 

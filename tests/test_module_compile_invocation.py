@@ -13,12 +13,23 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 WRAPPER = r'''import os, pathlib, sys, json, time
 args = sys.argv[1:]
+mode = os.environ["PROBE_MODE"]
+if "-c" not in args and mode == "link_overlap":
+    pathlib.Path("link.ready.tmp").write_text(json.dumps(args))
+    pathlib.Path("link.ready.tmp").rename("link.ready")
+    deadline = time.monotonic() + 120
+    while not pathlib.Path("link.release").exists():
+        if time.monotonic() > deadline:
+            sys.exit(8)
+        time.sleep(0.01)
+if "-c" not in args and mode == "link_partial":
+    pathlib.Path(args[args.index("-o") + 1]).write_bytes(b"partial executable")
+    sys.exit(7)
 if "-c" in args and pathlib.Path(args[-1]).name == "source.c":
     log = pathlib.Path(os.environ["PROBE_LOG"])
     first = not log.exists()
     with log.open("a") as stream:
         stream.write("compile\n")
-    mode = os.environ["PROBE_MODE"]
     if mode == "escaped_filename":
         source = pathlib.Path(args[-1])
         assert source.parent.name.startswith(".nano-module-")
@@ -110,7 +121,7 @@ class ModuleCompileInvocation(unittest.TestCase):
                 temporary = path / "temporary space's$(touch injected)"
                 temporary.mkdir()
                 env["TMPDIR"] = str(temporary)
-            compiler = str(Path(os.environ.get("NANOLANG_COMPILER", str(ROOT / "bin/nanoc_c"))).resolve())
+            compiler = self.compiler()
             if mode in ("quoted_root", "shell_root"):
                 root = path / ("checkout space's" if mode == "quoted_root" else "checkout$(touch injected)")
                 (root / "bin").mkdir(parents=True)
@@ -161,6 +172,8 @@ class ModuleCompileInvocation(unittest.TestCase):
                 cached.parent.mkdir(parents=True)
                 cached.write_bytes(b"previous object")
                 os.utime(cached, (1, 1))
+            if mode in ("partial", "missing", "link_partial"):
+                (path / output_name).write_bytes(b"previous executable")
             process = subprocess.Popen([compiler, "main.nano", "-o", output_name] + link_arguments, cwd=path,
                                        env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                        text=True, start_new_session=True)
@@ -189,12 +202,151 @@ class ModuleCompileInvocation(unittest.TestCase):
                 subprocess.run([str(path / output_name)], check=True, timeout=10)
             else:
                 self.assertNotEqual(process.returncode, 0, output[-4000:])
-                self.assertIn("I could not publish the module object" if mode == "missing" else
-                              "I failed this compiler invocation.", output)
-                self.assertFalse((path / "program").exists())
+                expected = {
+                    "missing": "I could not publish the module object",
+                    "link_partial": "C compilation failed",
+                }.get(mode, "I failed this compiler invocation.")
+                self.assertIn(expected, output)
+                if mode in ("partial", "missing", "link_partial"):
+                    self.assertEqual((path / output_name).read_bytes(), b"previous executable")
+                else:
+                    self.assertFalse((path / output_name).exists())
                 if mode in ("partial", "missing"):
                     self.assertEqual(cached.read_bytes(), b"previous object")
-                    self.assertFalse(list(cached.parent.glob("*.build.*/object.o")))
+                if mode == "link_partial":
+                    self.assertFalse(list(path.glob(".nano-output-*")))
+                    self.assertFalse(list((path / "obj/nano_modules").rglob("*.o")))
+
+    def test_link_failure_preserves_previous_executable(self):
+        self.check_compile("link_partial")
+
+    def test_gcc_profile_reuse_through_staged_native_links(self):
+        gcc = shutil.which("gcc")
+        if not gcc or "__clang__" in subprocess.check_output(
+            [gcc, "-dM", "-E", "-x", "c", "-"], input="", text=True, timeout=10
+        ):
+            self.skipTest("I require GCC for feedback profile generation and reuse.")
+
+        for keep_c, profile_dir, save_temps in (
+            (False, "", ""), (True, "=profile", ""),
+            (False, "", "-save-temps=obj"), (True, "=profile", "-save-temps=obj"),
+        ):
+            with self.subTest(keep_c=keep_c, save_temps=save_temps), tempfile.TemporaryDirectory(
+                prefix="nanolang-gcc-profile-"
+            ) as directory:
+                path = Path(directory)
+                (path / "main.nano").write_text(
+                    'fn main() -> int { (println 42) return 0 }\n')
+                (path / "output dir").mkdir()
+                output = Path("output dir/program")
+                args = [self.compiler(), "main.nano", "-o", str(output)]
+                if keep_c:
+                    args.append("--keep-c")
+                env = dict(os.environ, NANO_CC=gcc, TMPDIR=str(path))
+                for mode in ("generate", "use"):
+                    env["NANO_CFLAGS"] = (
+                        f"-O2 -fprofile-{mode}{profile_dir} "
+                        f"-Werror=missing-profile -Werror=coverage-mismatch {save_temps}")
+                    result = subprocess.run(args, cwd=path, env=env, capture_output=True,
+                                            text=True, timeout=90)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(subprocess.check_output([path / output], cwd=path,
+                                                             text=True, timeout=10), "42\n")
+                    self.assertFalse(list((path / output.parent).glob(".nano-output-*")))
+                    self.assertFalse(list(path.glob(".nano-profile-*")))
+                    if save_temps:
+                        for suffix in (".i", ".s", ".o"):
+                            self.assertTrue((path / output.parent / f"program-program{suffix}").is_file())
+                    if mode == "generate":
+                        profile_path = path / ("profile" if profile_dir else output.parent)
+                        profiles = list(profile_path.glob("*.gcda"))
+                        self.assertTrue(any(p.name.endswith("program-program.gcda") for p in profiles),
+                                        profiles)
+                        self.assertTrue(any(p.name.endswith("program-gc.gcda") for p in profiles),
+                                        profiles)
+                        self.assertFalse(any(".nano-output-" in p.name for p in profiles), profiles)
+
+    def test_same_basename_in_transitive_imports(self):
+        with tempfile.TemporaryDirectory(prefix="nanolang-module-closure-") as directory:
+            path = Path(directory)
+            for owner, value in (("left", 17), ("right", 25)):
+                (path / owner).mkdir()
+                (path / owner / "module.nano").write_text(
+                    f"module {owner}\npub fn number() -> int {{ return {value} }}\n"
+                    f"shadow number {{ assert (== (number) {value}) }}\n")
+            (path / "bridge.nano").write_text(
+                'module "right/module.nano" as right\n'
+                'pub fn number() -> int { return (right.number) }\n'
+                'shadow number { assert (== (number) 25) }\n')
+            (path / "main.nano").write_text(
+                'module "left/module.nano" as left\nmodule "bridge.nano" as bridge\n'
+                'fn main() -> int { (println (+ (left.number) (bridge.number))) return 0 }\n'
+                'shadow main { assert (== (+ (left.number) (bridge.number)) 42) }\n')
+            result = subprocess.run(
+                [self.compiler(), "main.nano", "-o", "program"], cwd=path,
+                capture_output=True, text=True, timeout=90)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(subprocess.check_output([path / "program"], text=True, timeout=10), "42\n")
+            self.assertFalse(list((path / "obj/nano_modules").rglob("*.o")))
+
+    def test_overlapping_final_links_use_private_objects(self):
+        for second_source in ("second/main.nano", "first/main.nano"):
+            with self.subTest(second_source=second_source), tempfile.TemporaryDirectory(
+                prefix="nanolang-module-link-overlap-"
+            ) as directory:
+                path = Path(directory)
+                for owner, value in (("first", 17), ("second", 25)):
+                    tree = path / owner
+                    tree.mkdir()
+                    (tree / "module.nano").write_text(
+                        f"module {owner}\n"
+                        f"pub fn number() -> int {{ return {value} }}\n"
+                        f"shadow number {{ assert (== (number) {value}) }}\n")
+                    (tree / "main.nano").write_text(
+                        'module "module.nano" as dep\n'
+                        'fn main() -> int { (println (dep.number)) return 0 }\n'
+                        f'shadow main {{ assert (== (dep.number) {value}) }}\n')
+                wrapper = path / "compiler.py"
+                wrapper.write_text(WRAPPER)
+                env = dict(os.environ, NANO_CC=f"{sys.executable} {wrapper}", TMPDIR=directory,
+                           PROBE_REAL_CC=shutil.which("cc"), PROBE_LOG=str(path / "calls"),
+                           PROBE_MODE="link_overlap")
+                first = subprocess.Popen(
+                    [self.compiler(), "first/main.nano", "-o", "program-first"], cwd=path,
+                    env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                    start_new_session=True)
+                try:
+                    deadline = time.monotonic() + 60
+                    ready = path / "link.ready"
+                    while not ready.exists() and first.poll() is None and time.monotonic() < deadline:
+                        time.sleep(0.01)
+                    if not ready.exists():
+                        output = first.communicate(timeout=10)[0] if first.poll() is not None else ""
+                        self.fail("I did not reach the first final link. " + output)
+                    objects = [path / arg for arg in json.loads(ready.read_text())
+                               if arg.startswith("obj/nano_modules/") and arg.endswith(".o")]
+                    self.assertEqual(len(objects), 1)
+                    self.assertTrue(objects[0].is_file())
+                    second = subprocess.run(
+                        [self.compiler(), second_source, "-o", "program-second"], cwd=path,
+                        env=dict(env, PROBE_MODE="success"), capture_output=True, text=True, timeout=90)
+                    self.assertEqual(second.returncode, 0, second.stdout + second.stderr)
+                    self.assertTrue(objects[0].is_file(), "The second invocation removed the first object.")
+                    (path / "link.release").touch()
+                    output, _ = first.communicate(timeout=90)
+                    self.assertEqual(first.returncode, 0, output)
+                    self.assertFalse(objects[0].exists())
+                    self.assertEqual(subprocess.check_output([path / "program-first"], text=True, timeout=10), "17\n")
+                    expected = "25\n" if second_source.startswith("second/") else "17\n"
+                    self.assertEqual(subprocess.check_output([path / "program-second"], text=True, timeout=10), expected)
+                finally:
+                    if first.poll() is None:
+                        os.killpg(first.pid, signal.SIGKILL)
+                    first.communicate()
+
+    @staticmethod
+    def compiler():
+        return str(Path(os.environ.get("NANOLANG_COMPILER", ROOT / "bin/nanoc_c")).resolve())
 
     def test_success_runs_compiler_once(self):
         self.check_compile("success")

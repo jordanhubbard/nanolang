@@ -1,0 +1,14 @@
+module "rows.nano" as rows_factory
+pub struct Cache { rows: array<array<int>> }
+pub struct Context { cache: Cache }
+pub fn create() -> Context { return Context { cache: Cache { rows: (rows_factory.make_rows) } } }
+shadow create { assert (== (at (at (create).cache.rows 0) 0) 0) }
+fn put(rows: array<array<int>>, function: int, value: array<int>) -> void {
+    if (and (>= function 0) (< function (array_length rows))) { (array_set rows function value) }
+}
+shadow put { let rows: array<array<int>> = [[0]] (put rows 0 [7]) (put rows 1 [9]) assert (== (at (at rows 0) 0) 7) }
+pub fn apply(input: Context) -> Context {
+    (put input.cache.rows 0 [7])
+    return input
+}
+shadow apply { assert (== (at (at (apply (create)).cache.rows 0) 0) 7) }

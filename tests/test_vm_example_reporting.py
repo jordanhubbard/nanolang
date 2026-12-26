@@ -8,7 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def reporting_script(source):
+def reporting_script():
+    source = (ROOT / "tests/test_vm_examples_coverage.sh").read_text()
     grants = source[source.index("grants_for() {"):].split("\n}\n", 1)[0] + "\n}\n"
     loop = source.split('skipped_list=""', 1)[1].split('if [ "$skipped" -ne 0 ]; then', 1)[0]
     return grants + 'skipped_list=""\n' + loop
@@ -25,9 +26,10 @@ class VmExampleReporting(unittest.TestCase):
                 compiler = directory / "compiler"
                 compiler.write_text('#!/bin/sh\nprintf "%s" "${NANO_SHADOW_TIMEOUT_SECONDS-unset}" > "$work_dir/observed"\n')
                 compiler.chmod(0o700)
+                (directory / "probe.nano").touch()
                 (directory / "eligible.txt").write_text("probe.nano\n")
                 script = directory / "gate"
-                script.write_text(budget + "\n" + reporting_script(source))
+                script.write_text(budget + "\n" + reporting_script())
                 env = dict(os.environ, REPO_ROOT=tmp, VM_COMPILER="compiler", EXAMPLES_DIR=tmp, work_dir=tmp)
                 for name, value in (("NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS", scoped),
                                     ("NANO_SHADOW_TIMEOUT_SECONDS", ambient)):
@@ -41,8 +43,27 @@ class VmExampleReporting(unittest.TestCase):
                 expected = scoped if scoped is not None else ambient
                 self.assertEqual((directory / "observed").read_text(), expected if expected is not None else "unset")
 
+    def test_vm_build_runs_compiler_from_repository_root(self):
+        with tempfile.TemporaryDirectory(prefix="nano-example-cwd-") as tmp:
+            directory = Path(tmp)
+            compiler = directory / "compiler"
+            compiler.write_text(
+                '#!/bin/sh\nprintf "%s\n%s\n" "$PWD" "$1" > "$4.cwd"\n'
+            )
+            compiler.chmod(0o700)
+            result = subprocess.run(
+                ["make", "-C", "examples", "vm-examples",
+                 "ALL_VM_SOURCES=language/nl_ownership_borrows.nano",
+                 f"VM_COMPILER={compiler}", f"VM_RUNNER={compiler}", f"BIN_DIR={directory}"],
+                cwd=ROOT, capture_output=True, text=True, timeout=15,
+            )
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertEqual(
+                (directory / "vm_nl_ownership_borrows.nvm.cwd").read_text().splitlines(),
+                [str(ROOT), "examples/language/nl_ownership_borrows.nano"],
+            )
+
     def test_exit_status_and_modern_diagnostics(self):
-        source = (ROOT / "tests/test_vm_examples_coverage.sh").read_text()
         with tempfile.TemporaryDirectory(prefix="nano-example-reporting-") as tmp:
             directory = Path(tmp)
             compiler = directory / "compiler"
@@ -52,10 +73,10 @@ class VmExampleReporting(unittest.TestCase):
                                 '*/legacy.nano) echo "error: legacy rejection" >&2; exit 3;;\n'
                                 '*/passed.nano) exit 0;;\nesac\n')
             compiler.chmod(0o700)
-            for name in ("silent.nano", "structured.nano", "legacy.nano", "passed.nano"):
-                (directory / name).touch()
+            for name in ("silent", "structured", "legacy", "passed"):
+                (directory / f"{name}.nano").touch()
             (directory / "eligible.txt").write_text("silent.nano\nstructured.nano\nlegacy.nano\npassed.nano\n")
-            result = subprocess.run(["bash", "-c", reporting_script(source) +
+            result = subprocess.run(["bash", "-c", reporting_script() +
                                      '\nprintf "count=%s%s\\n" "$skipped" "$skipped_list"'],
                                     env=dict(os.environ, REPO_ROOT=tmp, VM_COMPILER="compiler",
                                              EXAMPLES_DIR=tmp, work_dir=tmp),
@@ -66,6 +87,14 @@ class VmExampleReporting(unittest.TestCase):
             self.assertIn("structured.nano: exit 42: -- E024 UNDEFINED VARIABLE", result.stdout)
             self.assertIn("legacy.nano: exit 3: legacy rejection", result.stdout)
             self.assertNotIn("passed.nano:", result.stdout)
+
+    def test_vm_examples_builds_forth_before_coverage(self):
+        makefile = (ROOT / "Makefile.gnu").read_text()
+        target_line = next(
+            line for line in makefile.splitlines()
+            if line.startswith("test-vm-examples:") and "nano_virt" in line
+        )
+        self.assertIn("nano_forth", target_line.split(":", 1)[1].split())
 
 
 if __name__ == "__main__":

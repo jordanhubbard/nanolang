@@ -18,9 +18,10 @@ def run_sanitizers(make, cc):
         # Existing generated helpers retain allocations until process exit.
         # I test memory access and undefined behavior, not leak freedom.
         env.setdefault("ASAN_OPTIONS", "detect_leaks=0")
-        command = [*shlex.split(make), "-j1", f"CC={cc} {FLAGS}",
+        command = [*shlex.split(make), "-f", "Makefile.gnu", "-j1", f"CC={cc} {FLAGS}",
                    f"OBJ_DIR={work / 'obj'}", f"BIN_DIR={work / 'bin'}",
-                   f"NVM2C_TEST_BINARY={work / 'bin/test_nvm2c'}", "test-nvm2c"]
+                   f"LIB_DIR={work / 'obj/lib'}", f"NVM2C_TEST_BINARY={work / 'obj/test_nvm2c'}",
+                   f"NANO_BUILD_CACHE={work / 'obj/module_cache'}", "test-nvm2c"]
         result = subprocess.run(command, cwd=ROOT, env=env, check=False)
         if result.returncode:
             return result.returncode

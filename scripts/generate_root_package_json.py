@@ -16,8 +16,32 @@ DEFAULT_SOURCE = ROOT / "vscode/package.json"
 DEFAULT_OUTPUT = ROOT / "package.json"
 
 
+def _set_json_pointer(doc: dict, pointer: str, value: str) -> None:
+    if not pointer.startswith("/"):
+        raise ValueError(f"invalid JSON pointer: {pointer!r}")
+    parts = [p.replace("~1", "/").replace("~0", "~") for p in pointer[1:].split("/")]
+    node = doc
+    for part in parts[:-1]:
+        node = node[part]
+    if not isinstance(node, dict) or parts[-1] not in node:
+        raise KeyError(f"JSON pointer {pointer!r} does not target an existing key")
+    node[parts[-1]] = value
+
+
+def _write_json_atomic(path: Path, data: dict, *, sort_keys: bool) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(
+        "w", encoding="utf-8", newline="\n", dir=path.parent, delete=False
+    ) as handle:
+        json.dump(data, handle, indent=2, sort_keys=sort_keys)
+        handle.write("\n")
+        temporary = Path(handle.name)
+    os.replace(temporary, path)
+
+
 def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT,
-             version_header: Path | None = None) -> None:
+             version_header: Path | None = None, litai_pin: Path | None = None,
+             repo_root: Path | None = None) -> None:
     if not re.fullmatch(r"\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?", version):
         raise ValueError(f"invalid release version: {version}")
     extension = json.loads(source.read_text())
@@ -29,14 +53,18 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
         "dependencies": extension.get("dependencies", {}),
         "devDependencies": extension.get("devDependencies", {}),
     }
-    output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(
-        "w", encoding="utf-8", dir=output.parent, delete=False
-    ) as handle:
-        json.dump(package, handle, indent=2, sort_keys=True)
-        handle.write("\n")
-        temporary = Path(handle.name)
-    os.replace(temporary, output)
+    output = output.absolute()
+    mirror_updates = {output: package}
+    if litai_pin is not None:
+        pin = json.loads(litai_pin.read_text(encoding="utf-8"))
+        base = repo_root if repo_root is not None else ROOT
+        for mirror in pin["version_authority"].get("mirrors", []):
+            mirror_path = (base / mirror["path"]).absolute()
+            if mirror_path not in mirror_updates:
+                mirror_updates[mirror_path] = json.loads(mirror_path.read_text(encoding="utf-8"))
+            _set_json_pointer(mirror_updates[mirror_path], mirror["json_pointer"], version)
+    del mirror_updates[output]
+    _write_json_atomic(output, package, sort_keys=True)
     if version_header is not None:
         core, separator, suffix = version.partition("-")
         major, minor, patch = (int(part) for part in core.split("."))
@@ -56,11 +84,13 @@ def generate(version: str, source: Path = DEFAULT_SOURCE, output: Path = DEFAULT
 '''
         version_header.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(
-            "w", encoding="utf-8", dir=version_header.parent, delete=False
+            "w", encoding="utf-8", newline="\n", dir=version_header.parent, delete=False
         ) as handle:
             handle.write(header)
             temporary = Path(handle.name)
         os.replace(temporary, version_header)
+    for mirror_path, mirror_doc in mirror_updates.items():
+        _write_json_atomic(mirror_path, mirror_doc, sort_keys=False)
 
 
 def main() -> int:
@@ -69,8 +99,10 @@ def main() -> int:
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--version-header", type=Path, help="I also update the public C version header")
+    parser.add_argument("--litai-pin", type=Path, help="I also update every version_authority.mirrors entry declared in this litai pin")
+    parser.add_argument("--root", type=Path, help="Repository root for resolving relative mirror paths (defaults to repo root)")
     args = parser.parse_args()
-    generate(args.version, args.source, args.output, args.version_header)
+    generate(args.version, args.source, args.output, args.version_header, args.litai_pin, args.root)
     return 0
 
 

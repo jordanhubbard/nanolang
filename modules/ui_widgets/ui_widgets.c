@@ -554,7 +554,6 @@ int64_t nl_ui_scrollable_list(SDL_Renderer* renderer, TTF_Font* font,
     int mouse_down = (mouse_state & SDL_BUTTON(SDL_BUTTON_LEFT)) != 0;
     
     // Detect click
-    int is_over_list = point_in_rect(mouse_x, mouse_y, (int)x, (int)y, (int)w, (int)h);
     static int list_prev_mouse_down = 0;
     
     // Draw background

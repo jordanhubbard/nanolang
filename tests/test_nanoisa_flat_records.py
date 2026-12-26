@@ -1355,32 +1355,65 @@ class FlatRecordEmitter(unittest.TestCase):
                 self.run_checked("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", source, "-o", binary)
                 self.run_checked(binary)
 
-    def test_unsupported_map_shapes_and_arguments_are_refused(self):
-        programs = [
-            'fn bad() -> HashMap<int,int> { return (map_new) }',
-            'fn bad(m: HashMap<string,string>) -> void { (map_put m "key" 42) }',
-            'fn bad(m: HashMap<string,int>) -> HashMap<string,string> { return m }',
-            'fn ints() -> HashMap<string,int> { return (map_new) } '
-            'fn bad() -> HashMap<string,string> { return (ints) }',
-            'fn bad(m: HashMap<string,int>) -> void { let words: HashMap<string,string> = m }',
-            'fn consume(m: HashMap<string,string>) -> int { return 0 } '
-            'fn bad(m: HashMap<string,int>) -> int { return (consume m) }',
-            'fn bad() -> HashMap<string,bool> { return (map_new) }',
-            'fn bad(m: HashMap<string,int>) -> void { (map_put m "key" true) }',
-            'fn bad(m: HashMap<string,int>) -> bool { return (map_has m 1) }',
-            'fn bad() -> int { return (map_get 0 "key") }',
-            'fn bad() -> HashMap<string,int> { return (map_new 1) }',
-        ]
-        with tempfile.TemporaryDirectory(prefix="nano-map-refusal-") as tmp:
+    def test_integer_key_map_fields_match_and_execute(self):
+        fixture = ROOT / "tests/nanoisa/fixtures/integer_key_map_fields.nano"
+        with tempfile.TemporaryDirectory(prefix="nano-int-key-map-") as tmp:
             work = Path(tmp)
-            for index, program in enumerate(programs):
-                with self.subTest(program=program):
-                    source, output = work / f"bad{index}.nano", work / f"bad{index}.nasm"
-                    source.write_text(program + '\nfn main() -> int { return 0 }\n')
-                    result = subprocess.run([ROOT / "bin/nanoisa_emit", source, "-o", output],
-                                            cwd=ROOT, capture_output=True, text=True, timeout=120)
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertFalse(output.exists())
+            seed, assembly, emitted = (work / name for name in ("seed.nvm", "emitter.nasm", "emitter.nvm"))
+            self.run_checked(ROOT / "bin/nano_virt", fixture, "--emit-nvm", "--strip-debug", "-o", seed)
+            self.run_checked(ROOT / "bin/nanoisa_emit", fixture, "-o", assembly)
+            compared = self.run_checked(ROOT / "tests/nanoisa/test_nanoisa_src_nano", seed, assembly,
+                                        "fresh", "identity", "main")
+            self.assertIn("8 passed, 0 failed", compared.stdout)
+            self.assertIn("HM_NEW 1 1", assembly.read_text())
+            self.run_checked(ROOT / "bin/nanoisa", "asm", assembly, "-o", emitted)
+            for module in (seed, emitted):
+                self.run_checked(ROOT / "bin/nano_vm", "--verify-only", module)
+                self.run_checked(ROOT / "bin/nano_vm", module)
+                native, binary = module.with_suffix(".c"), module.with_suffix(".exe")
+                self.run_checked(ROOT / "bin/nvm2c", module, "-o", native)
+                self.run_checked("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", native, "-o", binary)
+                self.run_checked(binary)
+
+    def assert_source_refusals(self, cases):
+        prior = b".entry main\n.function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n"
+        with tempfile.TemporaryDirectory(prefix="nano-source-refusal-") as tmp:
+            work = Path(tmp)
+            for index, (program, diagnostic) in enumerate(cases):
+                source, output = work / f"bad{index}.nano", work / f"bad{index}.nasm"
+                source.write_text(program + "\nfn main() -> int { return 0 }\n")
+                for existing in (False, True):
+                    with self.subTest(program=program, existing_output=existing):
+                        if existing:
+                            output.write_bytes(prior)
+                        result = subprocess.run([ROOT / "bin/nanoisa_emit", source, "-o", output],
+                                                cwd=ROOT, capture_output=True, text=True, timeout=120)
+                        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                        self.assertIn("I refused that program: " + diagnostic, result.stdout)
+                        if existing:
+                            self.assertEqual(output.read_bytes(), prior)
+                        else:
+                            self.assertFalse(output.exists())
+
+    def test_unsupported_map_shapes_and_arguments_are_refused(self):
+        argument_mismatch = "I require map arguments to match their declared types"
+        return_mismatch = "I require the declared map return type"
+        type_mismatch = "I require the declared map key and value types"
+        self.assert_source_refusals([
+            ('fn bad() -> HashMap<bool,int> { return (map_new) }', "unsupported result type HashMap<bool,int>"),
+            ('fn bad(m: HashMap<string,string>) -> void { (map_put m "key" 42) }', argument_mismatch),
+            ('fn bad(m: HashMap<string,int>) -> HashMap<string,string> { return m }', return_mismatch),
+            ('fn ints() -> HashMap<string,int> { return (map_new) } '
+             'fn bad() -> HashMap<string,string> { return (ints) }', return_mismatch),
+            ('fn bad(m: HashMap<string,int>) -> void { let words: HashMap<string,string> = m }', type_mismatch),
+            ('fn consume(m: HashMap<string,string>) -> int { return 0 } '
+             'fn bad(m: HashMap<string,int>) -> int { return (consume m) }', type_mismatch),
+            ('fn bad() -> HashMap<string,bool> { return (map_new) }', "unsupported result type HashMap<string,bool>"),
+            ('fn bad(m: HashMap<string,int>) -> void { (map_put m "key" true) }', argument_mismatch),
+            ('fn bad(m: HashMap<string,int>) -> bool { return (map_has m 1) }', argument_mismatch),
+            ('fn bad() -> int { return (map_get 0 "key") }', "I require a supported int/string map key/value pair"),
+            ('fn bad() -> HashMap<string,int> { return (map_new 1) }', return_mismatch),
+        ])
 
     def test_host_imports_match_and_execute(self):
         fixture = ROOT / "tests/nanoisa/fixtures/host_imports.nano"
@@ -1404,6 +1437,24 @@ class FlatRecordEmitter(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertEqual(result.stdout, "host-value\n2\nsentinel\n")
 
+    def test_host_call_without_unsafe_preserves_prior_module(self):
+        fixture = ROOT / "tests/nanoisa/fixtures/host_imports.nano"
+        with tempfile.TemporaryDirectory(prefix="nano-host-unsafe-") as tmp:
+            work = Path(tmp)
+            source, module = work / "host.nano", work / "host.nvm"
+            self.run_checked(ROOT / "bin/nano_virt", fixture, "--emit-nvm", "--strip-debug", "-o", module)
+            prior = module.read_bytes()
+            authorized = fixture.read_text()
+            unguarded = authorized.replace("unsafe { return (get_argc) }", "return (get_argc)")
+            self.assertNotEqual(unguarded, authorized)
+            source.write_text(unguarded)
+            result = subprocess.run([ROOT / "bin/nano_virt", source, "--emit-nvm", "--strip-debug", "-o", module],
+                                    cwd=ROOT, capture_output=True, text=True, timeout=120)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("E037 UNSAFE EXTERN CALL", result.stderr)
+            self.assertIn("unsafe module for the call to extern function 'get_argc'", result.stderr)
+            self.assertEqual(module.read_bytes(), prior)
+
     def test_host_signature_mismatches_are_refused(self):
         programs = [
             'extern fn vm_is_alnum(code: int) -> int',
@@ -1415,7 +1466,7 @@ class FlatRecordEmitter(unittest.TestCase):
             'extern fn unknown_host() -> int',
             'extern fn get_argv(index: array<int>) -> string',
             'fn bad() -> string { return (getenv 42) }',
-            'extern fn get_argv(index: int) -> string fn bad() -> string { return (get_argv "x") }',
+            'extern fn get_argv(index: int) -> string fn bad() -> string { unsafe { return (get_argv "x") } }',
             'fn bad() -> string { return (getenv) }',
         ]
         with tempfile.TemporaryDirectory(prefix="nano-host-refusal-") as tmp:
@@ -1635,28 +1686,26 @@ class FlatRecordEmitter(unittest.TestCase):
                 self.run_checked(binary)
 
     def test_recursive_and_malformed_nested_records_are_refused(self):
-        programs = [
-            'struct MapField { values: HashMap<int,int> } fn bad(value: MapField) -> MapField { return value }',
-            'struct MapField { values: HashMap<string,int> } fn bad() -> MapField { return MapField { values: 7 } }',
-            'struct Cycle { next: Cycle } fn identity(value: Cycle) -> Cycle { return value }',
-            'struct Cycle { next: List<Cycle> } fn identity(value: Cycle) -> Cycle { return value }',
-            'struct Cycle { next: array<Cycle> } fn identity(value: Cycle) -> Cycle { return value }',
-            'struct Left { right: Right } struct Right { left: Left } fn identity(value: Left) -> Left { return value }',
-            'struct Inner { value: int } struct Outer { inner: Inner } fn bad() -> Outer { return Outer { inner: 7 } }',
-            'struct Inner { value: int } struct Other { value: int } struct Outer { inner: Inner } '
-            'fn bad() -> Outer { return Outer { inner: Other { value: 7 } } }',
-        ]
-        with tempfile.TemporaryDirectory(prefix="nano-nested-refusal-") as tmp:
-            source, output = Path(tmp) / "input.nano", Path(tmp) / "output.nasm"
-            for program in programs:
-                with self.subTest(program=program):
-                    source.write_text(program + '\nfn main() -> int { return 0 }\n')
-                    result = subprocess.run([ROOT / "bin/nanoisa_emit", source, "-o", output],
-                                            cwd=ROOT, capture_output=True, text=True, timeout=120)
-                    self.assertNotEqual(result.returncode, 0)
-                    self.assertIn("I refused that program:", result.stdout)
-                    self.assertFalse(output.exists())
-
+        self.assert_source_refusals([
+            ('struct MapField { values: HashMap<bool,int> } '
+             'fn bad(value: MapField) -> MapField { return value }', "unsupported result type MapField"),
+            ('struct MapField { values: HashMap<string,int> } '
+             'fn bad() -> MapField { return MapField { values: 7 } }',
+             "I require the declared type for record field values"),
+            ('struct Cycle { next: Cycle } fn identity(value: Cycle) -> Cycle { return value }',
+             "unsupported result type Cycle"),
+            ('struct Cycle { next: List<Cycle> } fn identity(value: Cycle) -> Cycle { return value }',
+             "unsupported result type Cycle"),
+            ('struct Cycle { next: array<Cycle> } fn identity(value: Cycle) -> Cycle { return value }',
+             "unsupported result type Cycle"),
+            ('struct Left { right: Right } struct Right { left: Left } fn identity(value: Left) -> Left { return value }',
+             "unsupported result type Left"),
+            ('struct Inner { value: int } struct Outer { inner: Inner } fn bad() -> Outer { return Outer { inner: 7 } }',
+             "I require the declared type for record field inner"),
+            ('struct Inner { value: int } struct Other { value: int } struct Outer { inner: Inner } '
+             'fn bad() -> Outer { return Outer { inner: Other { value: 7 } } }',
+             "I require the declared type for record field inner"),
+        ])
 
 
 if __name__ == "__main__":

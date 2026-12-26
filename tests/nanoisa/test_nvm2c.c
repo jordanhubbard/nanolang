@@ -147,6 +147,47 @@ static int compile_and_run_capture(const char *c_src, int *status_out,
 
 static char *emit_or_fail(NvmModule *m, const char *label);
 
+static void test_local_record_projection(void) {
+    const char *source =
+        ".entry 0\n"
+        ".function main 0 1 0 int 1\n"
+        "  PUSH_I64 5\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 0\n"
+        "  LOAD_LOCAL 0\n"
+        "  PUSH_I64 7\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 0\n"
+        "  AGG_GET 0\n"
+        "  LOAD_LOCAL 0\n"
+        "  AGG_GET 0\n"
+        "  PUSH_I64 10\n"
+        "  I64_MUL\n"
+        "  I64_ADD\n"
+        "  LOAD_LOCAL 0\n"
+        "  PUSH_BOOL 1\n"
+        "  JMP_TRUE joined\n"
+        "  POP\n"
+        "  LOAD_LOCAL 0\n"
+        "joined:\n"
+        "  AGG_GET 0\n"
+        "  I64_ADD\n"
+        "  RET\n"
+        ".end\n";
+    NvmModule *m = assemble_ok(source, "local record projection");
+    if (!m) return;
+    char *c = emit_or_fail(m, "I emit immediate and deferred local record projections");
+    if (c) {
+        CHECK(strstr(c, "projected = &rl[0]") && strstr(c, "projected = &r["),
+              "I read an immediate projection in place and snapshot a deferred projection");
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 82,
+              "I preserve a deferred projection across a store and a projection at a join");
+        free(c);
+    }
+    nvm_module_free(m);
+}
+
 static void test_record_result_crosses_direct_call(void) {
     const char *src =
         ".string seven \"seven\"\n"
@@ -321,26 +362,25 @@ static void test_owned_artifact_execution(void) {
     FILE *file = fopen(path, "w");
     CHECK(file != NULL, "I write an owned artifact fixture");
     if (!file) { rmdir(directory); return; }
-    fputs("#include <stdint.h>\n#include <stdbool.h>\n#include <string.h>\n"
+    fputs("#include \"runtime/dyn_array.h\"\n#include <string.h>\n"
           "#include <stdlib.h>\n"
-          "typedef struct { int64_t length, capacity; int type; uint8_t width; void *data; } A;\n"
-          "#ifndef ABI_VERSION\n#define ABI_VERSION 1\n#endif\n"
+          "#ifndef ABI_VERSION\n#define ABI_VERSION NANO_DYN_ARRAY_ABI_VERSION\n#endif\n"
           "const uint32_t fs_walkdir__nano_array_abi = ABI_VERSION;\n"
           "static char value[] = \"retained\"; static char *items[] = {value};\n"
-          "static A array = {1, 1, 3, sizeof(char *), items};\n"
-          "A *fs_walkdir(const char *root) {\n"
-          " if (!strcmp(root, \"bad-layout\")) array.width = 1;\n"
+          "static DynArray array = {1, 1, ELEM_STRING, sizeof(char *), items};\n"
+          "DynArray *fs_walkdir(const char *root) {\n"
+          " if (!strcmp(root, \"bad-layout\")) array.elem_size = 1;\n"
           " return &array; }\n"
           "#ifndef OMIT_RELEASE\n"
-          "bool fs_walkdir_release(A *a) { if (a != &array) abort();\n"
+          "bool fs_walkdir_release(DynArray *a) { if (a != &array) abort();\n"
           " memset(value, 'x', sizeof(value)-1); return true; }\n#endif\n", file);
     CHECK(fclose(file) == 0, "I finish the artifact fixture");
-    snprintf(command, sizeof command, "cc -shared -fPIC -o %s %s", library, path);
+    snprintf(command, sizeof command, "cc -shared -fPIC -Isrc -o %s %s", library, path);
     CHECK(system(command) == 0, "I build the artifact fixture");
     for (int variant = 0; variant < 5; ++variant) {
         if (variant >= 3) {
-            snprintf(command, sizeof command, "cc -shared -fPIC %s -o %s %s",
-                     variant == 3 ? "-DABI_VERSION=99" : "-DOMIT_RELEASE", library, path);
+            snprintf(command, sizeof command, "cc -shared -fPIC -Isrc %s -o %s %s",
+                     variant == 3 ? "-DABI_VERSION=1" : "-DOMIT_RELEASE", library, path);
             CHECK(system(command) == 0, "I build an incompatible artifact fixture");
         }
         NvmModule *module = assemble_ok(
@@ -1472,7 +1512,7 @@ static void test_call_extern_is_refused(void) {
     nvm_module_free(m);
 }
 
-static void test_str_to_upper_is_refused(void) {
+static void test_str_to_upper_runs(void) {
     const char *src =
         ".string s \"hi\"\n"
         ".entry 0\n"
@@ -1488,10 +1528,51 @@ static void test_str_to_upper_is_refused(void) {
     if (!m) return;
     char err[256];
     char *c = nvm2c_emit(m, err, sizeof err);
-    CHECK(c == NULL, "STR_TO_UPPER stays outside the closed subset");
-    CHECK(strstr(err, "STR_TO_UPPER") != NULL, "error names STR_TO_UPPER");
+    CHECK(c != NULL, "I admit the original valid STR_TO_UPPER module");
+    if (c) {
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 0,
+              "I execute the original uppercase module without NanoVM");
+    }
     free(c);
     nvm_module_free(m);
+}
+
+static void test_string_case_replace_and_split(void) {
+    const char *sources[] = {
+        ".string input \"Az-123\"\n.string expected \"az-123\"\n"
+        ".entry main\n.function main 0 0 0 int 1\n"
+        "PUSH_STR input\nSTR_TO_LOWER\nPUSH_STR expected\nSTR_EQ\nASSERT\nPUSH_I64 0\nRET\n.end\n",
+        ".string input \"aZ-123\"\n.string expected \"AZ-123\"\n"
+        ".entry main\n.function main 0 0 0 int 1\n"
+        "PUSH_STR input\nSTR_TO_UPPER\nPUSH_STR expected\nSTR_EQ\nASSERT\nPUSH_I64 0\nRET\n.end\n",
+        ".string input \"aaaaa\"\n.string old \"aa\"\n.string new \"b\"\n.string expected \"bba\"\n"
+        ".entry main\n.function main 0 0 0 int 1\n"
+        "PUSH_STR input\nPUSH_STR old\nPUSH_STR new\nSTR_REPLACE\nPUSH_STR expected\nSTR_EQ\nASSERT\nPUSH_I64 0\nRET\n.end\n",
+        ".string input \"--a----b--\"\n.string delimiter \"--\"\n.string empty \"\"\n"
+        ".entry main\n.function main 0 1 0 int 1\n"
+        "PUSH_STR input\nPUSH_STR delimiter\nSTR_SPLIT\nSTORE_LOCAL 0\n"
+        "LOAD_LOCAL 0\nARR_LEN\nPUSH_I64 5\nI64_EQ\nASSERT\n"
+        "LOAD_LOCAL 0\nPUSH_I64 4\nARR_GET\nPUSH_STR empty\nSTR_EQ\nASSERT\nPUSH_I64 0\nRET\n.end\n",
+        ".string input \"ab\"\n.string delimiter \"\"\n.string a \"a\"\n.string b \"b\"\n"
+        ".entry main\n.function main 0 1 0 int 1\n"
+        "PUSH_STR input\nPUSH_STR delimiter\nSTR_SPLIT\nSTORE_LOCAL 0\n"
+        "LOAD_LOCAL 0\nPUSH_I64 0\nARR_GET\nPUSH_STR a\nSTR_EQ\nASSERT\n"
+        "LOAD_LOCAL 0\nPUSH_I64 1\nARR_GET\nPUSH_STR b\nSTR_EQ\nASSERT\nPUSH_I64 0\nRET\n.end\n"
+    };
+    for (size_t i = 0; i < sizeof sources / sizeof sources[0]; ++i) {
+        NvmModule *m = assemble_ok(sources[i], "string stdlib native opcode");
+        CHECK(m != NULL, "I assemble each existing string opcode fixture");
+        if (!m) continue;
+        char *c = emit_or_fail(m, "I emit the existing string stdlib opcode");
+        if (c) {
+            int status = -1;
+            CHECK(compile_and_run(c, &status) == 0 && status == 0,
+                  "I execute string case/replacement/split assertions in native C");
+        }
+        free(c);
+        nvm_module_free(m);
+    }
 }
 
 /* I run the dedicated STR_EQ opcode, which the self-hosted codegen emits for
@@ -1549,6 +1630,34 @@ static void test_str_eq_rejects_non_strings(void) {
     CHECK(strstr(err, "STR_EQ") != NULL, "STR_EQ refusal names the opcode");
     free(c);
     nvm_module_free(m);
+}
+
+static void test_string_stdlib_opcodes_reject_non_strings(void) {
+    static const struct {
+        const char *opcode;
+        const char *other_operands;
+    } cases[] = {
+        {"STR_TO_LOWER", ""},
+        {"STR_TO_UPPER", ""},
+        {"STR_REPLACE", "PUSH_STR text\nPUSH_STR text\n"},
+        {"STR_SPLIT", "PUSH_STR text\n"},
+    };
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+        char source[256];
+        snprintf(source, sizeof source,
+                 ".string text \"a\"\n.entry main\n.function main 0 0 0 int 1\n"
+                 "PUSH_I64 1\n%s%s\nPOP\nPUSH_I64 0\nRET\n.end\n",
+                 cases[i].other_operands, cases[i].opcode);
+        NvmModule *m = assemble_ok(source, "string stdlib non-string refusal");
+        CHECK(m != NULL, "I assemble the wrong-operand control");
+        if (!m) continue;
+        char error[256] = {0};
+        char *c = nvm2c_emit(m, error, sizeof error);
+        CHECK(c == NULL && strstr(error, cases[i].opcode) != NULL,
+              "I name the string opcode that refused an integer operand");
+        free(c);
+        nvm_module_free(m);
+    }
 }
 
 static void test_push_str_len_runs_without_nano_vm(void) {
@@ -2627,7 +2736,7 @@ static void test_cast_int_values(void) {
     nvm_module_free(m);
 }
 
-static void test_cast_string_array_is_refused(void) {
+static void test_cast_string_array_is_empty(void) {
     test_cast_int_values();
     const char *src =
         ".entry 0\n"
@@ -2643,8 +2752,12 @@ static void test_cast_string_array_is_refused(void) {
     if (!m) return;
     char err[256];
     char *c = nvm2c_emit(m, err, sizeof err);
-    CHECK(c == NULL, "CAST_STRING of an array stays outside the closed subset");
-    CHECK(strstr(err, "CAST_STRING") != NULL, "error names CAST_STRING");
+    CHECK(c != NULL, "I translate CAST_STRING of an array");
+    if (c) {
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 0,
+              "I convert the array to empty text");
+    }
     free(c);
     nvm_module_free(m);
 }
@@ -3353,9 +3466,14 @@ static void test_unsupported_classifier_instructions(void) {
         char error[256] = {0};
         char *c = nvm2c_emit(m, error, sizeof error);
         const InstructionInfo *info = isa_get_info(opcodes[i]);
-        CHECK(c == NULL && strstr(error, "cannot classify unsupported opcode") &&
-              strstr(error, info->name) && strstr(error, "function 0 at offset 0"),
-              "I reject unsupported stack effects at their own instruction");
+        if (opcodes[i] == OP_HM_KEYS || opcodes[i] == OP_HM_VALUES || opcodes[i] == OP_STR_TO_UPPER) {
+            CHECK(c == NULL && strstr(error, "function 0: operand stack underflow"),
+                  "I require an operand for the supported opcode");
+        } else {
+            CHECK(c == NULL && strstr(error, "cannot classify unsupported opcode") &&
+                  strstr(error, info->name) && strstr(error, "function 0 at offset 0"),
+                  "I reject unsupported stack effects at their own instruction");
+        }
         free(c);
         nvm_module_free(m);
     }
@@ -4138,16 +4256,22 @@ static void test_emitted_map_flow(void) {
         }
         nvm_module_free(m);
     }
-    const char *invalid[] = {"HM_NEW 1 1\nPOP\n", "HM_NEW 5 3\nPOP\n",
-        "HM_NEW 5 1\nPUSH_STR key\nPUSH_STR key\nHM_SET\nPOP\n",
-        "HM_NEW 5 1\nPUSH_I64 1\nHM_HAS\nPOP\n"};
+    const struct {
+        const char *source;
+        const char *error;
+    } invalid[] = {
+        {"HM_NEW 4 1\nPOP\n", "exact integer/string map key/value pairs"},
+        {"HM_NEW 5 3\nPOP\n", "exact integer/string map key/value pairs"},
+        {"HM_NEW 5 1\nPUSH_STR key\nPUSH_STR key\nHM_SET\nPOP\n", "conflicting hashmap value representations"},
+        {"HM_NEW 5 1\nPUSH_I64 1\nHM_HAS\nPOP\n", "cannot convert aggregate storage int to string"}
+    };
     for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {
         char source[512], error[256] = {0};
-        snprintf(source, sizeof source, ".string key \"key\"\n.entry main\n.function main 0 0 0 int 1\n%sPUSH_I64 0\nRET\n.end\n", invalid[i]);
+        snprintf(source, sizeof source, ".string key \"key\"\n.entry main\n.function main 0 0 0 int 1\n%sPUSH_I64 0\nRET\n.end\n", invalid[i].source);
         NvmModule *m = assemble_ok(source, "invalid map types");
         if (!m) continue;
         char *c = nvm2c_emit(m, error, sizeof error);
-        CHECK(c == NULL && strstr(error, "map"), "I reject unsupported or conflicting map types");
+        CHECK(c == NULL && strstr(error, invalid[i].error), "I reject unsupported or conflicting map types");
         free(c); nvm_module_free(m);
     }
 }
@@ -4164,6 +4288,10 @@ static void test_native_map_runtime(void) {
         "    if (argc > 1) {\n"
         "        if (argv[1][0] == 't') { nmap_t m = nmap_new(1); nmap_set(m, \"key\", (nmap_value){5, 0, \"wrong\"}); }\n"
         "        else if (argv[1][0] == 'k') { (void)nmap_new(3); }\n"
+        "        else if (argv[1][0] == 'a') nmap_set_key(nmap_new(1), (nmap_value){0}, (nmap_value){1, 7, NULL});\n"
+        "        else if (argv[1][0] == 'w') nmap_has_key(nmap_new(1), (nmap_value){1, 7, NULL});\n"
+        "        else if (argv[1][0] == 'n') nmap_get_key(nmap_new(1), (nmap_value){5, 0, NULL});\n"
+        "        else if (argv[1][0] == 'r') nmap_delete_key(NULL, (nmap_value){0});\n"
         "        else { nmap_s m = {0}; m.capacity = SIZE_MAX; nmap_grow(&m); }\n"
         "        return 0;\n"
         "    }\n"
@@ -4204,7 +4332,7 @@ static void test_native_map_runtime(void) {
     int status = -1;
     CHECK(compile_and_run(source, &status) == 0 && status == 0,
           "I grow and destroy native maps without losing values, collisions or retained lookups");
-    const char *invalid[] = {"type", "kind", "overflow"};
+    const char *invalid[] = {"type", "kind", "overflow", "absent write", "wrong key", "null key", "receiver"};
     for (size_t i = 0; i < sizeof invalid / sizeof invalid[0]; ++i) {
         status = 0;
         CHECK(compile_and_run_with_args(source, &status, invalid[i]) == 0 && status != 0,
@@ -4484,11 +4612,37 @@ static void test_cli_translates_add_and_does_not_name_nano_vm(const char *cli) {
     char *qcli = quote_path(cli);
     char cmd[512];
     snprintf(cmd, sizeof cmd, "%s '%s' -o '%s'", qcli, nvm_path, c_path);
-    free(qcli);
     char out[256];
     int status = -1;
     CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0, "nvm2c CLI runs");
     CHECK(status == 0, "nvm2c CLI exits 0 on the closed subset");
+
+    char stdout_path[] = "/tmp/nanolang_nvm2c_stdout.XXXXXX";
+    int stdout_fd = mkstemp(stdout_path);
+    CHECK(stdout_fd >= 0, "I can create a file to capture stdout");
+    if (stdout_fd >= 0) {
+        close(stdout_fd);
+        snprintf(cmd, sizeof cmd, "%s '%s' > '%s' && cmp -s '%s' '%s'",
+                 qcli, nvm_path, stdout_path, c_path, stdout_path);
+        CHECK(system(cmd) == 0, "I emit identical C to stdout and a file");
+        unlink(stdout_path);
+    }
+
+    struct stat full;
+    if (stat("/dev/full", &full) == 0 && S_ISCHR(full.st_mode)) {
+        snprintf(cmd, sizeof cmd, "%s '%s' -o /dev/full 2>&1", qcli, nvm_path);
+        CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0 && status == 1,
+              "I fail when writing C to /dev/full");
+        CHECK(strstr(out, "C output '/dev/full'") != NULL,
+              "I name the failed file destination");
+
+        snprintf(cmd, sizeof cmd, "%s '%s' 2>&1 > /dev/full", qcli, nvm_path);
+        CHECK(capture_cmd(cmd, out, sizeof out, &status) == 0 && status == 1,
+              "I fail when stdout is redirected to /dev/full");
+        CHECK(strstr(out, "C output 'stdout'") != NULL,
+              "I name stdout as the failed destination");
+    }
+    free(qcli);
 
     FILE *f = fopen(c_path, "r");
     CHECK(f != NULL, "nvm2c wrote C");
@@ -5010,6 +5164,33 @@ static void test_record_array_literals(void) {
         }
         free(c);
         nvm_module_free(m);
+    }
+    /* Issue #1256 negative guard: the literal field join admits only a tagged
+     * field whose shape equals the exact scalar field. An optional map
+     * projection beside an exact string or int field stays refused by the
+     * shape graph in both element orders. tests/test_nvm2c_record_literal_join.py
+     * qualifies the accepted typechecker witness end to end. */
+    for (int tagged_first = 0; tagged_first < 2; ++tagged_first) {
+        for (int strings = 0; strings < 2; ++strings) {
+            const char *tagged = "PUSH_I64 7\nLOAD_LOCAL 0\nPUSH_STR key\nHM_GET\nAGG_PACK 0 0 0 2\n";
+            const char *exact = strings ? "PUSH_I64 1\nPUSH_STR text\nAGG_PACK 0 0 0 2\n"
+                                        : "PUSH_I64 1\nPUSH_I64 5\nAGG_PACK 0 0 0 2\n";
+            char source[4096], error[256] = {0};
+            snprintf(source, sizeof source,
+                ".string key \"key\"\n.string text \"hello\"\n.string val \"abc\"\n.entry main\n"
+                ".function main 0 2 0 int 1\nHM_NEW 5 %d\nSTORE_LOCAL 0\n"
+                "LOAD_LOCAL 0\nPUSH_STR key\n%s\nHM_SET\nPOP\n%s%sARR_LITERAL 8 2\nARR_LEN\nRET\n.end\n",
+                strings ? 5 : 1, strings ? "PUSH_STR val" : "PUSH_I64 3",
+                tagged_first ? tagged : exact, tagged_first ? exact : tagged);
+            NvmModule *m = assemble_ok(source, "optional and exact record-array literal fields");
+            if (!m) continue;
+            char *c = nvm2c_emit(m, error, sizeof error);
+            CHECK(c == NULL && strstr(error, "shape"),
+                  "I keep refusing an optional projection beside an exact literal field");
+            if (c) fprintf(stderr, "    unexpected joined literal translation\n");
+            free(c);
+            nvm_module_free(m);
+        }
     }
 }
 
@@ -5834,6 +6015,32 @@ static void test_array_set_aliases_bounds_and_types(void) {
         free(c);
         nvm_module_free(m);
     }
+}
+
+static void test_retained_record_snapshot_accounting(void) {
+    /* My unused record layout binds one array<int> field. The entry emits
+     * no aggregate or array instructions. */
+    const char *assembly =
+        ".types 1 0 0\n.entry main\n"
+        ".layouts \"0100000000000100ffffffff07000000ffffffffffffffff\"\n"
+        ".ownership \"030000000100000001000000010000000000000001000000ffffffff"
+        "040000000000000001000000020001001c0000000100000001000000ffffffff"
+        "01000000000000000000000000000000\"\n"
+        ".function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n";
+    NvmModule *module = assemble_ok(assembly, "retained array-field layout");
+    if (!module) return;
+    char *source = emit_or_fail(module, "I translate a retained array-field layout");
+    if (source) {
+        CHECK(strstr(source, "#define NREC_CANONICAL 1") != NULL,
+              "I use canonical record storage for the retained layout");
+        CHECK(strstr(source, "    nrec_release_snapshots();\n") != NULL,
+              "I release canonical record owners at exit");
+        int status = -1;
+        CHECK(compile_and_run(source, &status) == 0 && status == 0,
+              "I compile and run the canonical helpers with aggregate accounting");
+        free(source);
+    }
+    nvm_module_free(module);
 }
 
 static void test_wrapper_names_are_ordinary_string_data(void) {
@@ -6697,9 +6904,11 @@ int main(int argc, char **argv) {
     test_array_set_aliases_bounds_and_types();
     test_string_edges_run_as_native_c();
     test_wrapper_names_are_ordinary_string_data();
+    test_retained_record_snapshot_accounting();
     printf("\n[nvm2c] structured C11 from NanoISA...\n\n");
     test_1024_locals_compile_and_run();
     test_arity_exceeding_locals_is_refused();
+    test_local_record_projection();
     test_record_result_crosses_direct_call();
     test_add_is_structured_c_and_runs();
     test_store_load_local();
@@ -6726,7 +6935,9 @@ int main(int argc, char **argv) {
     test_owned_artifact_execution();
     test_real_walk_artifact();
     test_call_extern_is_refused();
-    test_str_to_upper_is_refused();
+    test_str_to_upper_runs();
+    test_string_case_replace_and_split();
+    test_string_stdlib_opcodes_reject_non_strings();
     test_str_eq_runs_without_nano_vm();
     test_str_eq_rejects_non_strings();
     test_push_str_len_runs_without_nano_vm();
@@ -6760,7 +6971,7 @@ int main(int argc, char **argv) {
     test_has_hi_then_runs_without_nano_vm();
     test_has_hi_else_runs_without_nano_vm();
     test_digits_runs_without_nano_vm();
-    test_cast_string_array_is_refused();
+    test_cast_string_array_is_empty();
     test_names_runs_without_nano_vm();
     test_head_s_runs_without_nano_vm();
     test_same_then_runs_without_nano_vm();

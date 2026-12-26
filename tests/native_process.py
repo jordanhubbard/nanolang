@@ -5,6 +5,10 @@ import shlex
 import subprocess
 
 
+class ProcessCleanupTimeout(subprocess.TimeoutExpired):
+    """I reached my cleanup deadline after signaling the process group."""
+
+
 def native_compile_timeout(default=600):
     """I share the existing host-build budget without changing guest limits."""
     try:
@@ -32,11 +36,11 @@ def objects_before_archives(inputs):
             [p for p in inputs if os.fspath(p).endswith('.a')])
 
 
-def run_captured(args, *, timeout, build=False, **kwargs):
+def run_captured(args, *, timeout, build=False, stderr=subprocess.PIPE, **kwargs):
     """I capture output and kill the whole session on timeout or interruption."""
     budget = native_compile_timeout() if build else timeout
     command = list(map(str, args))
-    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=stderr,
                                start_new_session=True, **kwargs)
     try:
         stdout, stderr = process.communicate(timeout=budget)
@@ -45,6 +49,9 @@ def run_captured(args, *, timeout, build=False, **kwargs):
             os.killpg(process.pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
-        process.communicate(timeout=10)
+        try:
+            process.communicate(timeout=10)
+        except subprocess.TimeoutExpired as error:
+            raise ProcessCleanupTimeout(command, error.timeout, error.output, error.stderr) from error
         raise
     return subprocess.CompletedProcess(command, process.returncode, stdout, stderr)

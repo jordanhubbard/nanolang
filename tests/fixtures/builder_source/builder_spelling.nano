@@ -1,0 +1,21 @@
+fn nl_sb_new() -> int {
+    return 17
+}
+
+shadow nl_sb_new {
+    assert (== (nl_sb_new) 17)
+}
+
+fn nl_sb_append(left: int, right: int) -> int {
+    return (+ left right)
+}
+
+shadow nl_sb_append {
+    assert (== (nl_sb_append 7 2) 9)
+}
+
+fn main() -> int {
+    assert (== (nl_sb_new) 17)
+    assert (== (nl_sb_append 7 2) 9)
+    return 0
+}

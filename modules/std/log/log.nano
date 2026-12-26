@@ -64,7 +64,7 @@ pub fn set_log_level(level: int) -> void {
 
 shadow set_log_level {
     (set_log_level LOG_LEVEL_WARN)
-    assert (== (nl_log_get_level) LOG_LEVEL_WARN)
+    unsafe { assert (== (nl_log_get_level) LOG_LEVEL_WARN) }
     (set_log_level LOG_LEVEL_INFO)  /* Reset */
 }
 
@@ -76,7 +76,7 @@ pub fn set_output_mode(mode: int) -> void {
 
 shadow set_output_mode {
     (set_output_mode OUTPUT_MODE_JSON)
-    assert (== (nl_log_get_output_mode) OUTPUT_MODE_JSON)
+    unsafe { assert (== (nl_log_get_output_mode) OUTPUT_MODE_JSON) }
     (set_output_mode OUTPUT_MODE_TEXT)  /* Reset */
 }
 

@@ -109,7 +109,11 @@ NlFileResult nl_file_acquire_temp(NlFileService *s, uint32_t rights, NlFileToken
     /* Registry storage is already reserved. Only the host acquisition and
      * private capability publication can fail after this point. */
     errno = 0;
+#ifdef _WIN32
+    FILE *stream = nl_win_tmpfile();
+#else
     FILE *stream = tmpfile();
+#endif
     int saved = errno;
     if (!stream) {
         NlFileResult result = file_result(NL_FILE_IO);

@@ -2,7 +2,9 @@
  * NanoVM Value operations
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include "value.h"
 #include "heap.h"
@@ -45,6 +47,13 @@ void val_print(NanoValue v, FILE *out) {
         case TAG_STRING:
             if (v.as.string) {
                 fprintf(out, "%s", vmstring_cstr(v.as.string));
+            } else {
+                fprintf(out, "null");
+            }
+            break;
+        case TAG_BSTRING:
+            if (v.as.bstring) {
+                fprintf(out, "bstring(%u)", v.as.bstring->length);
             } else {
                 fprintf(out, "null");
             }
@@ -161,6 +170,8 @@ bool val_equal(NanoValue a, NanoValue b) {
             if (a.as.string == b.as.string) return true;
             if (!a.as.string || !b.as.string) return false;
             return vmstring_equal(a.as.string, b.as.string);
+        case TAG_BSTRING:
+            return vm_bstring_equal(a.as.bstring, b.as.bstring);
         default:
             /* Heap objects: pointer equality */
             return a.as.obj == b.as.obj;
@@ -222,6 +233,7 @@ bool val_truthy(NanoValue v) {
         case TAG_FLOAT:  return v.as.f64 != 0.0;
         case TAG_BOOL:   return v.as.boolean;
         case TAG_STRING: return v.as.string != NULL;
+        case TAG_BSTRING: return v.as.bstring != NULL;
         default:         return v.as.obj != NULL;
     }
 }

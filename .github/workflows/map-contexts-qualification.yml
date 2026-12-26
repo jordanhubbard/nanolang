@@ -1,0 +1,126 @@
+name: Exact builtin HashMap joins
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - .github/workflows/map-contexts-qualification.yml
+      - src_nano/typecheck.nano
+      - src_nano/compiler/nanoisa_codegen.nano
+      - src/nanoisa/nvm2c*.c
+      - src/nanoisa/nvm2c_map*.inc
+      - tests/test_map_constructor_contexts.py
+      - tests/test_map_declared_tags.py
+      - tests/test_native_map_globals.py
+      - tests/test_native_map_key_storage.py
+      - tests/nanoisa/test_nvm2c.c
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  map-contexts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux qualification tools
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/ci-apt-install.sh clang build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
+            libsdl2-ttf-dev libutf8proc-dev
+          echo 'CC=clang' >> "$GITHUB_ENV"
+
+      - name: Install Darwin qualification tools
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 \
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          python3 scripts/ci_select_capture_clang.py
+
+      - name: Build and verify both fresh compiler stages
+        run: |
+          set -o pipefail
+          mkdir -p .test_output/map-qualification
+          git rev-parse HEAD | tee .test_output/map-qualification/revision.txt
+          git diff --exit-code HEAD
+          uname -a > .test_output/map-qualification/host.txt
+          "${CC:-cc}" --version > .test_output/map-qualification/compiler.txt
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap 2>&1 | tee .test_output/map-qualification/bootstrap.log
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          receipt = json.loads(Path('bin/nanoc_bootstrap.json').read_text())
+          assert receipt['phase'] == 'stage2' and receipt['raw_stage1_stage2_equal']
+          assert receipt['stage_timeout_seconds'] == 1800 and receipt['shadow_timeout_seconds'] == 30
+          assert len(receipt['steps']) == 17 and all(step['exit_code'] == 0 for step in receipt['steps'])
+          PY
+
+      - name: Verify the original and expanded constructor matrix
+        env:
+          ASAN_OPTIONS: detect_leaks=0
+          NANO_SHADOW_TRACE: '1'
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="${CC:-cc}"
+          export NANOLANG_TRANSLATOR_SOURCE_MODULE="$PWD/bin/nanoc_seed.nvm"
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nanoisa,nano_aot_runtime.o,nanoc_seed.nvm,nanoc_stage{1,2}{,.nvm}} tests/unit/test_map_constructor_contexts.nano > .test_output/map-qualification/products.sha256
+          python3 -m unittest -v tests.test_map_constructor_contexts \
+            tests.test_map_constructor_diagnostics tests.test_nominal_record_array_contracts \
+            tests.test_nanovirt_source_aliases 2>&1 | tee .test_output/map-qualification/matrix.log
+
+      - name: Verify raw map lookups and declaration guards
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_native_map_key_storage \
+            tests.test_map_declared_tags tests.test_native_map_globals \
+            2>&1 | tee .test_output/map-qualification/raw-map-keys.log
+
+      - name: Check source and product identity
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          if test -f .test_output/map-qualification/products.sha256; then
+            shasum -c .test_output/map-qualification/products.sha256
+          fi
+
+      - name: Retain compiler and matrix evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: map-contexts-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            .test_output/map-qualification/
+            .test_output/map-constructor-contexts/
+            .test_output/retirement/capture-toolchain.json
+            bin/nanoc_bootstrap.json
+            bin/nanoc_c
+            bin/nano_virt
+            bin/nano_vm
+            bin/nvm2c
+            bin/nanoisa
+            bin/nano_aot_runtime.o
+            bin/nanoc_seed.nvm
+            bin/nanoc_stage1
+            bin/nanoc_stage1.nvm
+            bin/nanoc_stage2
+            bin/nanoc_stage2.nvm
+            tests/unit/test_map_constructor_contexts.nano
+            obj/bootstrap-nanoisa/run-*/manifest.json
+            obj/bootstrap-nanoisa/run-*/*.log
+          include-hidden-files: true
+          retention-days: 30

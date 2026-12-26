@@ -1,0 +1,101 @@
+name: Provider recovery replay
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - scripts/replay_qualification_providers.py
+      - .github/workflows/provider-recovery-replay.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/replay_qualification_providers.py
+          sparse-checkout-cone-mode: false
+      - name: Replay the committed provider receipt
+        id: replay
+        shell: bash
+        run: |
+          python3 -I scripts/replay_qualification_providers.py --fetch-missing --restore-toolchain | tee "$RUNNER_TEMP/provider-replay.log"
+          recovery_root=$(head -n1 "$RUNNER_TEMP/provider-replay.log")
+          (cd "$recovery_root/journal" && sha256sum --check SHA256SUMS)
+          (cd "$recovery_root/toolchain/journal" && sha256sum --check SHA256SUMS)
+          echo "journal=$recovery_root/journal" >> "$GITHUB_OUTPUT"
+          echo "toolchain=$recovery_root/toolchain/journal" >> "$GITHUB_OUTPUT"
+      - name: Publish the verified replay
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-recovery-replay
+          path: ${{ steps.replay.outputs.journal }}
+          if-no-files-found: error
+      - name: Publish the verified toolchain mapping
+        id: toolchain
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-recovery-toolchain
+          path: ${{ steps.replay.outputs.toolchain }}
+          if-no-files-found: error
+      - name: Index the published evidence
+        shell: bash
+        env:
+          ARTIFACT_URL: ${{ steps.artifact.outputs.artifact-url }}
+          ARTIFACT_DIGEST: ${{ steps.artifact.outputs.artifact-digest }}
+          TOOLCHAIN_URL: ${{ steps.toolchain.outputs.artifact-url }}
+          TOOLCHAIN_DIGEST: ${{ steps.toolchain.outputs.artifact-digest }}
+          JOURNAL: ${{ steps.replay.outputs.journal }}
+        run: |
+          test -n "$ARTIFACT_URL"
+          test -n "$ARTIFACT_DIGEST"
+          test -n "$TOOLCHAIN_URL"
+          test -n "$TOOLCHAIN_DIGEST"
+          {
+            printf '[Download my verified replay journal](%s)\n\n' "$ARTIFACT_URL"
+            printf 'Artifact SHA-256 `%s`\n\n' "$ARTIFACT_DIGEST"
+            printf '```text\n'
+            cat "$JOURNAL/SHA256SUMS"
+            printf '```\n\n'
+            printf '[Download my verified toolchain mapping](%s)\n\n' "$TOOLCHAIN_URL"
+            printf 'Artifact SHA-256 `%s`\n' "$TOOLCHAIN_DIGEST"
+          } >> "$GITHUB_STEP_SUMMARY"
+  native-toolchain-admission:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/replay_qualification_providers.py
+          sparse-checkout-cone-mode: false
+      - name: Check my original native toolchain pins
+        id: admission
+        shell: bash
+        run: |
+          test '${{ runner.environment }}' = github-hosted
+          test '${{ runner.arch }}' = ARM64
+          test "$(uname -m)" = aarch64
+          if python3 -I scripts/replay_qualification_providers.py --fetch-missing --admit-native-toolchain |
+              tee "$RUNNER_TEMP/provider-admission.log"; then
+            status=0
+          else
+            status=$?
+          fi
+          recovery_root=$(head -n1 "$RUNNER_TEMP/provider-admission.log")
+          admission="$recovery_root/toolchain/admission"
+          (cd "$admission" && sha256sum --check SHA256SUMS)
+          echo "admission=$admission" >> "$GITHUB_OUTPUT"
+          exit "$status"
+      - name: Publish my native host admission result
+        if: ${{ always() && steps.admission.outputs.admission != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: provider-native-toolchain-admission
+          path: ${{ steps.admission.outputs.admission }}
+          if-no-files-found: error

@@ -14,7 +14,9 @@
 
 int main(void) {
     int64_t session = 0;
+#ifndef _WIN32
     signal(SIGPIPE, SIG_IGN);
+#endif
     for (;;) {
         unsigned char *frame = NULL;
         uint32_t n = 0;
@@ -77,7 +79,7 @@ int main(void) {
                 ne_buf_u8(&out, NE_ERR);
             } else if (src && strcmp(src, "__hang__") == 0) {
                 for (;;) {
-                    pause();
+                    sleep(1);
                 }
             } else {
                 const char *result;

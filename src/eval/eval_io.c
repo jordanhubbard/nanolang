@@ -59,7 +59,9 @@ Value builtin_bytes_from_string(Value *args) {
 
     const char *s = args[0].as.string_val;
     size_t len = strlen(s);
-    DynArray *out = dyn_array_new(ELEM_INT);
+    if (len > INT64_MAX) return create_void();
+    DynArray *out = dyn_array_new_with_capacity(ELEM_INT, (int64_t)len);
+    if (!out) return create_void();
     for (size_t i = 0; i < len; i++) {
         dyn_array_push_int(out, (int64_t)(unsigned char)s[i]);
     }
@@ -82,7 +84,9 @@ Value builtin_string_from_bytes(Value *args) {
             return create_void();
         }
         len = arr->length;
+        if (len < 0 || (uint64_t)len >= SIZE_MAX) return create_string("");
         buf = malloc((size_t)len + 1);
+        if (!buf) return create_string("");
         for (int64_t i = 0; i < len; i++) {
             long long v = ((long long*)arr->data)[i];
             buf[i] = (char)(unsigned char)v;
@@ -95,14 +99,15 @@ Value builtin_string_from_bytes(Value *args) {
             return create_void();
         }
         len = dyn_array_length(arr);
+        if (len < 0 || (uint64_t)len >= SIZE_MAX) return create_string("");
         buf = malloc((size_t)len + 1);
+        if (!buf) return create_string("");
         for (int64_t i = 0; i < len; i++) {
             int64_t v = (t == ELEM_U8) ? (int64_t)dyn_array_get_u8(arr, i) : dyn_array_get_int(arr, i);
             buf[i] = (char)(unsigned char)v;
         }
     }
 
-    if (!buf) return create_string("");
     buf[len] = '\0';
     Value result = create_string(buf);
     free(buf);
@@ -471,8 +476,7 @@ Value builtin_result_map(Value *args, Environment *env) {
 
     Value call_args[1];
     call_args[0] = uv->field_values[0];
-    const char *fn_name = args[1].as.function_val.function_name;
-    Value mapped = call_function(fn_name, call_args, 1, env);
+    Value mapped = call_function_value(args[1], call_args, 1, env);
     mapped.is_return = false;
     mapped.is_break = false;
     mapped.is_continue = false;
@@ -496,8 +500,7 @@ Value builtin_result_and_then(Value *args, Environment *env) {
 
     Value call_args[1];
     call_args[0] = uv->field_values[0];
-    const char *fn_name = args[1].as.function_val.function_name;
-    Value next = call_function(fn_name, call_args, 1, env);
+    Value next = call_function_value(args[1], call_args, 1, env);
     next.is_return = false;
     next.is_break = false;
     next.is_continue = false;

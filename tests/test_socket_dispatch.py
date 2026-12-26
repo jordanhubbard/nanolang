@@ -18,6 +18,31 @@ class SocketDispatch(unittest.TestCase):
     extra_sources = []
     include_flags = []
 
+    @staticmethod
+    def compile_flags(base, sanitizers, include_flags):
+        flags = [*base, "-std=c11", "-D_DEFAULT_SOURCE", "-Wall", "-Wextra", "-Werror", "-g", "-I.",
+                 "-DNVM_SOCKET_INDIRECT_VM_PRIVATE", "-DNVM_SOCKET_INDIRECT_NATIVE_PRIVATE"]
+        if sanitizers:
+            flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+        flags += include_flags
+        return flags
+
+    @classmethod
+    def provider_sources(cls):
+        return [
+            "src/nanoisa/service_socket_nominal.c", "src/nanoisa/service_socket_nominal_plan.c",
+            "src/nsi_file_plan.c", "src/nsi_socket_plan.c", "src/nanoisa/socket_flow.c",
+            "src/nanoisa/socket_runtime.c", "src/nsi_cap.c", "src/nsi_socket_values.c",
+            "src/nsi_socket.c", *cls.extra_sources,
+        ]
+
+    @staticmethod
+    def provider_hooks(source):
+        if Path(source).stem != "nsi_socket":
+            return []
+        return ["-include", "tests/nanoisa/socket_dispatch_hooks.h",
+                "-Dsocket=dispatch_socket", "-Dclose=dispatch_close"]
+
     def check_public_boundaries(self, native, fixture, wire, case):
         pass
 
@@ -69,21 +94,14 @@ class SocketDispatch(unittest.TestCase):
         self.artifacts = Path(tempfile.mkdtemp(prefix="nano-socket-dispatch-"))
         print(f"I retain TCP execution artifacts at {self.artifacts}", flush=True)
         compiler = shlex.split(os.environ.get("NANO_SOCKET_DISPATCH_CC", "cc"))
-        flags = ["-std=c11", "-D_DEFAULT_SOURCE", "-Wall", "-Wextra", "-Werror", "-g", "-I.",
-                 "-DNVM_SOCKET_INDIRECT_VM_PRIVATE", "-DNVM_SOCKET_INDIRECT_NATIVE_PRIVATE"]
-        if os.environ.get("NANO_SOCKET_DISPATCH_SANITIZERS", "1") != "0":
-            flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
-        flags += self.include_flags
+        flags = self.compile_flags([], os.environ.get("NANO_SOCKET_DISPATCH_SANITIZERS", "1") != "0",
+                                   self.include_flags)
         ordinary = shlex.split(os.environ["SOCKET_DISPATCH_OBJECTS"])
         ldflags = shlex.split(os.environ.get("SOCKET_DISPATCH_LDFLAGS", "-lm -lcrypto"))
-        sources = ["src/nanoisa/service_socket_nominal.c", "src/nanoisa/service_socket_nominal_plan.c",
-                   "src/nsi_file_plan.c", "src/nsi_socket_plan.c", "src/nanoisa/socket_flow.c",
-                   "src/nanoisa/socket_runtime.c", "src/nsi_cap.c", "src/nsi_socket_values.c", "src/nsi_socket.c", *self.extra_sources]
         providers = []
-        for source in sources:
+        for source in self.provider_sources():
             out = self.artifacts / (Path(source).stem + ".o")
-            hooks = (["-include", "tests/nanoisa/socket_dispatch_hooks.h", "-Dsocket=dispatch_socket",
-                      "-Dclose=dispatch_close"] if Path(source).stem == "nsi_socket" else [])
+            hooks = self.provider_hooks(source)
             self.command(out.stem + "-build", [*compiler, *flags, "-O1", *hooks, "-c", source, "-o", str(out)])
             providers.append(str(out))
         fixture = self.artifacts / "fixture"

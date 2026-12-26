@@ -1,8 +1,11 @@
 """I compile retained translation units and keep failed replacements private."""
 
+import hashlib
 import json
+import mmap
 import os
 import re
+import select
 from pathlib import Path
 import shutil
 import shlex
@@ -14,6 +17,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 
 from tests import test_module_cache_publication as cache
+from tests.assembler_fixture import GNU_STACK_NOTE
 from tests.characterize_source_snapshot import measure, require_consistent
 
 
@@ -103,7 +107,7 @@ class SourceSnapshots(unittest.TestCase):
             module, _, env = self.support.support.foreign_build_fixture(root)
             symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
             assembly = f'.macro emit number\n.byte \\number\n.endm\n.data\n.globl {symbol}\n{symbol}:\nemit 42\n'
-            (module / "payload.s").write_text(assembly)
+            (module / "payload.s").write_text(assembly + GNU_STACK_NOTE)
             (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                                              'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
             (module / "module.json").write_text(json.dumps({"name": "answer_native",
@@ -167,7 +171,13 @@ class SourceSnapshots(unittest.TestCase):
                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
                     "GNU assembler (GNU Binutils) 9.99\nPrevious version 2.42\n",
-                    "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n"]
+                    "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n",
+                    # Issue #1157: stock 2.46 stays refused until its retained-read
+                    # replay passes the original native-debug provenance methods.
+                    "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright text\n",
+                    "GNU assembler (GNU Binutils) 2.46\n", "GNU assembler (GNU Binutils) 2.46.0\n",
+                    "GNU assembler (GNU Binutils) 2.460\n", "GNU assembler (GNU Binutils) 2.46",
+                    "GNU assembler (GNU Binutils) 2.46 \n", "GNU ld (GNU Binutils for Ubuntu) 2.46\n"]
         for banner in accepted + rejected:
             with self.subTest(banner=banner):
                 result = subprocess.run([str(self.support.probe), "assembler-version", banner], capture_output=True, timeout=10)
@@ -365,6 +375,7 @@ class SourceSnapshots(unittest.TestCase):
                         symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
                         # I require native expansion, not the literal-capture fast path.
                         contents = f'.macro emit number\n.byte \\number\n.endm\n.data\n.globl {symbol}\n{symbol}:\nemit 42\n'
+                        contents += GNU_STACK_NOTE
                         metadata.setdefault("shared_c_sources" if shared_unit else "c_sources", []).append(source.name)
                         temporary = root / "temporary"
                         temporary.mkdir()
@@ -562,7 +573,7 @@ class SourceSnapshots(unittest.TestCase):
                     if unit == "S":
                         assembly = '#define PAYLOAD ' + json.dumps(str(payload)) + '\n' + assembly.replace('emit "' + str(payload) + '"', 'emit PAYLOAD')
                     assembly_source = module / ("payload." + unit)
-                    assembly_source.write_text(assembly)
+                    assembly_source.write_text(assembly + GNU_STACK_NOTE)
                     extra_sources = [str(assembly_source)]
                 source = module / "answer.c"
                 source.write_text('extern const unsigned char snapshot_payload[];\n'
@@ -707,6 +718,8 @@ class SourceSnapshots(unittest.TestCase):
                     with self.subTest(shared_unit=shared_unit, shared_cache=shared_cache, suffix=suffix), tempfile.TemporaryDirectory(prefix="nano=native-timing-" if equals_paths else "nano-native-timing-") as tmp:
                         root = Path(tmp)
                         module, _, env = self.support.support.foreign_build_fixture(root)
+                        if sys.platform == "linux" and not integrated:
+                            env["NANO_AS_CAPTURE_HELPER"] = str(cache.ROOT / "bin/nano_as_capture.so")
                         if shared_cache: env["NANO_BUILD_CACHE"] = str(root / "cache")
                         payload = module / "payload.bin"
                         payload.write_bytes(b"*")
@@ -714,7 +727,8 @@ class SourceSnapshots(unittest.TestCase):
                         nested.write_text('.macro emit path\n.incbin "\\path"\n.endm\n')
                         source = module / ("payload" + suffix)
                         symbol = "_snapshot_payload" if sys.platform == "darwin" else "snapshot_payload"
-                        source.write_text(f'.include "{nested}"\n.data\n.globl {symbol}\n{symbol}:\nemit "{payload}"\n')
+                        source.write_text(f'.include "{nested}"\n.data\n.globl {symbol}\n{symbol}:\nemit "{payload}"\n'
+                                          + GNU_STACK_NOTE)
                         (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                             'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
                         metadata = {"name": "answer_native", "c_sources": ["answer.c"],
@@ -723,7 +737,8 @@ class SourceSnapshots(unittest.TestCase):
                         (module / "module.json").write_text(json.dumps(metadata))
                         marker, restored = root / "mutated", root / "restored"
                         wrapper = root / "cc-wrapper"
-                        native_name = f"__native_unit_{1 if shared_unit else 0}_{0 if shared_unit else 1}.o"
+                        native_prefix = "__as_capture" if sys.platform == "linux" and not integrated else "__native_unit"
+                        native_name = f"{native_prefix}_{1 if shared_unit else 0}_{0 if shared_unit else 1}.o"
                         wrapper.write_text(f'''#!{sys.executable}
 import os, pathlib, subprocess, sys
 marker, restored = pathlib.Path({str(marker)!r}), pathlib.Path({str(restored)!r})
@@ -854,6 +869,7 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                     assembly = f'.data\n.globl {symbol}\n{symbol}:\n.byte 42\n'
                     if macro:
                         assembly = '.macro emit number\n.byte \\number\n.endm\n' + assembly.replace('.byte 42', 'emit 42')
+                    assembly += GNU_STACK_NOTE
                     source.write_text(assembly)
                     (module / "answer.c").write_text('extern unsigned char snapshot_payload[];\n'
                         'long long nano_build_answer(void) { return snapshot_payload[0]; }\n')
@@ -999,7 +1015,8 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                     '__asm__(' + json.dumps(inline) + ');\n'
                     'long long nano_build_answer(void) { return snapshot_payload[0] + sibling_payload[0]; }\n')
                 unit = module / "payload.s"
-                unit.write_text(f'.data\n.globl {prefix}snapshot_payload\n{prefix}snapshot_payload:\n.byte 42\n')
+                unit.write_text(f'.data\n.globl {prefix}snapshot_payload\n{prefix}snapshot_payload:\n.byte 42\n'
+                                + GNU_STACK_NOTE)
                 flags = ["-g", "-Wa,-I," + str(includes)]
                 (module / "module.json").write_text(json.dumps({"name": "answer_native", "c_sources": [csource.name, unit.name],
                     "cflags": [shlex.quote(flag) for flag in flags]}))
@@ -1287,6 +1304,12 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
         if not self.gnu_read_replay: self.skipTest("I need supported GNU assembler read replay")
         self.assembler_search_order_phases_and_recovery(("wa-paired", "xassembler-split"), alternate=True)
 
+    def test_split_assembler_search_with_uncaptured_linker_response(self):
+        if not self.read_replay: self.skipTest("I need GCC and supported GNU assembler read replay")
+        self.assembler_search_order_phases_and_recovery(
+            ("xassembler-split",), cases=(("xassembler-split", "common", False, False),),
+            decline_link_grammar=True)
+
     def test_standalone_raw_assembler_search_recovery(self):
         self.assembler_search_order_phases_and_recovery(
             ("wa-paired", "wa-joined", "xassembler-split"), suffix=".s")
@@ -1310,7 +1333,8 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
             cases=(("xassembler-split", "package", True, False),), recovery_delay=21)
 
     def assembler_search_order_phases_and_recovery(self, styles, alternate=False,
-                                                  suffix=None, shared_unit=False, cases=None, recovery_delay=0):
+                                                  suffix=None, shared_unit=False, cases=None, recovery_delay=0,
+                                                  decline_link_grammar=False):
         modes = (False, True) if self.clang else (False,)
         if alternate: modes = (True,) if self.clang else (False,)
         if cases is None: cases = ((style, placement, external, shared)
@@ -1367,7 +1391,7 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 sources = [str(source)]
                 if suffix:
                     unit = module / ("payload" + suffix)
-                    unit.write_text(assembly)
+                    unit.write_text(assembly + GNU_STACK_NOTE)
                     metadata.setdefault("shared_c_sources" if shared_unit else "c_sources", []).append(unit.name)
                     sources.append(str(unit))
                 (module / "module.json").write_text(json.dumps(metadata))
@@ -1382,8 +1406,10 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 delayed = directory / "delayed-query"
                 wrapper.write_text(f'#!{sys.executable}\nimport json,os,pathlib,sys,time\n'
                     f'with open({str(calls)!r}, "a") as log: log.write(json.dumps(sys.argv[1:]) + "\\n")\n'
+                    f'if {decline_link_grammar!r} and any(a in sys.argv for a in ("-Wl,--version", "-Wl,-version_details")):\n'
+                    '    raise SystemExit(1)\n'
                     f'marker=pathlib.Path({str(delayed)!r})\n'
-                    'if os.getenv("NANO_TEST_SLOW_RECOVERY") and "-###" in sys.argv and not marker.exists():\n'
+                    'if os.getenv("NANO_TEST_SLOW_RECOVERY") and any(a in sys.argv for a in ("-###", "-print-prog-name=as")) and not marker.exists():\n'
                     f'    marker.touch()\n    time.sleep({recovery_delay!r})\n'
                     f'os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])\n')
                 wrapper.chmod(0o700)
@@ -1401,6 +1427,9 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                 first = build(baseline)
                 self.assertEqual(build(baseline), first, self.support.last_build_diagnostics)
                 commands = [json.loads(line) for line in calls.read_text().splitlines()]
+                if decline_link_grammar:
+                    self.assertTrue(any("-Wl,--version" in argv for argv in commands))
+                    self.assertTrue(any("-Wl,@" + str(response) in argv and "-shared" in argv for argv in commands))
                 for argv in commands:
                     if "-c" in argv and "-###" not in argv:
                         self.assertNotIn("-Xlinker", argv)
@@ -1860,7 +1889,7 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
                 data = f'{directive} "{octets}"\n'
                 if directive == ".ascii":
                     data = '.macro data_bytes file\n' + data + '.endm\ndata_bytes unused\n'
-                source.write_text(f'.data\n.globl {symbol}\n{symbol}:\n' + data)
+                source.write_text(f'.data\n.globl {symbol}\n{symbol}:\n' + data + GNU_STACK_NOTE)
                 flags = ["-fno-integrated-as"] if self.clang else []
                 def assemble(path, name):
                     library = directory / name
@@ -2332,6 +2361,9 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
             for byte in data:
                 value = ((value ^ byte) * 1099511628211) & ((1 << 64) - 1)
             return value
+        def fingerprint(path, data):
+            digest = int.from_bytes(hashlib.sha256(data).digest()[:8], "big")
+            return fnv(str(digest).encode() + b'\0', fnv(os.fsencode(path) + b'\0'))
         with tempfile.TemporaryDirectory(prefix="nano-tool-hash-") as tmp:
             root = Path(tmp)
             tool = root / "tool"
@@ -2350,15 +2382,32 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
                 with self.subTest(path=path):
                     result = check(path)
                     self.assertEqual(result.returncode, 0, result.stderr)
-                    expected = fnv(str(path).encode() + b'\0')
-                    expected = fnv(str(fnv(contents)).encode() + b'\0', expected)
-                    self.assertEqual(int(result.stdout), expected)
+                    self.assertEqual(int(result.stdout), fingerprint(path, contents))
+            result = subprocess.run([str(self.support.probe), "assembler-tool-hash",
+                                     str(tool), "5000", str(alias), "5000", str(tool), "0"],
+                                    env=dict(os.environ, NANO_TRACE_BUILD="1"), capture_output=True, timeout=2)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual([int(line) for line in result.stdout.splitlines()],
+                             [fingerprint(path, contents) for path in (tool, alias)] + [seed])
+            self.assertEqual(result.stderr.count(b"phase=tool-digest-read"), 2)
+            self.assertIn(b"phase=tool-hash-deadline", result.stderr)
             for path in (fifo, fifo_alias, root, root / "missing", Path('/dev/zero'), Path('relative-tool')):
                 with self.subTest(path=path):
                     result = check(path)
                     self.assertEqual(result.returncode, 1, result.stderr)
                     self.assertEqual(int(result.stdout), seed)
             self.assertEqual(check(tool, 0).returncode, 1)
+            tool.write_bytes(b"old\n")
+            result = subprocess.run([str(self.support.probe), "assembler-tool-hash",
+                                     str(tool), "5000", str(tool), "5000"],
+                                    env=dict(os.environ, NANO_TEST_RESPONSE_MUTATE=str(tool),
+                                             NANO_TEST_RESPONSE_ON_READ="1", NANO_TRACE_BUILD="1"),
+                                    capture_output=True, timeout=2)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertEqual(tool.read_bytes(), b"-lc\n")
+            self.assertEqual([int(line) for line in result.stdout.splitlines()],
+                             [seed, fingerprint(tool, b"-lc\n")])
+            self.assertIn(b"phase=tool-hash-input", result.stderr)
             # A sparse regular input exercises expiry inside the read loop;
             # I do not allocate its logical length in memory or on disk.
             with tool.open('wb') as stream:
@@ -2368,6 +2417,73 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
             self.assertEqual(result.returncode, 1, result.stderr)
             self.assertEqual(int(result.stdout), seed)
             self.assertIn(b'phase=tool-hash-deadline', result.stderr)
+
+    @unittest.skipUnless(sys.platform == "linux", "I exercise Linux shared mapping timestamps")
+    def test_tool_digest_observes_write_to_already_dirty_mapping(self):
+        with tempfile.TemporaryDirectory(prefix="nano-mapped-tool-") as tmp:
+            tool = Path(tmp) / "tool"
+            tool.write_bytes(b"tool A\n")
+            with tool.open("r+b") as stream, mmap.mmap(stream.fileno(), 0) as mapping:
+                # I dirty the page before the first tool observation.
+                mapping[5] = ord("A")
+                with subprocess.Popen(
+                    [str(self.support.probe), "assembler-tool-hash", str(tool), "5000", str(tool), "wait"],
+                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                ) as probe:
+                    try:
+                        self.assertTrue(select.select([probe.stdout], [], [], 5)[0])
+                        first = probe.stdout.readline()
+                        self.assertTrue(first)
+                        before = tool.stat()
+                        mapping[5] = ord("B")
+                        after = tool.stat()
+                        fields = ("st_dev", "st_ino", "st_mode", "st_size", "st_ctime_ns", "st_mtime_ns")
+                        self.assertEqual([getattr(before, field) for field in fields],
+                                         [getattr(after, field) for field in fields])
+                        second, diagnostics = probe.communicate(input=b"\n", timeout=5)
+                        self.assertEqual(probe.returncode, 0, diagnostics)
+                    finally:
+                        if probe.poll() is None:
+                            probe.kill()
+                            probe.communicate()
+                reference = subprocess.run(
+                    [str(self.support.probe), "assembler-tool-hash", str(tool), "5000"],
+                    capture_output=True, timeout=5, check=True,
+                )
+                self.assertNotEqual(first, reference.stdout)
+                self.assertEqual(second, reference.stdout)
+
+    @unittest.skipUnless(sys.platform == "linux", "I exercise Linux fs-verity")
+    def test_verity_tool_hash_reuses_kernel_digest(self):
+        with tempfile.TemporaryDirectory(prefix="nano-verity-tool-") as tmp:
+            root = Path(tmp)
+            tool, alias, replacement = (root / name for name in ("tool", "alias", "replacement"))
+            for path, data in ((tool, b"tool A\n"), (replacement, b"tool B\n")):
+                path.write_bytes(data)
+                enabled = subprocess.run([str(self.support.probe), "enable-tool-verity", str(path)],
+                                         capture_output=True, timeout=5)
+                if enabled.returncode == 77:
+                    self.skipTest("I need fs-verity support in the fixture filesystem")
+                self.assertEqual(enabled.returncode, 0, enabled.stderr)
+                with self.assertRaises(PermissionError):
+                    path.open("r+b").close()
+            alias.symlink_to(tool)
+            cmd = [str(self.support.probe), "assembler-tool-hash", str(tool), "5000"]
+            env = dict(os.environ, NANO_TRACE_BUILD="1")
+            result = subprocess.run(cmd + [str(tool), "5000", str(alias), "5000", str(tool), "0"],
+                                    env=env, capture_output=True, timeout=5)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            first, repeated, via_alias, expired = result.stdout.splitlines()
+            self.assertEqual(first, repeated)
+            self.assertNotEqual(first, via_alias)
+            self.assertEqual(int(expired), 14695981039346656037)
+            self.assertEqual(result.stderr.count(b"phase=tool-digest-verity"), 3)
+            self.assertNotIn(b"phase=tool-digest-read", result.stderr)
+            self.assertIn(b"phase=tool-hash-deadline", result.stderr)
+            replacement.replace(tool)
+            result = subprocess.run(cmd, env=env, capture_output=True, timeout=5, check=True)
+            self.assertNotEqual(first, result.stdout.strip())
+            self.assertIn(b"phase=tool-digest-verity", result.stderr)
 
     def test_selected_clang_assembler_report_boundaries(self):
         banner = "Apple clang version 21.0.0 (fixture)\nTarget: arm64-apple-darwin\nThread model: posix\nInstalledDir: /fixture\n"
@@ -2894,6 +3010,120 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
             self.assertEqual(native.returncode, 0, native.stderr)
             self.assertEqual(native.stdout.strip(), b"42")
             self.assertEqual(shlex.split(captured.stdout.decode()), ["-DVALUE=42"])
+
+    def test_response_grammar_follows_each_real_driver(self):
+        # Issue #1158: I classify each selected driver by its observed response
+        # grammar. I never infer it from a version banner.
+        drivers = []
+        for name in ("cc", "gcc", "gcc-15", "gcc-14", "gcc-13",
+                     "clang", "clang-23", "clang-21", "clang-18"):
+            path = shutil.which(name)
+            if path and os.path.realpath(path) not in {os.path.realpath(d) for d in drivers}:
+                drivers.append(path)
+        fragments = [r"'-DVALUE=a\b'", r'"-DVALUE=a\qb"', r'"-DVALUE=e\\f"', r"-DVALUE=g\h",
+                     r'"-DVALUE=a\$b"', r'"-DVALUE=a\`b"', r"""'-DVALUE=x'"y\z"w""",
+                     r"'-DVALUE=a\\b'", r'"-DVALUE=a\\\\b"', r"-DVALUE=one\ two",
+                     r'"-DVALUE=a\"b"', r"-DVALUE=a\'b'c'", "-DVALUE=42\r\n-U VALUE\n-D VALUE=43"]
+        with tempfile.TemporaryDirectory(prefix="nano-response-grammar-") as tmp:
+            directory = Path(tmp)
+            source, response = directory / "input.c", directory / "flags.rsp"
+            source.write_text("VALUE\n")
+            for driver in drivers:
+                env = dict(os.environ, CC=driver)
+                env.pop("NANO_CC", None)
+                def capture(text):
+                    response.write_text(text)
+                    return subprocess.run([str(self.support.probe), "capture-response", "@" + str(response)],
+                                          cwd=directory, env=env, capture_output=True, timeout=30)
+                def native():
+                    return subprocess.run([driver, "-E", "-P", str(source), "@" + str(response)],
+                                          cwd=directory, capture_output=True, timeout=30)
+                posix = None
+                for fragment in fragments:
+                    with self.subTest(driver=driver, fragment=fragment):
+                        captured = capture(fragment)
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        arguments = shlex.split(captured.stdout.decode())
+                        self.assertFalse(any(arg.startswith("@") for arg in arguments))
+                        expected = native()
+                        self.assertEqual(expected.returncode, 0, expected.stderr)
+                        replay = subprocess.run([driver, "-E", "-P", str(source)] + arguments,
+                                                cwd=directory, capture_output=True, timeout=30)
+                        self.assertEqual((replay.returncode, replay.stdout), (0, expected.stdout), replay.stderr)
+                        if fragment == r'"-DVALUE=a\qb"':
+                            posix = expected.stdout.strip() == rb"a\qb"
+                # Line breaks after a backslash or inside quotes are decoded by
+                # the escaped grammar as before; a POSIX-grammar driver keeps them
+                # on the original path because I have not compared them.
+                for fragment in ('"-DVALUE=a\\\nb"', "-DVALUE=a\\\nb", "'-DVALUE=a\nb'"):
+                    with self.subTest(driver=driver, unobserved=fragment):
+                        captured = capture(fragment)
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        if posix:
+                            self.assertEqual(captured.stdout.decode().strip(), "@" + str(response))
+                        else:
+                            self.assertFalse(captured.stdout.decode().strip().startswith("@"))
+                # Nested graphs keep the exact sixteen-level limit under the
+                # selected grammar; a seventeenth level refuses capture.
+                for depth, accepted in ((16, True), (17, False)):
+                    with self.subTest(driver=driver, depth=depth):
+                        chain = [directory / f"level{i}.rsp" for i in range(depth)]
+                        for i, path in enumerate(chain):
+                            path.write_text(f'@{chain[i + 1]}\n' if i + 1 < depth else r"'-DVALUE=n\b'" + "\n")
+                        result = subprocess.run([str(self.support.probe), "capture-response", "@" + str(chain[0])],
+                                                cwd=directory, env=env, capture_output=True, timeout=30)
+                        if accepted:
+                            self.assertEqual(result.returncode, 0, result.stderr)
+                            expected = subprocess.run([driver, "-E", "-P", str(source), "@" + str(chain[0])],
+                                                      cwd=directory, capture_output=True, timeout=30)
+                            replay = subprocess.run([driver, "-E", "-P", str(source)] + shlex.split(result.stdout.decode()),
+                                                    cwd=directory, capture_output=True, timeout=30)
+                            self.assertEqual(replay.stdout, expected.stdout)
+                        else:
+                            self.assertNotEqual(result.returncode, 0, result.stdout)
+                # The shared byte budget stays exact: 65536 bytes are captured,
+                # one more byte keeps the original compiler path.
+                for size, accepted in ((65536, True), (65537, False)):
+                    with self.subTest(driver=driver, size=size):
+                        body = r"'-DVALUE=s\b'" + "\n"
+                        captured = capture(body + " " * (size - len(body)))
+                        self.assertEqual(captured.returncode, 0, captured.stderr)
+                        self.assertEqual(captured.stdout.decode().strip().startswith("@"), not accepted)
+
+    def test_response_unclassified_driver_keeps_the_original_path(self):
+        compiler = shutil.which("cc")
+        with tempfile.TemporaryDirectory(prefix="nano-response-unclassified-") as tmp:
+            directory = Path(tmp)
+            response = directory / "flags.rsp"
+            response.write_text("-DVALUE=42\n")
+            fragment = "@" + str(response)
+            private_tmp = directory / "tmp"
+            private_tmp.mkdir()
+            behaviors = {
+                "refuses-probe": "if '-dM' in sys.argv: sys.exit(1)\n",
+                "mixed-grammar": ("if '-dM' in sys.argv:\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_1 aqb')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_2 c\\\\d')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_3 e\\\\f')\n"
+                                  "    print('#define NANO_RESPONSE_PROBE_4 gh')\n"
+                                  "    sys.exit(0)\n"),
+                "duplicate-probe": ("if '-dM' in sys.argv:\n"
+                                    "    for i in (1, 1, 2, 3, 4): print(f'#define NANO_RESPONSE_PROBE_{i} gh')\n"
+                                    "    sys.exit(0)\n"),
+            }
+            for name, behavior in behaviors.items():
+                with self.subTest(driver=name):
+                    driver = directory / name
+                    driver.write_text(f"#!{sys.executable}\nimport os, sys\n{behavior}"
+                                      f"os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])\n")
+                    driver.chmod(0o700)
+                    env = dict(os.environ, CC=str(driver), TMPDIR=str(private_tmp))
+                    env.pop("NANO_CC", None)
+                    result = subprocess.run([str(self.support.probe), "capture-response", fragment],
+                                            env=env, capture_output=True, timeout=30)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    self.assertEqual(result.stdout.decode().strip(), fragment)
+            self.assertEqual(list(private_tmp.iterdir()), [])
 
     def test_response_transport_outlives_build_info_and_rejects_changed_sidecars(self):
         platform = "cflags_macos" if sys.platform == "darwin" else "cflags_linux"

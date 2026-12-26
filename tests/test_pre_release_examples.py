@@ -55,7 +55,7 @@ class PreReleaseWorkflowTests(unittest.TestCase):
         job = self.jobs["examples"]
         legs = job["strategy"]["matrix"]["include"]
         platforms = [leg["platform"] for leg in legs]
-        self.assertEqual(platforms, ["linux-x64", "linux-arm64", "macos-arm64"])
+        self.assertEqual(platforms, list(eq.PLATFORMS))
         self.assertEqual(self.workflow["env"]["EXPECTED_PLATFORMS"], ",".join(platforms))
         self.assertFalse(job["strategy"]["fail-fast"])
         runners = {leg["platform"]: leg["runner"] for leg in legs}
@@ -64,6 +64,7 @@ class PreReleaseWorkflowTests(unittest.TestCase):
         self.assertEqual(runners["linux-arm64"], "ubuntu-24.04-arm")
         # macos-14 is retired on hosted runners (run 50244377612).
         self.assertEqual(runners["macos-arm64"], "xcode-27")
+        self.assertEqual(runners["windows-arm64"], "windows-11-arm")
         self.assertIn("examples_qualification.py run", runs(job))
 
     def test_receipt_requires_every_leg(self):
@@ -133,9 +134,18 @@ class ClassificationTests(unittest.TestCase):
 
     def test_infra_signals(self):
         self.check("cc1: fatal error: No space left on device\n", 2, "infra", "disk-full")
+        quota = self.check("program.c:1:1: fatal error: Disk quota exceeded\n"
+                           "make: *** [Makefile:3: examples-core] Error 1\n",
+                           2, "infra", "disk-full")
+        self.assertEqual(quota["failed_targets"], ["examples-core"])
         self.check("x\n", 137, "infra", "out-of-memory")
         self.check("x\n", 142, "infra", "deadline-exceeded")
         self.check("Alarm clock\nmake: *** [all] Error 142\n", 2, "infra", "deadline-exceeded")
+        for diagnostic in ("Alarm clock", "Alarm clock: 14", "Error 142"):
+            with self.subTest(diagnostic=diagnostic):
+                result = self.check(f"make: *** [Makefile.gnu:3823: examples-core] {diagnostic}\n",
+                                    2, "infra", "deadline-exceeded")
+                self.assertEqual(result["failed_targets"], ["examples-core"])
         self.check("curl: (6) Could not resolve host: github.com\n", 2, "infra", "network")
         self.check("API rate limit exceeded\n", 1, "infra", "rate-limited")
         self.check("Package sdl2 was not found in the pkg-config search path.\n", 2,
@@ -157,13 +167,26 @@ class ClassificationTests(unittest.TestCase):
                    "test", "shadow-test")
         self.check("Assertion failed at line 3, column 5\n", 2, "test", "assertion")
         self.check("Segmentation fault (core dumped)\n", 139, "test", "crash")
+        self.check("I will not publish after File shadow failure (status 3).\n",
+                   2, "test", "shadow-test")
 
     def test_build_signals(self):
         self.check("/tmp/x.c:12:3: error: unknown type name 'foo'\n", 2, "build", "c-compile")
+        self.check("D:/a/_temp/msys64/clangarm64/include/c++/v1/fstream:1116:9: error: "
+                   "no member named 'nl_win_fflush' in namespace 'std'\r\n"
+                   "Error: Failed to compile module bullet\n", 2, "build", "c-compile")
         self.check("x.o: undefined reference to `bar'\n", 2, "build", "link")
         self.check("Error at line 4: Type mismatch\n", 2, "build", "nanoc")
+        self.check("I cannot retain the original source of this File service declaration.\n"
+                   "make[1]: *** [Makefile:852: ../bin/file_service_roundtrip] Error 1\n",
+                   2, "build", "nanoc")
         self.check("seed.c:12:3: error: unknown type name 'foo'\n", 1,
                    "build", "c-compile", setup="stage1-failure")
+        self.check("D:/a/nanolang/modules/readline/readline_helpers.c:14:10: fatal error: "
+                   "'sys/select.h' file not found\n", 2, "build", "unsupported-platform-header")
+        self.check("I cannot start my shadow child: Function not implemented.\n"
+                   "I will not publish after File shadow failure (status 5).\n",
+                   2, "build", "unsupported-shadow-supervisor")
 
     def test_stage1_receipt_preserves_and_classifies_setup_log(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -196,7 +219,7 @@ class AggregateTests(unittest.TestCase):
     EXPECTED = ["linux-x64", "linux-arm64", "macos-arm64"]
 
     def leg(self, platform, verdict="pass", cls=None, commit="abc"):
-        return {"schema": eq.SCHEMA_LEG, "platform": platform, "verdict": verdict,
+        return {"schema": eq.SCHEMA_LEG, "platform": platform, "verdict": verdict, "release": "v5.2.0",
                 "class": cls, "cause": None, "commit": commit, "examples_built": 100}
 
     def test_all_legs_pass(self):
@@ -223,6 +246,18 @@ class AggregateTests(unittest.TestCase):
         self.assertEqual(r["verdict"], "fail")
         self.assertEqual(r["legs"][2]["cause"], "commit-mismatch")
 
+    def test_aggregate_rejects_duplicate_and_mismatched_leg_receipts(self):
+        legs = [dict(self.leg(p), run_url="run/42") for p in self.EXPECTED]
+        for replacement, cause in (
+            ([legs[-1], legs[-1]], "duplicate-receipt"),
+            ([dict(legs[-1], release="v5.2.1")], "receipt-identity-mismatch"),
+            ([dict(legs[-1], run_url="run/41")], "receipt-identity-mismatch"),
+        ):
+            with self.subTest(replacement=replacement):
+                r = eq.aggregate(legs[:-1] + replacement, self.EXPECTED, "v5.2.0", "abc", "run/42")
+                self.assertEqual(r["verdict"], "fail")
+                self.assertEqual(r["legs"][-1]["cause"], cause)
+
     def test_aggregate_cli_reads_leg_files_and_sets_exit_status(self):
         with tempfile.TemporaryDirectory() as tmp:
             for p in self.EXPECTED:
@@ -238,6 +273,28 @@ class AggregateTests(unittest.TestCase):
                 capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
             self.assertEqual(json.loads(out.read_text())["verdict"], "pass")
+
+    def test_publication_receipt_must_match_run_release_commit_and_platforms(self):
+        commit = "a" * 40
+        run_url = "https://github.com/jordanhubbard/nanolang/actions/runs/42"
+        legs = [dict(self.leg(p, commit=commit), exit_code=0, failed_targets=[],
+                     log_sha256="b" * 64, run_url=run_url) for p in eq.PLATFORMS]
+        receipt = eq.aggregate(legs, list(eq.PLATFORMS), "v5.2.0", commit)
+        receipt["run_url"] = run_url
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp, "receipt.json")
+            args = ["verify", "--receipt", str(path), "--release", "v5.2.0",
+                    "--commit", commit, "--run-url", run_url]
+            self.assertEqual(eq.main(args), 1)
+            path.write_text(json.dumps(receipt))
+            self.assertEqual(eq.main(args), 0)
+            for changes in ({"commit": "c" * 40}, {"release": "v5.2.1"},
+                            {"run_url": run_url + "0"}, {"verdict": "fail"},
+                            {"legs": receipt["legs"][:-1]},
+                            {"legs": [dict(receipt["legs"][0], exit_code=2), *receipt["legs"][1:]]}):
+                with self.subTest(changes=changes):
+                    path.write_text(json.dumps({**receipt, **changes}))
+                    self.assertEqual(eq.main(args), 1)
 
 
 if __name__ == "__main__":

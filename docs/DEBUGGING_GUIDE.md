@@ -7,12 +7,13 @@
 ## Table of Contents
 
 1. [Quick Start](#quick-start)
-2. [My Structured Logging API](#structured-logging-api)
+2. [My Structured Logging API](#my-structured-logging-api)
 3. [Shadow Tests for Compile-Time Validation](#shadow-tests)
 4. [Property-Based Testing](#property-based-testing)
-5. [My Compiler Diagnostics](#compiler-diagnostics)
-6. [Common Debugging Patterns](#common-debugging-patterns)
-7. [LLM Agent Feedback Loops](#llm-agent-feedback-loops)
+5. [DAP Debugger](#dap-debugger-interactive-step-through)
+6. [My Compiler Diagnostics](#my-compiler-diagnostics)
+7. [Common Debugging Patterns](#common-debugging-patterns)
+8. [LLM Agent Feedback Loops](#llm-agent-feedback-loops)
 
 ---
 

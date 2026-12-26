@@ -45,7 +45,7 @@ fn main() -> int {
         set restrict (+ restrict sizeof)
     }
     if (> signed 0) {
-        let signed: int = 105
+        let signed: int = (+ signed 100)
         (println (int_to_string signed))
     } else {}
     (println (int_to_string signed))

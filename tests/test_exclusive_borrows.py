@@ -183,17 +183,30 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 ''')
 
-    def test_bytecode_boundary_preserves_prior_artifact(self):
-        source = PRELUDE + 'fn main() -> int { let mut h: Handle = Handle { fd: 7 } assert (== (bump &mut h) 8) return (consume h) }\nshadow main { assert true }\n'
+    def test_bytecode_borrows_only_a_mutable_owner(self):
+        accepted = PRELUDE + '''fn main() -> int {
+    let mut h: Handle = Handle { fd: 7 }
+    assert (== (bump &mut h) 8)
+    assert (== (consume h) 8)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        rejected = accepted.replace('let mut h: Handle =', 'let h: Handle =')
         for compiler in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-exclusive-ir-') as directory:
                 path, output = Path(directory)/'input.nano', Path(directory)/'prior.nvm'
-                path.write_text(source)
-                output.write_text('prior artifact')
-                result = subprocess.run([ROOT/'bin'/compiler, path, '--emit-nvm', '-o', output], cwd=ROOT,
-                                        capture_output=True, text=True, timeout=180)
+                emit = [ROOT/'bin'/compiler, path, '--emit-nvm', '-o', output]
+                path.write_text(accepted)
+                for command in (emit, [ROOT/'bin/nano_vm', '--verify-only', output],
+                                [ROOT/'bin/nano_vm', output]):
+                    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                prior = output.read_bytes()
+                path.write_text(rejected)
+                result = subprocess.run(emit, cwd=ROOT, capture_output=True, text=True, timeout=180)
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertEqual(output.read_text(), 'prior artifact')
+                self.assertEqual(output.read_bytes(), prior)
 
     def test_mutable_reference_cannot_escape_as_an_owned_return(self):
         self.check(PRELUDE + 'fn invalid(view: &mut Handle) -> Handle { return view }\nshadow invalid { assert true }\n'

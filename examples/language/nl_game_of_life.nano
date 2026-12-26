@@ -238,7 +238,8 @@ fn main() -> int {
     while (< i grid_size) {
         # Generate random number 0-99
         # If < 30, cell is alive (30% probability)
-        let r: int = (% (rand) 100)
+        let mut r: int = 0
+        unsafe { set r (% (rand) 100) }
         
         if (< r 30) {
             set grid (array_push grid CellState.ALIVE)

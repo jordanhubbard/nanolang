@@ -44,13 +44,13 @@ from pathlib import Path
 SCHEMA_LEG = "nanolang/examples-qualification-leg@1"
 SCHEMA_RELEASE = "nanolang/examples-qualification-receipt@1"
 CLASSES = ("build", "test", "infra")
-PLATFORMS = ("linux-x64", "linux-arm64", "macos-arm64")
+PLATFORMS = ("linux-x64", "linux-arm64", "macos-arm64", "windows-arm64")
 
 # (class, cause, regex). Order matters: the first match wins.
 RULES: list[tuple[str, str, re.Pattern[str]]] = [
     (c, cause, re.compile(rx, re.IGNORECASE | re.MULTILINE))
     for c, cause, rx in [
-        ("infra", "disk-full", r"No space left on device|ENOSPC"),
+        ("infra", "disk-full", r"No space left on device|ENOSPC|Disk quota exceeded|EDQUOT"),
         ("infra", "out-of-memory",
          r"Cannot allocate memory|out of memory|Killed signal terminated program|"
          r"virtual memory exhausted|^Killed$"),
@@ -62,7 +62,10 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"Could not resolve host|Temporary failure in resolving|Failed to fetch|"
          r"Connection (timed out|refused|reset)|Unable to connect to|TLS handshake"),
         ("infra", "deadline-exceeded",
-         r"^Alarm clock|qualification deadline of \d+ seconds expired"),
+         r"^\s*Alarm clock\b|qualification deadline of \d+ seconds expired|"
+         r"^make(?:\[\d+\])?: \*\*\* \[[^\n]+\] (?:Alarm clock\b|Error 142\b)"),
+        ("build", "unsupported-platform-header",
+         r"^[a-z]:[/\\][^\n]*fatal error: 'sys/select\.h' file not found"),
         ("infra", "missing-dependency",
          r"Package '?[\w.+-]+'? was not found|No package '[\w.+-]+' found|"
          r"Package '[\w.+-]+' not found for module|"
@@ -71,23 +74,31 @@ RULES: list[tuple[str, str, re.Pattern[str]]] = [
          r"library not found for -l[\w.+-]+|command not found"),
         ("infra", "unsupported-toolchain",
          r"I refuse .* with unqualified assembler|I accept only GNU assembler"),
+        ("build", "unsupported-shadow-supervisor",
+         r"I cannot start my shadow child: Function not implemented\."),
         ("test", "shadow-test",
          r"Shadow test '[^']*' FAILED|Shadow tests failed|shadow tests failed|"
-         r"I stopped shadow execution after \d+ seconds"),
+         r"I stopped shadow execution after \d+ seconds|"
+         r"I will not publish after (?:File|TCP|WebSocket|mixed-service) shadow failure"),
         ("test", "assertion", r"Assertion failed|AssertionError"),
         ("test", "crash", r"Segmentation fault|Abort trap|Aborted \(core dumped\)|Bus error"),
-        ("build", "c-compile", r"^[^\s:]+\.(c|h):\d+:\d+: error:|\berror: .*\[-W"),
+        ("build", "c-compile",
+         r"^(?:[a-z]:[/\\])?[^\s:]+(?:\.(?:c|cc|cpp|cxx|h|hpp)|[/\\]c\+\+[/\\][^\s:]+)"
+         r":\d+:\d+: error:|\berror: .*\[-W"),
         ("build", "link", r"undefined reference to|Undefined symbols for architecture|"
                           r"ld returned \d+ exit status|linker command failed"),
         ("build", "nanoc",
          r"^(Error|error)( at line \d+)?[:,]|Type error|Parse error|"
-         r"\.nano:\d+(:\d+)?: error|I cannot compile|Compilation failed"),
+         r"\.nano:\d+(:\d+)?: error|I cannot compile|Compilation failed|"
+         r"I cannot retain the original source of this File service declaration|"
+         r"I cannot acquire the immutable companion of this File service declaration"),
         ("build", "make", r"make(\[\d+\])?: \*\*\* .*Error \d+"),
     ]
 ]
 
 FAILED_TARGET = re.compile(
-    r"make(?:\[\d+\])?: \*\*\* \[(?:[^\]:]+:\d+: )?(?:[^\]]*/)?([^\]/]+)\] Error \d+")
+    r"make(?:\[\d+\])?: \*\*\* \[(?:[^\]:]+:\d+: )?(?:[^\]]*/)?([^\]/]+)\] "
+    r"(?:Error \d+|Alarm clock)")
 
 
 def _now() -> str:
@@ -199,20 +210,34 @@ def cmd_classify(a: argparse.Namespace) -> int:
     return 0 if result["verdict"] == "pass" else 1
 
 
-def aggregate(legs: list[dict], expected: list[str], release: str, commit: str | None) -> dict:
-    by_platform = {leg.get("platform"): leg for leg in legs}
+def aggregate(legs: list[dict], expected: list[str], release: str, commit: str | None,
+              run_url: str | None = None) -> dict:
+    by_platform: dict[str, list[dict]] = {}
+    for leg in legs:
+        by_platform.setdefault(leg.get("platform"), []).append(leg)
     rows = []
     for name in expected:
-        leg = by_platform.get(name)
-        if leg is None:
+        matches = by_platform.get(name, [])
+        if not matches:
             rows.append({"platform": name, "verdict": "fail", "class": "infra",
                          "cause": "missing-receipt",
                          "evidence": "no leg receipt was produced (runner loss or cancelled job)"})
             continue
-        if commit and leg.get("commit") and leg["commit"] != commit:
+        if len(matches) != 1:
+            rows.append({"platform": name, "verdict": "fail", "class": "infra",
+                         "cause": "duplicate-receipt",
+                         "evidence": "I received multiple receipts for this platform"})
+            continue
+        leg, = matches
+        if commit and leg.get("commit") != commit:
             rows.append({"platform": name, "verdict": "fail", "class": "infra",
                          "cause": "commit-mismatch",
-                         "evidence": f"leg ran {leg['commit']}, receipt is for {commit}"})
+                         "evidence": f"leg ran {leg.get('commit')}, receipt is for {commit}"})
+            continue
+        if leg.get("release") != release or (run_url and leg.get("run_url") != run_url):
+            rows.append({"platform": name, "verdict": "fail", "class": "infra",
+                         "cause": "receipt-identity-mismatch",
+                         "evidence": "I require a leg from the same release and workflow run"})
             continue
         rows.append({k: leg.get(k) for k in (
             "platform", "verdict", "class", "cause", "evidence", "exit_code",
@@ -220,7 +245,7 @@ def aggregate(legs: list[dict], expected: list[str], release: str, commit: str |
     unexpected = sorted(set(by_platform) - set(expected), key=str)
     failures = {c: [r["platform"] for r in rows if r["verdict"] != "pass" and r["class"] == c]
                 for c in CLASSES}
-    passed = all(r["verdict"] == "pass" for r in rows) and bool(rows)
+    passed = bool(rows) and not unexpected and all(r["verdict"] == "pass" for r in rows)
     return {
         "schema": SCHEMA_RELEASE,
         "release": release,
@@ -245,7 +270,7 @@ def cmd_aggregate(a: argparse.Namespace) -> int:
         if isinstance(data, dict) and data.get("schema") == SCHEMA_LEG:
             legs.append(data)
     expected = [x.strip() for x in a.expected.split(",") if x.strip()]
-    receipt = aggregate(legs, expected, a.release, a.commit)
+    receipt = aggregate(legs, expected, a.release, a.commit, a.run_url)
     if a.run_url:
         receipt["run_url"] = a.run_url
     Path(a.output).parent.mkdir(parents=True, exist_ok=True)

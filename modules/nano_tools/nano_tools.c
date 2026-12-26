@@ -1,34 +1,107 @@
+#ifdef __APPLE__
+#define _DARWIN_C_SOURCE 1
+#endif
 #include "nano_tools.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 #include <sys/wait.h>
+#include "shell_path.h"
 
 #define MAX_OUTPUT 65536
 
-static const char* find_nanoc(void) {
-    static char nanoc_path[1024] = "";
-    if (nanoc_path[0]) return nanoc_path;
+#ifdef _WIN32
+#define EVAL_EXE_SUFFIX ".exe"
+#else
+#define EVAL_EXE_SUFFIX ""
+#endif
 
+static const char *find_nanoc(char *path, size_t capacity) {
     const char *root = getenv("NANO_PROJECT_ROOT");
-    if (root) {
-        snprintf(nanoc_path, sizeof(nanoc_path), "%s/bin/nanoc", root);
-        if (access(nanoc_path, X_OK) == 0) return nanoc_path;
+    if (root && *root) {
+        int n = snprintf(path, capacity, "%s/bin/nanoc" EVAL_EXE_SUFFIX, root);
+        if (n > 0 && (size_t)n < capacity && access(path, X_OK) == 0) return path;
     }
 
     const char *candidates[] = {
-        "./bin/nanoc", "../bin/nanoc", "../../bin/nanoc", NULL
+        "./bin/nanoc" EVAL_EXE_SUFFIX,
+        "../bin/nanoc" EVAL_EXE_SUFFIX,
+        "../../bin/nanoc" EVAL_EXE_SUFFIX,
     };
-    for (int i = 0; candidates[i]; i++) {
-        if (access(candidates[i], X_OK) == 0) {
-            snprintf(nanoc_path, sizeof(nanoc_path), "%s", candidates[i]);
-            return nanoc_path;
-        }
+    for (size_t i = 0; i < sizeof(candidates) / sizeof(candidates[0]); i++) {
+        if (access(candidates[i], X_OK) == 0) return candidates[i];
     }
+    return candidates[0];
+}
 
-    snprintf(nanoc_path, sizeof(nanoc_path), "./bin/nanoc");
-    return nanoc_path;
+typedef struct {
+    char directory[1024];
+    char source[1056];
+    char binary[1056];
+    char compile_log[1056];
+    char run_log[1056];
+} EvalFiles;
+
+static void eval_files_clean(const EvalFiles *files) {
+    unlink(files->source);
+    unlink(files->binary);
+    unlink(files->compile_log);
+    unlink(files->run_log);
+    rmdir(files->directory);
+}
+
+static bool eval_files_create(EvalFiles *files, const char *source) {
+    const char *tmp = getenv("TMPDIR");
+    if (!tmp || !*tmp) tmp = "/tmp";
+    int n = snprintf(files->directory, sizeof(files->directory), "%s/nano_eval_XXXXXX", tmp);
+    if (n <= 0 || (size_t)n >= sizeof(files->directory) || !mkdtemp(files->directory)) return false;
+
+    snprintf(files->source, sizeof(files->source), "%s/source.nano", files->directory);
+    snprintf(files->binary, sizeof(files->binary), "%s/program" EVAL_EXE_SUFFIX, files->directory);
+    snprintf(files->compile_log, sizeof(files->compile_log), "%s/compile.log", files->directory);
+    snprintf(files->run_log, sizeof(files->run_log), "%s/run.log", files->directory);
+    FILE *stream = fopen(files->source, "w");
+    if (stream) {
+        bool written = fputs(source, stream) >= 0;
+        if (fclose(stream) == 0 && written) return true;
+    }
+    eval_files_clean(files);
+    return false;
+}
+
+static int eval_compile(const EvalFiles *files, bool capture) {
+    char compiler[1024];
+    char command[16384] = "";
+    size_t capacity = sizeof(command) - sizeof(" 2>&1");
+    if (capture) strcpy(command, "NANO_MODULE_PATH=modules");
+    if (!module_append_path_flag(command, capacity, "", find_nanoc(compiler, sizeof(compiler))) ||
+        !module_append_path_flag(command, capacity, "", files->source) ||
+        !module_append_path_flag(command, capacity, "-o ", files->binary) ||
+        (capture && !module_append_path_flag(command, capacity, ">", files->compile_log))) {
+        return -1;
+    }
+    strcat(command, " 2>&1");
+    return system(command);
+}
+
+static int eval_run(const EvalFiles *files, bool capture) {
+    char command[16384] = "";
+    size_t capacity = sizeof(command) - sizeof(" 2>&1");
+    if (!module_append_path_flag(command, capacity, "", files->binary) ||
+        (capture && !module_append_path_flag(command, capacity, ">", files->run_log))) {
+        return -1;
+    }
+    if (capture) strcat(command, " 2>&1");
+    return system(command);
+}
+
+static void read_eval_log(const char *path, char *output, size_t capacity) {
+    FILE *stream = fopen(path, "r");
+    if (!stream) return;
+    size_t length = fread(output, 1, capacity - 1, stream);
+    output[length] = '\0';
+    fclose(stream);
 }
 
 /* Helper to escape JSON strings */
@@ -56,178 +129,54 @@ static char* json_escape_string(const char* input) {
 }
 
 int64_t eval(const char *source) {
-    if (!source) {
-        return 1;
-    }
+    EvalFiles files;
+    if (!source || !eval_files_create(&files, source)) return 1;
 
-    char src_template[] = "/tmp/nano_eval_XXXXXX";
-    int src_fd = mkstemp(src_template);
-    if (src_fd < 0) {
-        return 1;
-    }
-
-    FILE *src_file = fdopen(src_fd, "w");
-    if (!src_file) {
-        close(src_fd);
-        unlink(src_template);
-        return 1;
-    }
-
-    fputs(source, src_file);
-    fclose(src_file);
-
-    char bin_template[] = "/tmp/nano_eval_bin_XXXXXX";
-    int bin_fd = mkstemp(bin_template);
-    if (bin_fd < 0) {
-        unlink(src_template);
-        return 1;
-    }
-    close(bin_fd);
-
-    char compile_cmd[2048];
-    snprintf(compile_cmd, sizeof(compile_cmd), "%s %s -o %s 2>&1", find_nanoc(), src_template, bin_template);
-    int compile_status = system(compile_cmd);
-
-    if (compile_status != 0) {
-        unlink(src_template);
-        unlink(bin_template);
-        return 1;
-    }
-
-    int run_status = system(bin_template);
-
-    unlink(src_template);
-    unlink(bin_template);
-
-    if (WIFEXITED(run_status)) {
-        return WEXITSTATUS(run_status) == 0 ? 0 : 1;
-    }
-
-    return 1;
+    int status = -1;
+    if (eval_compile(&files, false) == 0) status = eval_run(&files, false);
+    eval_files_clean(&files);
+    return status == 0 ? 0 : 1;
 }
 
-/* Eval with output capture - returns JSON result */
-char* eval_with_output(const char *source) {
-    char* result = malloc(MAX_OUTPUT);
+/* I return the compile and process outcomes as JSON. */
+char *eval_with_output(const char *source) {
+    char *result = malloc(MAX_OUTPUT);
     if (!result) return strdup("{\"success\":false,\"error\":\"Memory allocation failed\"}");
-    
-    if (!source || strlen(source) == 0) {
+    if (!source || !*source) {
         snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"No code provided\"}");
         return result;
     }
 
-    /* Create temp file for source */
-    char src_template[] = "/tmp/nano_eval_XXXXXX";
-    int src_fd = mkstemp(src_template);
-    if (src_fd < 0) {
+    EvalFiles files;
+    if (!eval_files_create(&files, source)) {
         snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"Failed to create temp file\"}");
         return result;
     }
-
-    FILE *src_file = fdopen(src_fd, "w");
-    if (!src_file) {
-        close(src_fd);
-        unlink(src_template);
-        snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"Failed to open temp file\"}");
-        return result;
-    }
-
-    fputs(source, src_file);
-    fclose(src_file);
-
-    /* Create temp file for binary */
-    char bin_template[] = "/tmp/nano_eval_bin_XXXXXX";
-    int bin_fd = mkstemp(bin_template);
-    if (bin_fd < 0) {
-        unlink(src_template);
-        snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"Failed to create binary temp file\"}");
-        return result;
-    }
-    close(bin_fd);
-
-    /* Compile with output capture */
-    char compile_cmd[4096];
-    char compile_output_file[] = "/tmp/nano_compile_out_XXXXXX";
-    int compile_out_fd = mkstemp(compile_output_file);
-    if (compile_out_fd < 0) {
-        unlink(src_template);
-        unlink(bin_template);
-        snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"Failed to create output file\"}");
-        return result;
-    }
-    close(compile_out_fd);
-
-    snprintf(compile_cmd, sizeof(compile_cmd), 
-             "NANO_MODULE_PATH=modules %s %s -o %s >%s 2>&1", 
-             find_nanoc(), src_template, bin_template, compile_output_file);
-    
-    int compile_status = system(compile_cmd);
-
-    /* Read compile output */
+    int compile_status = eval_compile(&files, true);
     char compile_output[MAX_OUTPUT / 2] = "";
-    FILE* compile_out = fopen(compile_output_file, "r");
-    if (compile_out) {
-        size_t read_len = fread(compile_output, 1, sizeof(compile_output) - 1, compile_out);
-        compile_output[read_len] = '\0';
-        fclose(compile_out);
-    }
-    unlink(compile_output_file);
-
+    read_eval_log(files.compile_log, compile_output, sizeof(compile_output));
+    char *escaped_compile = json_escape_string(compile_output);
     if (compile_status != 0) {
-        unlink(src_template);
-        unlink(bin_template);
-        char* escaped_output = json_escape_string(compile_output);
-        snprintf(result, MAX_OUTPUT, 
-                 "{\"success\":false,\"error\":\"Compilation failed\",\"output\":\"%s\"}", 
-                 escaped_output);
-        free(escaped_output);
+        eval_files_clean(&files);
+        snprintf(result, MAX_OUTPUT,
+                 "{\"success\":false,\"error\":\"Compilation failed\",\"output\":\"%s\"}",
+                 escaped_compile);
+        free(escaped_compile);
         return result;
     }
 
-    /* Run with output capture */
-    char run_output_file[] = "/tmp/nano_run_out_XXXXXX";
-    int run_out_fd = mkstemp(run_output_file);
-    if (run_out_fd < 0) {
-        unlink(src_template);
-        unlink(bin_template);
-        snprintf(result, MAX_OUTPUT, "{\"success\":false,\"error\":\"Failed to create run output file\"}");
-        return result;
-    }
-    close(run_out_fd);
-
-    char run_cmd[4096];
-    snprintf(run_cmd, sizeof(run_cmd), "%s >%s 2>&1", bin_template, run_output_file);
-    int run_status = system(run_cmd);
-
-    /* Read run output */
+    int run_status = eval_run(&files, true);
     char run_output[MAX_OUTPUT / 2] = "";
-    FILE* run_out = fopen(run_output_file, "r");
-    if (run_out) {
-        size_t read_len = fread(run_output, 1, sizeof(run_output) - 1, run_out);
-        run_output[read_len] = '\0';
-        fclose(run_out);
-    }
-    unlink(run_output_file);
+    read_eval_log(files.run_log, run_output, sizeof(run_output));
+    char *escaped_run = json_escape_string(run_output);
+    eval_files_clean(&files);
 
-    /* Cleanup */
-    unlink(src_template);
-    unlink(bin_template);
-
-    /* Build result JSON */
-    int success = WIFEXITED(run_status) && WEXITSTATUS(run_status) == 0;
-    char* escaped_compile = json_escape_string(compile_output);
-    char* escaped_run = json_escape_string(run_output);
-    
     snprintf(result, MAX_OUTPUT,
              "{\"success\":%s,\"compile_output\":\"%s\",\"output\":\"%s\",\"exit_code\":%d}",
-             success ? "true" : "false",
-             escaped_compile,
-             escaped_run,
-             WIFEXITED(run_status) ? WEXITSTATUS(run_status) : -1);
-    
+             run_status == 0 ? "true" : "false", escaped_compile, escaped_run,
+             run_status >= 0 && WIFEXITED(run_status) ? WEXITSTATUS(run_status) : -1);
     free(escaped_compile);
     free(escaped_run);
-    
     return result;
 }
 

@@ -127,6 +127,10 @@ bool nvm_affine_value_result(const NvmAffineState *state,NvmAffineType *type,
                               uint16_t *field_count);
 /* I inspect zero through eight mode-zero scalar/record/resource parameters.
  * Executable graph and result eligibility are separate checks. */
+bool nvm_affine_check_references(const NvmAffineState *callee,const NvmAffineState *caller,
+                                 uint32_t reference);
+bool nvm_affine_call_parameters(const NvmAffineState *s,NvmAffineType *types,
+                                 NvmReferenceMode *modes,uint16_t capacity,uint16_t *count);
 bool nvm_affine_value_parameters(const NvmAffineState *state,
                                   NvmAffineType *types,uint16_t capacity,uint16_t *count);
 /* I inspect a bounded mode-zero value signature with at least one owner.

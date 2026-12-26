@@ -9,7 +9,10 @@
   "c_compiler": "c++",
   "pkg_config": ["bullet"],
   "system_packages": ["bullet"],
-  "ldflags": ["-lstdc++"],
+  "ldflags_linux": ["-lstdc++"],
+  "ldflags_macos": ["-lstdc++"],
+  "ldflags_freebsd": ["-lstdc++"],
+  "ldflags_windows": ["-lc++"],
   "install": {
     "macos": {
       "brew": "bullet",

@@ -98,6 +98,8 @@ shadow main { assert (== (main) 0) }
         # I retain every existing source and assertion. This test-only adapter
         # requests canonical bytecode, checks VM execution, then publishes the
         # same module as native output for the suites' ordinary executable API.
+        # I send explicit NanoISA requests directly to the producer so each
+        # suite can verify and execute the original module itself.
         wrappers = self.work/'canonical-tools'
         wrappers.mkdir(exist_ok=True)
         script = wrappers/'driver'
@@ -106,13 +108,16 @@ import os, pathlib, subprocess, sys, tempfile
 root = pathlib.Path(os.environ['NANOLANG_GENERIC_TEST_ROOT'])
 compiler = pathlib.Path(sys.argv[0]).name
 args = sys.argv[1:]
+driver = str(root/'bin'/compiler)
+if '--emit-nvm' in args:
+    os.execv(driver, [driver, *args])
 position = args.index('-o') + 1
 output = pathlib.Path(args[position])
 with tempfile.TemporaryDirectory(prefix='generic-canonical-', dir=output.parent) as directory:
     work = pathlib.Path(directory)
     module, c_source, native = work/'program.nvm', work/'program.c', work/'program'
     args[position] = str(module)
-    commands = [[str(root/'bin'/compiler), *args, '--emit-nvm'],
+    commands = [[driver, *args, '--emit-nvm'],
                 [str(root/'bin/nano_vm'), '--verify-only', str(module)],
                 [str(root/'bin/nano_vm'), str(module)],
                 [os.environ.get('NVM2C', str(root/'bin/nvm2c')), str(module), '-o', str(c_source)],

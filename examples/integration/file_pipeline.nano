@@ -39,17 +39,25 @@ fn run_pipeline(input_path: string, output_path: string) -> int {
 }
 
 shadow run_pipeline {
-    let input_path: string = "/tmp/nanolang_file_pipeline_shadow.in"
-    let output_path: string = "/tmp/nanolang_file_pipeline_shadow.out"
+    let directory: string = (mktemp_dir "nanolang_file_pipeline_shadow_")
+    assert (!= directory "")
+    let input_path: string = (+ directory "/input")
+    let output_path: string = (+ directory "/output")
     assert (== (run_pipeline input_path output_path) 0)
     assert (== (fs.read output_path) "pipeline checksum: 93")
     (fs.delete input_path)
     (fs.delete output_path)
+    (fs.delete directory)
 }
 
 fn main() -> int {
-    let input_path: string = "/tmp/nanolang_file_pipeline.in"
-    let output_path: string = "/tmp/nanolang_file_pipeline.out"
+    let directory: string = (mktemp_dir "nanolang_file_pipeline_")
+    if (== directory "") {
+        (println "I could not create the file pipeline directory.")
+        return 1
+    }
+    let input_path: string = (+ directory "/input")
+    let output_path: string = (+ directory "/output")
     let result: int = (run_pipeline input_path output_path)
     if (== result 0) {
         (println (fs.read output_path))
@@ -58,9 +66,10 @@ fn main() -> int {
     }
     (fs.delete input_path)
     (fs.delete output_path)
+    (fs.delete directory)
     return result
 }
 
 shadow main {
-    assert (== (pipeline_checksum "cpu=7\ndisk=9\nnet=12\n") 93)
+    assert (== (main) 0)
 }

@@ -106,17 +106,35 @@ shadow main { assert true }
             with self.subTest(statements=statements):
                 self.check(PRELUDE + f'fn main() -> int {{ {statements} }}\nshadow main {{ assert true }}\n', True)
 
-    def test_bytecode_boundary_preserves_prior_artifact(self):
-        source = PRELUDE + 'fn main() -> int { let h: Handle = Handle { fd: 7 } assert (== (read &h) 7) return (consume h) }\nshadow main { assert true }\n'
-        for compiler, flags in [('nano_virt', ['--emit-nvm']), ('nanoc_stage1', ['--emit-nvm']), ('nanoc_stage2', ['--emit-nvm'])]:
+    def test_bytecode_borrows_only_a_live_owner(self):
+        accepted = PRELUDE + '''fn main() -> int {
+    let h: Handle = Handle { fd: 7 }
+    assert (== (read &h) 7)
+    assert (== (consume h) 7)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        rejected = PRELUDE + '''fn main() -> int {
+    let h: Handle = Handle { fd: 7 }
+    let consumed: int = (consume h)
+    return (+ consumed (read &h))
+}
+'''
+        for compiler in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-borrow-ir-') as directory:
                 path, output = Path(directory)/'input.nano', Path(directory)/'prior.nvm'
-                path.write_text(source)
-                output.write_text('prior artifact')
-                result = subprocess.run([ROOT/'bin'/compiler, path, *flags, '-o', output], cwd=ROOT,
-                                        capture_output=True, text=True, timeout=180)
+                emit = [ROOT/'bin'/compiler, path, '--emit-nvm', '-o', output]
+                path.write_text(accepted)
+                for command in (emit, [ROOT/'bin/nano_vm', '--verify-only', output],
+                                [ROOT/'bin/nano_vm', output]):
+                    result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=180)
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                prior = output.read_bytes()
+                path.write_text(rejected)
+                result = subprocess.run(emit, cwd=ROOT, capture_output=True, text=True, timeout=180)
                 self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertEqual(output.read_text(), 'prior artifact')
+                self.assertEqual(output.read_bytes(), prior)
 
     def test_imported_same_spelling_does_not_alias_local_owner(self):
         self.check('module "other.nano" as other\n' + PRELUDE +

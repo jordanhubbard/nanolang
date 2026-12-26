@@ -49,6 +49,10 @@ let negative = -value
 let disabled = not enabled
 ```
 
+I lower scalar integer and float negation to NanoISA. I refuse unary array
+negation before publishing NanoISA, including when it occurs in a shadow.
+My C seed supports element-wise negation for integer and float arrays.
+
 All infix binary operators, including equality and boolean operators, have
 equal precedence and associate left to right:
 
@@ -120,8 +124,12 @@ shadow make_offset {
 }
 ```
 
-This is tested bytecode behavior, not a claim that the C-native or tree-walking
-backends implement the same anonymous-capture semantics.
+My legacy C seed checks anonymous functions in their creation scope and
+retains immutable integer, byte, boolean, float, string, and callable captures
+in its evaluator and native C output. My legacy native callables expose raw C
+function addresses through libffi, so I retain the native environments for the
+process lifetime. I refuse mutable captures and native callback signatures
+that require aggregate arguments or results on this path.
 
 My self-hosted NanoISA emitter lowers computed calls such as `((choose) value)`
 when `choose` returns a function. My VM execution checks cover nested calls,
@@ -259,6 +267,11 @@ native execution, including same-line blocks, loop exits and returned local
 strings. These checks do not establish stored-closure lifetime safety or
 complete scope identity for generated nodes.
 
+My C seed and NanoVirt accept bare value blocks as array mutation receivers.
+A continuing block yields its final expression. A `return` inside the block
+exits the enclosing function. When a block, `if`, `cond`, or `match` yields
+an array for mutation, I mutate the selected array in place.
+
 ### Match Selection And Totality
 
 Write match arms in the order I should try them. I evaluate the scrutinee once
@@ -312,6 +325,11 @@ return (+ doubled 100)
 
 Here a negative value returns `-1` from the function; other paths continue
 after the match. I do not use `return value` to yield an arm-local value.
+When a `let` declares a record type for a match, I use that declaration to
+check brace-only record literals in its continuing value arms. A named value
+keeps its own record identity and must match the declaration.
+Use `({})` to yield an anonymous empty record. For example, write
+`0 => ({})` as an expression arm or `0 => { ({}) }` as a block arm.
 My backend acceptance work, including control-flow and ownership boundaries,
 is tracked in `docs/ROADMAP.md`.
 
@@ -374,6 +392,10 @@ Avoid wildcard imports. Keep imports at the top, keep private helpers private,
 and mark only the intended module surface `pub`. A module is a boundary: expose
 domain types and operations, not incidental storage or raw foreign calls.
 
+I require `pub struct` to name an imported record through a module alias or
+read its fields from that importer. The declaring module can construct and
+read its private records.
+
 `std/fs.canonical` resolves an existing path to its physical absolute path,
 including symlinks, and returns an empty string on failure. `std/fs.normalize`
 remains lexical; it does not establish file identity. My self-hosted merger
@@ -399,10 +421,14 @@ I reject duplicate non-extern definitions within one file and unbound qualified
 calls before native or C-source publication, preserving prior output. My JSON
 codes are `M0001` and `M0002`; merged offsets are not original-file provenance.
 
+I bind only public ordinary functions from a declared dependency into an
+importer. Functions in the defining file can still call private helpers.
+I preserve legacy function binding for dependencies without a module declaration.
+
 This binding state belongs to one sequential compiler invocation; it is not
-reentrant. Private visibility, conflicting aliases within one importer,
-selective type aliases, colliding nominal module identities and foreign-name
-isolation remain open. I retain introspection facts by physical source path, including same-basename
+reentrant. Conflicting aliases within one importer, selective type aliases,
+colliding nominal module identities and foreign-name isolation remain open.
+I retain introspection facts by physical source path, including same-basename
 modules. I reject an ambiguous name-based introspection request when it is used. Qualification is not
 yet a universal isolation guarantee across my backends.
 

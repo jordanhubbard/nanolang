@@ -1,20 +1,16 @@
 """I preserve raw pop absence, exact scalar bits and retained callable environments."""
-import os
-import shlex
 import subprocess
 import tempfile
 from pathlib import Path
 import unittest
 from tests import test_native_closures as closures
+from tests.test_native_callables import leak_check_env, native_test_cc
+from tests.native_test_tools import BIN
 
 class NativeArrayPop(unittest.TestCase):
     checked = closures.NativeClosures.checked
     emit = closures.NativeClosures.emit
-    def sanitized(self, source, binary):
-        self.checked([*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-O0', '-g',
-                      '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
-                      '-fno-sanitize-recover=all', source, '-o', binary])
-        return self.checked([binary], env={**os.environ})
+    sanitized = closures.NativeClosures.sanitized
 
     run_module = closures.NativeClosures.run_module
 
@@ -64,16 +60,16 @@ class NativeArrayPop(unittest.TestCase):
             assembly, module, source, native = (work/name for name in ('input.nasm', 'input.nvm', 'input.c', 'program'))
             assembly.write_text('.entry main\n.function main 0 0 0 int 1\n'
                                 'ARR_NEW 8\nARR_POP\nAGG_GET 0\nPOP\nPUSH_I64 0\nRET\n.end\n')
-            self.checked([closures.ROOT/'bin/nanoisa', 'asm', assembly, '-o', module])
-            self.checked([closures.ROOT/'bin/nano_vm', '--verify-only', module])
-            vm = subprocess.run([str(closures.ROOT/'bin/nano_vm'), str(module)], capture_output=True, text=True, timeout=90)
+            self.checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
+            self.checked([BIN / 'nano_vm', '--verify-only', module])
+            vm = subprocess.run([str(BIN / 'nano_vm'), str(module)], capture_output=True, text=True, timeout=90)
             self.assertNotEqual(vm.returncode, 0)
             self.assertIn('AGG_GET', vm.stderr)
-            self.checked([closures.ROOT/'bin/nvm2c', module, '-o', source])
-            self.checked([*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra', '-Werror',
+            self.checked([BIN / 'nvm2c', module, '-o', source])
+            self.checked([*native_test_cc(), '-std=c11', '-Wall', '-Wextra', '-Werror',
                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', native])
             result = subprocess.run([str(native)], capture_output=True, text=True, timeout=90,
-                                    env={**os.environ})
+                                    env=leak_check_env())
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('native invariant', result.stderr)
             self.assertNotIn('ERROR: AddressSanitizer', result.stderr)

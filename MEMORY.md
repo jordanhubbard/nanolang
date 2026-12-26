@@ -9,7 +9,8 @@
 ## 1. PROJECT IDENTITY
 
 **Name:** NanoLang  
-**Version:** 0.2.0  
+**Version:** 5.2.0 in `src/version.h` ([candidate notes](docs/RELEASE_5.2.md))
+
 **License:** Apache 2.0  
 **Repo:** `github.com/jordanhubbard/nanolang`  
 **Tagline:** A minimal, LLM-friendly programming language with mandatory testing, unambiguous syntax, and formally verified semantics.
@@ -201,7 +202,7 @@ Separate from the bootstrap, the build system also validates self-hosted compone
 ### 5.1 Core Design Principles
 
 1. **One canonical form per construct** — no ambiguity for LLMs
-2. **Explicit types always** — no type inference, no implicit conversions
+2. **Explicit types at boundaries** — function parameters and returns are annotated; `let` may infer a local type only where it is unambiguous; no implicit conversions
 3. **Immutable by default** — `mut` keyword required for mutability
 4. **Mandatory shadow tests** — every function must have tests
 5. **Dual notation for operators** — both prefix `(+ a b)` and infix `a + b`
@@ -717,10 +718,11 @@ This enables potential FPGA acceleration of the pure-compute core.
 
 ### 7.5 .nvm Binary Format
 
-**Header (32 bytes):**
+**Header (40 bytes, NanoISA v2):**
 ```
-[magic: "NVM\x01" (4B)] [version (4B)] [flags (4B)] [entry_point (4B)]
-[section_count (4B)] [string_pool_offset (4B)] [string_pool_length (4B)] [CRC32 (4B)]
+[magic: "NVM\x02" (4B)] [format_version (2B)] [isa_version (2B)] [feature_bits (4B)]
+[total_size (8B)] [header_size (4B)] [section_count (4B)] [entry_point (4B)]
+[flags (4B, reserved, must be zero)] [CRC32 checksum (4B)]
 ```
 
 **Sections:** CODE (0x0001), STRINGS (0x0002), FUNCTIONS (0x0003), STRUCTS (0x0004), ENUMS (0x0005), UNIONS (0x0006), GLOBALS (0x0007), IMPORTS (0x0008), DEBUG (0x0009), METADATA (0x000A), MODULE_REFS (0x000B)
@@ -877,7 +879,7 @@ make test-differential    # Compare Coq reference interpreter vs NanoVM
 | `stdlib_runtime.c` | 1,875 | Standard library runtime bindings |
 | `eval.c` | — | Expression evaluation |
 | `nanolang.h` | 1,000+ | Master header: all types, AST nodes, value types |
-| `version.h` | 15 | Version: 0.2.0 |
+| `version.h` | 15 | `NANOLANG_VERSION` (bumped by `scripts/release.sh`) |
 
 ### 10.2 Runtime — `src/runtime/`
 
@@ -1209,13 +1211,13 @@ shadow divide {
 - **No closures/lambdas as expressions** — functions are first-class but no anonymous inline closures
 - **No generic functions** — only generic types (List<T>, Result<T,E>)
 - **No trait/interface system** — polymorphism via monomorphization only
-- **No REPL** — interpreter removed; all compilation is ahead-of-time
+- **REPL** — `make repl` builds `bin/nanolang-repl` (`:load`, `:reload`, `:modules`); `bin/nano` is the tree-walking interpreter
 
 ### Design Limitations (by choice)
 
 - All infix operators have equal precedence (use parens)
 - `else` branch required on all `if` statements
-- No type inference — all types explicit
+- Local type inference only (`let x = 42`); function signatures stay explicit
 - No implicit conversions
 - No operator overloading
 - No exceptions — use Result unions
@@ -1277,10 +1279,14 @@ Before generating NanoLang code, verify:
 
 | Platform | Status | Notes |
 |----------|--------|-------|
-| Ubuntu 22.04+ (x86_64, ARM64) | Fully supported | Primary development platform |
-| macOS 14+ (Apple Silicon) | Fully supported | `make` uses GNU make by default |
-| FreeBSD | Fully supported | Use `gmake` instead of `make` |
-| Windows | WSL2 only | Use WSL2 with Ubuntu |
+| Linux x86_64 | Required | Ubuntu 24.04, `.deb` and `.tar.gz` |
+| Linux ARM64 | Examples qualification | Ubuntu 24.04 |
+| macOS ARM64 | Required | Apple Silicon, Xcode 27, `.tar.gz` |
+| Windows 11 ARM64 | Required | Native MSYS2 CLANGARM64, `.zip` |
+| FreeBSD | Source build | Use `gmake` |
+
+I record supported toolchains, archive checks and Windows feature limits in
+[my platform matrix](docs/PLATFORMS.md).
 
 ---
 

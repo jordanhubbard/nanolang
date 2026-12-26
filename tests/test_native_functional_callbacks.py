@@ -5,16 +5,17 @@ import subprocess
 import tempfile
 import unittest
 from tests import test_native_callables as harness
+from tests.native_test_tools import BIN
 
 ROOT = harness.ROOT
-TRANSLATOR = Path(os.environ.get('NANO_DEAD_CALLABLE_TRANSLATOR', ROOT/'bin/nvm2c'))
+TRANSLATOR = Path(os.environ.get('NANO_DEAD_CALLABLE_TRANSLATOR', BIN / 'nvm2c'))
 
 
 class NativeFunctionalCallbacks(unittest.TestCase):
     def execute(self, source, work, product=True):
         module, c = work/'input.nvm', work/'input.c'
         runner = harness.NativeCallables()
-        compiler = Path(os.environ.get('NANO_FUNCTIONAL_COMPILER', ROOT/'bin/nano_virt'))
+        compiler = Path(os.environ.get('NANO_FUNCTIONAL_COMPILER', BIN / 'nano_virt'))
         checker = os.environ.get('NANO_FUNCTIONAL_CHECKER')
         emitter = os.environ.get('NANO_FUNCTIONAL_EMITTER')
         if checker:
@@ -27,9 +28,9 @@ class NativeFunctionalCallbacks(unittest.TestCase):
                 else:
                     assembly = work/'input.nasm'
                     assembly.write_text(runner.checked([emitter, source, '0', producer]).stdout)
-                    runner.checked([ROOT/'bin/nanoisa', 'asm', assembly, '-o', module])
-                runner.checked([ROOT/'bin/nano_vm', '--verify-only', module])
-                vm = runner.checked([ROOT/'bin/nano_vm', module])
+                    runner.checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
+                runner.checked([BIN / 'nano_vm', '--verify-only', module])
+                vm = runner.checked([BIN / 'nano_vm', module])
                 runner.checked([TRANSLATOR, module, '-o', c])
                 native = runner.sanitized(c, work/'native')
                 self.assertEqual(native.stdout, vm.stdout)
@@ -213,7 +214,7 @@ shadow wrong {assert true}
                     result = subprocess.run([checker, source], capture_output=True, text=True, timeout=90)
                     self.assertEqual(result.returncode, 1, result.stdout+result.stderr)
                 output.write_bytes(b'prior artifact')
-                compiler = os.environ.get('NANO_FUNCTIONAL_COMPILER', str(ROOT/'bin/nano_virt'))
+                compiler = os.environ.get('NANO_FUNCTIONAL_COMPILER', str(BIN / 'nano_virt'))
                 result = subprocess.run([compiler, source, '--emit-nvm', '-o', output],
                     capture_output=True, text=True, timeout=90)
                 self.assertEqual(result.returncode, 1, result.stdout+result.stderr)
@@ -247,7 +248,7 @@ RET
             work = Path(tmp)
             assembly, module, output = work/'input.nasm', work/'input.nvm', work/'output.c'
             assembly.write_text(text)
-            harness.NativeCallables().checked([ROOT/'bin/nanoisa', 'asm', assembly, '-o', module])
+            harness.NativeCallables().checked([BIN / 'nanoisa', 'asm', assembly, '-o', module])
             output.write_bytes(b'prior accepted output')
             result = subprocess.run([TRANSLATOR, module, '-o', output], capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)

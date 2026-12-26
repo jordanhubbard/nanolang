@@ -1,0 +1,12 @@
+module u8_argument_provider
+
+pub fn take(left: int, right: int) -> int { return (- left right) }
+shadow take { assert (== (take 255 7) 248) }
+
+pub let apply: fn(int, int) -> int = take
+
+pub fn keep(value: u8) -> u8 { return value }
+shadow keep { assert (== (keep 255) 255) }
+
+pub fn count(values: array<int>) -> int { return (array_length values) }
+shadow count { assert (== (count [7]) 1) }

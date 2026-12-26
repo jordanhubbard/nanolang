@@ -97,7 +97,7 @@ static char *find_obj_dir(void) {
             }
         }
     }
-#elif defined(__linux__)
+#elif defined(__linux__) || defined(_WIN32)
     {
         ssize_t len = readlink("/proc/self/exe", exe_path, sizeof(exe_path) - 1);
         if (len > 0) {
@@ -321,7 +321,7 @@ static bool build_obj_list(char **buf, const char *obj_dir, bool daemon) {
         "stdlib_runtime.o", "env.o", "builtins_registry.o",
         "module.o", "module_metadata.o", "utf8.o", "service_namespace.o", "service_bodies.o", "service_ownership.o",
         "cJSON.o", "toon_output.o", "module_builder.o",
-        "resource_tracking.o", "checked_borrow_facts.o", "resource_flow.o", "nominal_types.o", "eval.o", "interpreter_ffi.o",
+        "resource_tracking.o", "checked_borrow_facts.o", "resource_flow.o", "nominal_types.o", "eval.o", "tracing.o", "interpreter_ffi.o",
         "json_diagnostics.o", "reflection.o", "effects.o", "coroutine.o",
         "eval/eval_hashmap.o", "eval/eval_math.o",
         "eval/eval_string.o", "eval/eval_io.o", NULL

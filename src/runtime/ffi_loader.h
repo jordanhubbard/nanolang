@@ -93,8 +93,9 @@ bool ffi_loader_check_array_abi(const char *module_name, const char *symbol_name
                                 char *error, size_t error_size);
 
 /* I resolve without fallback and retain the selected image until process exit.
- * Native asynchronous code can outlive both the VM and its callback handles. */
-void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name);
+ * If requested, I also resolve its optional retained worker cleanup function. */
+void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name,
+                                  void (**worker_cleanup)(void));
 
 /**
  * Access the loaded module array (for callers that need to iterate,

@@ -101,7 +101,7 @@ fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrosp
                 set unsafe_decl false
                 set extern_decl false
             }
-            else if (!= kind LexerTokenType.TOKEN_RESOURCE) {
+            else if (and (!= kind LexerTokenType.TOKEN_RESOURCE) (!= kind LexerTokenType.TOKEN_PURE)) {
                 set public_decl false
                 set unsafe_decl false
                 set extern_decl false
@@ -120,10 +120,12 @@ fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrosp
             (and (mi_identifier name) (and (== braces 0) (== parens 0))))) }
 }
 shadow mi_scan {
-    let info: ModuleIntrospection = (mi_scan "module p pub fn f() -> int { return 1 }" "p.nano" "p")
+    let info: ModuleIntrospection = (mi_scan "module p pub fn f() -> int { return 1 } pub pure fn g() -> int { return 2 } pure fn hidden() -> int { return 3 }" "p.nano" "p")
     assert info.ok
     assert info.declared
-    assert (== (array_length info.functions) 1)
+    assert (== (array_length info.functions) 2)
+    assert (== (at info.functions 0) "f")
+    assert (== (at info.functions 1) "g")
     assert (not (mi_scan "pub fn f() -> int { return 1 }" "q.nano" "q").declared)
 }
 
@@ -200,6 +202,56 @@ fn mi_path_name(path: string) -> string {
 shadow mi_path_name {
     assert (== (mi_path_name "/a.b/probe.nano") "probe")
     assert (== (mi_path_name "/a.b/probe") "probe")
+}
+
+# I consult the retained declaring path, independently of module-name aliases.
+pub fn mi_declared_module(path: string) -> bool {
+    let mut i: int = 0
+    while (< i (array_length mi_facts)) {
+        let info: ModuleIntrospection = (at mi_facts i)
+        if (== info.path path) { return info.declared }
+        set i (+ i 1)
+    }
+    return false
+}
+shadow mi_declared_module {
+    (mi_reset)
+    assert (mi_capture "unsafe module owner" "/one/library.nano")
+    assert (mi_capture "fn hidden() -> int { return 7 }" "/two/library.nano")
+    assert (mi_declared_module "/one/library.nano")
+    assert (not (mi_declared_module "/two/library.nano"))
+    assert (not (mi_declared_module "/missing/library.nano"))
+    (mi_reset)
+}
+
+pub fn mi_public_function(path: string, name: string) -> bool {
+    if (or (== path "") (== name "")) { return false }
+    let mut i: int = 0
+    while (< i (array_length mi_facts)) {
+        let info: ModuleIntrospection = (at mi_facts i)
+        if (== info.path path) {
+            let mut j: int = 0
+            while (< j (array_length info.functions)) {
+                if (== (at info.functions j) name) { return true }
+                set j (+ j 1)
+            }
+            return false
+        }
+        set i (+ i 1)
+    }
+    return false
+}
+shadow mi_public_function {
+    (mi_reset)
+    assert (mi_capture "module first pub fn shown()->int{return 1} fn hidden()->int{return 2}" "/one.nano")
+    assert (mi_capture "module second pub fn hidden()->int{return 3}" "/two.nano")
+    assert (mi_public_function "/one.nano" "shown")
+    assert (not (mi_public_function "/one.nano" "hidden"))
+    assert (mi_public_function "/two.nano" "hidden")
+    assert (not (mi_public_function "/missing.nano" "shown"))
+    assert (not (mi_public_function "" "shown"))
+    (mi_reset)
+    assert (not (mi_public_function "/one.nano" "shown"))
 }
 
 pub fn mi_capture(source: string, path: string) -> bool {

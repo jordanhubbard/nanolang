@@ -1,0 +1,4 @@
+pub struct Vector2D {
+    x: float,
+    y: float
+}

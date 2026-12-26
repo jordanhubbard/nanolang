@@ -485,15 +485,17 @@ fn export_snippets(snippets: array<Snippet>, out_dir: string) -> int {
 shadow export_snippets { assert true }
 
 fn main() -> int {
-    if (< (get_argc) 1) { return 1 }
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
+    if (< argc 1) { return 1 }
     let mut export_dir: string = ""
     let mut do_export: bool = false
-    let argc: int = (get_argc)
     let mut ai: int = 0
     while (< ai argc) {
-        let arg: string = (get_argv ai)
+        let mut arg: string = ""
+        unsafe { set arg (get_argv ai) }
         if (and (== arg "--export") (< (+ ai 1) argc)) {
-            set export_dir (get_argv (+ ai 1))
+            unsafe { set export_dir (get_argv (+ ai 1)) }
             set do_export true
         }
         set ai (+ ai 1)

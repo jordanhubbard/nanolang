@@ -33,12 +33,12 @@ const char *get_project_root(void) { return g_project_root; }
 double nl_ffi_test_mix_fi(double x, long n);   /* FP,GP -> FP */
 double nl_ffi_test_mix_if(long n, double x);   /* GP,FP -> FP */
 long   nl_ffi_test_mix_fi_gp(double x, long n);/* FP,GP -> GP */
-double nl_ffi_test_mix_iffi(long a, double b, double c, long d); /* mixed -> FP */
+double nl_ffi_test_mix_iffi(int64_t a, double b, double c, int64_t d); /* mixed -> FP */
 
 double nl_ffi_test_mix_fi(double x, long n)    { return x + (double)n; }
 double nl_ffi_test_mix_if(long n, double x)    { return (double)n - x; }
 long   nl_ffi_test_mix_fi_gp(double x, long n) { return (long)(x * 2.0) + n; }
-double nl_ffi_test_mix_iffi(long a, double b, double c, long d) {
+double nl_ffi_test_mix_iffi(int64_t a, double b, double c, int64_t d) {
     return (double)a + b * c + (double)d;
 }
 
@@ -483,32 +483,46 @@ TEST(call_void_return_type) {
     vm_ffi_shutdown();
 }
 
+/* I set bits above the C bool result explicitly so optimization cannot
+ * accidentally make the full return register zero for false. */
+#ifdef __APPLE__
+#define BOOL_RESULT_SYMBOL "_nl_ffi_test_bool_result"
+#else
+#define BOOL_RESULT_SYMBOL "nl_ffi_test_bool_result"
+#endif
+#define BOOL_RESULT_ASM ".text\n.globl " BOOL_RESULT_SYMBOL "\n" BOOL_RESULT_SYMBOL ":\n"
+
+#if defined(__x86_64__) && !defined(_WIN32)
+__asm__(BOOL_RESULT_ASM "movzbl %dil, %eax\n\torl $256, %eax\n\tret");
+#elif defined(__aarch64__)
+__asm__(BOOL_RESULT_ASM "and w0, w0, #1\n\torr x0, x0, #0x100000000\n\tret");
+#else
+bool nl_ffi_test_bool_result(bool value) {
+    return value;
+}
+#endif
+
 TEST(call_bool_return_type) {
-    /* Exercise TAG_BOOL return marshaling */
     vm_ffi_init();
 
     NvmModule *mod = nvm_module_new();
     ASSERT(mod != NULL);
     uint32_t mod_idx = nvm_add_string(mod, "", 0);
-    uint32_t fn_idx  = nvm_add_string(mod, "strlen", 6);
-    uint8_t ptypes[1] = {TAG_STRING};
-    nvm_add_import(mod, mod_idx, fn_idx, 1, TAG_BOOL, ptypes);
+    const char *symbol = "nl_ffi_test_bool_result";
+    uint32_t fn_idx = nvm_add_string(mod, symbol, (uint32_t)strlen(symbol));
+    uint8_t param_type = TAG_BOOL;
+    uint32_t import = nvm_add_import(mod, mod_idx, fn_idx, 1, TAG_BOOL, &param_type);
+    ASSERT(import != UINT32_MAX);
 
     VmHeap heap;
     vm_heap_init(&heap);
 
-    NanoValue str_arg;
-    memset(&str_arg, 0, sizeof(str_arg));
-    str_arg.tag = TAG_STRING;
-    str_arg.as.string = NULL;
-
-    NanoValue result;
-    char err[256] = "";
-    bool ok = vm_ffi_call(mod, 0, &str_arg, 1, &result, &heap, err, sizeof(err));
-    if (ok) {
-        ASSERT(result.tag == TAG_BOOL);
-        /* strlen("") == 0, so bool result is false */
-        ASSERT(result.as.boolean == false);
+    for (int value = 0; value <= 1; value++) {
+        NanoValue arg = val_bool(value != 0), result;
+        char error[256] = {0};
+        ASSERT(vm_ffi_call(mod, import, &arg, 1, &result, &heap, error, sizeof error));
+        ASSERT_EQ(result.tag, TAG_BOOL);
+        ASSERT_EQ(result.as.boolean, arg.as.boolean);
     }
 
     vm_heap_destroy(&heap);
@@ -582,8 +596,7 @@ TEST(call_mixed_fp_gp_ret_gp) {
 }
 
 TEST(call_mixed_four_args) {
-    /* nl_ffi_test_mix_iffi(2, 3.0, 4.0, 5) == 2 + 12 + 5 == 19.0
-     * Exercises an interleaved GP/FP/FP/GP pattern at arity 4. */
+    /* Both integer arguments must survive an interleaved FP call on LLP64. */
     vm_ffi_init();
     NvmModule *mod = nvm_module_new();
     ASSERT(mod != NULL);
@@ -593,12 +606,12 @@ TEST(call_mixed_four_args) {
     nvm_add_import(mod, mod_idx, fn_idx, 4, TAG_FLOAT, ptypes);
 
     VmHeap heap; vm_heap_init(&heap);
-    NanoValue args[4] = { val_int(2), val_float(3.0), val_float(4.0), val_int(5) };
+    NanoValue args[4] = { val_int(INT64_C(4294967298)), val_float(3.0), val_float(4.0), val_int(INT64_C(-2147483653)) };
     NanoValue result; char err[256] = "";
     bool ok = vm_ffi_call(mod, 0, args, 4, &result, &heap, err, sizeof(err));
     ASSERT(ok);
     ASSERT(result.tag == TAG_FLOAT);
-    ASSERT(result.as.f64 == 19.0);
+    ASSERT(result.as.f64 == 2147483657.0);
 
     vm_heap_destroy(&heap); nvm_module_free(mod); vm_ffi_shutdown();
 }
@@ -743,8 +756,8 @@ TEST(artifact_and_logical_array_abi) {
         uint32_t lib = artifact ? nvm_add_string(mod, path, (uint32_t)strlen(path)) :
                                  nvm_add_string(mod, "", 0);
         free(path);
-        const char *names[] = {"array_matching", "array_legacy", "array_mismatch"};
-        for (int i = 0; i < 3; ++i) {
+        const char *names[] = {"array_matching", "array_legacy", "array_v1", "array_mismatch"};
+        for (int i = 0; i < 4; ++i) {
             uint32_t fn = nvm_add_string(mod, names[i], (uint32_t)strlen(names[i]));
             uint32_t imp = nvm_add_import(mod, lib, fn, 0, TAG_ARRAY, NULL);
             if (artifact) mod->imports[imp].kind = NVM_IMPORT_ARTIFACT;
@@ -754,13 +767,14 @@ TEST(artifact_and_logical_array_abi) {
         NanoValue result;
         char err[256];
         for (int repeat = 0; repeat < 2; ++repeat) {
-            for (int i = 0; i < 2; ++i) {
-                ASSERT(vm_ffi_call(mod, i, NULL, 0, &result, &heap, err, sizeof err));
-                ASSERT_EQ(result.tag, TAG_ARRAY);
+            ASSERT(vm_ffi_call(mod, 0, NULL, 0, &result, &heap, err, sizeof err));
+            ASSERT_EQ(result.tag, TAG_ARRAY);
+            vm_release(&heap, result);
+            for (int i = 1; i < 4; ++i) {
+                ASSERT(!vm_ffi_call(mod, i, NULL, 0, &result, &heap, err, sizeof err));
+                if (!repeat) ASSERT(strstr(err, "native array ABI") != NULL);
+                ASSERT_EQ(mod->call_descriptors[i].state, NVM_CALL_FAILED);
             }
-            ASSERT(!vm_ffi_call(mod, 2, NULL, 0, &result, &heap, err, sizeof err));
-            if (!repeat) ASSERT(strstr(err, "native array ABI") != NULL);
-            ASSERT_EQ(mod->call_descriptors[2].state, NVM_CALL_FAILED);
         }
         vm_heap_destroy(&heap);
         nvm_module_free(mod);
@@ -1264,6 +1278,87 @@ TEST(builtin_path_normalize_aliases) {
     vm_heap_destroy(&heap); vm_ffi_shutdown();
 }
 
+TEST(builtin_file_read_owns_text) {
+    char path[] = "/tmp/nano-vm-file-read-XXXXXX";
+    int fd = mkstemp(path);
+    ASSERT(fd >= 0);
+    close(fd);
+
+    vm_ffi_init();
+    NvmModule *module = nvm_module_new();
+    ASSERT(module);
+    uint32_t library = nvm_add_string(module, "", 0);
+    uint32_t symbol = nvm_add_string(module, "vm_file_read", sizeof("vm_file_read") - 1);
+    uint8_t tag = TAG_STRING;
+    uint32_t imported = nvm_add_import(module, library, symbol, 1, TAG_STRING, &tag);
+    ASSERT(imported != UINT32_MAX);
+
+    VmHeap heap;
+    vm_heap_init(&heap);
+    NanoValue argument = val_string(vm_string_new(&heap, path, (uint32_t)strlen(path)));
+    ASSERT(argument.as.string);
+    const char bytes[] = "first line\nsecond line\n";
+    const char binary[] = {'a', '\0', 'b'};
+    const struct {
+        const char *data;
+        size_t size;
+        const char *expected;
+    } cases[] = {
+        {bytes, sizeof(bytes) - 1, bytes},
+        {binary, sizeof(binary), ""},
+        {"", 0, ""},
+        {NULL, 0, ""},
+    };
+    NanoValue first = val_void();
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        if (cases[i].data) {
+            FILE *file = fopen(path, "wb");
+            ASSERT(file);
+            ASSERT_EQ(fwrite(cases[i].data, 1, cases[i].size, file), cases[i].size);
+            ASSERT_EQ(fclose(file), 0);
+        } else {
+            ASSERT_EQ(unlink(path), 0);
+        }
+        NanoValue result = val_void();
+        char error[256] = {0};
+        ASSERT(vm_ffi_call(module, imported, &argument, 1, &result, &heap, error, sizeof error));
+        ASSERT(result.tag == TAG_STRING && result.as.string);
+        ASSERT_EQ(strcmp(vmstring_cstr(result.as.string), cases[i].expected), 0);
+        if (i == 0) first = result;
+        else vm_release(&heap, result);
+    }
+    ASSERT_EQ(strcmp(vmstring_cstr(first.as.string), bytes), 0);
+    vm_release(&heap, first);
+    vm_release(&heap, argument);
+    ASSERT_EQ(heap.stats.num_objects, 0);
+    vm_heap_destroy(&heap);
+    nvm_module_free(module);
+    vm_ffi_shutdown();
+}
+
+TEST(builtin_array_abi_exports) {
+    const char *builtins[] = {
+        "vm_file_read_bytes",
+        "vm_dir_list",
+        "vm_format",
+        "vm_str_join",
+        "vm_array_sort",
+        "vm_bytes_from_string",
+        "vm_string_from_bytes",
+        "vm_process_run",
+    };
+    vm_ffi_init();
+    for (size_t i = 0; i < sizeof(builtins) / sizeof(builtins[0]); i++) {
+        void *fn = ffi_loader_resolve(builtins[i]);
+        ASSERT(fn != NULL);
+        char error[256] = {0};
+        ASSERT(ffi_loader_check_array_abi(NULL, builtins[i], fn,
+                                          NANO_DYN_ARRAY_ABI_VERSION,
+                                          error, sizeof error));
+    }
+    vm_ffi_shutdown();
+}
+
 int main(void) {
     if (getenv("NANO_TEST_PATH_ALIASES_ONLY")) {
         RUN(builtin_path_normalize_aliases);
@@ -1280,6 +1375,8 @@ int main(void) {
     RUN(active_native_code_mutation);
     RUN(scoped_service_dispatch);
     RUN(builtin_path_normalize_aliases);
+    RUN(builtin_file_read_owns_text);
+    RUN(builtin_array_abi_exports);
     RUN(retained_native_strings);
     printf("\n[vm_ffi] FFI bridge unit tests...\n\n");
     RUN(init_shutdown_set_env);

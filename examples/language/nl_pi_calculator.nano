@@ -7,7 +7,6 @@
 # Expected Output: ========================================
 
 # External C functions
-extern fn strlen(s: string) -> int
 extern fn atan(x: float) -> float
 extern fn get_argc() -> int
 extern fn get_argv(index: int) -> string
@@ -162,9 +161,10 @@ shadow calculate_pi_spigot {
 fn calculate_pi_leibniz(iterations: int) -> float {
     let mut pi: float = 0.0
     let mut i: int = 0
+    let mut denominator: float = 1.0
     
     while (< i iterations) {
-        let term: float = (/ 1.0 (+ (* 2.0 (int_to_float i)) 1.0))
+        let term: float = (/ 1.0 denominator)
         
         # Alternate signs
         let remainder: int = (% i 2)
@@ -174,6 +174,7 @@ fn calculate_pi_leibniz(iterations: int) -> float {
             set pi (- pi term)
         }
         
+        set denominator (+ denominator 2.0)
         set i (+ i 1)
     }
     
@@ -181,6 +182,8 @@ fn calculate_pi_leibniz(iterations: int) -> float {
 }
 
 shadow calculate_pi_leibniz {
+    assert (== (calculate_pi_leibniz 0) 0.0)
+    assert (== (calculate_pi_leibniz 1) 4.0)
     let pi_approx: float = (calculate_pi_leibniz 1000)
     # Should be close to 3.14159
     assert (> pi_approx 3.14)
@@ -263,8 +266,9 @@ fn print_pi_digits() -> int {
     (println "")
     
     (println "Method 5: Using C math library")
-    let pi5: float = (* 4.0 (atan 1.0))
-    (println pi5)
+    let mut angle: float = 0.0
+    unsafe { set angle (atan 1.0) }
+    (println (* 4.0 angle))
     (println "")
     
     return 0
@@ -297,9 +301,11 @@ shadow run_single_calculation {
 
 # Main function
 fn main() -> int {
-    let argc: int = (get_argc)
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
     if (>= argc 2) {
-        let arg_value: string = (get_argv 1)
+        let mut arg_value: string = ""
+        unsafe { set arg_value (get_argv 1) }
         let mut decimal_places: int = (string_to_int arg_value)
         if (< decimal_places 0) { set decimal_places (- 0 decimal_places) } else {}
         return (run_single_calculation decimal_places)

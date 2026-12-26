@@ -44,15 +44,46 @@ class CseedImportShadows(unittest.TestCase):
                     ran = subprocess.run([str(output)], capture_output=True, timeout=10)
                     self.assertEqual(ran.returncode, 0, ran.stdout + ran.stderr)
 
-    def compile(self, directory, source, *options):
+    def compile(self, directory, source, *options, env=None):
         path = directory / "main.nano"
         path.write_text(source)
         output = directory / "program"
         report = directory / "shadows.json"
         result = subprocess.run([str(ROOT / "bin/nanoc_c"), str(path), "-o", str(output),
                                  "--llm-shadow-json", str(report), *options], cwd=ROOT,
-                                capture_output=True, timeout=60)
+                                env=env, capture_output=True, timeout=60)
         return result, output, report
+
+    def test_external_module_metadata_with_and_without_headers(self):
+        for declare_header in (False, True):
+            with self.subTest(declare_header=declare_header), tempfile.TemporaryDirectory(prefix="nano-cseed-metadata-") as tmp:
+                directory = Path(tmp)
+                module_dir = directory / "foreign"
+                module_dir.mkdir()
+                (module_dir / "delay.h").write_text("#include <stdint.h>\nint64_t delayed_finish(void);\n")
+                (module_dir / "delay.c").write_text('#include "delay.h"\nint64_t delayed_finish(void) { return 42; }\n')
+                manifest = {"name": "shadow_late_exit", "c_sources": ["delay.c"]}
+                if declare_header:
+                    manifest["headers"] = ["delay.h"]
+                (module_dir / "module.json").write_text(json.dumps(manifest))
+                module = module_dir / "foreign.nano"
+                module.write_text("pub extern fn delayed_finish() -> int\n")
+                source = (f'module "{module}" as foreign\n'
+                          "fn main() -> int { return 0 }\n"
+                          "shadow main { unsafe { assert (== (foreign.delayed_finish) 42) } }\n")
+                result, output, report = self.compile(
+                    directory, source, "--keep-c",
+                    env=dict(os.environ, NANO_SHADOW_TIMEOUT_SECONDS="3", NANO_BUILD_CACHE=str(directory / "cache")),
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                shadow = json.loads(report.read_text())
+                self.assertTrue(shadow["success"])
+                self.assertEqual(shadow["test_count"], 1)
+                generated_c = output.with_suffix(".c").read_text()
+                self.assertEqual('#include "delay.h"' in generated_c, declare_header)
+                run = subprocess.run([str(output)], capture_output=True, timeout=5)
+                self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                self.assertEqual(run.stdout, b"")
 
     def test_default_failure_and_explicit_root_only(self):
         for transitive in (False, True):

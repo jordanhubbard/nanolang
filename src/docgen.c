@@ -487,19 +487,22 @@ bool emit_doc_html(const char *output_path, ASTNode *program,
             case AST_STRUCT_DEF:
                 if (item->as.struct_def.is_pub && item->as.struct_def.name) {
                     toc[toc_count].kind = 's';
-                    toc[toc_count++].name = item->as.struct_def.name;
+                    toc[toc_count++].name = docgen_source_name(
+                        item->as.struct_def.name, item->as.struct_def.original_name);
                 }
                 break;
             case AST_ENUM_DEF:
                 if (item->as.enum_def.is_pub && item->as.enum_def.name) {
                     toc[toc_count].kind = 'e';
-                    toc[toc_count++].name = item->as.enum_def.name;
+                    toc[toc_count++].name = docgen_source_name(
+                        item->as.enum_def.name, item->as.enum_def.original_name);
                 }
                 break;
             case AST_UNION_DEF:
                 if (item->as.union_def.is_pub && item->as.union_def.name) {
                     toc[toc_count].kind = 'u';
-                    toc[toc_count++].name = item->as.union_def.name;
+                    toc[toc_count++].name = docgen_source_name(
+                        item->as.union_def.name, item->as.union_def.original_name);
                 }
                 break;
             default:
@@ -605,7 +608,8 @@ bool emit_doc_html(const char *output_path, ASTNode *program,
         } else if (item->type == AST_STRUCT_DEF &&
                    item->as.struct_def.is_pub &&
                    item->as.struct_def.name) {
-            const char *name = item->as.struct_def.name;
+            const char *name = docgen_source_name(
+                item->as.struct_def.name, item->as.struct_def.original_name);
             const char *doc  = docmap_find(&dmap, item->line);
 
             fprintf(out, "<section id=\"");
@@ -642,7 +646,8 @@ bool emit_doc_html(const char *output_path, ASTNode *program,
         } else if (item->type == AST_ENUM_DEF &&
                    item->as.enum_def.is_pub &&
                    item->as.enum_def.name) {
-            const char *name = item->as.enum_def.name;
+            const char *name = docgen_source_name(
+                item->as.enum_def.name, item->as.enum_def.original_name);
             const char *doc  = docmap_find(&dmap, item->line);
 
             fprintf(out, "<section id=\"");
@@ -668,7 +673,8 @@ bool emit_doc_html(const char *output_path, ASTNode *program,
         } else if (item->type == AST_UNION_DEF &&
                    item->as.union_def.is_pub &&
                    item->as.union_def.name) {
-            const char *name = item->as.union_def.name;
+            const char *name = docgen_source_name(
+                item->as.union_def.name, item->as.union_def.original_name);
             const char *doc  = docmap_find(&dmap, item->line);
 
             fprintf(out, "<section id=\"");

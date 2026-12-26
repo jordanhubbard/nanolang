@@ -12,6 +12,7 @@ import tempfile
 import time
 import unittest
 from tests.bootstrap_native_guard import retained_input_names
+from scripts.bootstrap_nanoisa import HOST_MODULES, pinned_host_libraries
 
 ROOT = Path(os.environ.get('NANOLANG_BOOTSTRAP_ROOT', Path(__file__).resolve().parents[1])).resolve()
 
@@ -39,7 +40,7 @@ class VMBytecodeBootstrap(unittest.TestCase):
         host_metadata = {}
         native_sources = []
         module_build_roots = []
-        for name in ('compiler_support', 'nanoisa', 'std'):
+        for name in HOST_MODULES:
             module_root = ROOT / 'modules' / name
             metadata = json.loads((module_root / 'module.json').read_text())
             host_metadata[name] = metadata
@@ -117,13 +118,16 @@ class VMBytecodeBootstrap(unittest.TestCase):
             name = path.name.removeprefix('lib').split('.')[0]
             self.assertIn(name, host_metadata)
             metadata = host_metadata[name]
-            retained[str(path.parent.parent)] = retained_input_names(name, metadata)
+            inputs = retained_input_names(name, metadata)
+            retained[str(path.parent.parent)] = inputs
+            retained[str(path.parent)] = [value for value in inputs if value.endswith('.o')]
         retained_inputs.write_text(json.dumps(retained, indent=2) + '\n')
         manifest['retained_host_inputs'] = retained
         save()
         # I retain the seed's compiler identity and immutable artifact cache.
         # Changing CC here would request new host-library builds before shadows.
         env['NANOLANG_BOOTSTRAP_NO_CC'] = '1'
+        env['NANOLANG_BOOTSTRAP_PINNED_HOSTS'] = json.dumps(pinned_host_libraries(ROOT, hosts))
         env['NANO_VM'] = str(ROOT / 'bin/nano_vm')
         for label, compiler, output in [('stage1', seed, first), ('stage2', first, second)]:
             run(label, [ROOT / 'bin/nano_vm', compiler, '--', source, '--emit-nvm', '-o', output])

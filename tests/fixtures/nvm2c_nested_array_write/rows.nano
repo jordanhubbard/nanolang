@@ -1,0 +1,2 @@
+pub fn make_rows() -> array<array<int>> { return [[0]] }
+shadow make_rows { assert (== (at (at (make_rows) 0) 0) 0) }

@@ -119,6 +119,62 @@ class NanoisaEmitDriver(unittest.TestCase):
             self.run_command([ROOT/"bin/nano_vm","--verify-only",output])
             self.run_command([ROOT/"bin/nano_vm",output])
 
+    def test_match_payload_inside_array_literal(self):
+        match = "match value { Some(p) => [p.number] None(p) => [0] }"
+        bodies = {
+            "return": f"return {match}",
+            "local": f"let result: array<int> = {match}\n    return result",
+            "block": """return match value {
+        Some(p) => { let number: int = p.number [number] }
+        None(p) => [0]
+    }""",
+        }
+        with tempfile.TemporaryDirectory(prefix="nano-match-array-") as tmp:
+            directory = Path(tmp)
+            source = directory / "choice.nano"
+            for position, body in bodies.items():
+                source.write_text(f"""union Choice {{ Some {{ number: int }}, None {{}} }}
+fn values(value: Choice) -> array<int> {{
+    {body}
+}}
+shadow values {{ assert (== (at (values Choice.Some {{ number: 7 }}) 0) 7) }}
+fn main() -> int {{
+    assert (== (at (values Choice.Some {{ number: 7 }}) 0) 7)
+    return (at (values Choice.None {{}}) 0)
+}}
+shadow main {{ assert (== (main) 0) }}
+""")
+                for producer in (DRIVER, ROOT / "bin/nano_virt"):
+                    with self.subTest(position=position, producer=producer.name):
+                        output = directory / f"{position}-{producer.name}.nvm"
+                        self.run_command([producer, source, "--emit-nvm", "-o", output])
+                        self.run_command([ROOT / "bin/nano_vm", "--verify-only", output])
+                        self.run_command([ROOT / "bin/nano_vm", output])
+
+    def test_match_array_refusals_preserve_output(self):
+        cases = {
+            "[p.number]": b"E024 UNDEFINED VARIABLE",
+            '["wrong"]': b"I require elements matching the nested array annotation.",
+        }
+        with tempfile.TemporaryDirectory(prefix="nano-match-array-refusal-") as tmp:
+            directory = Path(tmp)
+            source, output = directory / "choice.nano", directory / "prior.nvm"
+            for sibling, diagnostic in cases.items():
+                with self.subTest(sibling=sibling):
+                    source.write_text(f"""union Choice {{ Some {{ number: int }}, None {{}} }}
+fn values(value: Choice) -> array<int> {{
+    return match value {{ Some(p) => [p.number] None(empty) => {sibling} }}
+}}
+shadow values {{ assert (== (at (values Choice.Some {{ number: 7 }}) 0) 7) }}
+fn main() -> int {{ return (at (values Choice.None {{}}) 0) }}
+shadow main {{ assert (== (main) 0) }}
+""")
+                    output.write_bytes(b"prior artifact")
+                    result = self.run_command(
+                        [ROOT / "bin/nano_virt", source, "--emit-nvm", "-o", output], expected=1)
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertEqual(output.read_bytes(), b"prior artifact")
+
     def test_lowering_refusal_reports_the_exact_boundary(self):
         with tempfile.TemporaryDirectory(prefix="nano-driver-diagnostic-") as tmp:
             directory = Path(tmp)

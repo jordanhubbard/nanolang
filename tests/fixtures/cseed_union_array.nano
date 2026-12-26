@@ -1,0 +1,143 @@
+union Shape {
+    Dot { x: int },
+    Seg { a: int, b: int },
+    Empty {}
+}
+
+fn total(items: array<Shape>) -> int {
+    let mut n: int = 0
+    for shape in items {
+        match shape {
+            Dot(dot) => { set n (+ n dot.x) }
+            Seg(seg) => { set n (+ (* n 10) (- seg.b seg.a)) }
+            Empty(_) => {}
+        }
+    }
+    return n
+}
+
+shadow total {
+    assert (== (total [Shape.Dot { x: 2 }, Shape.Seg { a: 1, b: 4 }, Shape.Empty {}]) 23)
+    assert (== (total [Shape.Seg { a: 1, b: 4 }, Shape.Dot { x: 2 }]) 5)
+    assert (== (total []) 0)
+}
+
+fn make_shapes() -> array<Shape> {
+    let dot: Shape = Shape.Dot { x: 2 }
+    return [dot, Shape.Seg { a: 1, b: 4 }]
+}
+
+shadow make_shapes {
+    assert (== (total (make_shapes)) 23)
+}
+
+union Packet { Data { values: array<int> } }
+
+fn wrap(values: array<int>) -> array<Packet> {
+    return [Packet.Data { values: values }]
+}
+
+shadow wrap {
+    assert (== (array_length (wrap [1, 2])) 1)
+}
+
+fn packet_total() -> int {
+    let packets = (wrap [19, 23])
+    for packet in packets {
+        match packet {
+            Data(data) => { return (+ (at data.values 0) (at data.values 1)) }
+        }
+    }
+    return 0
+}
+
+shadow packet_total {
+    assert (== (packet_total) 42)
+}
+
+struct WideRecord {
+    v01: int, v02: int, v03: int, v04: int,
+    v05: int, v06: int, v07: int, v08: int,
+    v09: int, v10: int, v11: int, v12: int,
+    v13: int, v14: int, v15: int, v16: int,
+    v17: int, v18: int, v19: int, v20: int,
+    v21: int, v22: int, v23: int, v24: int,
+    v25: int, v26: int, v27: int, v28: int,
+    v29: int, v30: int, v31: int, v32: int,
+}
+
+union WideValue {
+    Narrow { value: int },
+    Wide { record: WideRecord }
+}
+
+fn make_wide_record() -> WideRecord {
+    return WideRecord {
+        v01: 1, v02: 2, v03: 3, v04: 4,
+        v05: 5, v06: 6, v07: 7, v08: 8,
+        v09: 9, v10: 10, v11: 11, v12: 12,
+        v13: 13, v14: 14, v15: 15, v16: 16,
+        v17: 17, v18: 18, v19: 19, v20: 20,
+        v21: 21, v22: 22, v23: 23, v24: 24,
+        v25: 25, v26: 26, v27: 27, v28: 28,
+        v29: 29, v30: 30, v31: 31, v32: 32,
+    }
+}
+
+shadow make_wide_record {
+    let record: WideRecord = (make_wide_record)
+    assert (== record.v01 1)
+    assert (== record.v32 32)
+}
+
+fn wide_record_total() -> int {
+    let records: array<WideRecord> = [(make_wide_record), (make_wide_record)]
+    return (+ (at records 0).v01 (at records 1).v32)
+}
+
+shadow wide_record_total {
+    assert (== (wide_record_total) 33)
+}
+
+fn wide_union_total(values: array<WideValue>) -> int {
+    let mut n: int = 0
+    for value in values {
+        match value {
+            Narrow(small) => { set n (+ (* 10 n) small.value) }
+            Wide(large) => { set n (+ n (+ large.record.v01 large.record.v32)) }
+        }
+    }
+    return n
+}
+
+shadow wide_union_total {
+    assert (== (wide_union_total [WideValue.Wide { record: (make_wide_record) }, WideValue.Narrow { value: 4 }]) 334)
+    assert (== (wide_union_total []) 0)
+}
+
+fn main() -> int {
+    let empty: array<Shape> = []
+    let dots = [Shape.Dot { x: 1 }]
+    let mut n: int = (total empty)
+    for shape in dots {
+        match shape {
+            Dot(dot) => { set n (+ n dot.x) }
+            Seg(_) => {}
+            Empty(_) => {}
+        }
+    }
+    for shape in (make_shapes) {
+        set n (+ n (total [shape]))
+    }
+    for shape in [Shape.Dot { x: 7 }, Shape.Empty {}] {
+        set n (+ n (total [shape]))
+    }
+    let wide_total: int = (wide_union_total [WideValue.Narrow { value: 4 }, WideValue.Wide { record: (make_wide_record) }])
+    if (!= wide_total 37) { return 1 }
+    if (!= (wide_record_total) 33) { return 2 }
+    return (- (+ (+ (* 100 (total (make_shapes))) n) (packet_total)) 2355)
+}
+
+shadow main {
+    assert (== (main) 0)
+}

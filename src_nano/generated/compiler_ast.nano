@@ -187,7 +187,8 @@ extern struct ASTPrint {
     line: int,
     column: int,
     value: int,
-    value_type: int
+    value_type: int,
+    is_println: bool
 }
 
 extern struct ASTAssert {
@@ -232,7 +233,8 @@ extern struct ASTStruct {
     field_names: array<string>,
     field_types: array<string>,
     is_resource: bool,
-    is_extern: bool
+    is_extern: bool,
+    is_pub: bool
 }
 
 extern struct ASTStructLiteral {

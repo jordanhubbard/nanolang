@@ -126,11 +126,11 @@ Current schema version: **1.0.0**
 - **Example**: `["-I/opt/mujoco/include"]`
 - **Note**: I append only the current platform's flags
 
-#### `ldflags_macos`, `ldflags_linux`, `ldflags_freebsd` (array of strings)
+#### `ldflags_macos`, `ldflags_linux`, `ldflags_freebsd`, `ldflags_windows` (array of strings)
 - **Required**: No
 - **Description**: Platform-specific linker flags
 - **Example**: `["-L/opt/mujoco/lib"]`
-- **Note**: I append only the current platform's flags
+- **Note**: I append the current platform's flags. On Windows I use `ldflags_linux` when `ldflags_windows` is absent or empty.
 
 #### `header_priority` (integer)
 - **Required**: No

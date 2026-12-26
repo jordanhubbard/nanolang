@@ -189,6 +189,60 @@ static void shutdown_case(int which, const int *expected, int expected_calls) {
     printf("I passed shutdown release case %d with %d exact finalizers.\n", mode, calls);
 }
 
+/* #1364 focused regression: one opaque owner whose shutdown finalizer asks
+ * for gc_alloc_string(7). Before the allocation boundary, the string's 48-byte
+ * header allocation succeeded, the saved-next traversal never visited it, and
+ * the registry clear plus stats accounting erased it: one live allocation
+ * remained while GCStats reported zero objects and zero bytes. */
+static char *shutdown_string;
+static void *shutdown_external;
+static int external_finalized;
+static int lone_calls;
+
+static void finalize_external(void *p) {
+    CHECK(p == shutdown_external);
+    ++external_finalized;
+    free(p);
+}
+
+static void allocate_during_shutdown(void *owner) {
+    ++lone_calls;
+    CHECK(gc_state.shutting_down && owner == gc_state.shutdown_owner);
+    CHECK(gc_is_managed(owner));
+    size_t attempts = alloc_calls, allocs = live_allocs;
+    shutdown_string = gc_alloc_string(7);
+    CHECK(shutdown_string == NULL);
+    CHECK(alloc_calls == attempts && live_allocs == allocs);
+    /* Wrapping an external pointer is refused too, and the wrapper hands the
+     * pointer back to its finalizer immediately instead of leaking it. */
+    shutdown_external = malloc(16);
+    CHECK(shutdown_external);
+    CHECK(gc_wrap_external(shutdown_external, finalize_external) == NULL);
+    CHECK(external_finalized == 1 && live_allocs == allocs);
+}
+
+static void lone_owner_allocation_case(void) {
+    CHECK(live_allocs == 0);
+    gc_init();
+    void *owner = gc_alloc_opaque(sizeof(int), allocate_during_shutdown);
+    CHECK(owner);
+    CHECK(live_allocs == 2 && gc_get_stats().num_objects == 1);
+    gc_shutdown();
+    CHECK(lone_calls == 1 && shutdown_string == NULL);
+    CHECK(live_allocs == 0);            /* no untracked allocation survives */
+    GCStats s = gc_get_stats();
+    CHECK(s.num_objects == 0 && s.current_usage == 0);
+    CHECK(s.total_allocated == s.total_freed);
+    CHECK(!gc_state.shutting_down && gc_state.all_objects == NULL);
+    /* Admission reopens after shutdown (implicit reinitialization). */
+    char *after = gc_alloc_string(7);
+    CHECK(after && gc_is_managed(after) && live_allocs == 2);
+    gc_release(after);
+    gc_shutdown();
+    CHECK(live_allocs == 0);
+    puts("I refuse shutdown-finalizer allocations with no untracked or zero-accounted owner.");
+}
+
 static char *spawned;
 static int normal_calls;
 
@@ -211,6 +265,7 @@ int main(void) {
     shutdown_case(2, e2, 3);
     shutdown_case(3, e3, 1);
     shutdown_case(4, e4, 3);
+    lone_owner_allocation_case();
 
     /* Implicit reinitialization and ordinary finalizer allocations afterward. */
     void *normal = gc_alloc_opaque(1, release_normally);

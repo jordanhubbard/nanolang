@@ -87,9 +87,19 @@ static int tests_failed = 0;
     } \
 } while(0)
 
+/* I keep each fixture's VM storage outside my runner's stack frame. */
+#if defined(_MSC_VER)
+__declspec(noinline)
+#elif defined(__GNUC__) || defined(__clang__)
+__attribute__((noinline))
+#endif
+static void run_fixture(void (*fixture)(void)) {
+    fixture();
+}
+
 #define RUN_TEST(fn) do { \
     printf("  %s...\n", #fn); \
-    fn(); \
+    run_fixture(fn); \
 } while(0)
 
 /* ========================================================================
@@ -2644,6 +2654,34 @@ static void test_heap_destroy_collects_cycles(void) {
     vm_heap_destroy(&heap);
     ASSERT_EQ_INT((int)heap.cycles_collected, 1,
                   "cycles: teardown reclaims what is left");
+}
+
+static void test_heap_destroy_drains_deferred_children(void) {
+    VmHeap heap = {0};
+    vm_heap_init(&heap);
+    VmArray *left = vm_array_new(&heap, TAG_ARRAY, 1);
+    VmArray *right = vm_array_new(&heap, TAG_ARRAY, 1);
+    NanoValue left_value = val_array(left);
+    NanoValue right_value = val_array(right);
+    NanoValue child = val_array(vm_array_new(&heap, TAG_INT, 1));
+
+    vm_array_push(&heap, left, child);
+    vm_array_push(&heap, right, child);
+    vm_release(&heap, child);
+    ASSERT_EQ_INT((int)vm_gc_collect_cycles(&heap), 0,
+                  "teardown: both parents still hold the child");
+
+    vm_retain(&heap, left_value);
+    vm_release(&heap, left_value);
+    vm_retain(&heap, right_value);
+    vm_release(&heap, right_value);
+    vm_release(&heap, left_value);
+    vm_release(&heap, right_value);
+    ASSERT_EQ_INT((int)heap.cycle_count, 2, "teardown: both parents are deferred");
+
+    vm_heap_destroy(&heap);
+    ASSERT_EQ_INT((int)heap.stats.num_objects, 0,
+                  "teardown: child deferred by parent release is reclaimed");
 }
 
 /* Reference ownership when an array element is removed.
@@ -6022,6 +6060,7 @@ int main(void) {
     RUN_TEST(test_object_freed_while_buffered);
     RUN_TEST(test_many_cycles_in_one_pass);
     RUN_TEST(test_heap_destroy_collects_cycles);
+    RUN_TEST(test_heap_destroy_drains_deferred_children);
     RUN_TEST(test_array_remove_releases_the_element);
     RUN_TEST(test_closure_call_releases_the_callable);
     RUN_TEST(test_recursive_calls_retain_closure);

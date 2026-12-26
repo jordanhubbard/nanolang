@@ -8,9 +8,11 @@
 
 /* usleep(), kill(), fork(), pipe(), exec*() need _GNU_SOURCE */
 
+#include "runtime/ffi_path.h"
 #include "../nanoisa/service_bindings_module.h"
 #include "vm_ffi_private.h"
 #include "vm_ffi_arrays.h"
+#include "vm_builtins.h"
 #include "module_builder.h"
 #include "runtime/dyn_array.h"
 #include "runtime/ffi_loader.h"
@@ -47,7 +49,7 @@ bool vm_ffi_load_import(const NvmModule *module, uint32_t import_idx) {
     const NvmImportEntry *imp = &module->imports[import_idx];
     const char *name = nvm_get_string(module, imp->module_name_idx);
     if (imp->kind == NVM_IMPORT_ARTIFACT) {
-        if (!name || name[0] != '/' ||
+        if (!nl_ffi_artifact_absolute(name) ||
             strlen(name) != nvm_get_string_len(module, imp->module_name_idx)) return false;
         if (!ffi_loader_is_initialized()) ffi_loader_init(false);
         return ffi_loader_open(name, name);
@@ -290,10 +292,10 @@ static void ffi_fill_slot(FfiArgSlot *slot, const NanoValue *v, uint8_t tag) {
         slot->f = 0.0;
         switch (tag) {
             case TAG_BOOL:
-                slot->i = (long)(v->as.boolean ? 1 : 0);
+                slot->i = v->as.boolean ? 1 : 0;
                 break;
             default: /* TAG_INT, TAG_OPAQUE */
-                slot->i = (long)(intptr_t)v->as.i64;
+                slot->i = v->as.i64;
                 break;
         }
     }
@@ -560,6 +562,7 @@ typedef union {
 typedef struct {
     ffi_cif *cif;
     void *function;
+    void (*worker_cleanup)(void);
     void **arguments;
     CallbackNativeSlot returned;
     pthread_mutex_t mutex;
@@ -593,6 +596,7 @@ static void callback_native_invoke(CallbackNativeCall *call) {
 static void *callback_native_worker(void *opaque) {
     CallbackNativeCall *call = opaque;
     callback_native_invoke(call);
+    if (call->worker_cleanup) call->worker_cleanup();
     pthread_mutex_lock(&call->mutex);
     call->done = true;
     pthread_mutex_unlock(&call->mutex);
@@ -611,8 +615,9 @@ static ffi_type *callback_native_type(uint8_t tag) {
     }
 }
 
-/* Owner-heap list operations run in-process against the selected VM heap. */
+/* Owner-heap list and bstring operations run in-process against the selected VM heap. */
 #include "list_intrinsics.inc"
+#include "bstring_intrinsics.inc"
 
 /* I reuse the service check only inside one synchronous dispatch, before foreign code runs. */
 static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
@@ -653,6 +658,15 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
             return false;
         }
         return vm_list_intrinsic(module, import_idx, list, args, arg_count,
+                                 result, &vm->heap, error_msg, error_msg_size);
+    }
+    const NanoBStringIntrinsicContract *bstr = vm_bstr_import(module, import_idx);
+    if (bstr) {
+        if (policy) {
+            snprintf(error_msg, error_msg_size, "I do not attach callbacks to owner-heap bstring operations");
+            return false;
+        }
+        return vm_bstr_intrinsic(module, import_idx, bstr, args, arg_count,
                                  result, &vm->heap, error_msg, error_msg_size);
     }
     if (!policy) {
@@ -732,9 +746,10 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     }
     const char *symbol = nvm_get_string(module, policy->adapter_name_idx);
     const char *library = nvm_get_string(module, import->module_name_idx);
+    bool on_worker = policy->execution == NVM_FOREIGN_WORKER_THREAD;
     if (!ffi_loader_is_initialized()) vm_ffi_init();
     void *function = vm_ffi_load_import(module, import_idx) && library && library[0]
-        ? ffi_loader_resolve_retained(symbol, library) : NULL;
+        ? ffi_loader_resolve_retained(symbol, library, on_worker ? &call.worker_cleanup : NULL) : NULL;
     if (!function) {
         snprintf(error_msg, error_msg_size, "I could not resolve retained adapter %s in its selected module", symbol);
         goto cleanup;
@@ -747,7 +762,7 @@ bool vm_ffi_call_vm_classified(VmState *vm, const NvmModule *module,
     call.cif = &cif;
     call.function = function;
     call.arguments = values;
-    if (policy->execution == NVM_FOREIGN_WORKER_THREAD) {
+    if (on_worker) {
         if (!vm->callbacks) vm->callbacks = nano_callback_runtime_create();
         if (!vm->callbacks || pthread_mutex_init(&call.mutex, NULL)) {
             snprintf(error_msg, error_msg_size, "I could not prepare the native-call worker");
@@ -840,6 +855,9 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
     const NanoListIntrinsicContract *list = vm_list_import(module, import_idx);
     if (list) return vm_list_intrinsic(module, import_idx, list, args, arg_count,
                                      result, heap, error_msg, error_msg_size);
+    const NanoBStringIntrinsicContract *bstr = vm_bstr_import(module, import_idx);
+    if (bstr) return vm_bstr_intrinsic(module, import_idx, bstr, args, arg_count,
+                                       result, heap, error_msg, error_msg_size);
     if (!ffi_loader_is_initialized()) vm_ffi_init();
 
     if (import_idx >= module->import_count) {
@@ -853,6 +871,23 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
     /* I own only these exact builtin results; selected artifacts retain their
      * existing symbol identity and result ownership contract. */
     const char *namespace = nvm_get_string(module, imp->module_name_idx);
+    if (imp->kind == NVM_IMPORT_FFI && namespace && !namespace[0] && func_name &&
+        !strcmp(func_name, "getenv") && nvm_get_string_len(module, imp->module_name_idx) == 0 &&
+        nvm_get_string_len(module, imp->function_name_idx) == sizeof("getenv") - 1) {
+        const uint8_t *types = module->import_param_types
+            ? module->import_param_types[import_idx] : NULL;
+        if (imp->param_count != 1 || imp->return_type != TAG_STRING || !types ||
+            types[0] != TAG_STRING || arg_count != 1 || !args ||
+            args[0].tag != TAG_STRING || !args[0].as.string) {
+            snprintf(error_msg, error_msg_size, "I require getenv to take and return a string");
+            return false;
+        }
+        const char *value = getenv(vmstring_cstr(args[0].as.string));
+        bool ok;
+        *result = marshal_result((int64_t)(intptr_t)(value ? value : ""), TAG_STRING, heap, &ok);
+        if (!ok) snprintf(error_msg, error_msg_size, "I could not copy my environment value");
+        return ok;
+    }
     if (imp->kind == NVM_IMPORT_FFI && namespace && !namespace[0] && func_name &&
         (!strcmp(func_name, "path_normalize") || !strcmp(func_name, "nl_os_path_normalize"))) {
         const uint8_t *types = module->import_param_types
@@ -953,22 +988,67 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return true;
     }
 
-    /* A bytecode function index is not an executable C address. I reject it
-     * until a callback bridge owns its ABI, lifetime, and execution context. */
+    /* I check pointer arguments before any of the ordinary ABI paths. */
     for (int i = 0; i < arg_count; i++) {
+        /* I require a callback bridge to own a bytecode callable's ABI,
+         * lifetime, and execution context. */
         if (args[i].tag == TAG_FUNCTION || args[i].tag == TAG_CLOSURE ||
-            (param_types && i < desc->param_count &&
+            (param_types &&
              (param_types[i] == TAG_FUNCTION || param_types[i] == TAG_CLOSURE))) {
             snprintf(error_msg, error_msg_size,
                      "I cannot pass a bytecode function as a native callback (%s argument %d)",
                      func_name, i + 1);
             return false;
         }
+        if (param_types && param_types[i] == TAG_OPAQUE && args[i].tag != TAG_OPAQUE &&
+            !(args[i].tag == TAG_INT && args[i].as.i64 == 0)) {
+            snprintf(error_msg, error_msg_size,
+                     "I require an opaque value or integer zero for foreign argument %d of %s",
+                     i + 1, func_name);
+            return false;
+        }
     }
 
-    /* I use typed ABI dispatch for wider signatures, including mixed
-     * integer/pointer and floating-point register classes. */
-    bool typed_abi = imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
+    /* I release the buffer returned by my own file reader after taking the
+     * VM snapshot. A provider with the same symbol keeps its own contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_file_read) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_STRING ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require file reading to take and return a string");
+            return false;
+        }
+        const char *path = args[0].tag == TAG_STRING && args[0].as.string
+            ? vmstring_cstr(args[0].as.string) : "";
+        char *text = vm_file_read(path);
+        bool ok = finish_foreign_arrays(&arrays, (int64_t)(intptr_t)text, TAG_STRING,
+                                        result, error_msg, error_msg_size);
+        free(text);
+        return ok;
+    }
+
+    /* I call my character constructors through their declared C signature.
+     * The resolved address distinguishes them from same-named providers. */
+    if (imp->kind == NVM_IMPORT_FFI &&
+        (func_ptr == (void *)vm_string_from_char || func_ptr == (void *)string_from_char)) {
+        if (arg_count != 1 || args[0].tag != TAG_INT ||
+            (param_types && param_types[0] != TAG_INT) || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require an integer code and a string result for character construction");
+            return false;
+        }
+        char *text = ((char *(*)(int64_t))func_ptr)(args[0].as.i64);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my constructed character string");
+        }
+        return copied;
+    }
+
+    /* I use typed ABI dispatch for C bool results and signatures that need
+     * floating-point registers or array marshaling. */
+    bool typed_abi = imp->return_type == TAG_BOOL ||
+                     imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
     for (int i = 0; param_types && i < arg_count && i < desc->param_count; i++)
         if (param_types[i] == TAG_FLOAT || param_types[i] == TAG_ARRAY) typed_abi = true;
     if (arg_count > 10 || typed_abi) {
@@ -979,7 +1059,9 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         ffi_type *types[NANO_MAX_FFI_ARGS];
         void *values[NANO_MAX_FFI_ARGS];
         union { int64_t integer; double floating; void *pointer; uint8_t byte; }
-            storage[NANO_MAX_FFI_ARGS], returned = {0};
+            storage[NANO_MAX_FFI_ARGS];
+        union { int64_t integer; double floating; void *pointer; ffi_arg word; }
+            returned = {0};
         if (!marshal_args(args, arg_count, imp, param_types, arg_ptrs, &arrays, error_msg, error_msg_size))
             goto ffi_array_failure;
         for (int i = 0; i < arg_count; i++) {
@@ -1022,7 +1104,8 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         ffi_call(&cif, FFI_FN(func_ptr), &returned, values);
         int64_t raw = returned.integer;
         if (imp->return_type == TAG_FLOAT) memcpy(&raw, &returned.floating, sizeof raw);
-        else if (imp->return_type == TAG_BOOL || imp->return_type == TAG_U8) raw = returned.byte;
+        /* libffi widens narrow integer results to ffi_arg. */
+        else if (imp->return_type == TAG_BOOL || imp->return_type == TAG_U8) raw = (uint8_t)returned.word;
         else if (imp->return_type == TAG_ARRAY || imp->return_type == TAG_STRING ||
                  imp->return_type == TAG_BSTRING || imp->return_type == TAG_OPAQUE)
             raw = (int64_t)(intptr_t)returned.pointer;
@@ -1314,6 +1397,13 @@ bool vm_ffi_call_cop(VmState *vm, const NvmModule *module, uint32_t import_idx,
         return vm_list_intrinsic(module, import_idx, list, args, arg_count,
                                  result, heap, error_msg, error_msg_size);
     }
+    const NanoBStringIntrinsicContract *bstr = vm_bstr_import(module, import_idx);
+    if (bstr) {
+        if (!vm || heap != &vm->heap || !pthread_equal(vm->owner_thread, pthread_self()) ||
+            callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
+        return vm_bstr_intrinsic(module, import_idx, bstr, args, arg_count,
+                                 result, heap, error_msg, error_msg_size);
+    }
     if (callback_contract_pending(module, import_idx, error_msg, error_msg_size)) return false;
     if (!cop_ensure(vm, module, error_msg, error_msg_size)) {
         /* Isolation was explicitly requested (this function only runs under
@@ -1495,6 +1585,10 @@ bool vm_ffi_call_cop_batch(VmState *vm, const NvmModule *module,
     for (int i = 0; i < count; ++i) {
         if (vm_list_import(module, calls[i].import_idx)) {
             snprintf(error_msg, error_msg_size, "I require individual owner-heap dispatch for list operations");
+            return false;
+        }
+        if (vm_bstr_import(module, calls[i].import_idx)) {
+            snprintf(error_msg, error_msg_size, "I require individual owner-heap dispatch for bstring operations");
             return false;
         }
     }

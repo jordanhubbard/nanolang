@@ -19,11 +19,7 @@ import unittest
 from tests.native_process import run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
-# The shared runtime is the linked implementation. The unreferenced std/regex
-# module copy carries the same replace_all loop; I hold it to the replace_all
-# contract only (its separate split defect is tracked on its own issue).
 IMPLEMENTATIONS = ('src/runtime/regex.c', 'std/regex/regex_impl.c')
-REPLACE_ONLY = {'std/regex/regex_impl.c'}
 SUPPORT = ('src/runtime/dyn_array.c', 'src/runtime/gc.c', 'src/runtime/gc_struct.c')
 SOURCE = r'''
 #include "runtime/dyn_array.h"
@@ -119,11 +115,15 @@ int main(void) {
     CHECK(nl_regex_replace_all(NULL, text, "x") == text);
     nl_regex_free(re);
 
-#ifndef REPLACE_ONLY
     re = nl_regex_compile(",");
-    DynArray *parts = nl_regex_split(re, "a,b,c");
+    char *split_text = strdup("a,b,c");
+    CHECK(split_text);
+    DynArray *parts = nl_regex_split(re, split_text);
+    free(split_text);
     CHECK(dyn_array_length(parts) == 3);
-    CHECK(!strcmp(dyn_array_get_string(parts, 0), "a") && !strcmp(dyn_array_get_string(parts, 2), "c"));
+    CHECK(!strcmp(dyn_array_get_string(parts, 0), "a"));
+    CHECK(!strcmp(dyn_array_get_string(parts, 1), "b"));
+    CHECK(!strcmp(dyn_array_get_string(parts, 2), "c"));
     release_strings(parts);
     nl_regex_free(re);
 
@@ -134,7 +134,6 @@ int main(void) {
     CHECK(!strcmp(dyn_array_get_string(groups, 1), "me") && !strcmp(dyn_array_get_string(groups, 2), "host"));
     release_strings(groups);
     nl_regex_free(re);
-#endif
     gc_shutdown();
     puts("REGEX-BOUNDS-OK");
     return 0;
@@ -176,8 +175,7 @@ class RegexReplaceAllBounds(unittest.TestCase):
                     with self.subTest(implementation=implementation, sanitized=sanitized):
                         flags = (['-U_FORTIFY_SOURCE', '-fsanitize=address,undefined',
                                   '-fno-sanitize-recover=all'] if sanitized else [])
-                        common = [*compiler, '-std=gnu11', '-O1', '-g', '-Isrc', '-Isrc/runtime', *flags,
-                                  *(['-DREPLACE_ONLY'] if implementation in REPLACE_ONLY else [])]
+                        common = [*compiler, '-std=gnu11', '-O1', '-g', '-Isrc', '-Isrc/runtime', *flags]
                         tag = f'{Path(implementation).stem}-{"san" if sanitized else "plain"}'
                         binary = work / f'bounds-{tag}'
                         run([*common, source, implementation, *SUPPORT, '-o', binary])

@@ -1,0 +1,53 @@
+{
+  "schema": "urn:literate-ai:schema:v2:project-definition",
+  "project_id": "nanolang",
+  "version": "5.2.0",
+  "profile": "canonical",
+  "agent_skill": "litai/SKILL.md",
+  "component_roots": [],
+  "flavor_roots": [],
+  "skill_roots": [],
+  "workflow_roots": [],
+  "routing_roots": [],
+  "documentation_roots": [
+    "litai/docs"
+  ],
+  "source_intelligence": {
+    "schema": "urn:literate-ai:schema:v1:project-source-intelligence-policy",
+    "provider_id": "none",
+    "command": null,
+    "minimum_version": null,
+    "artifact_path": null,
+    "stages": {
+      "project-maintenance": "off",
+      "source-generation": "off",
+      "cache-consumption": "off",
+      "source-to-specification": "off",
+      "repository-source-admission": "off",
+      "structural-review": "off"
+    },
+    "artifact_publication": "metadata-only"
+  },
+  "log_dir": "litai/logs",
+  "repository_policy": {
+    "schema": "literate-ai/repository-policy@1",
+    "default_branch": "main",
+    "main_state": "free",
+    "pre_release_version": null,
+    "default_component": null,
+    "sample_component_roots": [
+      "samples"
+    ],
+    "work_queue": "docs/roadmap/active-work.md",
+    "remote": "origin",
+    "merge_method": "merge",
+    "pull_request_labels": [],
+    "release_engineer_source": "skills/releasing/SKILL.md#releasing",
+    "release_ci_workflow": "CI",
+    "patch_authority": "strict",
+    "writers": [],
+    "branch_gc_minimum_age_days": 7
+  },
+  "framework_directory": "litai",
+  "agent_entrypoints": []
+}

@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_compile_timeout
+
 ROOT = Path(__file__).resolve().parents[1]
 COMPILER = Path(os.environ.get("NANOC", ROOT / "bin/nanoc_c")).resolve()
 
@@ -17,16 +19,16 @@ class ShadowEmitter(unittest.TestCase):
         source = cls.work / "driver.nano"
         source.write_text((ROOT / "tests/nanoisa/fixtures/shadow_module_driver.nano.txt").read_text())
         cls.tool = cls.work / "driver"
-        cls.command(COMPILER, source, "-o", cls.tool)
+        cls.command(COMPILER, source, "-o", cls.tool, timeout=native_compile_timeout(default=180))
 
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
     @staticmethod
-    def command(*args, expected=0):
+    def command(*args, expected=0, timeout=180):
         result = subprocess.run([str(a) for a in args], cwd=ROOT,
-                                text=True, capture_output=True, timeout=180)
+                                text=True, capture_output=True, timeout=timeout)
         if result.returncode != expected:
             raise AssertionError(f"{args}: {result.returncode}\n{result.stdout}\n{result.stderr}")
         return result
@@ -122,7 +124,7 @@ shadow main { assert (== (main) 0) }
 
     def test_reachable_unsupported_shadow_refused(self):
         source = '''extern fn unsupported() -> array<array<float>>
-fn unused() -> array<array<float>> { return (unsupported) }
+fn unused() -> array<array<float>> { unsafe { return (unsupported) } }
 shadow unused { let values: array<array<float>> = (unused) }
 '''
         refusal = self.emit(source, expected=1)
@@ -131,7 +133,7 @@ shadow unused { let values: array<array<float>> = (unused) }
 
     def test_transitive_refusal_retains_its_selected_shadow_origin(self):
         source = '''extern fn unsupported() -> array<array<float>>
-fn leaf() -> array<array<float>> { return (unsupported) }
+fn leaf() -> array<array<float>> { unsafe { return (unsupported) } }
 fn unused() -> array<array<float>> { return (leaf) }
 fn good() -> int { return 7 }
 shadow good { assert (== (good) 7) }

@@ -12,9 +12,11 @@
   "c_sources": [
     "sdl_ttf_helpers.c"
   ],
+  "shared_c_sources": ["windows_exports.c"],
   "pkg_config": [
     "SDL2_ttf"
   ],
+  "ldflags_windows": ["-lc++"],
   "system_packages": [
     "sdl2",
     "sdl2_ttf"

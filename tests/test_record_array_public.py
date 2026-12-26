@@ -73,6 +73,13 @@ class RecordArrayPublic(unittest.TestCase):
         (artifacts/'public-allocation-prefixes.stdout').write_bytes(observed_stdout)
         self.assertEqual(observed_stdout.count(b'transient and persistent public allocation prefixes'),5)
         self.assertEqual(observed_stdout.count(b'transient and persistent public mutation allocation prefixes'),5)
+        # #1166: one record-array invocation admits its module once. ASSERT
+        # resumes reuse that proof, so a run's allocation count must not grow
+        # with every resume (re-admission produced 472 flow / 1845 mutation
+        # prefixes per tag and exceeded the 120-second guest deadline).
+        for total,mutation in ((int(t),bool(k)) for t,k in
+                               re.findall(rb'I checked (\d+) transient and persistent public (mutation )?allocation',observed_stdout)):
+            self.assertLessEqual(total,240 if mutation else 200,observed_stdout.decode(errors='replace'))
         receipt = run('public-api', [str(ROOT / 'bin/test_record_array_public'), str(artifacts)])
         self.assertIn(b'public record-array checks', receipt.stdout)
         sources = sorted([*artifacts.glob('array-*.c'), *artifacts.glob('flow-*.c'),

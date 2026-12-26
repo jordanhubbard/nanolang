@@ -18,6 +18,11 @@ import sys
 import tempfile
 import unittest
 
+if __package__:
+    from .native_test_tools import BIN
+else:
+    from native_test_tools import BIN
+
 ROOT = Path(__file__).resolve().parents[1]
 CLANG = shlex.split(os.environ.get("NANO_FUNCTION_TYPE_CC") or (shutil.which("clang") or ""))
 SANITIZE = ["-fsanitize=address,undefined,function", "-fno-sanitize-recover=all",
@@ -27,7 +32,7 @@ RUNTIME = ["src/runtime/dyn_array.c", "src/runtime/gc.c", "src/runtime/gc_struct
 LOOK_ALIKE = ("typedef enum { nh_int=1, nh_float=2, nh_string=3, nh_bool=4,\n"
               "    nh_array=5, nh_struct=6, nh_pointer=7, nh_u8=8 } nh_element;\n"
               "typedef struct { int64_t length, capacity; nh_element elem_type;\n"
-              "    uint8_t elem_size; void *data; } nh_array_value;\n"
+              "    size_t elem_size; void *data; } nh_array_value;\n"
               "#define ELEM_STRING nh_string\n")
 
 
@@ -70,9 +75,9 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
     def module(self, name, text):
         source, module = self.work / f"{name}.nasm", self.work / f"{name}.nvm"
         source.write_text(text)
-        self.run_checked([ROOT / "bin/nanoisa", "asm", source, "-o", module])
+        self.run_checked([BIN / "nanoisa", "asm", source, "-o", module])
         generated = self.work / f"{name}.c"
-        self.run_checked([ROOT / "bin/nvm2c", module, "-o", generated])
+        self.run_checked([BIN / "nvm2c", module, "-o", generated])
         return generated.read_text()
 
     def execute(self, name, source, optimization):
@@ -82,7 +87,8 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
                                    *SANITIZE, str(c), "-o", str(binary), *LINK],
                                   capture_output=True, text=True, timeout=180)
         self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
-        environment = {**os.environ, "ASAN_OPTIONS": "detect_leaks=0",
+        # I keep local symbolization without waiting on a debuginfod server.
+        environment = {**os.environ, "DEBUGINFOD_URLS": "", "ASAN_OPTIONS": "detect_leaks=0",
                        "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"}
         return subprocess.run([str(binary)], capture_output=True, text=True, timeout=60, env=environment)
 
@@ -123,6 +129,7 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
             self.assertIn("static DynArray *(*walk)(", source)
             self.assertIn("static bool (*release)(DynArray *);", source)
             self.assertNotIn("nh_array_value", source)
+            self.assertNotIn("nvalue_require_byte_integer", source)
             declaration = re.search(r"#ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED\n.*?\n#endif\n",
                                     source, re.S)
             self.assertIsNotNone(declaration)
@@ -140,12 +147,13 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
         probe = self.work / "abi.c"
         probe.write_text(
             '#include "runtime/dyn_array.h"\n#include <stddef.h>\n'
-            '_Static_assert(NANO_DYN_ARRAY_ABI_VERSION == 1u, "version");\n'
+            '_Static_assert(NANO_DYN_ARRAY_ABI_VERSION == 2u, "version");\n'
             '_Static_assert(ELEM_INT == 1 && ELEM_FLOAT == 2 && ELEM_STRING == 3 && ELEM_BOOL == 4 &&\n'
             '  ELEM_ARRAY == 5 && ELEM_STRUCT == 6 && ELEM_POINTER == 7 && ELEM_U8 == 8, "values");\n'
             '_Static_assert(offsetof(DynArray, length) == 0 && offsetof(DynArray, capacity) == 8 &&\n'
-            '  offsetof(DynArray, elem_type) == 16 && offsetof(DynArray, elem_size) == 20 &&\n'
-            '  offsetof(DynArray, data) == 24 && sizeof(DynArray) == 32, "layout");\n'
+            '  offsetof(DynArray, elem_type) == 16 && offsetof(DynArray, elem_size) == 24 &&\n'
+            '  offsetof(DynArray, data) == 32 && sizeof(DynArray) == 40, "layout");\n'
+            '_Static_assert(sizeof(((DynArray *)0)->elem_size) == sizeof(size_t), "width");\n'
             'int main(void) { return 0; }\n')
         self.run_checked([*CLANG, "-std=c11", "-Wall", "-Wextra", "-Werror", "-Isrc", "-fsyntax-only", probe])
 

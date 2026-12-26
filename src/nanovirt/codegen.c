@@ -1,5 +1,6 @@
 #include "../generic_list_operation.h"
 #include "../list_intrinsic_contracts.h"
+#include "../bstring_intrinsic_contracts.h"
 /*
  * codegen.c - NanoISA bytecode generation from nanolang AST
  *
@@ -89,6 +90,7 @@ typedef struct {
     ASTNode *body; /* I identify a source function independently of its short name. */
     CgGeneric *generic_owner; /* I keep each instantiation's nested body separate. */
     bool module_intrinsic;
+    bool owns_name;
 } FnEntry;
 
 typedef struct {
@@ -169,6 +171,7 @@ struct CG {
     Local locals[MAX_LOCALS];
     uint16_t local_count;
     uint16_t local_binding_count;
+    uint16_t format_slots_plus_one; /* Zero until this function reserves its scan slots. */
     uint16_t param_count;
     uint32_t current_fn_idx;
     Type current_return_element_type;
@@ -463,6 +466,9 @@ static int32_t fn_find(CG *cg, const char *name) {
     if (function && !function->is_extern && function->body)
         return fn_find_body(cg, function->body);
     for (int i = 0; i < cg->fn_count; i++) {
+        /* I keep a bound extern separate from a same-named ordinary body.
+         * My synthetic module introspection functions have no source body. */
+        if (function && function->is_extern && cg->functions[i].body) continue;
         if (strcmp(cg->functions[i].name, name) == 0)
             return (int32_t)cg->functions[i].fn_idx;
     }
@@ -685,7 +691,7 @@ static uint8_t type_to_tag(Type t, const char *name, Environment *env) {
     /* I retain the runtime kind of named opaque signatures. The parser uses
      * TYPE_STRUCT for named types, so the enum alone is not a representation. */
     if (t == TYPE_STRUCT && name && env_get_opaque_type(env, name)) return TAG_OPAQUE;
-    if (t == TYPE_STRUCT && name && env_get_union(env, name)) return TAG_UNION;
+    if (t == TYPE_STRUCT && name && env_get_annotation_union(env, name)) return TAG_UNION;
     if (t == TYPE_STRUCT && name && env_get_annotation_enum(env, name)) return TAG_INT;
     switch (t) {
         case TYPE_INT:     return TAG_INT;
@@ -808,10 +814,37 @@ static uint8_t module_introspection_result(const char *name, uint16_t *arity) {
     return TAG_VOID;
 }
 
+static uint8_t character_builtin_result(const char *name) {
+    if (strcmp(name, "digit_value") == 0 ||
+        strcmp(name, "char_to_lower") == 0 ||
+        strcmp(name, "char_to_upper") == 0)
+        return TAG_INT;
+    if (strcmp(name, "is_digit") == 0 || strcmp(name, "is_alpha") == 0 ||
+        strcmp(name, "is_alnum") == 0 || strcmp(name, "is_space") == 0 ||
+        strcmp(name, "is_upper") == 0 || strcmp(name, "is_lower") == 0 ||
+        strcmp(name, "is_whitespace") == 0)
+        return TAG_BOOL;
+    return TAG_VOID;
+}
+
+static uint8_t character_host_result(const char *name) {
+    return strncmp(name, "vm_", 3) == 0 ? character_builtin_result(name + 3) : TAG_VOID;
+}
+
 /* Register an extern function in the codegen extern table and NVM import table */
 static void register_extern(CG *cg, const char *name, const char *module_name,
                            uint16_t param_count, uint8_t return_tag,
                            const uint8_t *param_tags) {
+    uint8_t character_result = character_host_result(name);
+    if (character_result != TAG_VOID) {
+        if (module_name[0] || param_count != 1 || return_tag != character_result ||
+            !param_tags || param_tags[0] != TAG_INT) {
+            cg_error(cg, 0, "I require the exact character host ABI for %s", name);
+            return;
+        }
+        if (extern_find(cg, name) >= 0) return;
+    }
+
     uint16_t intrinsic_arity = 0;
     uint8_t intrinsic_result = module_introspection_result(name, &intrinsic_arity);
     if (intrinsic_result != TAG_VOID) {
@@ -871,10 +904,59 @@ static void register_extern(CG *cg, const char *name, const char *module_name,
     ExternFn *ef = &cg->externs[cg->extern_count];
     ef->name = strdup(name);
     ef->module_name = strdup(module_name);
+    if (!ef->name || !ef->module_name) {
+        free(ef->name);
+        free(ef->module_name);
+        ef->name = NULL;
+        ef->module_name = NULL;
+        cg_error(cg, 0, "I could not retain foreign import lookup names");
+        return;
+    }
     ef->import_idx = imp_idx;
     ef->param_count = param_count;
     ef->return_tag = return_tag;
     cg->extern_count++;
+}
+
+static void register_extern_declaration(CG *cg, const ASTNode *item, const char *provider) {
+    const char *name = item->as.function.name;
+    int param_count = item->as.function.param_count;
+    uint8_t character_result = character_host_result(name);
+    if (character_result != TAG_VOID) {
+        Type result = character_result == TAG_BOOL ? TYPE_BOOL : TYPE_INT;
+        /* I check each declaration before deduplication and before mapping nominal types to tags. */
+        if (provider[0] || param_count != 1 || item->as.function.params[0].type != TYPE_INT ||
+            item->as.function.params[0].struct_type_name || item->as.function.return_type != result ||
+            item->as.function.return_struct_type_name) {
+            cg_error(cg, item->line, "I require the exact character host ABI for %s", name);
+            return;
+        }
+    } else if (provider[0] && extern_find(cg, name) >= 0) {
+        return;
+    }
+
+    uint8_t param_tags[NANO_MAX_FFI_ARGS] = {0};
+    for (int p = 0; p < param_count && p < NANO_MAX_FFI_ARGS; p++) {
+        const Parameter *parameter = &item->as.function.params[p];
+        param_tags[p] = type_to_tag(parameter->type, parameter->struct_type_name, cg->env);
+    }
+    uint8_t return_tag = type_to_tag(item->as.function.return_type,
+                                     item->as.function.return_struct_type_name, cg->env);
+    register_extern(cg, name, provider, (uint16_t)param_count, return_tag, param_tags);
+}
+
+/* register_extern is the only writer of the extern table and it owns
+ * private strdup copies of each lookup name. The NVM string pool already
+ * holds its own copies, and closure snapshots borrow this table, so I retire
+ * these names once, after every emission and metadata publication step. */
+static void cg_extern_names_free(CG *cg) {
+    for (int i = 0; i < cg->extern_count; i++) {
+        free(cg->externs[i].name);
+        free(cg->externs[i].module_name);
+        cg->externs[i].name = NULL;
+        cg->externs[i].module_name = NULL;
+    }
+    cg->extern_count = 0;
 }
 
 /* ── Module introspection inline compilation ───────────────────── */
@@ -968,6 +1050,7 @@ static bool compile_module_introspection(CG *cg, const char *name) {
 /* ── Expression compilation ─────────────────────────────────────── */
 
 static void compile_expr(CG *cg, ASTNode *node);
+static void compile_stored_expr(CG *cg, ASTNode *node);
 static void compile_stmt(CG *cg, ASTNode *node);
 static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding);
 static bool stmt_falls_through(ASTNode *node);
@@ -1198,11 +1281,159 @@ static void compile_list_mutation(CG *cg, ASTNode *node, const char *operation) 
     }
 }
 
+/* I scan literal spans after converting all arguments in source order. */
+static void compile_source_format(CG *cg, ASTNode *node) {
+    ASTNode **args = node->as.call.args;
+    int argc = node->as.call.arg_count;
+    if (argc == 1) {
+        compile_expr(cg, args[0]);
+        return;
+    }
+    compile_expr(cg, args[0]);
+    emit_op(cg, OP_ARR_NEW, (int)TAG_STRING);
+    for (int i = 1; i < argc; ++i) {
+        compile_stored_expr(cg, args[i]);
+        emit_op(cg, OP_CAST_STRING);
+        emit_op(cg, OP_ARR_PUSH);
+    }
+    if (cg->had_error) return;
+
+    /* I finish nested operands on the stack before reusing this function's scan slots. */
+    enum { TEMPLATE, PARTS, RESULT, OFFSET, START, USED, MARKER, SCAN_SLOTS };
+    if (cg->format_slots_plus_one == 0) {
+        if (cg->local_count > MAX_LOCALS - SCAN_SLOTS) {
+            cg_error(cg, node->line, "too many local variables");
+            return;
+        }
+        cg->format_slots_plus_one = cg->local_count + 1;
+        cg->local_count += SCAN_SLOTS;
+    }
+    uint16_t base = cg->format_slots_plus_one - 1;
+    uint16_t fmt = base + TEMPLATE, parts = base + PARTS, result = base + RESULT;
+    uint16_t offset = base + OFFSET, start = base + START, used = base + USED;
+    uint16_t code = base + MARKER;
+    emit_op(cg, OP_STORE_LOCAL, (int)parts);
+    emit_op(cg, OP_STORE_LOCAL, (int)fmt);
+    emit_op(cg, OP_PUSH_STR, nvm_add_string(cg->module, "", 0));
+    emit_op(cg, OP_STORE_LOCAL, (int)result);
+    emit_op(cg, OP_PUSH_I64, (int64_t)0);
+    emit_op(cg, OP_STORE_LOCAL, (int)offset);
+    emit_op(cg, OP_PUSH_I64, (int64_t)0);
+    emit_op(cg, OP_STORE_LOCAL, (int)start);
+    emit_op(cg, OP_PUSH_I64, (int64_t)0);
+    emit_op(cg, OP_STORE_LOCAL, (int)used);
+    if (cg->had_error) return;
+    uint32_t top = cg->code_size;
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_STR_LEN);
+    emit_op(cg, OP_I64_LT_S);
+    uint32_t end = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+    emit_op(cg, OP_LOAD_LOCAL, (int)used);
+    emit_op(cg, OP_PUSH_I64, (int64_t)(argc - 1));
+    emit_op(cg, OP_I64_LT_S);
+    uint32_t exhausted = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_STR_CHAR_AT);
+    emit_op(cg, OP_PUSH_I64, (int64_t)'%');
+    emit_op(cg, OP_I64_EQ);
+    uint32_t no_percent = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_PUSH_I64, (int64_t)1);
+    emit_op(cg, OP_I64_ADD);
+    emit_op(cg, OP_STR_CHAR_AT);
+    emit_op(cg, OP_STORE_LOCAL, (int)code);
+    const char markers[] = "sdfg";
+    for (int i = 0; i < 4; ++i) {
+        emit_op(cg, OP_LOAD_LOCAL, (int)code);
+        emit_op(cg, OP_PUSH_I64, (int64_t)markers[i]);
+        emit_op(cg, OP_I64_EQ);
+        if (i) emit_op(cg, OP_OR);
+    }
+    uint32_t no_marker = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+    emit_op(cg, OP_LOAD_LOCAL, (int)result);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_LOAD_LOCAL, (int)start);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_LOAD_LOCAL, (int)start);
+    emit_op(cg, OP_I64_SUB);
+    emit_op(cg, OP_STR_SUBSTR);
+    emit_op(cg, OP_STR_CONCAT);
+    emit_op(cg, OP_LOAD_LOCAL, (int)parts);
+    emit_op(cg, OP_LOAD_LOCAL, (int)used);
+    emit_op(cg, OP_ARR_GET);
+    emit_op(cg, OP_STR_CONCAT);
+    emit_op(cg, OP_STORE_LOCAL, (int)result);
+    emit_op(cg, OP_LOAD_LOCAL, (int)used);
+    emit_op(cg, OP_PUSH_I64, (int64_t)1);
+    emit_op(cg, OP_I64_ADD);
+    emit_op(cg, OP_STORE_LOCAL, (int)used);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_PUSH_I64, (int64_t)2);
+    emit_op(cg, OP_I64_ADD);
+    emit_op(cg, OP_STORE_LOCAL, (int)offset);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_STORE_LOCAL, (int)start);
+    uint32_t matched = emit_op(cg, OP_JMP, (int32_t)0);
+    if (cg->had_error) return;
+    patch_jump(cg, matched + 1, matched, top);
+    patch_jump(cg, no_percent + 1, no_percent, cg->code_size);
+    patch_jump(cg, no_marker + 1, no_marker, cg->code_size);
+    emit_op(cg, OP_LOAD_LOCAL, (int)offset);
+    emit_op(cg, OP_PUSH_I64, (int64_t)1);
+    emit_op(cg, OP_I64_ADD);
+    emit_op(cg, OP_STORE_LOCAL, (int)offset);
+    uint32_t next = emit_op(cg, OP_JMP, (int32_t)0);
+    if (cg->had_error) return;
+    patch_jump(cg, next + 1, next, top);
+    patch_jump(cg, end + 1, end, cg->code_size);
+    patch_jump(cg, exhausted + 1, exhausted, cg->code_size);
+    emit_op(cg, OP_LOAD_LOCAL, (int)result);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_LOAD_LOCAL, (int)start);
+    emit_op(cg, OP_LOAD_LOCAL, (int)fmt);
+    emit_op(cg, OP_STR_LEN);
+    emit_op(cg, OP_LOAD_LOCAL, (int)start);
+    emit_op(cg, OP_I64_SUB);
+    emit_op(cg, OP_STR_SUBSTR);
+    emit_op(cg, OP_STR_CONCAT);
+    uint16_t roots[] = {fmt, parts, result};
+    for (size_t i = 0; i < sizeof(roots) / sizeof(roots[0]); ++i) {
+        emit_op(cg, OP_PUSH_VOID);
+        emit_op(cg, OP_STORE_LOCAL, (int)roots[i]);
+    }
+}
+
 /* Handle built-in function calls. Returns true if handled, false if not a builtin. */
 static bool compile_builtin_call(CG *cg, ASTNode *node) {
     const char *name = builtin_array_operation(node->as.call.name);
     int argc = node->as.call.arg_count;
     ASTNode **args = node->as.call.args;
+
+    uint8_t character_result = character_builtin_result(name);
+    if (character_result != TAG_VOID) {
+        Function *declaration = env_get_function_at(cg->env, name, node->line, node->column);
+        if (declaration && declaration->is_extern) return false;
+        if (argc != 1) return false;
+
+        char character_symbol[32];
+        snprintf(character_symbol, sizeof(character_symbol), "vm_%s", name);
+        int32_t index = extern_find(cg, character_symbol);
+        if (index < 0) {
+            const uint8_t parameters[] = {TAG_INT};
+            register_extern(cg, character_symbol, "", 1, character_result, parameters);
+            index = extern_find(cg, character_symbol);
+        }
+        if (index < 0) {
+            cg_error(cg, node->line, "I could not register character host import %s", character_symbol);
+            return true;
+        }
+        compile_expr(cg, args[0]);
+        emit_op(cg, OP_CALL_EXTERN, (uint32_t)index);
+        return true;
+    }
 
     /* println / print (as function calls, not AST_PRINT) */
     if (strcmp(name, "println") == 0 || strcmp(name, "print") == 0) {
@@ -1307,7 +1538,10 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         emit_op(cg, OP_CAST_BOOL);
         return true;
     }
-    if (strcmp(name, "float_to_string") == 0 && argc == 1) {
+    /* I keep source float text distinct from the raw CAST_STRING contract. */
+    if (argc == 1 && (strcmp(name, "float_to_string") == 0 ||
+        ((strcmp(name, "to_string") == 0 || strcmp(name, "cast_string") == 0) &&
+         check_expression(args[0], cg->env) == TYPE_FLOAT))) {
         compile_expr(cg, args[0]);
         emit_op(cg, OP_CAST_STRING);
         const char *markers[] = {".", "e", "n", "i"};
@@ -1953,44 +2187,46 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         return true;
     }
 
-    /* Array concat */
     if (strcmp(name, "array_concat") == 0 && argc == 2) {
         compile_expr(cg, args[0]);
+        uint16_t left_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)left_slot);
         compile_expr(cg, args[1]);
-        /* Concatenate arrays: iterate second array and push each to first */
-        uint16_t arr1 = local_add(cg, "__concat_a__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr1);
-        uint16_t arr2 = local_add(cg, "__concat_b__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr2);
-        /* Copy arr1 into result (in-place for now) */
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr2);
-        emit_op(cg, OP_ARR_LEN);
-        uint16_t len2 = local_add(cg, "__concat_len__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)len2);
+        uint16_t right_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)right_slot);
+
+        /* I copy the left array with its element type and keep the result
+         * on the stack while appending the right elements. */
+        emit_op(cg, OP_LOAD_LOCAL, (int)left_slot);
         emit_op(cg, OP_PUSH_I64, (int64_t)0);
-        uint16_t idx = local_add(cg, "__concat_i__", 0);
-        emit_op(cg, OP_STORE_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)left_slot);
+        emit_op(cg, OP_ARR_LEN);
+        emit_op(cg, OP_ARR_SLICE);
+
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_slot);
+        emit_op(cg, OP_ARR_LEN);
+        uint16_t right_length_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)right_length_slot);
+        emit_op(cg, OP_PUSH_I64, (int64_t)0);
+        uint16_t index_slot = local_add(cg, "", node->line);
+        emit_op(cg, OP_STORE_LOCAL, (int)index_slot);
+
         uint32_t loop_top = cg->code_size;
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
-        emit_op(cg, OP_LOAD_LOCAL, (int)len2);
-        emit_op(cg, OP_LT);
-        uint32_t jf_instr = cg->code_size;
-        uint32_t jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr1);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr2);
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_length_slot);
+        emit_op(cg, OP_I64_LT_S);
+        uint32_t loop_exit = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+        emit_op(cg, OP_LOAD_LOCAL, (int)right_slot);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
         emit_op(cg, OP_ARR_GET);
         emit_op(cg, OP_ARR_PUSH);
-        emit_op(cg, OP_STORE_LOCAL, (int)arr1);
-        emit_op(cg, OP_LOAD_LOCAL, (int)idx);
+        emit_op(cg, OP_LOAD_LOCAL, (int)index_slot);
         emit_op(cg, OP_PUSH_I64, (int64_t)1);
         emit_op(cg, OP_I64_ADD);
-        emit_op(cg, OP_STORE_LOCAL, (int)idx);
-        uint32_t jmp_instr = cg->code_size;
-        emit_op(cg, OP_JMP, (int32_t)0);
-        patch_jump(cg, jmp_instr + 1, jmp_instr, loop_top);
-        patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
-        emit_op(cg, OP_LOAD_LOCAL, (int)arr1);
+        emit_op(cg, OP_STORE_LOCAL, (int)index_slot);
+        uint32_t loop_back = emit_op(cg, OP_JMP, (int32_t)0);
+        patch_jump(cg, loop_back + 1, loop_back, loop_top);
+        patch_jump(cg, loop_exit + 1, loop_exit, cg->code_size);
         return true;
     }
 
@@ -2125,20 +2361,7 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     }
 
     if (strcmp(name, "format") == 0 && argc >= 1) {
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_ARR_NEW, TAG_STRING);
-        for (int i = 1; i < argc; i++) {
-            compile_expr(cg, args[i]);
-            emit_op(cg, OP_CAST_STRING);
-            emit_op(cg, OP_ARR_PUSH);
-        }
-        int32_t ext_idx = extern_find(cg, "vm_format");
-        if (ext_idx < 0) {
-            uint8_t ptags[2] = {TAG_STRING, TAG_ARRAY};
-            register_extern(cg, "vm_format", "", 2, TAG_STRING, ptags);
-            ext_idx = extern_find(cg, "vm_format");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
+        compile_source_format(cg, node);
         return true;
     }
 
@@ -2150,50 +2373,6 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
             uint8_t ptags[1] = {TAG_ARRAY};
             register_extern(cg, "vm_string_from_bytes", "", 1, TAG_STRING, ptags);
             ext_idx = extern_find(cg, "vm_string_from_bytes");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
-    /* digit_value(c) - convert char to digit 0-9 or -1 */
-    if (strcmp(name, "digit_value") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_digit_value");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_digit_value", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_digit_value");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
-    /* bstr_validate_utf8(str) - check if string is valid UTF-8 */
-    if (strcmp(name, "bstr_validate_utf8") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_validate_utf8");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_STRING};
-            register_extern(cg, "vm_bstr_validate_utf8", "", 1, TAG_BOOL, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_validate_utf8");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-
-    /* Character classification builtins */
-    if ((strcmp(name, "is_digit") == 0 || strcmp(name, "is_alpha") == 0 ||
-         strcmp(name, "is_alnum") == 0 || strcmp(name, "is_space") == 0 ||
-         strcmp(name, "is_upper") == 0 || strcmp(name, "is_lower") == 0 ||
-         strcmp(name, "is_whitespace") == 0) && argc == 1) {
-        compile_expr(cg, args[0]);
-        char c_name[64];
-        snprintf(c_name, sizeof(c_name), "vm_%s", name);
-        int32_t ext_idx = extern_find(cg, c_name);
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, c_name, "", 1, TAG_BOOL, ptags);
-            ext_idx = extern_find(cg, c_name);
         }
         if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
         return true;
@@ -2341,108 +2520,36 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
         }
     }
 
-    /* bstring operations */
-    if (strcmp(name, "bstr_new") == 0 && argc == 1) {
-        /* bstr_new(str) - for now, just pass through as string */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if (strcmp(name, "bstr_length") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_STR_LEN);
-        return true;
-    }
-    if (strcmp(name, "bstr_concat") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_CONCAT);
-        return true;
-    }
-    if (strcmp(name, "bstr_substring") == 0 && argc == 3) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        compile_expr(cg, args[2]);
-        emit_op(cg, OP_STR_SUBSTR);
-        return true;
-    }
-    if (strcmp(name, "bstr_to_string") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if ((strcmp(name, "bstr_get_byte") == 0 || strcmp(name, "bstr_byte_at") == 0) && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_CHAR_AT);
-        /* STR_CHAR_AT returns a string, we need the byte value */
-        emit_op(cg, OP_CAST_INT);
-        return true;
-    }
-    if (strcmp(name, "bstr_new_binary") == 0 && argc == 1) {
-        /* bstr_new_binary(bytes_array) - create bstring from byte array */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if ((strcmp(name, "bstr_to_cstr") == 0 || strcmp(name, "bstr_to_str") == 0) && argc == 1) {
-        /* bstr_to_cstr/bstr_to_str - identity operation in VM (strings are strings) */
-        compile_expr(cg, args[0]);
-        return true;
-    }
-    if (strcmp(name, "bstr_equals") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        emit_op(cg, OP_STR_EQ);
-        return true;
-    }
-    if (strcmp(name, "bstr_free") == 0 && argc == 1) {
-        /* No-op in VM - GC handles memory. Evaluate and discard the argument. */
-        compile_expr(cg, args[0]);
-        emit_op(cg, OP_POP);
-        return true;
-    }
-    if (strcmp(name, "bstr_utf8_length") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_utf8_length");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_STRING};
-            register_extern(cg, "vm_bstr_utf8_length", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_utf8_length");
+    /* bstring operations: length-aware TAG_BSTRING owner-heap intrinsics */
+    if (strncmp(name, "bstr_", 5) == 0) {
+        const char *intrinsic = NULL;
+        if (strcmp(name, "bstr_new") == 0) intrinsic = "vm_bstr_new";
+        else if (strcmp(name, "bstr_new_binary") == 0) intrinsic = "vm_bstr_new_binary";
+        else if (strcmp(name, "bstr_length") == 0) intrinsic = "vm_bstr_length";
+        else if (strcmp(name, "bstr_byte_at") == 0 || strcmp(name, "bstr_get_byte") == 0) intrinsic = "vm_bstr_byte_at";
+        else if (strcmp(name, "bstr_concat") == 0) intrinsic = "vm_bstr_concat";
+        else if (strcmp(name, "bstr_substring") == 0) intrinsic = "vm_bstr_substring";
+        else if (strcmp(name, "bstr_equals") == 0) intrinsic = "vm_bstr_equals";
+        else if (strcmp(name, "bstr_validate_utf8") == 0) intrinsic = "vm_bstr_validate_utf8";
+        else if (strcmp(name, "bstr_utf8_length") == 0) intrinsic = "vm_bstr_utf8_length";
+        else if (strcmp(name, "bstr_utf8_char_at") == 0) intrinsic = "vm_bstr_utf8_char_at";
+        else if (strcmp(name, "bstr_to_cstr") == 0 || strcmp(name, "bstr_to_string") == 0 ||
+                 strcmp(name, "bstr_to_str") == 0) intrinsic = "vm_bstr_to_cstr";
+        else if (strcmp(name, "bstr_free") == 0) intrinsic = "vm_bstr_free";
+
+        const NanoBStringIntrinsicContract *contract = intrinsic
+            ? nano_bstring_intrinsic_contract(intrinsic) : NULL;
+        if (contract && argc == contract->argc) {
+            for (int i = 0; i < argc; i++) compile_expr(cg, args[i]);
+            int32_t ext_idx = extern_find(cg, contract->name);
+            if (ext_idx < 0) {
+                register_extern(cg, contract->name, "", contract->argc,
+                                contract->result, contract->parameters);
+                ext_idx = extern_find(cg, contract->name);
+            }
+            if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
+            return true;
         }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "bstr_utf8_char_at") == 0 && argc == 2) {
-        compile_expr(cg, args[0]);
-        compile_expr(cg, args[1]);
-        int32_t ext_idx = extern_find(cg, "vm_bstr_utf8_char_at");
-        if (ext_idx < 0) {
-            uint8_t ptags[2] = {TAG_STRING, TAG_INT};
-            register_extern(cg, "vm_bstr_utf8_char_at", "", 2, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_bstr_utf8_char_at");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "char_to_lower") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_char_to_lower");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_char_to_lower", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_char_to_lower");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
-    }
-    if (strcmp(name, "char_to_upper") == 0 && argc == 1) {
-        compile_expr(cg, args[0]);
-        int32_t ext_idx = extern_find(cg, "vm_char_to_upper");
-        if (ext_idx < 0) {
-            uint8_t ptags[1] = {TAG_INT};
-            register_extern(cg, "vm_char_to_upper", "", 1, TAG_INT, ptags);
-            ext_idx = extern_find(cg, "vm_char_to_upper");
-        }
-        if (ext_idx >= 0) emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-        return true;
     }
     if (strcmp(name, "bytes_from_string") == 0 && argc == 1) {
         /* bytes_from_string(str) - convert string to byte array */
@@ -2563,15 +2670,15 @@ static bool compile_builtin_call(CG *cg, ASTNode *node) {
     return false;
 }
 
-/* Effect bodies and arms have expression-block semantics: a final value
- * resumes the perform, whereas an explicit return exits the lexical function. */
-static void compile_effect_block(CG *cg, ASTNode *body) {
+/* I leave one value on continuing paths and keep explicit returns lexical. */
+static void compile_value_block(CG *cg, ASTNode *body) {
     bool value = false;
     if (body->type == AST_BLOCK) {
         uint16_t bindings = cg->local_binding_count;
+        int first_symbol = cg->env->symbol_count;
         for (int i = 0; i < body->as.block.count; i++) {
             ASTNode *statement = body->as.block.statements[i];
-            value = i == body->as.block.count - 1 && ast_is_value_expression(statement->type);
+            value = i == body->as.block.count - 1 && ast_is_value_block_tail(statement);
             if (value) {
                 compile_expr(cg, statement);
                 value = expr_leaves_value(cg, statement);
@@ -2580,6 +2687,7 @@ static void compile_effect_block(CG *cg, ASTNode *body) {
         }
         local_names_end(cg, bindings);
         cg->local_binding_count = bindings;
+        bound_emission_symbols(cg, first_symbol, body);
     } else {
         compile_expr(cg, body);
         value = expr_leaves_value(cg, body);
@@ -2669,6 +2777,50 @@ static void compile_union_fields(CG *cg, CgUnionDef *definition, int variant,
 
 #include "generic_codegen.inc"
 
+static void compile_call_arguments(CG *cg, ASTNode *call, ASTNode **args,
+                                   int argc, int32_t target) {
+    int arity = target >= 0 ? cg->module->functions[target].arity : 0;
+    const uint8_t *tags = target >= 0 ? cg->module->function_param_types[target] : NULL;
+    const FunctionSignature *signature = NULL;
+    const Parameter *params = NULL;
+    /* I use checked scalar formals before a forward callee has emitted its tags. */
+    if (!tags && arity > 0) {
+        if (call->type == AST_MODULE_QUALIFIED_CALL) {
+            signature = call->as.module_qualified_call.checked_signature;
+        } else if (call->as.call.name) {
+            Function *source = env_get_function(cg->env, call->as.call.name);
+            if (source && !source->is_extern && source->param_count == arity &&
+                fn_find_body(cg, source->body) == target)
+                params = source->params;
+        }
+    }
+    for (int i = 0; i < argc; i++) {
+        if (cg_contextual_function(cg, args[i], cg_argument_signature(cg, call, i)))
+            continue;
+        uint8_t tag = TAG_COUNT;
+        if (i < arity) {
+            if (tags) {
+                tag = tags[i];
+            } else {
+                Type expected = params ? params[i].type : TYPE_UNKNOWN;
+                if (signature && signature->param_types && i < signature->param_count)
+                    expected = signature->param_types[i];
+                if (expected == TYPE_INT) tag = TAG_INT;
+                else if (expected == TYPE_U8) tag = TAG_U8;
+            }
+        }
+        compile_expected_tag(cg, args[i], tag);
+    }
+}
+
+static int32_t qualified_source_target(CG *cg, const char *qualified, const char *short_name) {
+    if (global_find(cg, qualified) >= 0) return -1;
+    Function *declaration = env_get_function(cg->env, qualified);
+    if (declaration && declaration->is_extern) return -1;
+    int32_t target = fn_find(cg, qualified);
+    return target >= 0 ? target : fn_find(cg, short_name);
+}
+
 static void compile_expr(CG *cg, ASTNode *node) {
     if (!node || cg->had_error) return;
 
@@ -2716,7 +2868,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
         if (cg->had_error) { free(patches); free(starts); break; }
         cg->effect_depth++;
-        compile_effect_block(cg, node->as.handle_expr.body);
+        compile_value_block(cg, node->as.handle_expr.body);
         emit_op(cg, OP_HANDLER_POP, count);
         uint32_t skip = emit_op(cg, OP_JMP, (int32_t)0);
         for (int i = 0; i < count && !cg->had_error; i++) {
@@ -2746,10 +2898,10 @@ static void compile_expr(CG *cg, ASTNode *node) {
              * caller's lexical loop without unwinding the effect activation. */
             int saved_loop_floor = cg->handler_loop_floor;
             cg->handler_loop_floor = cg->loop_depth;
-            compile_effect_block(cg, node->as.handle_expr.handler_bodies[i]);
+            compile_value_block(cg, node->as.handle_expr.handler_bodies[i]);
             cg->handler_loop_floor = saved_loop_floor;
             emit_op(cg, OP_EFFECT_RESUME);
-            cg->env->symbol_count = symbol_start;
+            env_discard_checker_symbols(cg->env, symbol_start);
             local_names_end(cg, outer_bindings);
             cg->local_binding_count = outer_bindings;
         }
@@ -2889,6 +3041,10 @@ static void compile_expr(CG *cg, ASTNode *node) {
         if (argc == 1) {
             /* Unary operators */
             Type arg_type = check_expression(args[0], cg->env);
+            if (op == TOKEN_MINUS && arg_type == TYPE_ARRAY) {
+                cg_error(cg, node->line, "I do not lower unary array negation to NanoISA");
+                break;
+            }
             compile_expr(cg, args[0]);
             switch (op) {
                 case TOKEN_MINUS:
@@ -2919,6 +3075,19 @@ static void compile_expr(CG *cg, ASTNode *node) {
                 break;
             }
             bool array_op = left == TYPE_ARRAY || right == TYPE_ARRAY;
+            if (array_op && (op == TOKEN_PERCENT || op == TOKEN_LT || op == TOKEN_LE ||
+                             op == TOKEN_GT || op == TOKEN_GE)) {
+                cg_error(cg, node->line, "I require a supported array operator");
+                break;
+            }
+            if (array_op && (op == TOKEN_PLUS || op == TOKEN_MINUS ||
+                             op == TOKEN_STAR || op == TOKEN_SLASH)) {
+                check_expression(node, cg->env);
+                if (!node->as.prefix_op.has_exact_array_arithmetic_kind) {
+                    cg_error(cg, node->line, "I require matching flat int or float arrays, or matching operands for string array addition");
+                    break;
+                }
+            }
             bool float_op = left == TYPE_FLOAT || right == TYPE_FLOAT;
             bool string_concat = op == TOKEN_PLUS
                 && left == TYPE_STRING && right == TYPE_STRING;
@@ -2977,9 +3146,18 @@ static void compile_expr(CG *cg, ASTNode *node) {
             else emit_op(cg, OP_LOAD_GLOBAL, (uint32_t)callable_global);
             uint16_t saved_callee = local_add(cg, "", node->line);
             emit_op(cg, OP_STORE_LOCAL, (int)saved_callee);
+            const FunctionSignature *signature = node->as.call.checked_signature;
             for (int i = 0; i < argc; i++) {
-                if (!cg_contextual_function(cg, node->as.call.args[i], cg_argument_signature(cg, node, i)))
-                    compile_expr(cg, node->as.call.args[i]);
+                ASTNode *argument = node->as.call.args[i];
+                if (cg_contextual_function(cg, argument, cg_argument_signature(cg, node, i)))
+                    continue;
+                uint8_t tag = TAG_COUNT;
+                if (signature && signature->param_types && i < signature->param_count) {
+                    Type expected = signature->param_types[i];
+                    if (expected == TYPE_INT) tag = TAG_INT;
+                    else if (expected == TYPE_U8) tag = TAG_U8;
+                }
+                compile_expected_tag(cg, argument, tag);
             }
             emit_op(cg, OP_LOAD_LOCAL, (int)saved_callee);
             emit_op(cg, OP_CALL_INDIRECT, argc,
@@ -2994,18 +3172,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
 
         /* Emit arguments left-to-right with the direct declaration's exact
-         * scalar tags. Indirect calls keep their existing value contract. */
+         * scalar tags. */
         int32_t declared_target = cg_generic_call(cg, node);
         if(cg->had_error)break;
         if(declared_target<0)declared_target = name ? fn_find(cg, name) : -1;
-        uint8_t *declared_tags = declared_target >= 0
-            ? cg->module->function_param_types[declared_target] : NULL;
-        for (int i = 0; i < argc; i++) {
-            if (cg_contextual_function(cg, node->as.call.args[i], cg_argument_signature(cg, node, i))) continue;
-            compile_expected_tag(cg, node->as.call.args[i],
-                declared_tags && i < cg->module->functions[declared_target].arity
-                    ? declared_tags[i] : TAG_COUNT);
-        }
+        compile_call_arguments(cg, node, node->as.call.args, argc, declared_target);
 
         /* Handle module introspection inline (no FFI needed) */
         if (name && fn_find(cg, name) < 0 && compile_module_introspection(cg, name)) {
@@ -3067,6 +3238,8 @@ static void compile_expr(CG *cg, ASTNode *node) {
             call.as.call.name = qualified;
             call.as.call.args = node->as.module_qualified_call.args;
             call.as.call.arg_count = argc;
+            call.as.call.checked_signature = copy_function_signature(
+                node->as.module_qualified_call.checked_signature);
             compile_expr(cg, &call);
             free(call.as.call.return_struct_type_name);
             free(call.as.call.concrete_func_name);
@@ -3074,38 +3247,21 @@ static void compile_expr(CG *cg, ASTNode *node) {
             free(qualified);
             break;
         }
+        int32_t fn_idx = qualified_source_target(cg, qualified, func_name);
         free(qualified);
-
-        /* Emit arguments left-to-right */
-        for (int i = 0; i < argc; i++) {
-            compile_expr(cg, node->as.module_qualified_call.args[i]);
-        }
-
-        /* Try qualified name "Module.function" in bytecode functions first */
-        char qname[512];
-        snprintf(qname, sizeof(qname), "%s.%s", mod_alias, func_name);
-        int32_t fn_idx = fn_find(cg, qname);
+        ASTNode **args = node->as.module_qualified_call.args;
         if (fn_idx >= 0) {
+            compile_call_arguments(cg, node, args, argc, fn_idx);
             emit_op(cg, OP_CALL, (uint32_t)fn_idx);
         } else {
-            /* Try unqualified name in bytecode functions */
-            fn_idx = fn_find(cg, func_name);
-            if (fn_idx >= 0) {
-                emit_op(cg, OP_CALL, (uint32_t)fn_idx);
+            int32_t ext_idx = extern_find_qualified(cg, mod_alias, func_name);
+            if (ext_idx < 0) ext_idx = extern_find(cg, func_name);
+            if (ext_idx >= 0) {
+                for (int i = 0; i < argc; i++) compile_expr(cg, args[i]);
+                emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
             } else {
-                /* Try as extern (qualified then unqualified) */
-                int32_t ext_idx = extern_find_qualified(cg, mod_alias, func_name);
-                if (ext_idx >= 0) {
-                    emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-                } else {
-                    ext_idx = extern_find(cg, func_name);
-                    if (ext_idx >= 0) {
-                        emit_op(cg, OP_CALL_EXTERN, (uint32_t)ext_idx);
-                    } else {
-                        cg_error(cg, node->line, "undefined module function '%s.%s'",
-                                 mod_alias, func_name);
-                    }
-                }
+                cg_error(cg, node->line, "undefined module function '%s.%s'",
+                         mod_alias, func_name);
             }
         }
         break;
@@ -3116,9 +3272,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
          * (cond (c1 v1) (c2 v2) ... (else ve)) */
         int clause_count = node->as.cond_expr.clause_count;
         /* We need end-patches for each clause's JMP to end */
-        uint32_t end_patches[64];
-        uint32_t end_instrs[64];
-        int end_count = 0;
+        uint32_t *exits = clause_count ? calloc((size_t)clause_count, sizeof(*exits)) : NULL;
+        if (clause_count && !exits) {
+            cg_error(cg, node->line, "I could not allocate cond exit jumps");
+            break;
+        }
 
         for (int i = 0; i < clause_count; i++) {
             compile_expr(cg, node->as.cond_expr.conditions[i]);
@@ -3129,13 +3287,7 @@ static void compile_expr(CG *cg, ASTNode *node) {
             compile_expr(cg, node->as.cond_expr.values[i]);
 
             /* Jump to end */
-            uint32_t je_instr = cg->code_size;
-            uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-            if (end_count < 64) {
-                end_patches[end_count] = je_off + 1;
-                end_instrs[end_count] = je_instr;
-                end_count++;
-            }
+            exits[i] = emit_op(cg, OP_JMP, (int32_t)0);
 
             /* Patch JMP_FALSE to here (next clause) */
             patch_jump(cg, jf_patch, jf_instr, cg->code_size);
@@ -3149,32 +3301,27 @@ static void compile_expr(CG *cg, ASTNode *node) {
         }
 
         /* Patch all end jumps */
-        for (int i = 0; i < end_count; i++) {
-            patch_jump(cg, end_patches[i], end_instrs[i], cg->code_size);
+        for (int i = 0; i < clause_count; i++) {
+            patch_jump(cg, exits[i] + 1, exits[i], cg->code_size);
         }
+        free(exits);
         break;
     }
 
     case AST_IF: {
-        /* If used as expression (returns value from branches) */
+        if (!node->as.if_stmt.else_branch) {
+            cg_error(cg, node->line, "I require an else arm in an if expression");
+            break;
+        }
         compile_expr(cg, node->as.if_stmt.condition);
         uint32_t jf_instr = cg->code_size;
         uint32_t jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
-        uint32_t jf_patch = jf_off + 1;
-
-        compile_expr(cg, node->as.if_stmt.then_branch);
-
-        if (node->as.if_stmt.else_branch) {
-            uint32_t je_instr = cg->code_size;
-            uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-            uint32_t je_patch = je_off + 1;
-
-            patch_jump(cg, jf_patch, jf_instr, cg->code_size);
-            compile_expr(cg, node->as.if_stmt.else_branch);
-            patch_jump(cg, je_patch, je_instr, cg->code_size);
-        } else {
-            patch_jump(cg, jf_patch, jf_instr, cg->code_size);
-        }
+        compile_value_block(cg, node->as.if_stmt.then_branch);
+        uint32_t je_instr = cg->code_size;
+        uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
+        patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
+        compile_value_block(cg, node->as.if_stmt.else_branch);
+        patch_jump(cg, je_off + 1, je_instr, cg->code_size);
         break;
     }
 
@@ -3454,8 +3601,11 @@ static void compile_expr(CG *cg, ASTNode *node) {
         compile_expr(cg, node->as.match_expr.expr);
 
         int arm_count = node->as.match_expr.arm_count;
-        uint32_t end_patches[64];
-        uint32_t end_instrs[64];
+        uint32_t *exits = arm_count ? calloc((size_t)arm_count, sizeof(*exits)) : NULL;
+        if (arm_count && !exits) {
+            cg_error(cg, node->line, "I could not allocate match exit jumps");
+            break;
+        }
         int end_count = 0;
 
         /* I retain the registered owner when a checked match names an instance. */
@@ -3491,38 +3641,46 @@ static void compile_expr(CG *cg, ASTNode *node) {
                 jf_instr = cg->code_size;
                 jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
             } else if (strncmp(variant, "OR:", 3) == 0) {
-                /* Or-pattern: split alternatives, emit chain of checks */
-                char or_buf[512]; strncpy(or_buf, variant + 3, sizeof(or_buf)-1); or_buf[sizeof(or_buf)-1]='\0';
-                char *alts[64]; int n_alts = 0;
-                char *tok = strtok(or_buf, ":"); while (tok && n_alts < 64) { alts[n_alts++] = tok; tok = strtok(NULL, ":"); }
+                /* I jump from every matching tag to the same guard and body. */
+                char *alternatives = strdup(variant + 3);
+                size_t count = 1;
+                for (const char *part = variant + 3; *part; ++part)
+                    if (*part == ':') ++count;
+                uint32_t *jumps = calloc(count, sizeof(*jumps));
+                if (!alternatives || !jumps) {
+                    free(alternatives);
+                    free(jumps);
+                    cg_error(cg, node->line, "I could not allocate grouped match jumps");
+                    break;
+                }
 
-                /* For each alt except last: DUP UNION_TAG PUSH vi EQ JMP_TRUE body, then continue to next alt */
-                uint32_t body_patch_offs[64];
-                uint32_t body_patch_instrs[64];
-                int n_body_patches = 0;
-                for (int ai = 0; ai < n_alts - 1; ai++) {
-                    int16_t vi_alt = ud ? union_variant_index(ud, alts[ai]) : (int16_t)ai;
-                    emit_op(cg, OP_DUP); emit_op(cg, OP_AGG_TAG);
-                    emit_op(cg, OP_PUSH_I64, (int64_t)vi_alt); emit_op(cg, OP_EQ);
-                    uint32_t jt_instr = cg->code_size;
-                    uint32_t jt_off = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
-                    if (n_body_patches < 64) {
-                        body_patch_offs[n_body_patches] = jt_off + 1;
-                        body_patch_instrs[n_body_patches] = jt_instr;
-                        n_body_patches++;
+                char *rest = NULL;
+                char *name = strtok_r(alternatives, ":", &rest);
+                size_t emitted = 0;
+                while (name) {
+                    int16_t index = ud ? union_variant_index(ud, name) : -1;
+                    if (index < 0) {
+                        cg_error(cg, node->line, "I cannot resolve grouped match variant '%s'", name);
+                        break;
                     }
+                    emit_op(cg, OP_DUP);
+                    emit_op(cg, OP_AGG_TAG);
+                    emit_op(cg, OP_PUSH_I64, (int64_t)index);
+                    emit_op(cg, OP_EQ);
+                    jumps[emitted++] = emit_op(cg, OP_JMP_TRUE, (int32_t)0);
+                    name = strtok_r(NULL, ":", &rest);
                 }
-                /* Last alt: DUP UNION_TAG PUSH vi EQ JMP_FALSE to next */
-                int16_t vi_last = ud ? union_variant_index(ud, alts[n_alts-1]) : (int16_t)(n_alts-1);
-                emit_op(cg, OP_DUP); emit_op(cg, OP_AGG_TAG);
-                emit_op(cg, OP_PUSH_I64, (int64_t)vi_last); emit_op(cg, OP_EQ);
-                jf_instr = cg->code_size;
-                jf_off = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+                free(alternatives);
+                if (emitted != count) {
+                    free(jumps);
+                    break;
+                }
 
-                /* Patch all JMP_TRUE targets to here (body start, after JMP_FALSE) */
-                for (int bp = 0; bp < n_body_patches; bp++) {
-                    patch_jump(cg, body_patch_offs[bp], body_patch_instrs[bp], cg->code_size);
-                }
+                jf_instr = cg->code_size;
+                jf_off = emit_op(cg, OP_JMP, (int32_t)0);
+                for (size_t j = 0; j < emitted; ++j)
+                    patch_jump(cg, jumps[j] + 1, jumps[j], cg->code_size);
+                free(jumps);
             } else {
                 /* DUP the union value for tag check */
                 emit_op(cg, OP_DUP);
@@ -3568,30 +3726,13 @@ static void compile_expr(CG *cg, ASTNode *node) {
 
             /* Compile arm body */
             ASTNode *body = node->as.match_expr.arm_bodies[i];
-            if (body->type == AST_BLOCK) {
-                bool value = false;
-                for (int j = 0; j < body->as.block.count; j++) {
-                    ASTNode *stmt = body->as.block.statements[j];
-                    value = j == body->as.block.count - 1 && ast_is_value_expression(stmt->type)
-                        && check_expression(stmt, cg->env) != TYPE_VOID;
-                    if (value) compile_expr(cg, stmt);
-                    else compile_stmt(cg, stmt);
-                }
-                if (!value) emit_op(cg, OP_PUSH_VOID);
-            } else {
-                compile_expr(cg, body);
-            }
+            compile_value_block(cg, body);
             /* Runtime slots stay allocated; lexical bindings end with this arm. */
             local_names_end(cg, arm_bindings);
             cg->local_binding_count = arm_bindings;
 
             /* Jump to end */
-            if (end_count < 64) {
-                end_instrs[end_count] = cg->code_size;
-                uint32_t je_off = emit_op(cg, OP_JMP, (int32_t)0);
-                end_patches[end_count] = je_off + 1;
-                end_count++;
-            }
+            exits[end_count++] = emit_op(cg, OP_JMP, (int32_t)0);
 
             /* Patch JMP_FALSE to here */
             patch_jump(cg, jf_off + 1, jf_instr, cg->code_size);
@@ -3615,10 +3756,15 @@ static void compile_expr(CG *cg, ASTNode *node) {
 
         /* Patch all end jumps */
         for (int i = 0; i < end_count; i++) {
-            patch_jump(cg, end_patches[i], end_instrs[i], cg->code_size);
+            patch_jump(cg, exits[i] + 1, exits[i], cg->code_size);
         }
+        free(exits);
         break;
     }
+
+    case AST_BLOCK:
+        compile_value_block(cg, node);
+        break;
 
     default:
         /* Try compiling as a statement (blocks, etc.) */
@@ -3761,6 +3907,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     uint32_t saved_code_cap = cg->code_cap;
     memcpy(st->locals, cg->locals, sizeof(cg->locals));
     uint16_t saved_local_count = cg->local_count;
+    uint16_t saved_format_slots = cg->format_slots_plus_one;
     uint16_t saved_local_binding_count = cg->local_binding_count;
     bool saved_names_enabled = cg->names_enabled;
     cg->names_enabled = true;
@@ -3789,6 +3936,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_size = 0;
     cg->code_cap = CODE_INITIAL;
     cg->local_count = 0;
+    cg->format_slots_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)node->as.function.param_count;
     cg->loop_depth = 0;
@@ -3861,6 +4009,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     cg->code_cap = saved_code_cap;
     memcpy(cg->locals, st->locals, sizeof(cg->locals));
     cg->local_count = saved_local_count;
+    cg->format_slots_plus_one = saved_format_slots;
     cg->local_binding_count = saved_local_binding_count;
     cg->names_enabled = saved_names_enabled;
     cg->param_count = saved_param_count;
@@ -3927,10 +4076,11 @@ static void compile_nested_function(CG *cg, ASTNode *node, bool source_binding) 
  * `match` is an exception: its lowering pushes an explicit PUSH_VOID at the
  * end of every arm, so it leaves a value even when that value is void. Asking
  * the type for a match would skip a POP that IS needed, which is the same bug
- * mirrored. An identifier also loads a value, including a stored void value. */
+ * mirrored. Value blocks materialize void in the same way. An identifier
+ * also loads a value, including a stored void value. */
 static bool expr_leaves_value(CG *cg, ASTNode *node) {
     if (!node) return false;
-    if (node->type == AST_MATCH || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
+    if (node->type == AST_MATCH || node->type == AST_BLOCK || (node->type == AST_IF && node->as.if_stmt.else_branch) || node->type == AST_IDENTIFIER || node->type == AST_HANDLE_EXPR || node->type == AST_EFFECT_HANDLER || node->type == AST_EFFECT_OP) return true;
     return check_expression(node, cg->env) != TYPE_VOID;
 }
 
@@ -3980,7 +4130,7 @@ static int32_t direct_call_target(CG *cg, ASTNode *node) {
     if (!node) return -1;
     if (node->type == AST_CALL) {
         const char *name = node->as.call.name;
-        if (!name || local_find(cg, name) >= 0 || upvalue_resolve(cg, name) >= 0)
+        if (!name || callback_value_binding(cg, name))
             return -1;
         int32_t generic = cg_generic_call(cg, node);
         return generic >= 0 ? generic : fn_find(cg, name);
@@ -3990,9 +4140,7 @@ static int32_t direct_call_target(CG *cg, ASTNode *node) {
         snprintf(qualified, sizeof(qualified), "%s.%s",
                  node->as.module_qualified_call.module_alias,
                  node->as.module_qualified_call.function_name);
-        int32_t target = fn_find(cg, qualified);
-        return target >= 0 ? target
-            : fn_find(cg, node->as.module_qualified_call.function_name);
+        return qualified_source_target(cg, qualified, node->as.module_qualified_call.function_name);
     }
     return -1;
 }
@@ -4011,11 +4159,7 @@ static bool compile_tail_call(CG *cg, ASTNode *node) {
     int argc = node->type == AST_CALL ? node->as.call.arg_count
         : node->as.module_qualified_call.arg_count;
     if ((uint16_t)argc != callee->arity) return false;
-    uint8_t *tags = cg->module->function_param_types[target];
-    for (int i = 0; i < argc; i++) {
-        if (!cg_contextual_function(cg, args[i], cg_argument_signature(cg, node, i)))
-            compile_expected_tag(cg, args[i], tags ? tags[i] : TAG_COUNT);
-    }
+    compile_call_arguments(cg, node, args, argc, target);
     emit_op(cg, OP_TAIL_CALL, (uint32_t)target);
     return true;
 }
@@ -4724,6 +4868,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     /* Reset per-function state */
     cg->code_size = 0;
     cg->local_count = 0;
+    cg->format_slots_plus_one = 0;
     cg->local_binding_count = 0;
     cg->param_count = (uint16_t)fn_node->as.function.param_count;
     cg->loop_depth = 0;
@@ -4985,17 +5130,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         /* Register extern function declarations */
         if (item->type == AST_FUNCTION && item->as.function.is_extern) {
-            const char *name = item->as.function.name;
-            uint16_t pc = (uint16_t)item->as.function.param_count;
-            uint8_t ret_tag = type_to_tag(item->as.function.return_type, item->as.function.return_struct_type_name, cg.env);
-
-            /* Build param type tags */
-            uint8_t param_tags[16] = {0};
-            for (int p = 0; p < pc && p < 16; p++) {
-                param_tags[p] = type_to_tag(item->as.function.params[p].type, item->as.function.params[p].struct_type_name, cg.env);
-            }
-
-            register_extern(&cg, name, "", pc, ret_tag, param_tags);
+            register_extern_declaration(&cg, item, "");
         }
 
         /* Process import statements - load module ASTs and register their contents */
@@ -5096,27 +5231,23 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                                 }
                             }
                             if (!qalready && cg.fn_count < MAX_FUNCTIONS) {
-                                cg.functions[cg.fn_count].name = strdup(qname);
-                                cg.functions[cg.fn_count].fn_idx = idx; /* same fn_idx! */
-                                cg.functions[cg.fn_count].body = mitem->as.function.body;
-                                cg.fn_count++;
+                                char *name = strdup(qname);
+                                if (!name) {
+                                    cg_error(&cg, mitem->line, "I could not retain the qualified function name");
+                                    continue;
+                                }
+                                FnEntry *entry = &cg.functions[cg.fn_count++];
+                                entry->name = name;
+                                entry->fn_idx = idx;
+                                entry->body = mitem->as.function.body;
+                                entry->owns_name = true;
                             }
                         }
                     }
 
                     /* Register module's extern function declarations */
                     if (mitem->type == AST_FUNCTION && mitem->as.function.is_extern) {
-                        const char *ename = mitem->as.function.name;
-                        if (extern_find(&cg, ename) < 0) {
-                            uint16_t pc = (uint16_t)mitem->as.function.param_count;
-                            uint8_t ret_tag = type_to_tag(mitem->as.function.return_type, mitem->as.function.return_struct_type_name, cg.env);
-                            uint8_t param_tags[16] = {0};
-                            for (int p = 0; p < pc && p < 16; p++) {
-                                param_tags[p] = type_to_tag(mitem->as.function.params[p].type, mitem->as.function.params[p].struct_type_name, cg.env);
-                            }
-                            register_extern(&cg, ename, lookup_path ? lookup_path : "",
-                                           pc, ret_tag, param_tags);
-                        }
+                        register_extern_declaration(&cg, mitem, lookup_path);
                     }
 
                     /* Register module struct definitions */
@@ -5266,17 +5397,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                 }
 
                 if (mitem->type == AST_FUNCTION && mitem->as.function.is_extern) {
-                    const char *ename = mitem->as.function.name;
-                    if (extern_find(&cg, ename) < 0) {
-                        uint16_t pc = (uint16_t)mitem->as.function.param_count;
-                        uint8_t ret_tag = type_to_tag(mitem->as.function.return_type, mitem->as.function.return_struct_type_name, cg.env);
-                        uint8_t param_tags[16] = {0};
-                        for (int p = 0; p < pc && p < 16; p++) {
-                            param_tags[p] = type_to_tag(mitem->as.function.params[p].type, mitem->as.function.params[p].struct_type_name, cg.env);
-                        }
-                        register_extern(&cg, ename, modules->module_paths[mi],
-                                       pc, ret_tag, param_tags);
-                    }
+                    register_extern_declaration(&cg, mitem, modules->module_paths[mi]);
                 }
 
                 if (mitem->type == AST_STRUCT_DEF && cg.struct_count < MAX_STRUCT_DEFS) {
@@ -5388,6 +5509,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         uint32_t index = function->fn_idx;
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.names_enabled = false;
         cg.current_fn_idx = index;
@@ -5421,6 +5543,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
 
@@ -5569,6 +5692,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
             uint32_t index = nvm_add_function(cg.module, &entry);
             cg.code_size = 0;
             cg.local_count = 0;
+            cg.format_slots_plus_one = 0;
             cg.loop_depth = 0;
             cg.upvalue_count = 0;
             cg.current_fn_idx = index;
@@ -5627,6 +5751,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
 
         cg.code_size = 0;
         cg.local_count = 0;
+        cg.format_slots_plus_one = 0;
         cg.local_binding_count = 0;
         cg.loop_depth = 0;
         emit_op(&cg, OP_PUSH_I64, (int64_t)0);
@@ -5672,6 +5797,10 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     publish_passive(&cg);
     free(cg.code);
     while(cg.generics){CgGeneric *next=cg.generics->next;cg_generic_free(cg.generics);cg.generics=next;}
+    cg_extern_names_free(&cg);
+    for (int i = 0; i < cg.fn_count; ++i) {
+        if (cg.functions[i].owns_name) free(cg.functions[i].name);
+    }
 
     if (cg.had_error) {
         result.ok = false;

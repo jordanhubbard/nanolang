@@ -33,7 +33,8 @@ class NominalModule(unittest.TestCase):
         exe = self.artifacts / name
         self.command(f"{name}-build", [*self.compiler, *self.flags,
             *(["-DSERVICE_ALLOC_TEST"] if instrument else []),
-            "tests/nanoisa/test_file_nominal_module.c", *objects, *self.linkflags, "-o", str(exe)])
+            "tests/nanoisa/test_file_nominal_module.c", *support.objects_before_archives(objects),
+            *self.linkflags, "-o", str(exe)])
         wire = self.artifacts / f"{name}.nvm"
         output = self.command(f"{name}-run", [str(exe), "tests/fixtures/nsi_file_plan.json"],
                               extra={"NOMINAL_MODULE_WIRE": str(wire)})

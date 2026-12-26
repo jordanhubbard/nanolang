@@ -30,7 +30,7 @@ class SelfhostImportPaths(unittest.TestCase):
                                     cwd=ROOT, env=dict(os.environ, TMPDIR=directory),
                                     capture_output=True, text=True, timeout=120)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            retained = list(path.glob("nano_native_*/program.c"))
+            retained = list(path.glob(".nano-native.*/program.c"))
             self.assertEqual(len(retained), 1, result.stdout + result.stderr)
             self.assertIn(str(retained[0]), result.stdout)
             result = subprocess.run([str(path / "helpers")], capture_output=True, text=True)

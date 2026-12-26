@@ -35,10 +35,8 @@ jobs:
     # Ubuntu 24.04/GNU-as 2.42 image; ubuntu-latest now ships binutils 2.46,
     # which my capture predicate refuses (main run 517a6abef seed failure).
     runs-on: ${{ matrix.os == 'ubuntu-latest' && 'ubuntu-24.04' || matrix.os }}
-    # I do not block on xcode-27: hosted run 40168478499 found no
-    # /Applications/Xcode_27.2_beta_2.app on that runner image. The pin now names
-    # Xcode_27.2.app (docs/evidence/xcode-27-requalification-20261026); I keep
-    # this non-blocking until a full hosted run passes through it.
+    # I keep xcode-27 non-blocking under #1049 until all four corpora pass on
+    # the current hosted image with the qualified capture tools.
     continue-on-error: ${{ matrix.os == 'xcode-27' }}
     # I separate long corpora so they each have a hosted job budget.
     # #1057 fixed the memory blowup that coincided with earlier runner shutdowns.
@@ -92,7 +90,7 @@ jobs:
         if: runner.os == 'macOS'
         continue-on-error: true
         run: |
-          dev=/Applications/Xcode_27.2.app/Contents/Developer
+          dev=/Applications/Xcode_27.2.0.app/Contents/Developer
           tools="$dev/Toolchains/XcodeDefault.xctoolchain/usr/bin"
           echo "image: ${ImageOS:-unknown} ${ImageVersion:-unknown}"
           ls -d /Applications/Xcode*.app || true
@@ -137,14 +135,33 @@ jobs:
 
       - name: Build and verify fresh compiler generations
         timeout-minutes: 150
+        env:
+          QUALIFICATION_CORPUS: ${{ matrix.corpus }}
         run: |
           set -o pipefail
-          make -f Makefile.gnu CC="${CC:-cc}" bootstrap3 nano_virt nano_vm nvm2c obj/test_module_generation_probe \
-            2>&1 | tee .test_output/retirement/bootstrap.log
-          shasum -a 256 obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c \
-            bin/nanoc_c bin/nanoc_stage1 \
-            bin/nanoc_stage2 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm \
-            > .test_output/retirement/providers-before.sha256
+          targets=(bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime obj/test_module_generation_probe)
+          providers=(obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c
+                     bin/nano_aot_runtime.o bin/nanoc_c bin/nanoc_stage1 bin/nanoc_stage2
+                     bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm)
+          if [[ "$QUALIFICATION_CORPUS" == retirement ]]; then
+            targets+=(obj/test_affine_c_frontend)
+            providers+=(obj/test_affine_c_frontend)
+          fi
+          make -f Makefile.gnu CC="${CC:-cc}" "${targets[@]}" 2>&1 | tee .test_output/retirement/bootstrap.log
+          shasum -a 256 "${providers[@]}" > .test_output/retirement/providers-before.sha256
+
+      - name: Retain setup and bootstrap evidence before long tests
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: qualification-bootstrap-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/nanolang-ci-logs/
+            .test_output/retirement/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 30
 
       - name: Retain setup and bootstrap evidence before long tests
         if: always()
@@ -191,13 +208,21 @@ jobs:
         if: matrix.corpus == 'retirement'
         timeout-minutes: 30
         env:
+          AFFINE_PROFILE_EVIDENCE_DIR: ${{ github.workspace }}/.test_output/retirement/affine-boundaries
           NANO_CFLAGS: '-fsanitize=address,undefined -fno-omit-frame-pointer'
           NANO_LDFLAGS: '-fsanitize=address,undefined'
+          # I selected Homebrew LLVM on Darwin for this leak check.
+          NANO_FORCE_DETECT_LEAKS: '1'
+          ASAN_OPTIONS: 'detect_leaks=1:leak_check_at_exit=1:halt_on_error=1'
+          LSAN_OPTIONS: 'detect_leaks=1:leak_check_at_exit=1:exitcode=23'
+          UBSAN_OPTIONS: 'halt_on_error=1'
         run: |
           set -o pipefail
-          NANO_NATIVE_TEST_CC="${CC:-cc} -fsanitize=address,undefined -fno-omit-frame-pointer" \
-            make -f Makefile.gnu CC="${CC:-cc}" test-affine-selfhost \
-            2>&1 | tee .test_output/retirement/affine-identity.log
+          export NANO_NATIVE_TEST_CC="${CC:-cc} -fsanitize=address,undefined -fno-omit-frame-pointer"
+          {
+            python3 -m unittest -v tests.test_native_callables.NativeCallables.test_sanitized_runner_reports_leaks_despite_inherited_options &&
+              make -f Makefile.gnu CC="${CC:-cc}" test-affine-selfhost
+          } 2>&1 | tee .test_output/retirement/affine-identity.log
 
       - name: Qualify complete source snapshots
         if: matrix.corpus == 'retirement'
@@ -314,6 +339,8 @@ jobs:
           path: |
             .test_output/retirement/
             obj/bootstrap-nanoisa/**/manifest.json
+            obj/bootstrap-nanoisa/**/retained-host-inputs.json
+            obj/bootstrap-nanoisa/**/unexpected-native-compiler
             obj/bootstrap-nanoisa/**/*.log
             ${{ runner.temp }}/nanolang-ci-logs/
           include-hidden-files: true

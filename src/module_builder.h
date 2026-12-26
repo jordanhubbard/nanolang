@@ -21,7 +21,7 @@ typedef struct {
     bool worker_thread;
 } ModuleCallbackAdapter;
 
-typedef struct {
+typedef struct ModuleBuildMetadata {
     char *name;
     char *version;
     char *description;
@@ -73,6 +73,8 @@ typedef struct {
     size_t ldflags_linux_count;
     char **ldflags_freebsd;
     size_t ldflags_freebsd_count;
+    char **ldflags_windows;
+    size_t ldflags_windows_count;
     
     // macOS frameworks (e.g., ["OpenGL", "Cocoa"])
     char **frameworks;

@@ -5,12 +5,18 @@ import re
 import struct
 import os
 import subprocess
+import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / 'tests/nanoisa/fixtures'
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tests.source_borrow_producers import COMPILERS, EMITTERS, SHADOW_TOOLS, producers  # noqa: E402
 
 
 # I also strip the advisory borrow-place, field-read and field-write facts: only the checked
@@ -411,18 +417,31 @@ class SourceBorrowEmission(unittest.TestCase):
     def setUpClass(cls):
         cls.temporary = tempfile.TemporaryDirectory(prefix='nano-source-borrows-')
         cls.work = Path(cls.temporary.name)
-        cls.emitters = [ROOT / 'bin/nanoisa_emit']
-        cls.shadow_tools = []
-        shadow_source = cls.work / 'shadow_driver.nano'
-        shadow_source.write_text((FIXTURES / 'shadow_module_driver.nano.txt').read_text())
-        for compiler in ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2'):
+        try:
+            built = producers(ROOT, cls.work, FIXTURES / 'shadow_module_driver.nano.txt',
+                              cls.build_producers)
+        except BaseException:
+            cls.temporary.cleanup()
+            raise
+        cls.emitters = [ROOT / 'bin/nanoisa_emit', *(built / name for name in EMITTERS)]
+        cls.shadow_tools = [built / name for name in SHADOW_TOOLS]
+
+    @classmethod
+    def build_producers(cls, work):
+        shadow_source = work / 'shadow_driver.nano'
+        shadow_source.write_bytes((FIXTURES / 'shadow_module_driver.nano.txt').read_bytes())
+        for compiler in COMPILERS:
             if compiler != 'nanoc_c':
-                emitter = cls.work / (compiler + '-emit')
-                cls.command(ROOT / 'bin' / compiler, ROOT / 'src_nano/nanoisa_emit.nano', '-o', emitter, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
-                cls.emitters.append(emitter)
-            shadow_tool = cls.work / (compiler + '-shadows')
-            cls.command(ROOT / 'bin' / compiler, shadow_source, '-o', shadow_tool, timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
-            cls.shadow_tools.append(shadow_tool)
+                cls.build_producer(compiler, ROOT / 'src_nano/nanoisa_emit.nano', work / f'{compiler}-emit')
+            cls.build_producer(compiler, shadow_source, work / f'{compiler}-shadows')
+
+    @classmethod
+    def build_producer(cls, compiler, source, output):
+        timeout = int(os.environ.get('CMD_TIMEOUT', '900'))
+        print(f'I start {output.name} with {compiler} and a {timeout}s deadline.', flush=True)
+        started = time.monotonic()
+        cls.command(ROOT / 'bin' / compiler, source, '-o', output, timeout=timeout)
+        print(f'I built {output.name} in {time.monotonic() - started:.1f}s.', flush=True)
 
     @classmethod
     def tearDownClass(cls):
@@ -543,7 +562,7 @@ class SourceBorrowEmission(unittest.TestCase):
             # execution markers (assembler.c) legitimately shift PCs by a NOP.
             self.assertEqual([row[:2] + row[4:] for row in records],
                              [row[:2] + row[4:] for row in baseline])
-            owners = [row for row in records if row[4] == 'owner']
+            owners = [row for row in records if row[0] == '__nanoisa_shadow_entry' and row[4] == 'owner']
             self.assertEqual(len(owners), 2)
             self.assertNotEqual(owners[0][1], owners[1][1])
             self.assertLessEqual(int(owners[0][3]), int(owners[1][2]))
@@ -1046,7 +1065,7 @@ shadow main { assert true }
         text = (FIXTURES / 'source_borrow_control_flow.nano').read_text()
         cases = {
             'branch_mixed_float': text.replace('set total (+ total 2)', 'let value: float = (+ 2.0 1)'),
-            'loop_string': text.replace('set j 0', 'let value: string = "unsupported"'),
+            'loop_string_assignment': text.replace('set j 0', 'set j "wrong type"'),
             'branch_owner': text.replace('set total (+ total 2)', 'let moved: Pair = root'),
             'branch_destructure': text.replace('set total (+ total 2)', 'let Pair { left, right } = root'),
             'loop_destructure': text.replace('set j 0', 'let Pair { left, right } = root'),
@@ -1407,14 +1426,11 @@ shadow main { assert true }
             self.command(ROOT / 'bin' / compiler, source, '--emit-nvm', '-o', module)
             self.execute_pair(module)
 
-    def test_false_shadow_and_unsupported_graph_preserve_publication(self):
+    def test_false_shadow_and_invalid_ownership_preserve_publication(self):
         text = (FIXTURES / 'source_borrow_shared.nano').read_text()
         cases = {
             'false helper': text.replace('return view.value', 'assert false return view.value'),
-            'scalar-only selected shadows': text[:text.index('shadow read {')] + '\n' + text[text.index('fn main()'):],
             'false shadow': text.replace('shadow main { assert true }', 'shadow main { assert false }'),
-            'shadow calls main': text.replace('shadow main { assert true }', 'shadow main { assert (== (main) 0) }'),
-            'extra function': text + '\nfn extra() -> int { return 1 } shadow extra { assert true }\n',
             'loop resource declaration': text.replace('return 0', 'while false { let extra: Counter = Counter { value: 1, active: true } } return 0'),
             'heap field': text.replace('resource struct Other { value: int, active: bool }',
                                        'resource struct Other { label: string }'),
@@ -1429,11 +1445,6 @@ shadow main { assert true }
                     output.write_bytes(b'previous verified publication')
                     result = subprocess.run([ROOT / 'bin' / compiler, source, '--emit-nvm', '-o', output],
                                             cwd=ROOT, capture_output=True, text=True, timeout=120)
-                    if label == 'scalar-only selected shadows' and compiler != 'nano_virt':
-                        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                        self.assertNotEqual(output.read_bytes(), b'previous verified publication')
-                        self.execute_pair(output)
-                        continue
                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertGreater(result.returncode, 0, 'I require an ordinary reported refusal')
                     self.assertEqual(output.read_bytes(), b'previous verified publication')
@@ -1506,8 +1517,6 @@ shadow main { assert true }
             'moved': base.replace('return 0', 'assert (== (take item) 7) return 0'),
             'nominal': base.replace('let item: Leaf = Leaf {', 'let item: Other = Other {'),
             'unconsumed': base.replace('let Leaf { value, active } = owner return value', 'return owner.value'),
-            'mixed': base.replace('take(owner: Leaf)', 'take(owner: Leaf, view: &Leaf)')
-                .replace('assert (== (take item) 7)', 'let view: Leaf = Leaf { value: 1, active: true } assert (== (take item &view) 7) let Leaf { value, active } = view'),
             'projected': base.replace('fn take', 'resource struct Pair { left: Leaf, right: Leaf }\nfn take', 1)
                 .replace('assert (== (take item) 7)', 'let second: Leaf = Leaf { value: 1, active: true } let pair: Pair = Pair { left: item, right: second } assert (== (take pair.left) 7)'),
         }
@@ -1519,6 +1528,9 @@ shadow main { assert true }
             'two_owned': base.replace('take(owner: Leaf)', 'take(owner: Leaf, second: Leaf)')
                 .replace('let Leaf { value, active } = owner', 'let Leaf { value, active } = second let Leaf { value, active } = owner')
                 .replace('assert (== (take item) 7)', 'let second: Leaf = Leaf { value: 1, active: true } assert (== (take item second) 7)'),
+            'mixed': base.replace('take(owner: Leaf)', 'take(owner: Leaf, view: &Leaf)')
+                .replace('return value', 'return (+ value view.value)')
+                .replace('assert (== (take item) 7)', 'let other: Leaf = Leaf { value: 1, active: true } assert (== (take item &other) 8) let Leaf { value, active } = other assert (== value 1) assert active'),
         }
         for name, text in positives.items():
             self.graph_positive('former-' + name, text)
@@ -1571,6 +1583,87 @@ shadow main { assert true }
             self.execute_pair(module, expected_output=expected_shadow_output)
         # I return the raw driver's dump: it carries the __nanoisa_shadow names.
         return baseline, shadow_dump
+
+    def test_ownership_example_with_borrow_calls_and_main_shadow(self):
+        example = ROOT / 'examples/language/nl_ownership_borrows.nano'
+        baseline, shadows = self.graph_positive(
+            'ownership-example', example.read_text(), b'balance 42\n', b'balance 42\n')
+        self.assertIn('STR_CONCAT', baseline)
+        self.assertIn('STR_FROM_INT', baseline)
+        self.assertIn('CALL_REF', baseline)
+        self.assertIn('.function main 0', shadows)
+        self.assertNotIn('.function __nanoisa_shadow_entry', baseline)
+
+        failed = self.work / 'ownership-early-return.nano'
+        failed.write_text(example.read_text().replace('(!= first 22)', '(!= first 23)'))
+        for compiler in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
+            with self.subTest(compiler=compiler):
+                output = self.work / 'previous.nvm'
+                output.write_bytes(b'previous verified output')
+                result = subprocess.run([ROOT / 'bin' / compiler, failed, '--emit-nvm', '-o', output],
+                                        cwd=ROOT, capture_output=True, text=True, timeout=120)
+                self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn('shadow', (result.stdout + result.stderr).lower())
+                self.assertEqual(output.read_bytes(), b'previous verified output')
+
+    def test_borrow_calls_with_interleaved_values_and_nested_regions(self):
+        text = """resource struct Counter { value: int }
+fn read(counter: &Counter) -> int { return counter.value }
+shadow read {
+    let counter: Counter = Counter { value: 8 }
+    assert (== (read &counter) 8)
+    let Counter { value } = counter
+}
+fn finish(counter: Counter) -> int {
+    let Counter { value } = counter
+    return value
+}
+shadow finish { assert (== (finish Counter { value: 8 }) 8) }
+fn update(multiplier: int, target: &mut Counter, amount: int, base: &Counter) -> int {
+    set target.value (+ (* multiplier amount) base.value)
+    return target.value
+}
+shadow update {
+    let mut target: Counter = Counter { value: 0 }
+    let base: Counter = Counter { value: 1 }
+    assert (== (update 2 &mut target 3 &base) 7)
+    assert (== (finish base) 1)
+    assert (== (finish target) 7)
+}
+fn exercise() -> int {
+    let mut target: Counter = Counter { value: 0 }
+    let input: Counter = Counter { value: 20 }
+    let base: Counter = Counter { value: 2 }
+    let result: int = (update 2 &mut target (read &input) &base)
+    assert (== (read &target) result)
+    assert (== (finish target) 42)
+    assert (== (finish input) 20)
+    assert (== (finish base) 2)
+    return result
+}
+shadow exercise { assert (== (exercise) 42) }
+fn main() -> int { return (- (exercise) 42) }
+shadow main { assert (== (main) 0) }
+"""
+        baseline, _ = self.graph_positive('interleaved-borrows', text)
+        # I preserve the outer hold while evaluating a later argument.
+        self.assertIn('CALL_REF 1 4', baseline)
+        for name, pattern, replacement in (
+            ('wrong call mode', r'CALL_REF 3 0', 'CALL 3'),
+            ('missing references', r'CALL_REF 3 0', 'CALL_REF 3 5'),
+            ('wrong value tag', r'REGION_BEGIN\n  PUSH_I64 2', 'REGION_BEGIN\n  PUSH_BOOL 1'),
+        ):
+            with self.subTest(name=name):
+                mutated, count = re.subn(pattern, replacement, baseline, count=1)
+                self.assertEqual(count, 1)
+                assembly = self.work / 'invalid-borrow.nasm'
+                output = self.work / 'invalid-borrow.nvm'
+                assembly.write_text(mutated)
+                output.write_bytes(b'previous verified output')
+                result = subprocess.run([ROOT / 'bin/nanoisa', 'asm', assembly, '-o', output],
+                                        cwd=ROOT, capture_output=True, text=True, timeout=30)
+                self.assertGreater(result.returncode, 0, result.stderr)
+                self.assertEqual(output.read_bytes(), b'previous verified output')
 
     def test_owned_value_graph_results_and_shadow_main(self):
         text = (FIXTURES / 'source_owned_value_graph.nano').read_text()

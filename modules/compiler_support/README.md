@@ -6,6 +6,11 @@ path in the immutable generation returned by that build. I return an empty
 string when the source, manifest or build is unavailable. I do not compile
 NanoLang expressions or execute bytecode here.
 
+During guarded VM bootstrap I resolve each compiler host module against the
+verified seed closure supplied by my bootstrap driver. I return an empty
+string for an absent binding or missing library. My driver checks the source,
+tool and seed host-library hashes before and after generation.
+
 My C export `nlc_module_artifact(const char *)` returns a per-thread snapshot
 that the next call replaces. Foreign adapters must copy that result when they
 retain it. My NanoLang wrapper copies it into a language string before returning;

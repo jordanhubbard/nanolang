@@ -40,7 +40,10 @@ My canonical documentation map is located at **[docs/README.md](README.md)**.
 ### Modules / FFI
 - [Module System](MODULE_SYSTEM.md)
 - [NSI.md](NSI.md) - v0 contracts, generated stubs, POSIX fabric (`NSI_FABRIC.md`), and 4.5 policy/replay (`NSI_EFFECTS.md`). I do not claim a kernel.
-- [NanoLang 4.5](RELEASE_4.5.md) - Current public cut covering 4.1–4.5. Last public GitHub Release was `v4.0.0`.
+- [NanoLang 5.2](RELEASE_5.2.md) - The 5.2.0 hardening release in preparation: what changes and what remains open.
+- [Platform matrix](PLATFORMS.md) - My required 5.2.0 release platforms (Linux amd64, macOS arm64, Windows arm64) and their evidence.
+- [NanoLang 5.0](RELEASE_5.0.md) - Published `v5.0.0` language contract; `v5.1.0` is the latest published tag (see the changelog).
+- [NanoLang 4.5](RELEASE_4.5.md) - The 4.x public cut covering 4.1–4.5.
 - [NanoLang 4.4](RELEASE_4.4.md) - 4.4 product on `main` before Phase 19; not a public tag.
 - [LinkedIn post for 4.5](LINKEDIN_4.5.md) - Draft covering changes since `v4.0.0`.
 - [Extern FFI](EXTERN_FFI.md)

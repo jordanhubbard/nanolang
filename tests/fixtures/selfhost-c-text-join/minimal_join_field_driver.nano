@@ -1,0 +1,13 @@
+module "src_nano/nvm2c/c_text.nano" as text
+
+fn render() -> string {
+    let literal: text.Bytes = (text.bytes_literal [65])
+    return (+ (int_to_string literal.length) (+ "|" literal.text))
+}
+shadow render { assert (== (render) "1|\"\\101\"") }
+
+fn main() -> int {
+    (println (render))
+    return 0
+}
+shadow main { assert (== (main) 0) }

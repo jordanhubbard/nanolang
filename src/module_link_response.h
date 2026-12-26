@@ -5,7 +5,11 @@
 
 /* Internal graph-capture boundary. A caller must identify its selected linker
  * before choosing a grammar; capture alone does not authorize cache reuse. */
-typedef enum { MODULE_LINK_RESPONSE_GNU = 1, MODULE_LINK_RESPONSE_APPLE = 2 } ModuleLinkResponseGrammar;
+typedef enum {
+    MODULE_LINK_RESPONSE_GNU = 1,
+    MODULE_LINK_RESPONSE_APPLE = 2,
+    MODULE_LINK_RESPONSE_GNU_POSIX = 3
+} ModuleLinkResponseGrammar;
 
 /* I capture 1..64 ordered roots in one transaction, sharing identity and byte
  * budgets. I return all owned path strings or NULL, never a partial set. The
@@ -38,8 +42,8 @@ char *module_capture_link_response(const ModuleBuildMetadata *meta, const char *
  * set of joined library forms; this is not a general compiler option parser.
  * The caller still owns native-input admission and trust in the configured
  * compiler/wrappers. This is not filesystem isolation or a contents check.
- * Zero means unrecognized, invalid, failed, oversized or timed out. This
- * identifies a supported tool contract, not the authenticity of a toolchain. */
+ * For GNU ld I probe the response through the same driver command. Zero
+ * means unrecognized, invalid, failed, oversized or timed out. */
 ModuleLinkResponseGrammar module_query_link_response_grammar(const char *command, const char *parent);
 
 #endif

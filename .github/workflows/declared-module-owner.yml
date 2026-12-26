@@ -1,0 +1,98 @@
+name: Declared module owner qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - .github/workflows/declared-module-owner.yml
+      - src/env.c
+      - src/nanolang.h
+      - src/nanovirt/codegen.c
+      - src/nominal_types.c
+      - src/transpiler_iterative_v3_twopass.c
+      - src/typechecker.c
+      - src_nano/typecheck.nano
+      - src_nano/compiler/nanoisa_codegen.nano
+      - tests/test_declared_module_annotation_owner.py
+      - tests/test_nominal_owner_context.c
+      - tests/test_private_imported_records.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  declared-module-owner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the original translator decoder
+        uses: actions/checkout@v4
+        with:
+          ref: d75f8c423e48e0d1a33e7b06060445695198ab6a
+          path: .test_output/original-translator
+          sparse-checkout: src_nano
+          persist-credentials: false
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev
+
+      - name: Select the qualified Darwin compiler and SDK
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh pkg-config openssl sqlite libffi utf8proc
+          python3 scripts/ci_select_capture_clang.py
+
+      - name: Build and check both source producers
+        run: |
+          set -o pipefail
+          python3 -c 'import yaml' || python3 -m pip install --break-system-packages --user pyyaml
+          evidence="$PWD/.test_output/declared-module-owner"
+          export NANOLANG_ORIGINAL_DECODER_ROOT="$PWD/.test_output/original-translator"
+          export NANOLANG_SOURCE_COMPILER="$evidence/source-producer"
+          mkdir -p "$evidence" "$NANOLANG_ORIGINAL_DECODER_ROOT/modules"
+          {
+            git rev-parse HEAD
+            git -C "$NANOLANG_ORIGINAL_DECODER_ROOT" rev-parse HEAD
+            uname -a
+            cc --version
+            shasum -a 256 src/env.c src/nominal_types.c src/typechecker.c src_nano/typecheck.nano \
+              src_nano/compiler/nanoisa_codegen.nano "$NANOLANG_ORIGINAL_DECODER_ROOT"/src_nano/nvm2c/*.nano
+          } | tee "$evidence/inputs.log"
+          make -j2 bin/nanoc_c nano_virt nano_vm nvm2c nvm2c-runtime 2>&1 | tee "$evidence/build.log"
+          bin/nano_virt src_nano/nanoc_v06.nano --emit-nvm -o "$evidence/seed.nvm" 2>&1 | tee "$evidence/seed.log"
+          bin/nano_vm --verify-only "$evidence/seed.nvm"
+          cat > "$NANOLANG_SOURCE_COMPILER" <<'SH'
+          #!/bin/sh
+          set -eu
+          evidence=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+          root=$(CDPATH= cd -- "$evidence/../.." && pwd)
+          exec "$root/bin/nano_vm" "$evidence/seed.nvm" -- "$@" --emit-nvm
+          SH
+          chmod +x "$NANOLANG_SOURCE_COMPILER"
+          shasum -a 256 bin/{nanoc_c,nano_virt,nano_vm,nvm2c,nano_aot_runtime.o} "$evidence/seed.nvm" > "$evidence/products.sha256"
+          make test-declared-module-annotation-owner 2>&1 | tee "$evidence/tests.log"
+          NANOLANG_VISIBILITY_TEST_SEED="$evidence/seed.nvm" \
+            python3 -m unittest -v tests.test_private_imported_records 2>&1 | tee "$evidence/visibility.log"
+          shasum -c "$evidence/products.sha256"
+
+      - name: Retain qualification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: declared-module-owner-${{ matrix.os }}
+          path: |
+            .test_output/declared-module-owner/*.log
+            .test_output/declared-module-owner/products.sha256
+            .test_output/retirement/capture-toolchain.json
+          include-hidden-files: true

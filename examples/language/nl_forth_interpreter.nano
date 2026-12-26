@@ -30,15 +30,6 @@ from "modules/std/collections/stringbuilder.nano" import StringBuilder, sb_new, 
 from "modules/readline/readline.nano" import rl_readline, rl_add_history, rl_raw_getline, rl_hit_eof
 module "modules/forth_see/forth_see.nano"
 
-extern fn list_int_new() -> int64_t
-extern fn list_int_push(list: int64_t, value: int) -> void
-extern fn list_int_get(list: int64_t, index: int) -> int
-extern fn list_int_set(list: int64_t, index: int, value: int) -> void
-extern fn list_int_length(list: int64_t) -> int
-extern fn list_string_new() -> int64_t
-extern fn list_string_push(list: int64_t, value: string) -> void
-extern fn list_string_get(list: int64_t, index: int) -> string
-extern fn list_string_length(list: int64_t) -> int
 extern fn file_read(_path: string) -> string
 extern fn nl_isatty(_fd: int) -> int
 extern fn get_argc() -> int
@@ -969,7 +960,8 @@ fn exec_tokens(stack: List<int>, rstack: List<int>, dspace: List<int>, wnames: L
                 } else {
                     # Built-in or unknown: disassemble from NanoISA bytecode
                     let see_nvm: string = "bin/nl_forth_interpreter_vm"
-                    let see_isa: string = (nl_forth_see sname see_nvm)
+                    let mut see_isa: string = ""
+                    unsafe { set see_isa (nl_forth_see sname see_nvm) }
                     (println see_isa)
                 }
             }
@@ -1245,7 +1237,8 @@ fn exec_line(stack: List<int>, rstack: List<int>, dspace: List<int>, wnames: Lis
 # Execute a Forth source file line by line. Continues past errors (for test files).
 # Returns dspace[8] = number of test failures (0 = all passed).
 fn run_file(stack: List<int>, rstack: List<int>, dspace: List<int>, wnames: List<string>, wbodies: List<string>, wimm: List<int>, filename: string) -> int {
-    let content: string = (file_read filename)
+    let mut content: string = ""
+    unsafe { set content (file_read filename) }
     if (== (str_length content) 0) {
         (print "Error: cannot read ") (println filename) return (- 0 1)
     } else { (print "") }
@@ -1451,9 +1444,11 @@ fn main() -> int {
     if (> (str_length forth_file) 0) {
         return (run_file stack rstack dspace wnames wbodies wimm forth_file)
     } else {
-        let argc: int = (get_argc)
+        let mut argc: int = 0
+        unsafe { set argc (get_argc) }
         if (> argc 1) {
-            let arg: string = (get_argv 1)
+            let mut arg: string = ""
+            unsafe { set arg (get_argv 1) }
             if (== arg "--interactive") {
                 return (forth_repl stack rstack dspace wnames wbodies wimm)
             } else {
@@ -1465,7 +1460,11 @@ fn main() -> int {
             }
         } else { (print "") }
         let interactive: string = (getenv "FORTH_INTERACTIVE")
-        if (or (> (str_length interactive) 0) (== (nl_isatty 0) 1)) {
+        let mut use_repl: bool = (> (str_length interactive) 0)
+        if (not use_repl) {
+            unsafe { set use_repl (== (nl_isatty 0) 1) }
+        }
+        if use_repl {
             return (forth_repl stack rstack dspace wnames wbodies wimm)
         } else {
             return (forth_demo stack rstack dspace wnames wbodies wimm)

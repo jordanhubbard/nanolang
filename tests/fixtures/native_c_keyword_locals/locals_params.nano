@@ -15,7 +15,7 @@ fn main() -> int {
     let unsigned: int = 7
     let total: int = (sum_signed signed)
     if (== 1 1) {
-        let signed: int = 40
+        let signed: int = (+ (array_length signed) 37)
         (println (int_to_string signed))
     } else {}
     (println (int_to_string (+ (+ total unsigned) (at signed 0))))

@@ -5,6 +5,7 @@
 #define NL_FILE_SOURCE_SNAPSHOT_LIMIT 16u
 #define NL_FILE_SOURCE_SNAPSHOT_BUDGET (64u * 1024u * 1024u)
 typedef struct NlFileSourceSnapshots NlFileSourceSnapshots;
+bool nl_file_source_is_absolute(const char *path, size_t size);
 /* I own immutable source companions, not service authority. Origins are
  * retained absolute source paths. Ancestors remain stable during acquisition.
  * Counted input spans are readable and disjoint from output/context storage.

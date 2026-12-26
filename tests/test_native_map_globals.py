@@ -1,6 +1,7 @@
 """I preserve tagged map globals across calls, mutation and collection."""
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -13,15 +14,28 @@ class NativeMapGlobals(unittest.TestCase):
         return subprocess.run([str(x) for x in args], capture_output=True, text=True,
                               timeout=60, env={**os.environ})
 
-    def check(self, body, helpers='', bad=False, vm_bad=None):
+    def check(self, body, helpers='', bad=False, shape_error=None):
         with tempfile.TemporaryDirectory(prefix='nano-map-global-') as tmp:
             base = Path(tmp)
             nasm, nvm, source, binary = [base / n for n in ('in.nasm', 'in.nvm', 'in.c', 'run')]
             nasm.write_text(HEADER + '.function main 0 2 0 int 1\n' + body +
                             'PUSH_I64 0\nRET\n.end\n' + helpers)
+            if shape_error:
+                result = self.command([ROOT/'bin/nanoisa', 'asm', nasm, '-o', nvm])
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                prior = b'previous C output\n'
+                source.write_bytes(prior)
+                result = self.command([ROOT/'bin/nvm2c', nvm, '-o', source])
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn(shape_error, result.stderr)
+                self.assertEqual(source.read_bytes(), prior)
+                result = self.command([ROOT/'bin/nano_vm', nvm])
+                self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+                self.assertIn('HM_SET', result.stderr)
+                return
             for command in ([ROOT/'bin/nanoisa', 'asm', nasm, '-o', nvm],
                             [ROOT/'bin/nvm2c', nvm, '-o', source],
-                            ['cc', '-std=c11', '-Wall', '-Wextra', '-Werror', '-g',
+                            [*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-Wall', '-Wextra', '-Werror', '-g',
                              '-fsanitize=address,undefined', '-fno-sanitize-recover=all', source, '-o', binary]):
                 result = self.command(command)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -31,10 +45,9 @@ class NativeMapGlobals(unittest.TestCase):
                     source.write_text(generated.replace('    nmap_release_owned();',
                         '    nmap_release_owned();\n'
                         '    if (nmap_owned_live || nmap_live_bytes || nmap_peak_bytes > 69632) abort();\n'))
-            for native, command in enumerate(([ROOT/'bin/nano_vm', nvm], [binary])):
+            for command in ([ROOT/'bin/nano_vm', nvm], [binary]):
                 result = self.command(command)
-                expected_failure = bad if native or vm_bad is None else vm_bad
-                if expected_failure:
+                if bad:
                     self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
                     self.assertNotIn('ERROR: AddressSanitizer', result.stderr)
                     self.assertNotIn('runtime error:', result.stderr)
@@ -62,9 +75,11 @@ class NativeMapGlobals(unittest.TestCase):
         for value in ('PUSH_I64 9', 'PUSH_STR text', 'PUSH_BOOL 1'):
             with self.subTest(value=value):
                 self.check(value + '\nSTORE_GLOBAL 0\nLOAD_GLOBAL 0\nHM_LEN\nPOP\n', bad=True)
-        # I require exact declared value tags in both ordinary backends.
-        self.check('HM_NEW 5 1\nSTORE_GLOBAL 0\nLOAD_GLOBAL 0\nPUSH_STR key\nPUSH_STR text\nHM_SET\nPOP\n', bad=True, vm_bad=True)
         self.check('LOAD_GLOBAL 0\nHM_LEN\nPOP\n', bad=True)
+
+    def test_wrong_declared_value_tag_preserves_prior_output(self):
+        self.check('HM_NEW 5 1\nSTORE_GLOBAL 0\nLOAD_GLOBAL 0\nPUSH_STR key\nPUSH_STR text\nHM_SET\nPOP\n',
+                   shape_error='cannot convert aggregate storage int to string')
 
     def test_global_local_record_and_operand_roots_survive_collection(self):
         from tests.test_native_map_lifetimes import HELPERS

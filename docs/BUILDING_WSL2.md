@@ -136,5 +136,5 @@ sudo apt-get install -y python3
 ## See Also
 
 - [Main README](../README.md)
-- [Platform Compatibility](PLATFORM_COMPATIBILITY.md)
+- [Platform Compatibility](PLATFORMS.md)
 - [Module System](MODULE_SYSTEM.md)

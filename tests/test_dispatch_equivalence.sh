@@ -32,20 +32,11 @@ if [ -d /opt/homebrew/opt/openssl@3/include ]; then
 fi
 
 echo "Building both dispatch strategies..."
-make nano_virt >/dev/null || { echo "cannot build nano_virt"; exit 1; }
+make -f Makefile.gnu nano_virt >/dev/null || { echo "cannot build nano_virt"; exit 1; }
 
-build_vm() {
-    local out="$1"; shift
-    rm -f obj/nanovm/vm.o
-    make nano_vm CFLAGS="$FLAGS $*" >"$out.build.log" 2>&1 || return 1
-    cp bin/nano_vm "$out"
-}
-
-build_vm "$WORK/vm_goto"   || { echo "threaded build failed"; exit 1; }
-build_vm "$WORK/vm_switch" -DNANO_NO_COMPUTED_GOTO \
-    || { echo "switch build failed"; exit 1; }
-rm -f obj/nanovm/vm.o
-make nano_vm >"$WORK/restore.build.log" 2>&1 || exit 1
+make -f Makefile.gnu NANO_DISPATCH_TEST_DIR="$WORK" NANO_DISPATCH_TEST_CFLAGS="$FLAGS" \
+    "$WORK/vm_goto" "$WORK/vm_switch" \
+    >"$WORK/dispatch.build.log" 2>&1 || { echo "dispatch variant build failed"; exit 1; }
 
 shopt -s nullglob
 sources=(tests/*.nano)

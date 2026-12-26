@@ -17,8 +17,11 @@
 #ifndef _DARWIN_C_SOURCE
 #define _DARWIN_C_SOURCE 1
 #endif
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), pthread_rwlock_t */
+#endif
 
+#include "ffi_path.h"
 #include "ffi_loader.h"
 #include "runtime/module_build_dir.h"
 #include <dlfcn.h>
@@ -315,7 +318,9 @@ bool ffi_loader_check_array_abi(const char *module_name, const char *symbol_name
     return valid;
 }
 
-void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name) {
+void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_name,
+                                  void (**worker_cleanup)(void)) {
+    if (worker_cleanup) *worker_cleanup = NULL;
     if (!symbol_name || !module_name) return NULL;
     void *ptr = NULL;
     pthread_rwlock_wrlock(&ffi_lock);
@@ -338,6 +343,14 @@ void *ffi_loader_resolve_retained(const char *symbol_name, const char *module_na
             }
             image->next = retained_images;
             retained_images = image;
+        }
+        if (worker_cleanup) {
+            void *cleanup = dlsym(module->handle, "nano_retained_worker_cleanup_v1");
+            Dl_info adapter_image, cleanup_image;
+            if (cleanup && dladdr(ptr, &adapter_image) && dladdr(cleanup, &cleanup_image) &&
+                adapter_image.dli_fbase == cleanup_image.dli_fbase) {
+                *worker_cleanup = (void (*)(void))cleanup;
+            }
         }
         break;
     }
@@ -429,10 +442,11 @@ bool ffi_loader_find_library(const char *module_name, const char *module_dir,
 
     /* Extensions to try */
     const char *exts[] = {
+        NL_FFI_LIBRARY_EXTENSION,
 #ifdef __APPLE__
-        "dylib",
+        "so",
 #endif
-        "so", NULL
+        NULL
     };
 
     /* Pattern 1: module_dir (interpreter supplies this from import path) */

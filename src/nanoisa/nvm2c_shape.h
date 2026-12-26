@@ -10,6 +10,7 @@
  * A map's edges zero and one are its key and value shapes respectively.
  * An optional's edge zero is the present value shape; absence remains tagged.
  * NUMERIC is an explicit INT|FLOAT leaf, not an inferred exact-kind conflict.
+ * BYTE_INTEGER is the explicit INT|U8 leaf of an accepted byte/integer join.
  * VARIANT_SCALAR is an explicit int/u8/bool/float/string payload set;
  * I never infer it by unifying unrelated exact kinds or arbitrary VALUE.
  * VARIANT_INT_ARRAY adds only exact ARRAY<INT> to that finite payload set.
@@ -19,10 +20,13 @@ typedef enum {
     NVM_SHAPE_UNKNOWN, NVM_SHAPE_INT, NVM_SHAPE_STRING,
     NVM_SHAPE_ARRAY, NVM_SHAPE_RECORD, NVM_SHAPE_MAP, NVM_SHAPE_OPTIONAL,
     NVM_SHAPE_BOOL, NVM_SHAPE_FLOAT, NVM_SHAPE_NUMERIC, NVM_SHAPE_VARIANT_SCALAR, NVM_SHAPE_VARIANT_INT_ARRAY,
-    NVM_SHAPE_FUNCTION, NVM_SHAPE_U8
+    NVM_SHAPE_FUNCTION, NVM_SHAPE_U8, NVM_SHAPE_BYTE_INTEGER,
+    /* I retain 15 as the invalid kind used by my shape probe. */
+    NVM_SHAPE_VARIANT_RECORD = 16,
+    NVM_SHAPE_VARIANT_PROVENANCE
 } NvmShapeKind;
 typedef struct NvmShapeNode NvmShapeNode;
-typedef struct { NvmShapeId source, target; int alias_view; } NvmShapeConversion;
+typedef struct { NvmShapeId source, target; int alias_view, checked_payload; } NvmShapeConversion;
 typedef struct { NvmShapeId element, result; int resolved; } NvmShapeArrayRead;
 typedef struct { uint64_t *keys; size_t count, capacity; } NvmShapePairSet;
 typedef struct {
@@ -64,6 +68,10 @@ int nvm_shape_function_target(NvmShapeGraph *graph, NvmShapeId id,
 /* Storage conversion does not equate source and destination nodes. I solve
  * these directed constraints after collecting the module's exact shapes. */
 int nvm_shape_convert(NvmShapeGraph *graph, NvmShapeId source, NvmShapeId target);
+/* A runtime-checked use extracts at most one optional wrapper after producer
+ * storage resolves. Its exact payload cannot widen the producer or the use,
+ * and an unresolved producer leaves the use unconstrained (#1626). */
+int nvm_shape_checked_payload(NvmShapeGraph *graph, NvmShapeId source, NvmShapeId target);
 /* I separate optional scalar reads from exact element storage, even when
  * the element kind becomes known only through later record conversions. */
 int nvm_shape_array_read(NvmShapeGraph *graph, NvmShapeId element, NvmShapeId result);

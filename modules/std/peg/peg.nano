@@ -21,15 +21,15 @@ extern fn nl_peg_captures(_peg: NlPeg, _input: string) -> array<string>
 extern fn nl_peg_free(_peg: NlPeg) -> void
 
 pub fn compile(pattern: string) -> NlPeg {
-    return (nl_peg_compile pattern)
+    unsafe { return (nl_peg_compile pattern) }
 }
 
 pub fn matches(peg: NlPeg, input: string) -> bool {
-    return (== (nl_peg_match peg input) 1)
+    unsafe { return (== (nl_peg_match peg input) 1) }
 }
 
 pub fn captures(peg: NlPeg, input: string) -> array<string> {
-    return (nl_peg_captures peg input)
+    unsafe { return (nl_peg_captures peg input) }
 }
 
 pub fn free(peg: NlPeg) -> void {

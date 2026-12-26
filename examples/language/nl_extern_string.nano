@@ -6,7 +6,10 @@
 # Prerequisites: nl_hello, nl_functions, nl_strings
 # Expected Output: ==========================================
 
-# Declare external C string functions (read-only, safe)
+# I use an unsafe module here to demonstrate direct calls to C.
+unsafe module nl_extern_string
+
+# I declare the read-only C string functions I call below.
 extern fn strlen(s: string) -> int
 extern fn strcmp(s1: string, s2: string) -> int
 extern fn strncmp(s1: string, s2: string, n: int) -> int

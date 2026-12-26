@@ -2,19 +2,22 @@
 from pathlib import Path
 import shutil
 import shlex
+import socket
 import unittest
 from tests import test_websocket_service_drivers as drivers
 from tests import test_websocket_source_lowering as lowering
 from tests import test_websocket_dispatch as dispatch
 from tests import test_service_lowering as base
 from tests import test_service_lowering_nano as nano
+from tests import test_socket_dispatch as tcp_dispatch
+from tests.test_socket_service_drivers import tcp_exchange
 
 ROOT=base.ROOT
 WS='--allow-websocket-connections'
 FLAGS=[WS,'--allow-temporary-files','--allow-tcp-connections']
 
 
-def graph(work,catalogs=(3,1,2,3),url='ws://localhost:1/test',expected=2):
+def graph(work,catalogs=(3,1,2,3),url='ws://localhost:1/test',expected=2,tcp_peer=None):
     names={1:('filesystem','file'),2:('net','socket'),3:('websocket','websocket')}
     dependencies=[];imports=[];calls=[];flags=[]
     for index,catalog in enumerate(catalogs):
@@ -28,6 +31,9 @@ def graph(work,catalogs=(3,1,2,3),url='ws://localhost:1/test',expected=2):
             body=lowering.SOURCE.split('\n',1)[1].replace('fn main()->int','pub fn probe()->int').replace('ws://127.0.0.1:1/test',url)
             body+=f'\nshadow probe {{assert (== (probe) {expected})}}\n'
             calls.append(f'(part{index}.probe)')
+        elif catalog==2 and tcp_peer is not None:
+            body=tcp_exchange(*tcp_peer)
+            calls.append(f'(part{index}.exchange)')
         elif catalog==1:
             body='''pub fn probe()->int {
  match (temp) {Error(e)=>{assert false return 0} Ok(value)=>{
@@ -42,6 +48,7 @@ shadow probe {assert (== (probe) 3)}
         flag={1:FLAGS[1],2:FLAGS[2],3:WS}[catalog]
         if flag not in flags:flags.append(flag)
     total=catalogs.count(3)*expected+catalogs.count(1)*3
+    if tcp_peer is not None:total+=catalogs.count(2)*90
     root=work/'source.nano'
     root.write_text('\n'.join(imports)+'\nfn main()->int {let mut value:int=0\n'+
         '\n'.join(f'set value (+ value {call})' for call in calls)+
@@ -60,7 +67,8 @@ class MixedWebSocketProducts(unittest.TestCase):
             wires=[]
             for driver in self.drivers:
                 wire=self.work/(driver.name+'.nvm');native=self.work/(driver.name+'.native')
-                for denied in [[],[f for f in flags if f!=WS]]:
+                denied_policies=[[]]+[[flag for flag in flags if flag!=missing] for missing in flags]
+                for denied in denied_policies:
                     wire.write_bytes(b'prior')
                     self.run_command([driver,source,*denied,'--emit-nvm','-o',wire],1)
                     self.assertEqual(wire.read_bytes(),b'prior')
@@ -136,18 +144,32 @@ class MixedWebSocketProducts(unittest.TestCase):
         self.bad_reply=False
         port,messages=self.server()
         count=0
+        tcp_count=0
+        tcp_port,tcp_messages=tcp_dispatch.SocketDispatch.server(self,socket.AF_INET)
         for catalogs in [(3,1,2,3),(3,3,3,3,3)]:
             for host in ['127.0.0.1','localhost']:
-                source,_,flags,expected=graph(self.work,catalogs,url=f'ws://{host}:{port}/?mode=test',expected=77)
+                source,_,flags,expected=graph(self.work,catalogs,url=f'ws://{host}:{port}/?mode=test',
+                                              expected=77,tcp_peer=(4,tcp_port))
                 if host=='localhost':flags+=['--allow-websocket-lookup','--websocket-resolver-helper',str(ROOT/'bin/nano-resolver')]
+                wires=[]
                 for driver in self.drivers:
                     wire=self.work/(driver.name+'.nvm');native=self.work/(driver.name+'.native')
-                    self.run_command([driver,source,*flags,'--emit-nvm','-o',wire])
+                    report=self.run_command([driver,source,*flags,'--emit-nvm','-o',wire])
+                    records=report.stderr.splitlines()
+                    selected=[line[7:] for line in records if line.startswith('SELECT ')]
+                    self.assertEqual(len(selected),len(catalogs)+catalogs.count(3)+1)
+                    self.assertEqual(selected,[line[6:] for line in records if line.startswith('START ')])
+                    self.assertEqual(selected,[line[5:] for line in records if line.startswith('DONE ')])
+                    wires.append(wire.read_bytes())
                     self.run_command([ROOT/'bin/nano_vm','--services','--service-instruction-limit','100000',*flags,wire],expected&255)
                     self.run_command([driver,source,*flags,'-o',native])
                     self.run_command([native,*flags],expected&255)
                     count+=12*catalogs.count(3)
+                    # Both builds run dependency and root shadows, then each product runs once.
+                    tcp_count+=6*catalogs.count(2)
+                for wire in wires[1:]:self.assertEqual(wires[0],wire)
         self.assertEqual(messages,[b'a\0b']*count)
+        self.assertEqual(tcp_messages,[b'\xa5']*tcp_count)
 
 
 class MixedWebSocketLowering(unittest.TestCase):

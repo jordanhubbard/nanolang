@@ -5,9 +5,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from tests import test_native_callables as harness
+from tests.native_test_tools import BIN
 
 ROOT = harness.ROOT
-TRANSLATOR = Path(os.environ.get("NANO_DEAD_CALLABLE_TRANSLATOR", ROOT/"bin/nvm2c"))
+TRANSLATOR = Path(os.environ.get("NANO_DEAD_CALLABLE_TRANSLATOR", BIN / "nvm2c"))
 EMPTY = '''ARR_LITERAL 11 0
 STORE_LOCAL 0
 PUSH_I64 0
@@ -31,8 +32,8 @@ class NativeDeadCallablePaths(unittest.TestCase):
             runner = harness.NativeCallables()
             text, module, source = work/'input.nasm', work/'input.nvm', work/'input.c'
             text.write_text(assembly)
-            runner.checked([ROOT/'bin/nanoisa','asm',text,'-o',module])
-            runner.checked([ROOT/'bin/nano_vm',module])
+            runner.checked([BIN / 'nanoisa','asm',text,'-o',module])
+            runner.checked([BIN / 'nano_vm',module])
             runner.checked([TRANSLATOR,module,'-o',source])
             runner.sanitized(source, work/'native')
 
@@ -41,7 +42,7 @@ class NativeDeadCallablePaths(unittest.TestCase):
             work = Path(tmp)
             source, module, output = work/'input.nasm', work/'input.nvm', work/'output.c'
             source.write_text(assembly)
-            harness.NativeCallables().checked([ROOT/'bin/nanoisa','asm',source,'-o',module])
+            harness.NativeCallables().checked([BIN / 'nanoisa','asm',source,'-o',module])
             output.write_bytes(b'prior accepted output')
             result = subprocess.run([TRANSLATOR,module,'-o',output],capture_output=True,text=True)
             self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
@@ -56,8 +57,8 @@ class NativeDeadCallablePaths(unittest.TestCase):
             work = Path(tmp)
             module, source = work/'input.nvm', work/'input.c'
             runner = harness.NativeCallables()
-            runner.checked([ROOT/'bin/nano_virt',ROOT/'tests/fixtures/legacy-evidence/callable-array-loops-20261010/empty-loop.nano','-o',module])
-            runner.checked([ROOT/'bin/nano_vm',module])
+            runner.checked([BIN / 'nano_virt',ROOT/'tests/fixtures/legacy-evidence/callable-array-loops-20261010/empty-loop.nano','-o',module])
+            runner.checked([BIN / 'nano_vm',module])
             runner.checked([TRANSLATOR,module,'-o',source])
             runner.sanitized(source,work/'native')
 

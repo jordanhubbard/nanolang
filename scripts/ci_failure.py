@@ -21,7 +21,7 @@ MIRROR_FAILURE = re.compile(
     r"could not connect|temporary failure resolving)", re.I
 )
 SNAPSHOT_TIMEOUT = re.compile(
-    r"^#\d+ \d+\.\d+ Ign:\d+ https://snapshot\.ubuntu\.com/\S+[^\n]*\n"
+    r"^#\d+ \d+\.\d+ (?:Get|Ign):\d+ https://snapshot\.ubuntu\.com/\S+[^\n]*\n"
     r"^Command '\['docker', 'build', [^\n]+\]' timed out after \d+ seconds$",
     re.M,
 )

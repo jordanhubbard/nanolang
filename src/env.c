@@ -29,6 +29,17 @@ void env_symbol_index_invalidate(Environment *env) {
     env->symbol_index = NULL;
 }
 
+void env_discard_checker_symbols(Environment *env, int saved_count) {
+    if (!env) return;
+    /* I own these binding names. The AST and checker retain their annotations
+     * and any placeholder storage independently of the binding. */
+    while (env->symbol_count > saved_count) {
+        Symbol *symbol = &env->symbols[--env->symbol_count];
+        free(symbol->name);
+        free(symbol->struct_type_name);
+    }
+}
+
 static uint64_t symbol_name_hash(const char *name) {
     uint64_t hash = UINT64_C(14695981039346656037);
     for (const unsigned char *p = (const unsigned char *)name; *p; ++p) {
@@ -196,19 +207,22 @@ static Function *function_named(Environment *env, const char *name,
                 (line == scope->scope_end_line && column >= scope->scope_end_column))) continue;
             return function; /* I prefer the nearest visible lexical declaration. */
         }
+        /* I keep a visible extern ahead of an earlier seeded builtin entry. */
+        if (first && first->is_extern && function->is_seeded_builtin) continue;
         first = function; /* I retain the earliest matching module declaration. */
     }
     return first;
 }
 
 /* I retain checker allocations independently of mutable symbol/function slots.
- * Every registered block is unique and shallowly freed; borrowed subgraphs are
- * never traversed. This deliberately does not change runtime value ownership. */
+ * Untyped blocks are shallowly freed. Only explicitly copied TypeInfo roots
+ * use recursive retirement. Ordinary borrowed AST annotations stay borrowed. */
 struct EnvCheckerAllocation {
     void *allocation;
+    void (*release)(void *);
     struct EnvCheckerAllocation *next;
 };
-void *env_own_checker_allocation(Environment *env, void *allocation) {
+static void *own_checker_payload(Environment *env, void *allocation, void (*release)(void *)) {
     if (!allocation) return NULL;
     struct EnvCheckerAllocation *entry = malloc(sizeof *entry);
     if (!entry) {
@@ -216,9 +230,22 @@ void *env_own_checker_allocation(Environment *env, void *allocation) {
         exit(1);
     }
     entry->allocation = allocation;
+    entry->release = release;
     entry->next = env->checker_allocations;
     env->checker_allocations = entry;
     return allocation;
+}
+
+void *env_own_checker_allocation(Environment *env, void *allocation) {
+    return own_checker_payload(env, allocation, free);
+}
+
+static void release_checker_type_info(void *allocation) {
+    free_payload_type_info(allocation);
+}
+
+TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info) {
+    return own_checker_payload(env, info, release_checker_type_info);
 }
 
 /* Create environment */
@@ -311,9 +338,9 @@ static void env_free_value(Value v) {
     if (v.type == VAL_STRUCT) {
         StructValue *sv = v.as.struct_val;
         if (!sv) return;
-        free(sv->struct_name);
+        if (!sv->names_shared) free(sv->struct_name);
         for (int j = 0; j < sv->field_count; j++) {
-            free(sv->field_names[j]);
+            if (!sv->names_shared) free(sv->field_names[j]);
             if (sv->field_values[j].type == VAL_STRING) {
                 /* Release GC-managed strings in struct fields */
                 if (gc_is_managed(sv->field_values[j].as.string_val)) {
@@ -323,20 +350,167 @@ static void env_free_value(Value v) {
                 }
             }
         }
-        free(sv->field_names);
+        if (!sv->names_shared) free(sv->field_names);
         free(sv->field_values);
         free(sv);
         return;
     }
     if (v.type == VAL_FUNCTION) {
-        if (v.as.function_val.function_name) {
-            free((char*)v.as.function_val.function_name);
-        }
-        if (v.as.function_val.signature) {
-            free_function_signature(v.as.function_val.signature);
-        }
+        free_function_value(v);
         return;
     }
+}
+
+/* ── #1211: typed-list record roots ─────────────────────────────────────
+ * List_T_push stores the raw StructValue pointer and List_T_get returns it,
+ * so a list element can share its header with the binding that owns it.
+ * Replacing that binding must not free a header a list still points to.
+ * I keep an environment-private open-addressed table of rooted headers. When
+ * an owning binding releases a rooted header, ownership transfers to the
+ * environment (the header is "adopted") and pointer identity is preserved;
+ * free_environment releases each adopted header exactly once, after every
+ * binding. Headers that were rooted but never released by an interpreter
+ * binding (caller-owned C/API storage) are never freed here. */
+typedef struct {
+    StructValue *record;
+    size_t roots;
+    bool adopted;
+} EnvListRootEntry;
+
+struct EnvListRoots {
+    EnvListRootEntry *slots;
+    size_t capacity; /* power of two, or 0 */
+    size_t count;
+    size_t adopted;
+};
+
+static size_t env_list_root_hash(const void *ptr, size_t mask) {
+    uintptr_t x = (uintptr_t)ptr;
+    x ^= x >> 33;
+    x *= (uintptr_t)0xff51afd7ed558ccdULL;
+    x ^= x >> 29;
+    return (size_t)x & mask;
+}
+
+static EnvListRootEntry *env_list_root_find(const struct EnvListRoots *roots, const StructValue *record) {
+    if (!roots || !roots->capacity || !record) return NULL;
+    size_t mask = roots->capacity - 1;
+    for (size_t i = env_list_root_hash(record, mask);; i = (i + 1) & mask) {
+        EnvListRootEntry *entry = &roots->slots[i];
+        if (!entry->record) return NULL;
+        if (entry->record == record) return entry;
+    }
+}
+
+static void env_list_root_grow(struct EnvListRoots *roots) {
+    size_t next = roots->capacity ? roots->capacity * 2 : 64;
+    EnvListRootEntry *slots = calloc(next, sizeof *slots);
+    if (!slots) {
+        fprintf(stderr, "I could not track typed-list record roots.\n");
+        exit(1);
+    }
+    for (size_t i = 0; i < roots->capacity; i++) {
+        EnvListRootEntry entry = roots->slots[i];
+        if (!entry.record) continue;
+        size_t j = env_list_root_hash(entry.record, next - 1);
+        while (slots[j].record) j = (j + 1) & (next - 1);
+        slots[j] = entry;
+    }
+    free(roots->slots);
+    roots->slots = slots;
+    roots->capacity = next;
+}
+
+void env_note_list_record_root(Environment *env, StructValue *record) {
+    if (!env || !record) return;
+    if (!env->list_roots) {
+        env->list_roots = calloc(1, sizeof *env->list_roots);
+        if (!env->list_roots) {
+            fprintf(stderr, "I could not track typed-list record roots.\n");
+            exit(1);
+        }
+    }
+    struct EnvListRoots *roots = env->list_roots;
+    EnvListRootEntry *entry = env_list_root_find(roots, record);
+    if (entry) {
+        entry->roots++;
+        return;
+    }
+    if ((roots->count + 1) * 4 > roots->capacity * 3) env_list_root_grow(roots);
+    size_t mask = roots->capacity - 1;
+    size_t i = env_list_root_hash(record, mask);
+    while (roots->slots[i].record) i = (i + 1) & mask;
+    roots->slots[i].record = record;
+    roots->slots[i].roots = 1;
+    roots->slots[i].adopted = false;
+    roots->count++;
+}
+
+size_t env_list_record_root_count(const Environment *env) {
+    return env && env->list_roots ? env->list_roots->count : 0;
+}
+
+size_t env_list_record_adopted_count(const Environment *env) {
+    return env && env->list_roots ? env->list_roots->adopted : 0;
+}
+
+/* I release one owning binding's value. A record header that a typed list
+ * still roots is adopted by the environment instead of freed. */
+static void env_release_binding_value(Environment *env, Value v) {
+    if (v.type == VAL_STRUCT && v.as.struct_val) {
+        EnvListRootEntry *entry = env_list_root_find(env->list_roots, v.as.struct_val);
+        if (entry) {
+            if (!entry->adopted) {
+                entry->adopted = true;
+                env->list_roots->adopted++;
+            }
+            return;
+        }
+    }
+    env_free_value(v);
+}
+
+/* I release an owned record binding, adopting any subtree rooted in a typed list. */
+void env_release_record_binding(Environment *env, StructValue *record) {
+    if (!record) return;
+    if (env && env->list_roots) {
+        EnvListRootEntry *entry = env_list_root_find(env->list_roots, record);
+        if (entry) {
+            if (!entry->adopted) {
+                entry->adopted = true;
+                env->list_roots->adopted++;
+            }
+            return;
+        }
+        for (int i = 0; i < record->field_count; i++) {
+            if (record->field_values[i].type == VAL_STRUCT &&
+                record->field_values[i].as.struct_val) {
+                env_release_record_binding(env, record->field_values[i].as.struct_val);
+                record->field_values[i] = create_void();
+            }
+        }
+    }
+    nl_record_release(record);
+}
+
+/* After every binding is gone, I free adopted headers once and drop the
+ * table. Caller-owned rooted headers stay with their caller. */
+static void env_list_roots_free(Environment *env) {
+    struct EnvListRoots *roots = env->list_roots;
+    if (!roots) return;
+    for (size_t i = 0; i < roots->capacity; i++) {
+        EnvListRootEntry *entry = &roots->slots[i];
+        if (entry->record && entry->adopted) {
+            Value v;
+            memset(&v, 0, sizeof v);
+            v.type = VAL_STRUCT;
+            v.as.struct_val = entry->record;
+            env_free_value(v);
+        }
+    }
+    free(roots->slots);
+    free(roots);
+    env->list_roots = NULL;
 }
 
 /* ── Alias-safe static-array reclamation ─────────────────────────────────
@@ -391,6 +565,8 @@ static void env_ptrset_add(const void ***set, size_t *count, size_t *cap, const 
     (*set)[(*count)++] = ptr;
 }
 
+static void env_release_value_arrays(EnvArrayReclaim *ctx, Value v);
+
 /* I release one static array's storage, its owned elements and any nested
  * arrays. The freed set keeps shared containers from being released twice. */
 static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
@@ -399,32 +575,19 @@ static void env_release_array(EnvArrayReclaim *ctx, Array *arr) {
     env_ptrset_add(&ctx->freed, &ctx->freed_count, &ctx->freed_cap, arr);
     s_static_array_reclaims++;
 
-    if (arr->element_type == VAL_ARRAY) {
+    if (arr->element_type == VAL_ARRAY || arr->element_type == VAL_UNION) {
         Value *elems = (Value *)arr->data;
         for (int i = 0; i < arr->length; i++) {
-            if (elems[i].type == VAL_ARRAY) env_release_array(ctx, elems[i].as.array_val);
+            env_release_value_arrays(ctx, elems[i]);
         }
     } else if (arr->element_type == VAL_STRUCT) {
         StructValue **elems = (StructValue **)arr->data;
         for (int i = 0; i < arr->length; i++) {
             StructValue *sv = elems[i];
             if (!sv) continue;
-            for (int j = 0; j < sv->field_count; j++) {
-                if (sv->field_values[j].type == VAL_ARRAY)
-                    env_release_array(ctx, sv->field_values[j].as.array_val);
-            }
-            for (int j = 0; j < sv->field_count; j++) {
-                free(sv->field_names[j]);
-                Value f = sv->field_values[j];
-                if (f.type == VAL_STRING) {
-                    if (gc_is_managed(f.as.string_val)) gc_release(f.as.string_val);
-                    else free(f.as.string_val);
-                }
-            }
-            free(sv->field_names);
-            free(sv->field_values);
-            free(sv->struct_name);
-            free(sv);
+            for (int j = 0; j < sv->field_count; j++)
+                env_release_value_arrays(ctx, sv->field_values[j]);
+            nl_record_release(sv);
         }
     } else if (arr->element_type == VAL_FUNCTION) {
         Value *elems = (Value *)arr->data;
@@ -485,6 +648,18 @@ void env_reclaim_static_arrays(Environment *env) {
 }
 
 /* Free environment */
+/* Every EnumDef producer (typechecker, eval) hands me heap copies of all of
+ * its strings, including module_name (#1638). */
+static void env_release_enum_def(EnumDef *enum_def) {
+    free(enum_def->name);
+    free(enum_def->original_name);
+    free(enum_def->module_name);
+    for (int j = 0; enum_def->variant_names && j < enum_def->variant_count; j++)
+        free(enum_def->variant_names[j]);
+    free(enum_def->variant_names);
+    free(enum_def->variant_values);
+}
+
 void free_environment(Environment *env) {
     checked_borrow_end(env);
     nl_service_ownership_free(env->service_ownership);
@@ -502,8 +677,9 @@ void free_environment(Environment *env) {
             free(env->symbols[i].struct_type_name);
         }
         if (env->symbols[i].type != TYPE_BORROW_SHARED && env->symbols[i].type != TYPE_BORROW_MUT)
-            env_free_value(env->symbols[i].value);
+            env_release_binding_value(env, env->symbols[i].value);
     }
+    env_list_roots_free(env);
     free(env->symbols);
     if (env->import_tracker) {
         free(env->import_tracker->imports);
@@ -535,6 +711,10 @@ void free_environment(Environment *env) {
     }
     free(env->structs);
     
+    for (int i = 0; i < env->effect_count; i++) env_free_effect_def(&env->effects[i]);
+    free(env->effects);
+    env->effects = NULL;
+    env->effect_count = env->effect_capacity = 0;
     while (env->effect_imports) {
         EffectImport *item = env->effect_imports;
         env->effect_imports = item->next;
@@ -545,15 +725,7 @@ void free_environment(Environment *env) {
         env->enum_imports = item->next;
         free(item->name); free(item->owner_module); free(item->target_name); free(item);
     }
-    for (int i = 0; i < env->enum_count; i++) {
-        free(env->enums[i].name);
-        free(env->enums[i].original_name);
-        for (int j = 0; j < env->enums[i].variant_count; j++) {
-            free(env->enums[i].variant_names[j]);
-        }
-        free(env->enums[i].variant_names);
-        free(env->enums[i].variant_values);
-    }
+    for (int i = 0; i < env->enum_count; i++) env_release_enum_def(&env->enums[i]);
     free(env->enums);
     
     /* Free unions */
@@ -685,7 +857,7 @@ void free_environment(Environment *env) {
     while (env->checker_allocations) {
         struct EnvCheckerAllocation *entry = env->checker_allocations;
         env->checker_allocations = entry->next;
-        free(entry->allocation);
+        entry->release(entry->allocation);
         free(entry);
     }
     /* Maps are opaque handles to the teardown above. I retire them last,
@@ -751,8 +923,7 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
     /* Borrowed parameters retain their caller's identity and do not own its storage. */
     if (value.type == VAL_STRUCT && value.as.struct_val &&
         type != TYPE_BORROW_SHARED && type != TYPE_BORROW_MUT) {
-        StructValue *sv = value.as.struct_val;
-        value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+        value = nl_record_copy(value.as.struct_val);
     }
     if (env->symbol_count >= env->symbol_capacity) {
         env->symbol_capacity *= 2;
@@ -781,6 +952,11 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
     sym.scope_end_column = 0;
     sym.def_file = env->current_file;   /* NULL when no file is in scope */
 
+    /* #1298: I record that a binding now holds this managed string before any
+     * store below. Only a string some binding has already held can alias one. */
+    bool string_may_alias = value.type == VAL_STRING && value.as.string_val &&
+        gc_is_managed(value.as.string_val) && gc_env_bound_mark(value.as.string_val);
+
     /* WORKAROUND: Check if symbol already exists and preserve/update metadata */
     /* This handles a bug where symbols are added multiple times during type-checking.
      * When a symbol is re-added, preserve or update struct_type_name to maintain type information. */
@@ -807,7 +983,7 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
     /* GC refcount fix: If this string value is already referenced by another
      * variable in the environment, increment refcount to prevent use-after-free
      * when one variable is later reassigned. Handles: let s = (func); let mut r = s */
-    if (value.type == VAL_STRING && value.as.string_val && gc_is_managed(value.as.string_val)) {
+    if (string_may_alias) {
         for (int i = 0; i < env->symbol_count; i++) {
             if (env->symbols[i].value.type == VAL_STRING &&
                 env->symbols[i].value.as.string_val == value.as.string_val) {
@@ -1008,16 +1184,16 @@ static void env_set_binding_impl(Environment *env, Symbol *sym, Value value) {
         /* I copy before releasing the old binding, including self-assignment
          * and a record field borrowed from that binding. */
         if (value.type == VAL_STRUCT && value.as.struct_val) {
-            StructValue *sv = value.as.struct_val;
-            value = create_struct(sv->struct_name, sv->field_names, sv->field_values, sv->field_count);
+            value = nl_record_copy(value.as.struct_val);
         }
-        env_free_value(sym->value);
+        env_release_binding_value(env, sym->value);
         sym->value = value;
 
         /* GC refcount fix: If the new string value is already referenced by
          * another variable, increment refcount to prevent use-after-free.
          * Handles: set x y where y is a string variable */
-        if (value.type == VAL_STRING && value.as.string_val && gc_is_managed(value.as.string_val)) {
+        if (value.type == VAL_STRING && value.as.string_val && gc_is_managed(value.as.string_val) &&
+            gc_env_bound_mark(value.as.string_val)) {
             for (int i = 0; i < env->symbol_count; i++) {
                 if (&env->symbols[i] != sym &&
                     env->symbols[i].value.type == VAL_STRING &&
@@ -1028,6 +1204,13 @@ static void env_set_binding_impl(Environment *env, Symbol *sym, Value value) {
             }
         }
     }
+}
+
+/* #1298: every direct store of a managed string into a binding records it, so
+ * the alias searches above stay exact when they skip a never-bound string. */
+void env_note_binding_value(Value value) {
+    if (value.type == VAL_STRING && value.as.string_val && gc_is_managed(value.as.string_val))
+        (void)gc_env_bound_mark(value.as.string_val);
 }
 
 void env_set_var(Environment *env, const char *name, Value value) {
@@ -1091,7 +1274,48 @@ static bool namespace_owned_by(const ModuleNamespace *ns, const char *owner) {
            (ns->owner_module && owner && strcmp(ns->owner_module, owner) == 0);
 }
 
+/* I enforce record privacy at named import boundaries. */
+bool env_record_is_private_import(Environment *env, const StructDef *record) {
+    if (!record || record->is_pub || !record->module_name ||
+        (env->current_module && strcmp(env->current_module, record->module_name) == 0))
+        return false;
+    for (int i = 0; i < env->namespace_count; ++i) {
+        const ModuleNamespace *space = &env->namespaces[i];
+        if (namespace_owned_by(space, env->current_module) && space->module_name &&
+            strcmp(space->module_name, record->module_name) == 0)
+            return true;
+    }
+    return false;
+}
+
 /* Get function */
+/* #1298: I find the first BUILTIN_LANG registry entry with this name, exactly
+ * as an ordered scan would, through an index built once from the constant
+ * registry. Every call evaluation asks this question, so a linear strcmp scan
+ * of the registry dominated interpreted shadow time. */
+#define BUILTIN_LANG_INDEX_SLOTS 1024
+static int builtin_lang_registry_index(const char *name) {
+    static int16_t slots[BUILTIN_LANG_INDEX_SLOTS];
+    static bool built = false;
+    if (!built) {
+        for (int k = 0; k < BUILTIN_LANG_INDEX_SLOTS; k++) slots[k] = -1;
+        for (int i = 0; i < builtin_registry_count; i++) {
+            const char *entry = builtin_registry[i].name;
+            if (!(builtin_registry[i].flags & BUILTIN_LANG) || !entry) continue;
+            size_t k = symbol_name_hash(entry) & (BUILTIN_LANG_INDEX_SLOTS - 1);
+            while (slots[k] >= 0 && strcmp(builtin_registry[slots[k]].name, entry) != 0)
+                k = (k + 1) & (BUILTIN_LANG_INDEX_SLOTS - 1);
+            if (slots[k] < 0) slots[k] = (int16_t)i;  /* the first entry wins */
+        }
+        built = true;
+    }
+    for (size_t k = symbol_name_hash(name) & (BUILTIN_LANG_INDEX_SLOTS - 1); slots[k] >= 0;
+         k = (k + 1) & (BUILTIN_LANG_INDEX_SLOTS - 1)) {
+        if (strcmp(builtin_registry[slots[k]].name, name) == 0) return slots[k];
+    }
+    return -1;
+}
+
 Function *env_get_function_at(Environment *env, const char *name, int line, int column) {
     if (!name) {
         return NULL;
@@ -1135,29 +1359,41 @@ Function *env_get_function_at(Environment *env, const char *name, int line, int 
         if (function) return function;
     }
 
+    /* I keep the signature of a visible declaration that shares a builtin name. */
+    Function *local = function_named(env, name, env->current_module, true, false, line, column);
+    if (local && (local->body || local->is_extern)) return local;
+
     /* Check built-in functions via unified registry (only BUILTIN_LANG entries) */
-    for (int i = 0; i < builtin_registry_count; i++) {
-        if (!(builtin_registry[i].flags & BUILTIN_LANG)) continue;
-        if (safe_strcmp(builtin_registry[i].name, name) == 0) {
-            /* Create static function objects for built-ins */
-            static Function func_cache[256];
-            static bool initialized[256] = {false};
-
-            if (!initialized[i]) {
-                func_cache[i].name = (char *)builtin_registry[i].name;
-                func_cache[i].param_count = builtin_registry[i].arity;
-                func_cache[i].return_type = builtin_registry[i].return_type;
-                func_cache[i].params = NULL;  /* Built-ins don't need param names */
-                func_cache[i].body = NULL;
-                func_cache[i].shadow_test = NULL;
-                initialized[i] = true;
+    static Function func_cache[256];
+    static Parameter fixed_params[256][sizeof builtin_registry[0].param_types / sizeof(Type)];
+    static bool initialized[256];
+    int i = builtin_lang_registry_index(name);
+    if (i >= 0 && (size_t)i < sizeof func_cache / sizeof func_cache[0]) {
+        if (!initialized[i]) {
+            const BuiltinEntry *entry = &builtin_registry[i];
+            Function *function = &func_cache[i];
+            function->name = (char *)entry->name;
+            function->param_count = entry->arity;
+            function->return_type = entry->return_type;
+            /* I retain exact STRING and FLOAT metadata where my builtin
+             * registry declares it. */
+            if (entry->arity <= sizeof fixed_params[i] / sizeof fixed_params[i][0]) {
+                for (int p = 0; p < entry->arity; ++p) {
+                    Type type = entry->param_types[p];
+                    bool fixed_operand = type == TYPE_STRING || type == TYPE_FLOAT;
+                    fixed_params[i][p] = (Parameter){
+                        .name = "argument",
+                        .type = fixed_operand ? type : TYPE_UNKNOWN,
+                        .element_type = TYPE_UNKNOWN,
+                    };
+                    if (fixed_operand) function->params = fixed_params[i];
+                }
             }
-
-            return &func_cache[i];
+            initialized[i] = true;
         }
+        return &func_cache[i];
     }
 
-    Function *local = function_named(env, name, env->current_module, true, false, line, column);
     return local ? local : function_named(env, name, NULL, false, false, line, column);
 }
 
@@ -1174,9 +1410,9 @@ bool env_array_push_is_builtin(Environment *env, int line, int column) {
 
 /* I classify a call only after lexical and declared function resolution. */
 const char *env_array_operation(Environment *env, ASTNode *call) {
-    if (!call || call->type != AST_CALL || call->as.call.func_expr ||
-        !builtin_is_array_operation(call->as.call.name)) return "";
+    if (!call || call->type != AST_CALL || call->as.call.func_expr) return "";
     const char *name = call->as.call.name;
+    if (!name || (!builtin_is_array_operation(name) && strcmp(name, "array_concat"))) return "";
     if (env_get_var_visible_at(env, name, call->line, call->column)) return "";
     Function *function = env_get_function_at(env, name, call->line, call->column);
     if (function && (function->body || function->is_extern)) return "";
@@ -1237,11 +1473,8 @@ Value create_string(const char *val) {
 }
 
 Value create_void(void) {
-    Value v;
+    Value v = {0};
     v.type = VAL_VOID;
-    v.is_return = false;
-    v.is_break = false;
-    v.is_continue = false;
     return v;
 }
 
@@ -1264,12 +1497,172 @@ Value create_array(ValueType elem_type, int length, int capacity) {
         case VAL_BOOL:   elem_size = sizeof(bool); break;
         case VAL_STRING: elem_size = sizeof(char*); break;
         case VAL_ARRAY:
+        case VAL_UNION:
         case VAL_FUNCTION: elem_size = sizeof(Value); break;
         default:         elem_size = sizeof(void*); break;
     }
     v.as.array_val->data = calloc(v.as.array_val->capacity, elem_size);
     
     return v;
+}
+
+/* ── #1298: shared record name vectors ───────────────────────────────────
+ * Binding, assignment and return copies of a record used to strdup its type
+ * name and every field name. For wide records (the self-hosted Parser has
+ * dozens of fields) those allocations dominated interpreted shadow time. I
+ * intern one immutable vector per (type name, ordered field names) and let
+ * interpreter copies share it. The table owns every vector for the life of
+ * the process and stays reachable, so leak checkers see no loss. */
+typedef struct {
+    char *struct_name;
+    char **names;
+    int count;
+    uint64_t hash;
+} SharedRecordNames;
+
+static SharedRecordNames **g_record_names;
+static size_t g_record_names_capacity; /* power of two, or 0 */
+static size_t g_record_names_count;
+
+static uint64_t record_names_hash(const char *struct_name, char *const *names, int count) {
+    uint64_t hash = symbol_name_hash(struct_name) ^ (uint64_t)(unsigned)count;
+    for (int i = 0; i < count; i++)
+        hash = (hash * UINT64_C(1099511628211)) ^ symbol_name_hash(names[i]);
+    return hash;
+}
+
+static bool record_names_match(const SharedRecordNames *entry, uint64_t hash,
+                               const char *struct_name, char *const *names, int count) {
+    if (entry->hash != hash || entry->count != count || strcmp(entry->struct_name, struct_name) != 0)
+        return false;
+    for (int i = 0; i < count; i++)
+        if (strcmp(entry->names[i], names[i]) != 0) return false;
+    return true;
+}
+
+static void record_names_out_of_memory(void) {
+    fprintf(stderr, "Error: Out of memory sharing record field names\n");
+    exit(1);
+}
+
+static const SharedRecordNames *record_names_intern(const char *struct_name, char *const *names, int count) {
+    uint64_t hash = record_names_hash(struct_name, names, count);
+    if (g_record_names_capacity) {
+        size_t mask = g_record_names_capacity - 1;
+        for (size_t i = (size_t)hash & mask; g_record_names[i]; i = (i + 1) & mask)
+            if (record_names_match(g_record_names[i], hash, struct_name, names, count))
+                return g_record_names[i];
+    }
+    if ((g_record_names_count + 1) * 2 > g_record_names_capacity) {
+        size_t next = g_record_names_capacity ? g_record_names_capacity * 2 : 256;
+        SharedRecordNames **slots = calloc(next, sizeof *slots);
+        if (!slots) record_names_out_of_memory();
+        for (size_t i = 0; i < g_record_names_capacity; i++) {
+            SharedRecordNames *entry = g_record_names[i];
+            if (!entry) continue;
+            size_t j = (size_t)entry->hash & (next - 1);
+            while (slots[j]) j = (j + 1) & (next - 1);
+            slots[j] = entry;
+        }
+        free(g_record_names);
+        g_record_names = slots;
+        g_record_names_capacity = next;
+    }
+    SharedRecordNames *entry = calloc(1, sizeof *entry);
+    if (!entry) record_names_out_of_memory();
+    entry->struct_name = strdup(struct_name);
+    entry->names = malloc(sizeof(char *) * (size_t)(count > 0 ? count : 1));
+    if (!entry->struct_name || !entry->names) record_names_out_of_memory();
+    for (int i = 0; i < count; i++) {
+        entry->names[i] = strdup(names[i]);
+        if (!entry->names[i]) record_names_out_of_memory();
+    }
+    entry->count = count;
+    entry->hash = hash;
+    size_t mask = g_record_names_capacity - 1;
+    size_t i = (size_t)hash & mask;
+    while (g_record_names[i]) i = (i + 1) & mask;
+    g_record_names[i] = entry;
+    g_record_names_count++;
+    return entry;
+}
+
+void nl_record_share_names(StructValue *dst, const StructValue *src) {
+    if (src->names_shared) {
+        dst->struct_name = src->struct_name;
+        dst->field_names = src->field_names;
+    } else {
+        const SharedRecordNames *entry = record_names_intern(src->struct_name, src->field_names,
+                                                             src->field_count);
+        dst->struct_name = entry->struct_name;
+        dst->field_names = entry->names;
+    }
+    dst->names_shared = 1;
+}
+
+Value nl_record_copy(const StructValue *record) {
+    Value v;
+    memset(&v, 0, sizeof v);
+    v.type = VAL_STRUCT;
+    StructValue *copy = malloc(sizeof(StructValue));
+    if (!copy) record_names_out_of_memory();
+    int field_count = record->field_count;
+    nl_record_share_names(copy, record);
+    copy->field_count = field_count;
+    copy->field_values = malloc(sizeof(Value) * (size_t)(field_count > 0 ? field_count : 1));
+    if (!copy->field_values) record_names_out_of_memory();
+    for (int i = 0; i < field_count; i++) {
+        Value field = record->field_values[i];
+        if (field.type == VAL_STRING) {
+            copy->field_values[i] = create_string(field.as.string_val ? field.as.string_val : "");
+        } else if (field.type == VAL_STRUCT && field.as.struct_val) {
+            copy->field_values[i] = nl_record_copy(field.as.struct_val);
+        } else {
+            copy->field_values[i] = field;
+        }
+    }
+    v.as.struct_val = copy;
+    return v;
+}
+
+/* I discard only record/string storage cloned by create_struct. Arrays and
+ * other referenced fields remain borrowed, as in that constructor. */
+void nl_record_release(StructValue *record) {
+    if (!record) return;
+    for (int i = 0; i < record->field_count; i++) {
+        Value field = record->field_values[i];
+        if (field.type == VAL_STRUCT) nl_record_release(field.as.struct_val);
+        else if (field.type == VAL_STRING) {
+            if (gc_is_managed(field.as.string_val)) gc_release(field.as.string_val);
+            else free(field.as.string_val);
+        }
+        if (!record->names_shared) free(record->field_names[i]);
+    }
+    if (!record->names_shared) {
+        free(record->field_names);
+        free(record->struct_name);
+    }
+    free(record->field_values);
+    free(record);
+}
+
+void nl_record_own_names(StructValue *record) {
+    if (!record) return;
+    if (record->names_shared) {
+        char *struct_name = strdup(record->struct_name);
+        char **names = malloc(sizeof(char *) * (size_t)(record->field_count > 0 ? record->field_count : 1));
+        if (!struct_name || !names) record_names_out_of_memory();
+        for (int i = 0; i < record->field_count; i++) {
+            names[i] = strdup(record->field_names[i]);
+            if (!names[i]) record_names_out_of_memory();
+        }
+        record->struct_name = struct_name;
+        record->field_names = names;
+        record->names_shared = 0;
+    }
+    for (int i = 0; i < record->field_count; i++)
+        if (record->field_values[i].type == VAL_STRUCT)
+            nl_record_own_names(record->field_values[i].as.struct_val);
 }
 
 Value create_struct(const char *struct_name, char **field_names, Value *field_values, int field_count) {
@@ -1281,6 +1674,7 @@ Value create_struct(const char *struct_name, char **field_names, Value *field_va
     v.as.struct_val = malloc(sizeof(StructValue));
     v.as.struct_val->struct_name = strdup(struct_name);
     v.as.struct_val->field_count = field_count;
+    v.as.struct_val->names_shared = 0;
     
     /* Allocate and copy field names */
     v.as.struct_val->field_names = malloc(sizeof(char*) * field_count);
@@ -1405,16 +1799,7 @@ StructDef *env_get_struct(Environment *env, const char *name) {
                 /* Check if struct is in this namespace */
                 for (int j = 0; j < env->namespaces[i].struct_count; j++) {
                     if (strcmp(env->namespaces[i].struct_names[j], type_name) == 0) {
-                        /* Look up the actual struct by its original name AND module name */
-                        const char *orig_mod = env->namespaces[i].module_name;
-                        for (int k = 0; k < env->struct_count; k++) {
-                            if ((safe_strcmp(env->structs[k].name, type_name) == 0 || (env->structs[k].original_name && strcmp(env->structs[k].original_name, type_name) == 0))) {
-                                if (!orig_mod || !env->structs[k].module_name ||
-                                    strcmp(env->structs[k].module_name, orig_mod) == 0) {
-                                    return &env->structs[k];
-                                }
-                            }
-                        }
+                        return env_get_struct_owned(env, type_name, env->namespaces[i].module_name);
                     }
                 }
                 return NULL;
@@ -1446,12 +1831,14 @@ StructDef *env_get_struct(Environment *env, const char *name) {
 /* Define enum */
 void env_define_enum(Environment *env, EnumDef enum_def) {
     if (!env || !enum_def.name) {
+        env_release_enum_def(&enum_def);
         return;  /* Invalid enum definition */
     }
     
     /* Check if enum already exists - prevent duplicates */
     if (env_get_enum(env, enum_def.name) != NULL) {
-        /* Enum already defined - skip duplicate registration */
+        /* I own the rejected duplicate's copies and release them (#1638). */
+        env_release_enum_def(&enum_def);
         return;
     }
     
@@ -1649,6 +2036,14 @@ UnionDef *env_get_union(Environment *env, const char *name) {
     return ambiguous ? NULL : fallback;
 }
 
+/* I keep a bound record name from matching a union by source spelling. */
+UnionDef *env_get_annotation_union(Environment *env, const char *name) {
+    UnionDef *definition = env_get_union(env, name);
+    if (!definition || strcmp(definition->name, name) == 0) return definition;
+    StructDef *record = env_get_struct(env, name);
+    return record && strcmp(record->name, name) == 0 ? NULL : definition;
+}
+
 /* Get variant index in union (returns -1 if not found) */
 int env_get_union_variant_index(Environment *env, const char *union_name, const char *variant_name) {
     UnionDef *udef = env_get_union(env, union_name);
@@ -1663,9 +2058,9 @@ int env_get_union_variant_index(Environment *env, const char *union_name, const 
 }
 
 /* Define opaque type */
-void env_define_opaque_type(Environment *env, const char *name) {
+void env_define_opaque_type(Environment *env, const char *name, const char *bound_name) {
     /* Check if opaque type already exists - prevent duplicates */
-    if (env_get_opaque_type(env, name) != NULL) {
+    if (env_get_opaque_type(env, bound_name) != NULL) {
         /* Opaque type already defined - skip duplicate registration */
         return;
     }
@@ -1676,7 +2071,7 @@ void env_define_opaque_type(Environment *env, const char *name) {
     }
     
     OpaqueTypeDef opaque_type;
-    opaque_type.name = strdup(name);
+    opaque_type.name = strdup(bound_name);
     
     /* Generate C type name by adding pointer: "GLFWwindow" -> "GLFWwindow*" */
     size_t len = strlen(name);
@@ -1760,12 +2155,13 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     Parameter *params;
 
     func.is_extern = true;
+    func.is_generated_list_operation = true;
     func.is_pub = false;
     func.module_name = NULL;
     
     /* List_T_new() -> List<T>* */
     snprintf(func_name, sizeof(func_name), "%s_new", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 0;
     func.params = NULL;
     func.return_type = TYPE_LIST_GENERIC;
@@ -1778,16 +2174,16 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_push(list: List<T>*, value: T) -> void */
     snprintf(func_name, sizeof(func_name), "%s_push", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 2;
-    params = calloc(2, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(2, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;
-    params[1].name = strdup("value");
+    params[1].name = env_own_checker_allocation(env, strdup("value"));
     params[1].type = TYPE_STRUCT;
-    params[1].struct_type_name = strdup(element_type);
+    params[1].struct_type_name = env_own_checker_allocation(env, strdup(element_type));
     params[1].element_type = TYPE_UNKNOWN;
     func.params = params;
     func.return_type = TYPE_VOID;
@@ -1799,20 +2195,20 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_get(list: List<T>*, index: int) -> T */
     snprintf(func_name, sizeof(func_name), "%s_get", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 2;
-    params = calloc(2, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(2, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;
-    params[1].name = strdup("index");
+    params[1].name = env_own_checker_allocation(env, strdup("index"));
     params[1].type = TYPE_INT;
     params[1].struct_type_name = NULL;
     params[1].element_type = TYPE_UNKNOWN;
     func.params = params;
     func.return_type = TYPE_STRUCT;
-    func.return_struct_type_name = strdup(element_type);
+    func.return_struct_type_name = env_own_checker_allocation(env, strdup(element_type));
     func.body = NULL;
     func.shadow_test = NULL;
     func.is_extern = true;
@@ -1820,10 +2216,10 @@ void env_register_list_instantiation(Environment *env, const char *element_type)
     
     /* List_T_length(list: List<T>*) -> int */
     snprintf(func_name, sizeof(func_name), "%s_length", specialized);
-    func.name = strdup(func_name);
+    func.name = env_own_checker_allocation(env, strdup(func_name));
     func.param_count = 1;
-    params = calloc(1, sizeof(Parameter));
-    params[0].name = strdup("list");
+    params = env_own_checker_allocation(env, calloc(1, sizeof(Parameter)));
+    params[0].name = env_own_checker_allocation(env, strdup("list"));
     params[0].type = TYPE_LIST_GENERIC;
     params[0].struct_type_name = NULL;
     params[0].element_type = TYPE_UNKNOWN;
@@ -2342,14 +2738,35 @@ bool function_signatures_equal(FunctionSignature *a, FunctionSignature *b) {
 
 /* Create a function value */
 Value create_function(const char *function_name, FunctionSignature *signature) {
-    Value val;
-    val.type = VAL_FUNCTION;
-    val.is_return = false;
-    val.is_break = false;
-    val.is_continue = false;
+    Value val = {.type = VAL_FUNCTION};
     val.as.function_val.function_name = strdup(function_name);
     val.as.function_val.signature = signature;
     return val;
+}
+
+Value copy_function_value(Value value) {
+    Value copy = create_function(value.as.function_val.function_name,
+        copy_function_signature(value.as.function_val.signature));
+    copy.as.function_val.closure = value.as.function_val.closure;
+    if (copy.as.function_val.closure) copy.as.function_val.closure->owners++;
+    return copy;
+}
+
+void free_function_value(Value value) {
+    free(value.as.function_val.function_name);
+    free_function_signature(value.as.function_val.signature);
+    if (value.as.function_val.closure)
+        release_eval_closure(value.as.function_val.closure);
+}
+
+void release_eval_closure(EvalClosure *closure) {
+    if (--closure->owners) return;
+    for (int i = 0; i < closure->count; i++) {
+        Value capture = closure->values[i];
+        if (capture.type == VAL_STRING) free(capture.as.string_val);
+        if (capture.type == VAL_FUNCTION) free_function_value(capture);
+    }
+    free(closure);
 }
 
 /* Create tuple value */
@@ -2372,9 +2789,7 @@ Value create_tuple(Value *elements, int element_count) {
                 val.as.tuple_val->elements[i].as.string_val = strdup(elements[i].as.string_val);
             } else if (elements[i].type == VAL_FUNCTION) {
                 /* I retain tuple callbacks beyond their source call frame. */
-                val.as.tuple_val->elements[i] = create_function(
-                    elements[i].as.function_val.function_name,
-                    copy_function_signature(elements[i].as.function_val.signature));
+                val.as.tuple_val->elements[i] = copy_function_value(elements[i]);
             }
         }
     } else {
@@ -2393,8 +2808,7 @@ void free_tuple(TupleValue *tuple) {
         if (tuple->elements[i].type == VAL_STRING && tuple->elements[i].as.string_val) {
             free(tuple->elements[i].as.string_val);
         } else if (tuple->elements[i].type == VAL_FUNCTION) {
-            free(tuple->elements[i].as.function_val.function_name);
-            free_function_signature(tuple->elements[i].as.function_val.signature);
+            free_function_value(tuple->elements[i]);
         }
     }
     
@@ -2538,10 +2952,34 @@ void env_add_module_exported_struct(Environment *env, const char *module_name, c
 
 /* ── Algebraic Effects ───────────────────────────────────────────────────── */
 
+/* I release what an EffectDef owns: its qualified name, module name, the
+ * operation array, each operation's name/return-type name, parameter arrays
+ * and parameter names. original_name is a checker allocation that
+ * free_environment retires separately; parameter types/annotations and
+ * return_type_info are borrowed from the declaring AST. */
+void env_free_effect_def(EffectDef *effect) {
+    if (!effect) return;
+    for (int i = 0; i < effect->op_count && effect->ops; ++i) {
+        EffectOp *op = &effect->ops[i];
+        free(op->name);
+        free(op->return_type_name);
+        for (int k = 0; k < op->param_count && op->params; ++k) free(op->params[k].name);
+        free(op->params);
+    }
+    free(effect->ops);
+    free(effect->name);
+    free(effect->module_name);
+    effect->ops = NULL; effect->op_count = 0;
+    effect->name = NULL; effect->module_name = NULL;
+}
+
 void env_define_effect(Environment *env, EffectDef effect_def) {
-    if (!env) return;
-    /* Prevent duplicates */
-    if (env_get_effect_owned(env, effect_def.original_name ? effect_def.original_name : effect_def.name, effect_def.module_name)) return;
+    if (!env) { env_free_effect_def(&effect_def); return; }
+    /* Prevent duplicates; I own the rejected definition, so I release it. */
+    if (env_get_effect_owned(env, effect_def.original_name ? effect_def.original_name : effect_def.name, effect_def.module_name)) {
+        env_free_effect_def(&effect_def);
+        return;
+    }
 
     if (env->effect_count >= env->effect_capacity) {
         env->effect_capacity = env->effect_capacity ? env->effect_capacity * 2 : 8;

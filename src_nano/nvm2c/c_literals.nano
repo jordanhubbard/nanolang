@@ -1,0 +1,237 @@
+module nvm2c_c_literals
+
+# I spell NanoISA constant operands as C11 text in pure NanoLang (#1142).
+# Each spelling matches my reference C translator byte for byte:
+#   PUSH_STR   emit_c_string_lit       (src/nanoisa/nvm2c.c)
+#   PUSH_I64   "%lldLL", INT64_MIN as "(-9223372036854775807LL - 1LL)"
+#   PUSH_F64   "nf64_from_bits(UINT64_C(0x%016llx))"
+#   PUSH_BOOL  "%dLL" of a nonzero test
+#   PUSH_U8    "(nmap_value){2, %u, NULL}"
+#   ENUM_VAL   "(nmap_value){9, %u, NULL}"
+#   FUNCREF    "(nmap_value){11, %u, NULL}"
+#   PUSH_VOID  "(nmap_value){0, 0, NULL}"
+#   OPAQUE_NULL "(nmap_value){14, 0, NULL}"
+# Operands arrive as their encoded little-endian bytes, so I need no host
+# float or integer reinterpretation. I refuse what the reference refuses.
+
+# Status 0 is a usable spelling. Any other status is a refusal; text says why.
+pub struct CLiteral {
+    status: int,
+    text: string
+}
+
+fn accept(text: string) -> CLiteral {
+    return CLiteral { status: 0, text: text }
+}
+shadow accept {
+    let lit: CLiteral = (accept "1LL")
+    assert (== lit.status 0)
+    assert (== lit.text "1LL")
+}
+
+fn refuse(text: string) -> CLiteral {
+    return CLiteral { status: 1, text: text }
+}
+shadow refuse {
+    let lit: CLiteral = (refuse "no")
+    assert (== lit.status 1)
+    assert (== lit.text "no")
+}
+
+fn hex_digit(value: int) -> string {
+    if (< value 10) { return (string_from_char (+ 48 value)) }
+    return (string_from_char (+ 87 value))
+}
+shadow hex_digit {
+    assert (== (hex_digit 0) "0")
+    assert (== (hex_digit 9) "9")
+    assert (== (hex_digit 10) "a")
+    assert (== (hex_digit 15) "f")
+}
+
+# Three octal digits so a following digit cannot extend the C escape.
+fn octal_escape(octet: int) -> string {
+    let high: string = (string_from_char (+ 48 (/ octet 64)))
+    let middle: string = (string_from_char (+ 48 (% (/ octet 8) 8)))
+    let low: string = (string_from_char (+ 48 (% octet 8)))
+    return (str_concat "\\" (str_concat high (str_concat middle low)))
+}
+shadow octal_escape {
+    assert (== (octal_escape 0) "\\000")
+    assert (== (octal_escape 7) "\\007")
+    assert (== (octal_escape 195) "\\303")
+    assert (== (octal_escape 255) "\\377")
+}
+
+fn string_byte(octet: int) -> string {
+    if (== octet 92) { return "\\\\" }
+    if (== octet 34) { return "\\\"" }
+    if (== octet 63) { return "\\?" }
+    if (== octet 10) { return "\\n" }
+    if (== octet 9) { return "\\t" }
+    if (== octet 13) { return "\\r" }
+    if (and (>= octet 32) (< octet 127)) { return (string_from_char octet) }
+    return (octal_escape octet)
+}
+shadow string_byte {
+    assert (== (string_byte 97) "a")
+    assert (== (string_byte 92) "\\\\")
+    assert (== (string_byte 34) "\\\"")
+    assert (== (string_byte 63) "\\?")
+    assert (== (string_byte 10) "\\n")
+    assert (== (string_byte 9) "\\t")
+    assert (== (string_byte 13) "\\r")
+    assert (== (string_byte 127) "\\177")
+    assert (== (string_byte 1) "\\001")
+    assert (== (string_byte 32) " ")
+}
+
+# PUSH_STR payload bytes. The reference refuses an embedded NUL before it
+# writes anything, so I check every octet before I build text.
+pub fn string_literal(bytes: array<u8>) -> CLiteral {
+    let count: int = (array_length bytes)
+    let mut i: int = 0
+    while (< i count) {
+        if (== (at bytes i) 0) {
+            return (refuse "PUSH_STR: embedded NUL is not in the nvm2c subset")
+        }
+        set i (+ i 1)
+    }
+    let mut text: string = "\""
+    set i 0
+    while (< i count) {
+        set text (str_concat text (string_byte (at bytes i)))
+        set i (+ i 1)
+    }
+    return (accept (str_concat text "\""))
+}
+shadow string_literal {
+    let empty: array<u8> = []
+    assert (== (string_literal empty).text "\"\"")
+    let plain: array<u8> = [104, 105]
+    assert (== (string_literal plain).text "\"hi\"")
+    let utf8: array<u8> = [195, 169, 49]
+    assert (== (string_literal utf8).text "\"\\303\\2511\"")
+    let nul: array<u8> = [97, 0, 98]
+    let refused: CLiteral = (string_literal nul)
+    assert (== refused.status 1)
+    assert (== refused.text "PUSH_STR: embedded NUL is not in the nvm2c subset")
+}
+
+fn eight_bytes(bytes: array<u8>) -> bool {
+    return (== (array_length bytes) 8)
+}
+shadow eight_bytes {
+    let short: array<u8> = [1, 2, 3]
+    assert (not (eight_bytes short))
+    let full: array<u8> = [0, 0, 0, 0, 0, 0, 0, 0]
+    assert (eight_bytes full)
+}
+
+# PUSH_I64 operand. I read a negative word through its complement so no
+# intermediate leaves the signed 64-bit range.
+pub fn i64_literal(bytes: array<u8>) -> CLiteral {
+    if (not (eight_bytes bytes)) { return (refuse "PUSH_I64: operand is not 8 bytes") }
+    let negative: bool = (>= (at bytes 7) 128)
+    let mut magnitude: int = 0
+    let mut i: int = 7
+    while (>= i 0) {
+        let octet: int = (at bytes i)
+        let digit: int = (cond (negative (- 255 octet)) (else octet))
+        set magnitude (+ (* magnitude 256) digit)
+        set i (- i 1)
+    }
+    if (not negative) { return (accept (str_concat (int_to_string magnitude) "LL")) }
+    if (== magnitude 9223372036854775807) { return (accept "(-9223372036854775807LL - 1LL)") }
+    return (accept (str_concat (int_to_string (- (- 0 magnitude) 1)) "LL"))
+}
+shadow i64_literal {
+    let zero: array<u8> = [0, 0, 0, 0, 0, 0, 0, 0]
+    assert (== (i64_literal zero).text "0LL")
+    let one: array<u8> = [1, 0, 0, 0, 0, 0, 0, 0]
+    assert (== (i64_literal one).text "1LL")
+    let minus_one: array<u8> = [255, 255, 255, 255, 255, 255, 255, 255]
+    assert (== (i64_literal minus_one).text "-1LL")
+    let max: array<u8> = [255, 255, 255, 255, 255, 255, 255, 127]
+    assert (== (i64_literal max).text "9223372036854775807LL")
+    let min: array<u8> = [0, 0, 0, 0, 0, 0, 0, 128]
+    assert (== (i64_literal min).text "(-9223372036854775807LL - 1LL)")
+    let near_min: array<u8> = [1, 0, 0, 0, 0, 0, 0, 128]
+    assert (== (i64_literal near_min).text "-9223372036854775807LL")
+    let short: array<u8> = [1]
+    assert (== (i64_literal short).status 1)
+}
+
+# PUSH_F64 operand. I keep the exact IEEE-754 bits, including NaN payloads
+# and negative zero, by spelling the stored word in hex.
+pub fn f64_literal(bytes: array<u8>) -> CLiteral {
+    if (not (eight_bytes bytes)) { return (refuse "PUSH_F64: operand is not 8 bytes") }
+    let mut hex: string = ""
+    let mut i: int = 7
+    while (>= i 0) {
+        let octet: int = (at bytes i)
+        set hex (str_concat hex (str_concat (hex_digit (/ octet 16)) (hex_digit (% octet 16))))
+        set i (- i 1)
+    }
+    return (accept (str_concat "nf64_from_bits(UINT64_C(0x" (str_concat hex "))")))
+}
+shadow f64_literal {
+    let tenth: array<u8> = [154, 153, 153, 153, 153, 153, 185, 63]
+    assert (== (f64_literal tenth).text "nf64_from_bits(UINT64_C(0x3fb999999999999a))")
+    let negative_zero: array<u8> = [0, 0, 0, 0, 0, 0, 0, 128]
+    assert (== (f64_literal negative_zero).text "nf64_from_bits(UINT64_C(0x8000000000000000))")
+    let short: array<u8> = []
+    assert (== (f64_literal short).status 1)
+}
+
+pub fn bool_literal(operand: int) -> string {
+    if (== operand 0) { return "0LL" }
+    return "1LL"
+}
+shadow bool_literal {
+    assert (== (bool_literal 0) "0LL")
+    assert (== (bool_literal 1) "1LL")
+    assert (== (bool_literal 255) "1LL")
+}
+
+fn tagged_value(tag: int, payload: int) -> string {
+    return (str_concat "(nmap_value){" (str_concat (int_to_string tag) (str_concat ", " (str_concat (int_to_string payload) ", NULL}"))))
+}
+shadow tagged_value {
+    assert (== (tagged_value 2 7) "(nmap_value){2, 7, NULL}")
+}
+
+pub fn u8_value(operand: int) -> string {
+    return (tagged_value 2 operand)
+}
+shadow u8_value {
+    assert (== (u8_value 255) "(nmap_value){2, 255, NULL}")
+}
+
+pub fn enum_value(variant: int) -> string {
+    return (tagged_value 9 variant)
+}
+shadow enum_value {
+    assert (== (enum_value 65535) "(nmap_value){9, 65535, NULL}")
+}
+
+pub fn funcref_value(function: int) -> string {
+    return (tagged_value 11 function)
+}
+shadow funcref_value {
+    assert (== (funcref_value 4294967295) "(nmap_value){11, 4294967295, NULL}")
+}
+
+pub fn void_value() -> string {
+    return (tagged_value 0 0)
+}
+shadow void_value {
+    assert (== (void_value) "(nmap_value){0, 0, NULL}")
+}
+
+pub fn opaque_null_value() -> string {
+    return (tagged_value 14 0)
+}
+shadow opaque_null_value {
+    assert (== (opaque_null_value) "(nmap_value){14, 0, NULL}")
+}

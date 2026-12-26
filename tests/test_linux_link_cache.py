@@ -1,4 +1,5 @@
 """I require current Linux link results without inferring GNU input inventories."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -10,6 +11,7 @@ import tempfile
 import unittest
 
 from tests import test_module_cache_publication as cache_support
+from tests.bootstrap_native_guard import retained_input_names
 from tests.characterize_linker_inputs import measure
 
 ROOT = cache_support.ROOT
@@ -151,6 +153,73 @@ os.execv({shutil.which('cc')!r}, [{shutil.which('cc')!r}] + sys.argv[1:])
                 result = subprocess.run([str(self.probe), "equal-libraries", str(left), str(right)],
                                         capture_output=True, timeout=5)
                 self.assertEqual(result.returncode, 0 if kind == "equal" else 1, result.stderr)
+
+    def test_bootstrap_file_source_inputs_rejects_republished_warm_link(self):
+        compiler = shutil.which("clang-18")
+        if not compiler:
+            self.skipTest("I reproduce the hosted Clang 18 cache path")
+        assembler = self.run_command(["as", "--version"]).stdout.splitlines()[0]
+        if not assembler.endswith(b" 2.42"):
+            self.skipTest("I reproduce with the qualified GNU assembler 2.42")
+        module = ROOT / "modules/file_source_inputs"
+        metadata = json.loads((module / "module.json").read_text())
+        name = metadata["name"]
+        native_sources = [str((module / source).resolve())
+                          for key in ("c_sources", "shared_c_sources") for source in metadata[key]]
+        with tempfile.TemporaryDirectory(prefix="nano-bootstrap-warm-link-") as temporary:
+            work = Path(temporary).resolve()
+            marker = work / "unexpected-native-compiler"
+            retained = work / "retained-host-inputs.json"
+            guard = work / "guard-native-compiler"
+            config = {"compiler": [compiler], "native_sources": native_sources,
+                      "module_build_roots": [], "retained_host_inputs": str(retained),
+                      "native_marker": str(marker), "probe_log": str(work / "calls.log")}
+            guard.write_text("#!" + sys.executable + "\nconfig = " + repr(config) + "\n" +
+                             (ROOT / "tests/bootstrap_native_guard.py").read_text() + "\nmain(config)\n")
+            guard.chmod(0o700)
+            env = {**os.environ, "NANOLANG_ROOT": str(ROOT), "NANO_BUILD_CACHE": str(work / "cache"),
+                   "NANO_CC": str(guard), "NANO_VERBOSE_BUILD": "1",
+                   "NANO_AS_CAPTURE_HELPER": str(ROOT / "bin/nano_as_capture.so")}
+            env.pop("NANOLANG_BOOTSTRAP_NO_CC", None)
+            env.pop("NANO_TOOLCHAIN_ID", None)
+            self.cache.probe_path("build", module, env, timeout=90)
+            pinned = self.cache.probe_path("directory", module, env)
+            names = retained_input_names(name, metadata)
+            retained.write_text(json.dumps({str(pinned.parent): names,
+                                            str(pinned): [item for item in names if item.endswith(".o")]}))
+            env["NANOLANG_BOOTSTRAP_NO_CC"] = "1"
+            self.cache.probe_path("build", module, env, timeout=90)
+            self.assertIn(b"I validate the cached shared link for file_source_inputs",
+                          self.cache.last_build_diagnostics)
+            self.assertEqual(self.cache.probe_path("directory", module, env), pinned)
+            self.assertFalse(marker.exists())
+            pinned_files = self.cache.snapshot(pinned)
+
+            # I force a context miss with the same sources and compiler.
+            env["NANO_TOOLCHAIN_ID"] = "issue-1749-republished-host"
+            self.cache.probe_path("build", module, env, timeout=90)
+            republished = self.cache.probe_path("directory", module, env)
+            self.assertNotEqual(republished, pinned)
+            self.assertFalse(marker.exists())
+            result = subprocess.run([self.probe, "build", module], cwd=ROOT, env=env,
+                                    capture_output=True, timeout=90)
+            self.assertEqual(result.returncode, 1, result.stderr)
+            self.assertIn(b"I could not validate the cached shared link for file_source_inputs",
+                          result.stderr)
+            record = json.loads(marker.read_text())
+            objects = [republished / f"{name}.o"]
+            objects.extend(republished / f"__shared_{index}.o"
+                           for index in range(len(metadata["shared_c_sources"])))
+            argv = record["argv"]
+            self.assertEqual(argv[0], str(guard))
+            self.assertEqual(argv[1:4], ["-shared", "-fPIC", "-Wl,--allow-shlib-undefined"])
+            self.assertEqual(record["inputs"], [str(path) for path in objects])
+            self.assertEqual(record["input_identities"], [
+                {"argument": str(path), "resolved": str(path), "admitted": False,
+                 "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+                for path in objects])
+            self.assertEqual(self.cache.probe_path("directory", module, env), republished)
+            self.assertEqual(self.cache.snapshot(pinned), pinned_files)
 
 
 if __name__ == "__main__":

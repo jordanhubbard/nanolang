@@ -288,6 +288,8 @@
 
 #### `extern fn Mix_GetNumChannels() -> int`
 
+I return the allocated channel count using `Mix_AllocateChannels(-1)`.
+
 **Returns:** `int`
 
 
@@ -296,9 +298,10 @@
 **Returns:** `string`
 
 
-#### `extern fn Mix_ClearError() -> int`
+#### `extern fn Mix_ClearError() -> void`
 
-**Returns:** `int`
+I clear my mixer error snapshot and the current thread's SDL error. Call
+`(Mix_ClearError)` as a statement. Read `(Mix_GetError)` for the message.
 
 
 ### Structs

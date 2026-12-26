@@ -117,6 +117,23 @@ static void cache_module_with_ast(const char *module_path, ASTNode *ast) {
     module_cache->count++;
 }
 
+/* I expose the cache length and a last-in removal so an interactive caller can
+ * withdraw modules first loaded by an admission it rejects. The caller takes
+ * ownership of the returned AST (NULL for a load that never completed). */
+int module_cache_count(void) {
+    return module_cache ? module_cache->count : 0;
+}
+
+ASTNode *module_cache_pop(void) {
+    if (!module_cache || module_cache->count == 0) return NULL;
+    int last = --module_cache->count;
+    free(module_cache->loaded_paths[last]);
+    ASTNode *ast = module_cache->loaded_asts[last];
+    module_cache->loaded_paths[last] = NULL;
+    module_cache->loaded_asts[last] = NULL;
+    return ast;
+}
+
 void clear_module_cache(void) {
     if (module_cache) {
         for (int i = 0; i < module_cache->count; i++) {
@@ -709,7 +726,8 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
     }
     
     /* Parse */
-    ASTNode *module_ast = parse_program(tokens, token_count);
+    ASTNode *module_ast = env->retain_reload_tokens ? parse_repl_module(tokens, token_count)
+                                                    : parse_program(tokens, token_count);
     if (!module_ast) {
         fprintf(stderr, "Error: Failed to parse module '%s'\n", module_path);
         free_tokens(tokens, token_count);
@@ -776,12 +794,13 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
     bool module_typecheck_ok = type_check_module(module_ast, env);
     env_set_current_file(env, saved_source_file);
     env->suppress_shadow_warnings = saved_suppress_shadow_warnings;
+    /* The path-derived context name may still be borrowed by checker state
+     * (diagnostics, owner lookups), and the typechecker no longer frees the
+     * context it replaces. I hand it to the environment, which reclaims it at
+     * teardown on both paths below (#1638). */
+    env_own_checker_allocation(env, module_name);
     if (!module_typecheck_ok) {
         fprintf(stderr, "Error: Type checking failed for module '%s'\n", module_path);
-        /* NOTE: module_name may have been freed/overwritten by the module's own
-         * `module <name>` declaration handler in the typechecker, so we must not
-         * free it here.
-         */
         env->current_module = saved_current_module;  /* Restore context */
         free_ast(module_ast);
         free_tokens(tokens, token_count);
@@ -789,13 +808,7 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
         return NULL;
     }
     
-    /* Restore original module context */
-    /* NOTE: We intentionally DON'T free module_name here because:
-     * 1. Functions registered during type_check have module_name pointers that reference it
-     * 2. Those pointers are just shallow copies from the struct assignment
-     * 3. Freeing would create dangling pointers
-     * 4. This is a short-lived compiler process, so the memory leak is acceptable
-     */
+    /* Restore original module context; module_name is environment-owned. */
     env->current_module = saved_current_module;
     
     /* Load constants from C headers if module has module.json */
@@ -971,7 +984,7 @@ bool bind_service_origin(ASTNode *program, Environment *env, const char *source_
     char *canonical = realpath(source_file, NULL);
     if (!canonical) return false;
     size_t size = strlen(canonical);
-    if (!size || size > 4096 || canonical[0] != '/' || !nl_utf8_validate(canonical, size, NULL)) {
+    if (size > 4096 || !nl_file_source_is_absolute(canonical, size) || !nl_utf8_validate(canonical, size, NULL)) {
         free(canonical);
         return false;
     }
@@ -1429,6 +1442,19 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                     alias_func.name = strdup(alias);
                     const char *orig_name = func->alias_of ? func->alias_of : func->name;
                     alias_func.alias_of = orig_name ? strdup(orig_name) : NULL;
+                    if (!alias_func.name || (orig_name && !alias_func.alias_of)) {
+                        fprintf(stderr, "I could not retain the imported function alias.\n");
+                        free(alias_func.name);
+                        free(alias_func.alias_of);
+                        free(module_name_for_alias);
+                        free(module_path);
+                        for (int k = 0; k < unpacked_count; k++) free(unpacked_dirs[k]);
+                        free(unpacked_dirs);
+                        return false;
+                    }
+                    /* I own these two copies for the lifetime of the environment. */
+                    env_own_checker_allocation(env, alias_func.name);
+                    env_own_checker_allocation(env, alias_func.alias_of);
                     env_define_function(env, alias_func);
                 }
                 
@@ -1521,15 +1547,14 @@ static bool compile_module_object(const char *module_path,
         return false;
     }
     
-    /* Extract module metadata before transpiling */
-    const char *last_slash = strrchr(module_path, '/');
-    const char *base_name = last_slash ? last_slash + 1 : module_path;
-    char module_name[256];
-    snprintf(module_name, sizeof(module_name), "%s", base_name);
-    char *dot = strrchr(module_name, '.');
-    if (dot) *dot = '\0';
-    
-    /* Extract module metadata from the isolated module environment. */
+    /* I use the same identity for metadata exports and generated functions. */
+    char *module_name = module_program_name(module_ast, module_path);
+    if (!module_name) {
+        clear_module_cache();
+        module_cache = saved_cache;
+        free_environment(module_env);
+        return false;
+    }
     ModuleMetadata *meta = extract_module_metadata(module_env, module_name);
     
     /*
@@ -1548,16 +1573,12 @@ static bool compile_module_object(const char *module_path,
 
     char *saved_module_context = module_env->current_module;
     module_env->current_module = module_name;
-    for (int i = 0; i < module_ast->as.program.count; i++) {
-        ASTNode *item = module_ast->as.program.items[i];
-        if (item->type == AST_MODULE_DECL && item->as.module_decl.name)
-            module_env->current_module = item->as.module_decl.name;
-    }
     const char *saved_source_file = env_current_file(module_env);
     env_set_current_file(module_env, module_path);
     char *c_code = transpile_to_c(module_ast, module_env, module_path);
     env_set_current_file(module_env, saved_source_file);
     module_env->current_module = saved_module_context;
+    free(module_name);
 
     if (saved_main) {
         saved_main->is_extern = saved_main_is_extern;
@@ -1648,13 +1669,31 @@ static bool compile_module_object(const char *module_path,
     /* Ensure any generic list headers needed by this module exist before compilation.
      * (The top-level compilation generates list runtimes later, but module objects
      * must be able to include the headers during their own cc -c step.)
+     * Skip runtime list types that already exist under src/runtime/, inline list
+     * implementations emitted by the transpiler, and non-type identifier/comment
+     * matches such as FORWARD_DEFINED_List_* or List_*_new (#1724).
      */
+    const char *root = get_project_root();
     {
+        static const char *const method_suffixes[] = {
+            "_new", "_with_capacity", "_push", "_pop", "_insert", "_remove",
+            "_set", "_get", "_clear", "_length", "_capacity", "_is_empty", "_free"
+        };
         const char *scan_ptr = c_code;
         char detected_types[64][64];
         int detected_count = 0;
 
         while ((scan_ptr = strstr(scan_ptr, "List_")) != NULL) {
+            if (scan_ptr > c_code) {
+                char prev = scan_ptr[-1];
+                if ((prev >= 'A' && prev <= 'Z') ||
+                    (prev >= 'a' && prev <= 'z') ||
+                    (prev >= '0' && prev <= '9') ||
+                    prev == '_') {
+                    scan_ptr += 5;
+                    continue;
+                }
+            }
             scan_ptr += 5;
             const char *end_ptr = scan_ptr;
 
@@ -1675,9 +1714,21 @@ static bool compile_module_object(const char *module_path,
 
                 if (strcmp(type_name, "int") == 0 ||
                     strcmp(type_name, "string") == 0 ||
+                    strcmp(type_name, "bool") == 0 ||
                     strcmp(type_name, "token") == 0) {
                     continue;
                 }
+
+                bool is_method_name = false;
+                for (size_t s = 0; s < sizeof(method_suffixes) / sizeof(method_suffixes[0]); s++) {
+                    size_t slen = strlen(method_suffixes[s]);
+                    if ((size_t)len > slen &&
+                        strcmp(type_name + len - slen, method_suffixes[s]) == 0) {
+                        is_method_name = true;
+                        break;
+                    }
+                }
+                if (is_method_name) continue;
 
                 bool already_detected = false;
                 for (int i = 0; i < detected_count; i++) {
@@ -1691,14 +1742,27 @@ static bool compile_module_object(const char *module_path,
                     snprintf(detected_types[detected_count], 64, "%s", type_name);
                     detected_count++;
 
+                    char runtime_list_path[8192];
+                    snprintf(runtime_list_path, sizeof(runtime_list_path),
+                             "%s/src/runtime/list_%s.h", root, type_name);
+                    if (access(runtime_list_path, F_OK) == 0) {
+                        continue;
+                    }
+
+                    char inline_check[128];
+                    snprintf(inline_check, sizeof(inline_check), "nl_list_%s_new", type_name);
+                    if (strstr(c_code, inline_check) != NULL) {
+                        continue;
+                    }
+
                     const char *c_type = type_name;
                     if (strcmp(type_name, "LexerToken") == 0) c_type = "Token";
                     else if (strcmp(type_name, "NSType") == 0) c_type = "NSType";
 
-                    char gen_cmd[512];
+                    char gen_cmd[8192];
                     snprintf(gen_cmd, sizeof(gen_cmd),
-                             "./scripts/generate_list.sh %s /tmp %s > /dev/null 2>&1",
-                             type_name, c_type);
+                             "%s/scripts/generate_list.sh %s /tmp %s > /dev/null 2>&1",
+                             root, type_name, c_type);
                     if (verbose) {
                         printf("[Modules] Generating List<%s> runtime...\n", type_name);
                     }
@@ -1713,17 +1777,21 @@ static bool compile_module_object(const char *module_path,
 
     /* Compile C code to object file */
     /* Note: Runtime files are linked separately, not compiled into module objects */
-    /* Add SDL flags if SDL modules are used */
-    char sdl_flags[256] = "";
-    FILE *sdl_check = popen("sdl2-config --cflags 2>/dev/null", "r");
-    if (sdl_check) {
-        if (!fgets(sdl_flags, sizeof(sdl_flags), sdl_check)) sdl_flags[0] = '\0';
-        pclose(sdl_check);
-        /* Remove trailing newline */
-        char *newline = strchr(sdl_flags, '\n');
-        if (newline) *newline = '\0';
+    /* Add SDL flags if SDL modules are used (cached once per compiler process) */
+    static bool sdl_flags_cached = false;
+    static char cached_sdl_flags[256] = "";
+    if (!sdl_flags_cached) {
+        FILE *sdl_check = popen("sdl2-config --cflags 2>/dev/null", "r");
+        if (sdl_check) {
+            if (!fgets(cached_sdl_flags, sizeof(cached_sdl_flags), sdl_check)) cached_sdl_flags[0] = '\0';
+            pclose(sdl_check);
+            char *newline = strchr(cached_sdl_flags, '\n');
+            if (newline) *newline = '\0';
+        }
+        sdl_flags_cached = true;
     }
-    
+    const char *sdl_flags = cached_sdl_flags;
+
     const char *cc = getenv("NANO_CC");
     if (!cc) cc = getenv("CC");
     if (!cc) cc = "cc";
@@ -1731,7 +1799,6 @@ static bool compile_module_object(const char *module_path,
     char compile_cmd[4096];
     char inherited_flags[2048] = "";
     bool arguments_valid = true;
-    const char *root = get_project_root();
 
     /* I inherit flags only from this isolated module's actual import closure. */
     ModuleBuildInfo **selected = dependency_count ? calloc(dependency_count, sizeof *selected) : NULL;
@@ -1783,7 +1850,9 @@ static bool compile_module_object(const char *module_path,
         char *last_slash = mp_copy ? strrchr(mp_copy, '/') : NULL;
         if (last_slash) {
             *last_slash = '\0';
-            int written = mp_copy[0] == '/' ?
+            bool absolute = mp_copy[0] == '/' ||
+                (mp_copy[0] && mp_copy[1] == ':'); /* Windows drive path */
+            int written = absolute ?
                 snprintf(module_dir, sizeof(module_dir), "-I%s", mp_copy) :
                 snprintf(module_dir, sizeof(module_dir), "-I%s/%s", root, mp_copy);
             if (written < 0 || (size_t)written >= sizeof(module_dir)) arguments_valid = false;
@@ -1791,6 +1860,8 @@ static bool compile_module_object(const char *module_path,
         free(mp_copy);
     }
 
+    char platform_flags[8800] = "";
+    arguments_valid = module_append_platform_cflags(platform_flags, sizeof(platform_flags)) && arguments_valid;
     char *quoted_root = module_quote_path(root);
     char *quoted_module = module_dir[0] ? module_quote_path(module_dir) : strdup("");
     char *quoted_object = module_quote_path(temp_obj_file);
@@ -1798,8 +1869,8 @@ static bool compile_module_object(const char *module_path,
     arguments_valid = arguments_valid && quoted_root && quoted_module && quoted_object && quoted_source;
     compile_cmd[0] = '\0';
     int command_length = arguments_valid ? snprintf(compile_cmd, sizeof(compile_cmd),
-            "%s -std=c99 -I%s/src -I%s/modules/std -I%s/modules/std/collections -I%s/modules/std/json -I%s/modules/std/io -I%s/modules/std/math -I%s/modules/std/peg -I%s/modules/std/string -I%s/modules/sdl_helpers %s %s %s -c -o %s %s",
-            cc, quoted_root, quoted_root, quoted_root, quoted_root, quoted_root,
+            "%s -std=c99%s -I%s/src -I%s/modules/std -I%s/modules/std/collections -I%s/modules/std/json -I%s/modules/std/io -I%s/modules/std/math -I%s/modules/std/peg -I%s/modules/std/string -I%s/modules/sdl_helpers %s %s %s -c -o %s %s",
+            cc, platform_flags, quoted_root, quoted_root, quoted_root, quoted_root, quoted_root,
             quoted_root, quoted_root, quoted_root, quoted_root,
             quoted_module, sdl_flags, inherited_flags, quoted_object, quoted_source) : -1;
     free(quoted_root);
@@ -1938,14 +2009,56 @@ static char* get_module_dir(const char *module_path) {
     return dir;
 }
 
+/* I assign each source a slot in the deduplicated import list.
+ * Short names keep my link command independent of source path lengths. */
+static void native_module_object_path(const NativeModuleObjects *objects, int slot,
+                                      char *path, size_t size) {
+    snprintf(path, size, "%s/%d.o", objects->directory, slot);
+}
+
+static bool prepare_native_module_object(NativeModuleObjects *objects, int slot,
+                                         char *path, size_t size) {
+    if (objects->directory[0] == '\0') {
+        char directory[] = "obj/nano_modules/.link-XXXXXX";
+        if ((mkdir("obj", 0777) != 0 && errno != EEXIST) ||
+            (mkdir("obj/nano_modules", 0777) != 0 && errno != EEXIST) ||
+            !mkdtemp(directory)) {
+            fprintf(stderr, "I cannot prepare the private native module directory: %s\n",
+                    strerror(errno));
+            return false;
+        }
+        memcpy(objects->directory, directory, sizeof(directory));
+    }
+    native_module_object_path(objects, slot, path, size);
+    objects->slots = slot + 1;
+    return true;
+}
+
+void free_native_module_objects(NativeModuleObjects *objects) {
+    free(objects->link_args);
+    for (int i = 0; i < objects->foreign_module_count; i++) {
+        module_metadata_free(objects->foreign_modules[i].metadata);
+        free(objects->foreign_modules[i].object_file);
+    }
+    free(objects->foreign_modules);
+    if (objects->directory[0] != '\0') {
+        char path[64];
+        for (int i = 0; i < objects->slots; i++) {
+            native_module_object_path(objects, i, path, sizeof(path));
+            remove(path);
+        }
+        /* Generated C retained for diagnostics or verbose builds can remain. */
+        rmdir(objects->directory);
+    }
+}
+
 /* Compile all modules in the list to object files using the module builder */
-bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_buffer, char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose) {
-    if (!modules || !module_objs_buffer) {
+bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects *objects,
+                     char *compile_flags_buffer, size_t compile_flags_buffer_size, bool verbose) {
+    if (!modules || !objects) {
         return false;
     }
-    
-    /* Initialize buffers */
-    *module_objs_buffer = NULL;
+    char **module_objs_buffer = &objects->link_args;
     if (compile_flags_buffer && compile_flags_buffer_size > 0) {
         compile_flags_buffer[0] = '\0';
     }
@@ -1974,6 +2087,17 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
     
     /* Track all build info for cleanup */
     ModuleBuildInfo **build_infos = calloc(modules->count, sizeof(ModuleBuildInfo*));
+    if (!build_infos) {
+        module_builder_free(builder);
+        return false;
+    }
+    objects->foreign_modules = calloc((size_t)modules->count, sizeof(*objects->foreign_modules));
+    if (!objects->foreign_modules) {
+        free(build_infos);
+        module_builder_free(builder);
+        return false;
+    }
+    objects->foreign_module_count = modules->count;
     int build_info_count = 0;
     
     int nanolang_compiled = 0;
@@ -2035,35 +2159,9 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                     printf("[Modules] Also compiling nanolang parts of C module '%s'\n", meta->name);
                 }
 
-                /*
-                 * IMPORTANT:
-                 * A single C-backed module directory (e.g. modules/std/) can contain multiple
-                 * NanoLang source files that may be imported independently (env.nano, fs.nano,
-                 * binary.nano, etc).
-                 *
-                 * If we always emit to obj/nano_modules/<module>_nano.o, later imports overwrite
-                 * earlier ones and we end up linking only the last compiled Nano object, causing
-                 * undefined references on strict linkers (Linux CI).
-                 */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-                system("mkdir -p obj/nano_modules 2>/dev/null");
-#pragma GCC diagnostic pop
-
-                const char *last_slash = strrchr(module_path, '/');
-                const char *base_name = last_slash ? last_slash + 1 : module_path;
-
-                char base_without_ext[256];
-                snprintf(base_without_ext, sizeof(base_without_ext), "%s", base_name);
-                char *dot = strrchr(base_without_ext, '.');
-                if (dot && strcmp(dot, ".nano") == 0) {
-                    *dot = '\0';
-                }
-
-                char nano_obj[512];
-                snprintf(nano_obj, sizeof(nano_obj), "obj/nano_modules/%s_nano_%s.o", meta->name, base_without_ext);
-                
-                if (!compile_module_object(module_path, nano_obj, env, verbose, info->compile_flags, info->compile_flags_count, build_infos, (size_t)build_info_count)) {
+                char nano_obj[64];
+                if (!prepare_native_module_object(objects, i, nano_obj, sizeof nano_obj) ||
+                    !compile_module_object(module_path, nano_obj, env, verbose, info->compile_flags, info->compile_flags_count, build_infos, (size_t)build_info_count)) {
                     fprintf(stderr, "Error: Failed to compile nanolang parts of module '%s'\n", meta->name);
                     module_metadata_free(meta);
                     free(module_dir);
@@ -2086,7 +2184,18 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                 }
             }
             
-            module_metadata_free(meta);
+            /* I keep the manifest and exact object generation for forked shadows. */
+            NativeForeignModule *foreign = &objects->foreign_modules[i];
+            foreign->metadata = meta;
+            if (info->object_file) {
+                foreign->object_file = strdup(info->object_file);
+                if (!foreign->object_file) {
+                    for (int j = 0; j < build_info_count; j++) module_build_info_free(build_infos[j]);
+                    free(build_infos);
+                    module_builder_free(builder);
+                    return false;
+                }
+            }
         } else {
             /* No module.json - check if it's FFI-only (just extern declarations) */
             if (is_ffi_only_module(module_path)) {
@@ -2103,36 +2212,9 @@ bool compile_modules(ModuleList *modules, Environment *env, char **module_objs_b
                 printf("[Modules] Compiling nanolang module '%s'\n", module_path);
             }
             
-            /* Generate object file name from module path */
-            char obj_file[512];
-            const char *last_slash = strrchr(module_path, '/');
-            const char *base_name = last_slash ? last_slash + 1 : module_path;
-            
-            /* Remove .nano extension */
-            char base_without_ext[256];
-            snprintf(base_without_ext, sizeof(base_without_ext), "%s", base_name);
-            char *dot = strrchr(base_without_ext, '.');
-            if (dot && strcmp(dot, ".nano") == 0) {
-                *dot = '\0';
-            }
-            
-            /*
-             * IMPORTANT:
-             * Keep NanoLang-compiled module objects separate from C-compiled objects.
-             * The C reference compiler builds src/lexer.c -> obj/lexer.o, etc.
-             * If we also emit modules to obj/<name>.o (e.g. lexer.nano -> obj/lexer.o),
-             * we can clobber C objects and break linking.
-             */
-            snprintf(obj_file, sizeof(obj_file), "obj/nano_modules/%s.o", base_without_ext);
-
-            /* Ensure obj directory exists */
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wunused-result"
-            system("mkdir -p obj/nano_modules 2>/dev/null");
-#pragma GCC diagnostic pop
-
-            /* Compile module to object file */
-            if (!compile_module_object(module_path, obj_file, env, verbose, NULL, 0, build_infos, (size_t)build_info_count)) {
+            char obj_file[64];
+            if (!prepare_native_module_object(objects, i, obj_file, sizeof obj_file) ||
+                !compile_module_object(module_path, obj_file, env, verbose, NULL, 0, build_infos, (size_t)build_info_count)) {
                 fprintf(stderr, "Error: Failed to compile module '%s'\n", module_path);
                 free(module_dir);
                 module_builder_free(builder);
@@ -2539,23 +2621,28 @@ ModuleMetadata *extract_module_metadata(Environment *env, const char *module_nam
     /* Extract constants from symbols (global let statements with constant values) */
     meta->constant_count = 0;
     meta->constants = NULL;
-    
-    /* Count global constants (immutable symbols with constant values at file scope) */
+
+    /* Count global constants (immutable symbols that carry a concrete int/float value;
+     * typechecker placeholders use VAL_VOID and have no constant value to emit). */
     int const_count = 0;
     for (int i = 0; i < env->symbol_count; i++) {
         Symbol *sym = &env->symbols[i];
-        /* Only extract immutable int/float constants */
-        if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+        /* Only extract immutable int/float constants with initialized values */
+        if (!sym->is_mut &&
+            ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+             (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
             const_count++;
         }
     }
-    
+
     if (const_count > 0) {
         meta->constants = malloc(sizeof(ConstantDef) * const_count);
         int const_idx = 0;
         for (int i = 0; i < env->symbol_count; i++) {
             Symbol *sym = &env->symbols[i];
-            if (!sym->is_mut && (sym->type == TYPE_INT || sym->type == TYPE_FLOAT)) {
+            if (!sym->is_mut &&
+                ((sym->type == TYPE_INT && sym->value.type == VAL_INT) ||
+                 (sym->type == TYPE_FLOAT && sym->value.type == VAL_FLOAT))) {
                 /* Deduplicate by name: the environment can hold several
                  * immutable symbols that share a name (e.g. block-scoped
                  * bindings that leaked into the flat symbol table). Emitting

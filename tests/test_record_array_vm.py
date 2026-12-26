@@ -19,6 +19,17 @@ PROVIDERS = [*test_record_array_execution.PROVIDERS,
 ]
 
 
+FIXTURE = 'tests/nanoisa/test_record_array_vm.c'
+WHITEBOX = '-DVM_RA_WHITEBOX'
+
+
+def compile_flags(extra):
+    flags = [*extra,
+        '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra',
+        '-Werror', '-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-Isrc', '-Isrc/nanoisa']
+    return flags
+
+
 class RecordArrayVm(unittest.TestCase):
     command = test_file_cyclic.FileCyclic.command
 
@@ -27,9 +38,7 @@ class RecordArrayVm(unittest.TestCase):
         cls.artifacts = Path(tempfile.mkdtemp(prefix='nano-record-array-vm-'))
         print(f'I retain private VM artifacts at {cls.artifacts}', flush=True)
         cls.cc = shlex.split(os.environ.get('RECORD_ARRAY_VM_CC', 'cc'))
-        cls.flags = [*shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')),
-            '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra',
-            '-Werror', '-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-Isrc', '-Isrc/nanoisa']
+        cls.flags = compile_flags(shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')))
         names = {Path(source).stem for source in PROVIDERS}
         cls.objects = [obj for obj in shlex.split(os.environ['RECORD_ARRAY_VM_OBJECTS'])
                        if Path(obj).stem not in names]
@@ -65,8 +74,8 @@ class RecordArrayVm(unittest.TestCase):
                 products.append(str(obj))
             exe = self.artifacts / mode
             self.command(mode + '-build', [*self.cc, *self.flags, *dispatch,
-                *(['-DVM_RA_WHITEBOX'] if observed else []),
-                'tests/nanoisa/test_record_array_vm.c', 'tests/nanoisa/record_array_alloc.c',
+                *([WHITEBOX] if observed else []),
+                FIXTURE, 'tests/nanoisa/record_array_alloc.c',
                 *products, *self.objects, *self.ldflags, '-o', str(exe)])
             output = self.command(mode + '-run', [str(exe)])
             self.assertIn(b'private mixed VM checks; no public or generated consumer admission', output)

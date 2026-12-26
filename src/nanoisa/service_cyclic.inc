@@ -376,6 +376,7 @@ static const FileCyclicSite *file_cyclic_site(const SERVICE_TYPE(CyclicReport) *
     return &r->sites[r->plan->starts[f]+i];
 }
 static const FileCyclicNode *file_cyclic_node(const SERVICE_TYPE(CyclicReport) *r,uint32_t f,uint16_t i,uint8_t v) {
+    if(v>=SERVICE_CONST(CYCLIC_ALTERNATIVES))return NULL;
     const FileCyclicSite *site=file_cyclic_site(r,f,i);
     return site && v<site->count?site->nodes[v]:NULL;
 }

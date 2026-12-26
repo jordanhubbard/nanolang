@@ -212,14 +212,21 @@ bool vm_ensure_globals(VmState *vm, uint32_t count) {
 /* I distinguish valid advisory declarations from instructions that actually
  * require my private owned-transfer execution path. Every public entry uses
  * this classification before it asks whether instantiated constants are ready. */
-static bool vm_module_ownership_required(const NvmModule *module, bool *required,
-                                          const NvmServiceClassification *facts) {
+/* A record-array candidate needs its complete admission. One synchronous
+ * record-array invocation admits its immutable standalone module once before
+ * its root call and carries that fact in its stack proof. I reuse only that
+ * admission; the service, map, owner and mixed checks above it still run on
+ * every core entry. */
+static bool vm_module_ownership_required_admitted(const NvmModule *module, bool *required,
+                                                  const NvmServiceClassification *facts,
+                                                  bool record_array_admitted) {
     if (required) *required=false;
     if (!module || !required || nvm_service_pending_classified(module,facts)) return false;
     if(nvm_record_map_selected(nvm_record_map_route(module)))return false;
     if(nvm_owned_array_route_classified(module,facts)!=NVM_OWNER_ARRAY_NOT_SELECTED){*required=true;return true;}
     if(nvm_mixed_samples_candidate_classified(module,facts)){*required=true;return true;}
     if(nvm_record_array_candidate(module)) {
+        if(record_array_admitted)return true;
         NvmRecordArrayExecutionPlan *plan=NULL;
         NvmArrayEligibilityResult result=nvm_record_array_admit(module,&plan);
         nvm_record_array_execution_free(plan);
@@ -230,6 +237,10 @@ static bool vm_module_ownership_required(const NvmModule *module, bool *required
     if (nvm_ownership_contracts_validate(module,&needs)!=NVM_V2_OK) return false;
     *required=needs || nvm_uses_owned_transfers(module);
     return true;
+}
+static bool vm_module_ownership_required(const NvmModule *module, bool *required,
+                                          const NvmServiceClassification *facts) {
+    return vm_module_ownership_required_admitted(module,required,facts,false);
 }
 
 static bool vm_module_ownership_supported(const NvmModule *module, bool standalone,
@@ -388,15 +399,16 @@ static bool vm_owned_constants_ready(const VmState *vm) {
 }
 
 static bool vm_owned_runtime_ready_scoped(const VmState *vm, bool *required,
-                                          const NvmServiceClassification *facts) {
+                                          const NvmServiceClassification *facts,
+                                          bool record_array_admitted) {
     if (required) *required=false;
     if (!vm || !required ||
-        !vm_module_ownership_required(vm->module,required,facts)) return false;
+        !vm_module_ownership_required_admitted(vm->module,required,facts,record_array_admitted)) return false;
     return !*required || vm_owned_constants_ready(vm);
 }
 
 static bool vm_owned_runtime_ready(const VmState *vm, bool *required) {
-    return vm_owned_runtime_ready_scoped(vm,required,NULL);
+    return vm_owned_runtime_ready_scoped(vm,required,NULL,false);
 }
 
 /* I prepare fresh immutable facts for one C-stack invocation. Direct core
@@ -1728,7 +1740,8 @@ static VmTrap vm_core_execute_union(VmState *vm, const VmOwnedInvocationProof *p
         if (admitted && proof->owner_arrays) {
             required=true;
             if(!vm_owned_constants_ready(vm))return trap_error(vm,VM_ERR_TYPE_ERROR,"I require complete owner ARRAY constants.");
-        } else if (!vm_owned_runtime_ready_scoped(vm,&required,facts))
+        } else if (!vm_owned_runtime_ready_scoped(vm,&required,facts,
+                                                  admitted && proof->ordinary_arrays))
             return trap_error(vm, VM_ERR_TYPE_ERROR, "%s", VM_OWNERSHIP_REQUIRED);
         if (required && !(admitted && (proof->mixed || proof->owner_arrays))) {
             uint32_t globals=0;
@@ -2252,43 +2265,56 @@ vm_dispatch_top:
         VM_CASE(OP_CALL_REF) {
             uint32_t target=instr->operands[0].u32;
             uint16_t reference=instr->operands[1].u16;
-            if (!owned_execution || vm->frame_count!=1 || vm->current_fn!=0 || target!=1 ||
-                vm->module->function_count!=2 || vm->callee_references.active ||
-                vm->reference_generation==UINT64_MAX)
-                return trap_error(vm,VM_ERR_TYPE_ERROR,"I require a checked entry-to-helper reference call");
-            const NvmFunctionEntry *callee=&vm->module->functions[1];
-            if(!callee->arity || callee->arity>NVM_AFFINE_MAX_PARAMETERS ||
-               reference>frame->local_count || callee->arity>frame->local_count-reference)
-                return trap_error(vm,VM_ERR_TYPE_ERROR,"I require a complete bounded reference argument range");
-            NvmAffineState *contract=nvm_affine_state_create(vm->module,1,callee->local_count);
+            if (!owned_execution || !target || target>=vm->module->function_count ||
+                vm->frame_count>=VM_MAX_FRAMES || vm->reference_generation==UINT64_MAX)
+                return trap_error(vm,VM_ERR_TYPE_ERROR,"I require a checked bounded reference call");
+            const NvmFunctionEntry *callee=&vm->module->functions[target];
+            NvmAffineState *contract=nvm_affine_state_create(vm->module,target,callee->local_count);
             if (!contract) return trap_error(vm,VM_ERR_MEMORY,"I could not allocate the borrowed parameter facts");
-            VmReferenceSlot arguments[NVM_AFFINE_MAX_PARAMETERS];
-            bool valid=true;
-            for(uint16_t p=0;p<callee->arity;p++) {
-                NvmAffineType type;NvmReferenceMode mode;
-                if(!nvm_affine_parameter_at(contract,p,&type,&mode) ||
-                   !reference_context->slots[(uint32_t)reference+p].live) {valid=false;break;}
-                arguments[p]=reference_context->slots[(uint32_t)reference+p];
-                if(mode==NVM_REFERENCE_EXCLUSIVE && !arguments[p].exclusive) {valid=false;break;}
-                arguments[p].region=0;arguments[p].parent=UINT16_MAX;
-                arguments[p].exclusive=mode==NVM_REFERENCE_EXCLUSIVE;
-            }
+            NvmAffineType types[NVM_AFFINE_MAX_PARAMETERS];
+            NvmReferenceMode modes[NVM_AFFINE_MAX_PARAMETERS];
+            uint16_t count=0,values=0;
+            bool valid=nvm_affine_call_parameters(contract,types,modes,NVM_AFFINE_MAX_PARAMETERS,&count);
             nvm_affine_state_free(contract);
-            if(!valid) return trap_error(vm,VM_ERR_TYPE_ERROR,"I require checked borrowed parameter contracts");
-            uint32_t base=vm->stack_size;
+            VmReferenceSlot arguments[NVM_AFFINE_MAX_PARAMETERS]={0};
+            for(uint16_t p=0;valid && p<count;p++) {
+                if(!modes[p]) { values++;continue; }
+                uint32_t source=(uint32_t)reference+p;
+                if(source>=frame->local_count || !reference_context->slots[source].live) {valid=false;break;}
+                arguments[p]=reference_context->slots[source];
+                if(modes[p]==NVM_REFERENCE_EXCLUSIVE && !arguments[p].exclusive) {valid=false;break;}
+                arguments[p].region=0;arguments[p].parent=UINT16_MAX;
+                arguments[p].exclusive=modes[p]==NVM_REFERENCE_EXCLUSIVE;
+            }
+            if(!valid || count!=callee->arity || values==count || !stack_has_operands(vm,values))
+                return trap_error(vm,VM_ERR_TYPE_ERROR,"I require checked reference and value arguments");
+            uint32_t base=vm->stack_size-values;
             VmResult reserved=stack_reserve_frame(vm,base,callee);
-            if (reserved!=VM_OK) return trap_error(vm,reserved,"I could not reserve the borrowed helper frame");
-            memset(&vm->callee_references,0,sizeof(vm->callee_references));
-            vm->callee_references.active=true;
-            vm->callee_references.generation=++vm->reference_generation;
-            for(uint16_t p=0;p<callee->arity;p++) vm->callee_references.slots[p]=arguments[p];
-            for(uint16_t i=0;i<callee->local_count;i++) stack_push(vm,val_void());
+            if (reserved!=VM_OK) return trap_error(vm,reserved,"I could not reserve the borrowed call frame");
+            VmReferenceActivation *next_context=vm_prepare_reference_activation(vm,vm->frame_count);
+            if(!next_context) return trap_error(vm,VM_ERR_MEMORY,"I could not allocate a borrowed reference context");
+            if(next_context->active) return trap_error(vm,VM_ERR_TYPE_ERROR,"I require a fresh reference activation");
+            memset(next_context,0,sizeof(*next_context));
+            next_context->active=true;
+            next_context->generation=++vm->reference_generation;
+            for(uint16_t i=count;i<callee->local_count;i++) vm->stack[base+i]=val_void();
+            /* I expand the compact value arguments into their declared slots.
+             * Walking backward preserves values while inserting borrow holes. */
+            uint32_t value=base+values;
+            for(uint16_t p=count;p>0;) {
+                --p;
+                if(modes[p]) {
+                    vm->stack[base+p]=val_void();
+                    next_context->slots[p]=arguments[p];
+                } else vm->stack[base+p]=vm->stack[--value];
+            }
+            vm->stack_size=base+callee->local_count;
             VmCallFrame *next=&vm->frames[vm->frame_count++];
-            memset(next,0,sizeof(*next));next->fn_idx=1;next->return_ip=vm->ip;
+            memset(next,0,sizeof(*next));next->fn_idx=target;next->return_ip=vm->ip;
             next->instruction_ip=callee->code_offset;
             next->stack_base=base;next->local_count=callee->local_count;
             next->owned_callable=val_void();next->module=vm->module;
-            frame=next;vm->current_fn=1;vm->ip=callee->code_offset;cur_fn=callee;
+            frame=next;vm->current_fn=target;vm->ip=callee->code_offset;cur_fn=callee;
             code_end=callee->code_offset+callee->code_length;
             VM_NEXT();
         }

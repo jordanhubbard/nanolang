@@ -700,37 +700,53 @@ bool nvm_affine_can_exit_type(const NvmAffineState *s,NvmAffineType type) {
     return true;
 }
 
-/* I validate every requested authority against all caller holds, then all
- * requested pairs. Only after every path copy succeeds do I publish bindings. */
-bool nvm_affine_bind_caller(NvmAffineState *callee,const NvmAffineState *caller,
-                             uint32_t reference) {
-    if (!callee || !caller || callee->caller_bound || caller->caller_bound ||
-        callee->facts->module!=caller->facts->module ||
-        caller->facts->function!=0 || callee->facts->function!=1 || callee->region)
-        return false;
+/* I validate each borrowed formal against the caller's live holds. I use
+ * positional reference slots, leaving holes for the stack-carried arguments. */
+static bool caller_places(const NvmAffineState *callee,const NvmAffineState *caller,
+                          uint32_t reference,NvmReferencePlace *places) {
+    if (!callee || !caller || callee->facts->module!=caller->facts->module) return false;
     uint16_t count=callee->facts->params;
-    if(!count || count>NVM_AFFINE_MAX_PARAMETERS || count>callee->ref_count ||
-       reference>caller->ref_count || count>caller->ref_count-reference) return false;
-    for(uint32_t i=count;i<callee->ref_count;i++) if(callee->refs[i].live) return false;
-    for(uint16_t i=count;i<callee->facts->count;i++) if(callee->live[i]) return false;
-    NvmReferencePlace places[NVM_AFFINE_MAX_PARAMETERS];
+    if (!count || count>NVM_AFFINE_MAX_PARAMETERS || count>callee->facts->count) return false;
+    bool borrowed=false;
     for(uint16_t p=0;p<count;p++) {
-        uint32_t source=reference+p;Slot param=callee->facts->locals[p];
+        Slot param=callee->facts->locals[p];
+        if(!param.mode) continue;
+        borrowed=true;
+        if(reference>=caller->ref_count || p>=caller->ref_count-reference) return false;
+        uint32_t source=reference+p;
         if(!caller->refs[source].live) return false;
         NvmReferencePlace place=caller->refs[source].place;
-        if(param.tag!=TAG_STRUCT || !param.mode || param.layout!=place.referent_layout ||
+        if(param.tag!=TAG_STRUCT || param.layout!=place.referent_layout ||
            (param.mode==NVM_REFERENCE_EXCLUSIVE && place.mode!=NVM_REFERENCE_EXCLUSIVE)) return false;
         place.mode=(NvmReferenceMode)param.mode;
         for(uint32_t i=0;i<caller->ref_count;i++) if(caller->refs[i].live &&
             !ancestor(caller,i,source) && nvm_reference_holds_conflict(&caller->refs[i].place,&place)) return false;
-        if(place.invocation!=caller->invocation || place.local>=caller->facts->count ||
-           !nvm_reference_place_valid(&caller->facts->layouts,
-               caller->facts->locals[place.local].layout,&place)) return false;
-        for(uint16_t i=0;i<p;i++) if(nvm_reference_holds_conflict(&places[i],&place)) return false;
+        if(!nvm_reference_place_valid(&caller->facts->layouts,authoritative_root(caller,&place),&place)) return false;
+        for(uint16_t i=0;i<p;i++) if(callee->facts->locals[i].mode &&
+            nvm_reference_holds_conflict(&places[i],&place)) return false;
         places[p]=place;
     }
+    return borrowed;
+}
+bool nvm_affine_check_references(const NvmAffineState *callee,const NvmAffineState *caller,
+                                 uint32_t reference) {
+    NvmReferencePlace places[NVM_AFFINE_MAX_PARAMETERS];
+    return caller_places(callee,caller,reference,places);
+}
+
+bool nvm_affine_bind_caller(NvmAffineState *callee,const NvmAffineState *caller,
+                             uint32_t reference) {
+    if (!callee || !caller || callee->caller_bound || caller->caller_bound ||
+        caller->facts->function!=0 || callee->facts->function!=1 || callee->region)
+        return false;
+    uint16_t count=callee->facts->params;
+    if(count>callee->ref_count) return false;
+    for(uint32_t i=count;i<callee->ref_count;i++) if(callee->refs[i].live) return false;
+    for(uint16_t i=count;i<callee->facts->count;i++) if(callee->live[i]) return false;
+    NvmReferencePlace places[NVM_AFFINE_MAX_PARAMETERS];
+    if(!caller_places(callee,caller,reference,places)) return false;
     uint16_t *paths[NVM_AFFINE_MAX_PARAMETERS]={0};
-    for(uint16_t p=0;p<count;p++) if(places[p].field_count) {
+    for(uint16_t p=0;p<count;p++) if(callee->facts->locals[p].mode && places[p].field_count) {
         paths[p]=malloc(places[p].field_count*sizeof(*paths[p]));
         if(!paths[p]) {
             for(uint16_t i=0;i<p;i++) free(paths[i]);
@@ -738,13 +754,13 @@ bool nvm_affine_bind_caller(NvmAffineState *callee,const NvmAffineState *caller,
         }
         memcpy(paths[p],places[p].fields,places[p].field_count*sizeof(*paths[p]));
     }
-    for(uint16_t p=0;p<count;p++) {
+    for(uint16_t p=0;p<count;p++) if(callee->facts->locals[p].mode) {
         free((void*)callee->refs[p].place.fields);places[p].fields=paths[p];
         callee->refs[p]=(Reference){true,0,UINT32_MAX,places[p]};
-        callee->origins[p]=(CallerOrigin){places[p].invocation,places[p].local,
+        callee->origins[callee->origin_count++]=(CallerOrigin){places[p].invocation,places[p].local,
             caller->facts->locals[places[p].local].layout};
     }
-    callee->origin_count=count;callee->caller_bound=true;callee->invocation=2;
+    callee->caller_bound=true;callee->invocation=2;
     return true;
 }
 bool nvm_affine_parameter_at(const NvmAffineState *s,uint16_t parameter,
@@ -826,13 +842,17 @@ bool nvm_affine_value_result(const NvmAffineState *s,NvmAffineType *type,
     return true;
 }
 
-bool nvm_affine_value_parameters(const NvmAffineState *s,NvmAffineType *types,
-                                  uint16_t capacity,uint16_t *count) {
+bool nvm_affine_call_parameters(const NvmAffineState *s,NvmAffineType *types,
+                                 NvmReferenceMode *modes,uint16_t capacity,uint16_t *count) {
     if (!s || !types || !count || s->facts->params>NVM_AFFINE_MAX_PARAMETERS ||
         s->facts->params>capacity || s->facts->params>s->facts->count) return false;
     for (uint16_t p=0;p<s->facts->params;p++) {
         Slot parameter=s->facts->locals[p];
-        if (parameter.mode) return false;
+        if (parameter.mode) {
+            if (!modes || !nvm_affine_parameter_at(s,p,&types[p],&modes[p])) return false;
+            continue;
+        }
+        if (modes) modes[p]=0;
         if (parameter.tag==TAG_STRUCT) {
             if (parameter.layout>=s->facts->layouts.count ||
                 s->facts->layouts.items[parameter.layout].kind!=NVM_V2_LAYOUT_STRUCT ||
@@ -850,6 +870,10 @@ bool nvm_affine_value_parameters(const NvmAffineState *s,NvmAffineType *types,
         types[p]=(NvmAffineType){s->facts->locals[p].tag,s->facts->locals[p].layout};
     *count=s->facts->params;
     return true;
+}
+bool nvm_affine_value_parameters(const NvmAffineState *s,NvmAffineType *types,
+                                  uint16_t capacity,uint16_t *count) {
+    return nvm_affine_call_parameters(s,types,NULL,capacity,count);
 }
 bool nvm_affine_consuming_parameters(const NvmAffineState *s,NvmAffineType *types,
                                       uint16_t capacity,uint16_t *count) {

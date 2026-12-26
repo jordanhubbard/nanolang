@@ -40,7 +40,8 @@ fn aot_stage_directory(output: string) -> string {
     let mut parent: string = (aot_parent output)
     if (!= (str_substring parent 0 1) "/") { set parent (+ (getcwd) (+ "/" parent)) }
     let command: string = (+ "mktemp -d " (aot_shell_quote (+ parent "/.nano-native.XXXXXX")))
-    let captured: string = (nl_exec_capture command)
+    let mut captured: string = ""
+    unsafe { set captured (nl_exec_capture command) }
     let size: int = (str_length captured)
     if (and (> size 0) (== (str_substring captured (- size 1) 1) "\n")) {
         return (str_substring captured 0 (- size 1))
@@ -78,6 +79,63 @@ shadow aot_host_flags {
     assert (== (aot_host_flags "") "unsupported")
 }
 
+# I build a transient provider in the caller's cwd with its complete flag context.
+fn native_shadow_command(directory: string, compiler: string, cflags: string, ldflags: string, platform: string) -> string {
+    let mut mode: string = ""
+    if (or (== platform "Linux\n") (== platform "FreeBSD\n")) { set mode "-fPIC -shared" }
+    if (== platform "Darwin\n") { set mode "-fPIC -dynamiclib" }
+    if (or (== mode "") (or (== directory "") (== compiler ""))) { return "" }
+    let mut command: string = (+ compiler (+ " -std=c11 " (+ mode (+ " " (+ cflags " ")))))
+    set command (+ command (aot_shell_quote (+ directory "/helpers.c")))
+    set command (+ command " -lm")
+    if (== platform "Linux\n") { set command (+ command " -ldl") }
+    return (+ command (+ " " (+ ldflags (+ " -o " (aot_shell_quote (+ directory "/helpers.so"))))))
+}
+shadow native_shadow_command {
+    let command: string = (native_shadow_command "/tmp/a b" "cc" "@native.rsp -DVALUE=9" "-lprovider" "Linux\n")
+    assert (str_contains command "@native.rsp -DVALUE=9")
+    assert (str_contains command "'/tmp/a b/helpers.c'")
+    assert (str_contains command "-lprovider -o '/tmp/a b/helpers.so'")
+    assert (str_contains (native_shadow_command "/tmp/x" "cc" "" "" "Darwin\n") "-dynamiclib")
+    assert (== (native_shadow_command "/tmp/x" "cc" "" "" "unknown") "")
+}
+
+pub fn native_shadow_cleanup(directory: string) -> int {
+    if (== directory "") { return 0 }
+    # My only caller supplies its own mktemp directory, never an input path.
+    let mut status: int = 0
+    unsafe { set status (nl_exec_shell (+ "rm -rf -- " (aot_shell_quote directory))) }
+    if (!= status 0) { (println "I could not remove native shadow storage") }
+    return status
+}
+shadow native_shadow_cleanup {
+    assert (== (native_shadow_cleanup "") 0)
+    let directory: string = (mktemp_dir "nano_native_helpers_test_")
+    assert (!= directory "")
+    unsafe { assert (== (aot_fs.write (+ directory "/compiler-sidecar") "retained") 0) }
+    assert (== (native_shadow_cleanup directory) 0)
+    unsafe { assert (not (aot_fs.exists directory)) }
+}
+
+pub fn native_shadow_build(directory: string, declarations: string, compiler: string, cflags: string, ldflags: string, verbose: bool) -> int {
+    if (or (== directory "") (or (== declarations "") (== compiler ""))) { return 1 }
+    let mut command: string = ""
+    unsafe { set command (native_shadow_command directory compiler cflags ldflags (nl_exec_capture "uname -s")) }
+    if (== command "") { (println "I do not support this native shadow host") return 1 }
+    let source: string = (+ "#include <stdint.h>\n#include <stdbool.h>\n" declarations)
+    unsafe { if (!= (aot_fs.write (+ directory "/helpers.c") source) 0) { return 1 } }
+    if verbose { (println command) }
+    unsafe { if (!= (nl_exec_shell command) 0) { (println "I could not build native shadow helpers") return 1 } }
+    let artifact: string = (aot_shell_quote (+ directory "/helpers.so"))
+    let valid: string = (+ "test ! -L " (+ artifact (+ " && test -f " (+ artifact (+ " && test -s " artifact)))))
+    unsafe { if (!= (nl_exec_shell valid) 0) { (println "I require a nonempty regular native shadow artifact") return 1 } }
+    return 0
+}
+shadow native_shadow_build {
+    assert (== (native_shadow_build "" "" "/bin/false" "" "" false) 1)
+    assert (== (native_shadow_build "/unwritten" "" "/bin/false" "" "" false) 1)
+}
+
 fn publish_native_module(module_path: string, output: string, repo_root: string, compiler: string, cflags: string, ldflags: string, emit_c: bool, keep_c: bool, show_code: bool, verbose: bool) -> int {
     if (or (== module_path "") (== output "")) { return 1 }
     let directory: string = (aot_stage_directory output)
@@ -87,16 +145,19 @@ fn publish_native_module(module_path: string, output: string, repo_root: string,
     if (== translator "") { set translator (+ repo_root "/bin/nvm2c") }
     let translate: string = (+ (aot_shell_quote translator) (+ " " (+ (aot_shell_quote module_path) (+ " -o " (aot_shell_quote c_file)))))
     if verbose { (println translate) }
-    if (!= (nl_exec_shell translate) 0) {
-        (println "I could not translate the verified module to C")
-        (aot_cleanup directory false)
-        return 1
+    unsafe {
+        if (!= (nl_exec_shell translate) 0) {
+            (println "I could not translate the verified module to C")
+            (aot_cleanup directory false)
+            return 1
+        }
     }
     if show_code { unsafe { (print (aot_fs.read c_file)) } }
     let mut product: string = c_file
     if (not emit_c) {
         set product (+ directory "/program")
-        let host_flags: string = (aot_host_flags (nl_exec_capture "uname -s"))
+        let mut host_flags: string = ""
+        unsafe { set host_flags (aot_host_flags (nl_exec_capture "uname -s")) }
         if (== host_flags "unsupported") {
             (println "I do not support this native host")
             (aot_cleanup directory keep_c)
@@ -108,16 +169,19 @@ fn publish_native_module(module_path: string, output: string, repo_root: string,
         set command (+ command (+ " -lm" (+ host_flags (+ " " ldflags))))
         set command (+ command (+ " -o " (aot_shell_quote product)))
         if verbose { (println command) }
-        if (!= (nl_exec_shell command) 0) {
-            (println "I could not compile translated C to native output")
-            (aot_cleanup directory keep_c)
-            return 1
+        unsafe {
+            if (!= (nl_exec_shell command) 0) {
+                (println "I could not compile translated C to native output")
+                (aot_cleanup directory keep_c)
+                return 1
+            }
         }
     }
     # My staging directory shares the destination filesystem. I refuse directory
     # destinations before mv can interpret one as a request to copy inside it.
     let publish: string = (+ "test ! -d " (+ (aot_shell_quote output) (+ " && mv -f -- " (+ (aot_shell_quote product) (+ " " (aot_shell_quote output))))))
-    let status: int = (nl_exec_shell publish)
+    let mut status: int = 0
+    unsafe { set status (nl_exec_shell publish) }
     (aot_cleanup directory (and keep_c (not emit_c)))
     if (!= status 0) { (println "I could not publish the translated output") return 1 }
     return 0

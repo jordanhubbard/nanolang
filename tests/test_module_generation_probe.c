@@ -285,7 +285,22 @@ static char *generation_test_strdup(const char *value) {
 #undef fcntl
 #endif
 
+static ModuleLinkResponseGrammar generation_link_grammar(const char *name) {
+    if (!strcmp(name, "gnu")) return MODULE_LINK_RESPONSE_GNU;
+    if (!strcmp(name, "gnu-posix")) return MODULE_LINK_RESPONSE_GNU_POSIX;
+    if (!strcmp(name, "apple")) return MODULE_LINK_RESPONSE_APPLE;
+    return 0;
+}
+
 int main(int argc, char **argv) {
+#ifdef __linux__
+    if (argc == 3 && !strcmp(argv[1], "gnu-tool-query")) {
+        char report[256] = {0};
+        bool ok = module_tool_output(argv[2], report, sizeof(report));
+        fputs(report, stdout);
+        return ok ? 0 : 1;
+    }
+#endif
     if (argc == 2 && !strcmp(argv[1], "capture-budget")) {
         int64_t before = module_link_query_clock(), deadline;
         if (!module_capture_deadline(&deadline)) return 1;
@@ -296,7 +311,7 @@ int main(int argc, char **argv) {
         int64_t deadline;
         char report[16384] = {0}, *args[] = {"/bin/sh", "-c", argv[2], NULL};
         if (!module_capture_deadline(&deadline)) return 1;
-        bool ok = module_process_output_options(args, report, sizeof(report), deadline, true, true, -1, true);
+        bool ok = module_process_output_options(args, report, sizeof(report), deadline, true, true, -1, true, 0);
         fputs(report, stdout);
         return ok ? 0 : 1;
     }
@@ -307,7 +322,7 @@ int main(int argc, char **argv) {
         char report[16384] = {0}, *args[] = {"/bin/sh", "-c", argv[2], NULL};
         int64_t now = module_link_query_clock();
         bool ok = now >= 0 && module_process_output_options(args, report, sizeof(report), now + 5000,
-                                                            true, true, -1, true);
+                                                            true, true, -1, true, 0);
         const char *after = getenv("NANO_AS_CAPTURE_PHASE");
         ok = ok && (before ? after && !strcmp(before, after) : !after);
         free(before); fputs(report, stdout); return ok ? 0 : 1;
@@ -369,8 +384,7 @@ int main(int argc, char **argv) {
         (argc >= 5 && !strcmp(argv[1], "capture-link-arguments-allocation"))) {
         bool allocation = !strcmp(argv[1], "capture-link-arguments-allocation");
         size_t first = allocation ? 4 : 3, count = (size_t)argc - first;
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         const char *const *sources = (const char *const *)(argv + first);
         if (allocation) generation_allocation_limit = strtol(argv[3], NULL, 10);
         char **arguments = module_capture_link_arguments(sources, count, grammar);
@@ -408,8 +422,7 @@ int main(int argc, char **argv) {
         return ok ? 0 : 1;
     }
     if (argc == 4 && !strcmp(argv[1], "link-response-words")) {
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         if (!grammar) return 2;
         const char *cursor = argv[3], *begin, *end;
         char word[4096];
@@ -436,8 +449,7 @@ int main(int argc, char **argv) {
         bool allocation = !strcmp(argv[1], "capture-link-responses-allocation");
         size_t first = allocation ? 5 : 4, count = (size_t)argc - first;
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         const char *const *sources = (const char *const *)(argv + first);
         if (allocation) generation_allocation_limit = strtol(argv[4], NULL, 10);
         char **paths = module_capture_link_responses(&meta, sources, count, grammar);
@@ -470,6 +482,42 @@ int main(int argc, char **argv) {
         return status;
     }
 #endif
+    if (argc == 3 && !strcmp(argv[1], "enable-tool-verity")) {
+#ifdef FS_IOC_ENABLE_VERITY
+        int fd = open(argv[2], O_RDONLY | O_CLOEXEC);
+        if (fd < 0) { perror("open"); return 1; }
+        struct fsverity_enable_arg enable = {
+            .version = 1, .hash_algorithm = FS_VERITY_HASH_ALG_SHA256, .block_size = 4096,
+        };
+        int status = ioctl(fd, FS_IOC_ENABLE_VERITY, &enable);
+        int error = errno;
+        if (close(fd)) { perror("close"); return 1; }
+        if (!status) return 0;
+        if (error == EOPNOTSUPP || error == ENOTTY || error == ENOSYS) return 77;
+        errno = error;
+        perror("FS_IOC_ENABLE_VERITY");
+        return 1;
+#else
+        return 77;
+#endif
+    }
+    if (argc >= 4 && argc % 2 == 0 && !strcmp(argv[1], "assembler-tool-hash")) {
+        bool ok = true;
+        for (int i = 2; i < argc; i += 2) {
+            uint64_t hash = 14695981039346656037ULL;
+            const char *budget = argv[i + 1];
+            /* I can pause between tool observations while the test edits the file. */
+            if (!strcmp(budget, "wait")) {
+                if (getchar() != '\n') return 2;
+                budget = "5000";
+            }
+            int64_t deadline = module_link_query_clock() + strtoll(budget, NULL, 10);
+            if (!module_assembler_tool_hash(&hash, argv[i], deadline)) ok = false;
+            printf("%llu\n", (unsigned long long)hash);
+            if (fflush(stdout)) return 2;
+        }
+        return ok ? 0 : 1;
+    }
     if (argc != 3 && argc != 4 &&
         !(argc == 5 && !strcmp(argv[1], "capture-link-response")) &&
         !(argc == 5 && !strcmp(argv[1], "private-link-response-allocation")) &&
@@ -624,7 +672,8 @@ int main(int argc, char **argv) {
         return ok ? 0 : 1;
     }
     if (argc == 3 && !strcmp(argv[1], "capture-response")) {
-        char *captured = module_capture_response_fragment(argv[2]);
+        ModuleBuildMetadata response_meta = {0};
+        char *captured = module_capture_response_fragment(&response_meta, argv[2]);
         if (!captured) return 1;
         puts(captured);
         free(captured);
@@ -658,8 +707,7 @@ int main(int argc, char **argv) {
     }
     if (argc == 5 && !strcmp(argv[1], "capture-link-response")) {
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         char *captured = module_capture_link_response(&meta, argv[4], grammar);
         if (!captured) return 1;
         puts(captured);
@@ -668,8 +716,7 @@ int main(int argc, char **argv) {
     }
     if (argc == 6 && !strcmp(argv[1], "capture-link-response-allocation")) {
         ModuleBuildMetadata meta = {.module_dir = argv[3]};
-        ModuleLinkResponseGrammar grammar = !strcmp(argv[2], "gnu") ? MODULE_LINK_RESPONSE_GNU :
-            !strcmp(argv[2], "apple") ? MODULE_LINK_RESPONSE_APPLE : 0;
+        ModuleLinkResponseGrammar grammar = generation_link_grammar(argv[2]);
         generation_allocation_limit = strtol(argv[5], NULL, 10);
         char *captured = module_capture_link_response(&meta, argv[4], grammar);
         generation_allocation_limit = -1;
@@ -686,12 +733,6 @@ int main(int argc, char **argv) {
     if (argc == 3 && !strcmp(argv[1], "assembler-version"))
         return module_assembler_version_supported(argv[2]) ? 0 : 1;
 #endif
-    if (argc == 4 && !strcmp(argv[1], "assembler-tool-hash")) {
-        uint64_t hash = 14695981039346656037ULL;
-        bool ok = module_assembler_tool_hash(&hash, argv[2], module_link_query_clock() + strtoll(argv[3], NULL, 10));
-        printf("%llu\n", (unsigned long long)hash);
-        return ok ? 0 : 1;
-    }
     if (argc == 3 && !strcmp(argv[1], "assembler-report")) {
         char *report = strdup(argv[2]);
         if (!report) return 1;

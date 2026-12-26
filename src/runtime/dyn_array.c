@@ -2,7 +2,9 @@
  * Dynamic Array Implementation
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include "dyn_array.h"
 #include <stdlib.h>
@@ -24,7 +26,15 @@ static void *darray_aligned_alloc(size_t size) {
     /* Round up to alignment multiple */
     size = (size + DARRAY_ALIGN - 1) & ~(size_t)(DARRAY_ALIGN - 1);
     void *ptr = NULL;
+#ifdef _WIN32
+    /* Windows has no posix_memalign, and _aligned_malloc memory cannot be
+     * released by the free() my callers use. DARRAY_ALIGN is a vectorization
+     * hint, not a correctness requirement, so I take the UCRT's 16-byte
+     * malloc alignment there. */
+    ptr = malloc(size);
+#else
     if (posix_memalign(&ptr, DARRAY_ALIGN, size) != 0) return NULL;
+#endif
     return ptr;
 }
 
@@ -118,8 +128,8 @@ DynArray* dyn_array_new_with_capacity(ElementType elem_type, int64_t initial_cap
     return arr;
 }
 
-/* Grow array capacity (maintains 32-byte alignment for SIMD) */
-static void dyn_array_grow(DynArray* arr) {
+/* I return the old buffer so an aggregate push can still copy a borrowed element. */
+static void *dyn_array_grow_storage(DynArray* arr) {
     if (arr->capacity <= 0 || arr->capacity > INT64_MAX / GROWTH_FACTOR)
         darray_allocation_failure();
     int64_t new_capacity = arr->capacity * GROWTH_FACTOR;
@@ -131,10 +141,15 @@ static void dyn_array_grow(DynArray* arr) {
         darray_allocation_failure();
     }
 
-    if (arr->length) memcpy(new_data, arr->data, (size_t)arr->length * arr->elem_size);
-    free(arr->data);
+    void *old_data = arr->data;
+    if (arr->length) memcpy(new_data, old_data, (size_t)arr->length * arr->elem_size);
     arr->data = new_data;
     arr->capacity = new_capacity;
+    return old_data;
+}
+
+static void dyn_array_grow(DynArray* arr) {
+    free(dyn_array_grow_storage(arr));
 }
 
 /* Push int */
@@ -533,6 +548,47 @@ DynArray* dyn_array_clone(DynArray* arr) {
     return new_arr;
 }
 
+DynArray *dyn_array_concat(const DynArray *left, const DynArray *right) {
+    if (!left || !right || left->elem_type != right->elem_type ||
+        left->length < 0 || right->length < 0 ||
+        left->capacity < left->length || right->capacity < right->length ||
+        left->length > INT64_MAX - right->length) {
+        fputs("I require two compatible arrays for array_concat.\n", stderr);
+        abort();
+    }
+    ElementType type = left->elem_type;
+    size_t width = type == ELEM_STRUCT
+        ? (left->elem_size ? left->elem_size : right->elem_size)
+        : get_element_size(type);
+    if ((left->length && !dyn_array_has_storage(left, type, width, 0)) ||
+        (right->length && !dyn_array_has_storage(right, type, width, 0)) ||
+        (left->elem_size && left->elem_size != width) ||
+        (right->elem_size && right->elem_size != width)) {
+        fputs("I require matching native element storage for array_concat.\n", stderr);
+        abort();
+    }
+
+    int64_t length = left->length + right->length;
+    DynArray *result = dyn_array_new_with_capacity(type, length);
+    if (!result) darray_allocation_failure();
+    if (type == ELEM_STRUCT && width) {
+        size_t bytes;
+        if (darray_storage_size(result->capacity, width, &bytes))
+            result->data = darray_aligned_alloc(bytes);
+        if (!result->data) {
+            gc_release(result);
+            darray_allocation_failure();
+        }
+        result->elem_size = width;
+    }
+    size_t left_bytes = (size_t)left->length * width;
+    if (left_bytes) memcpy(result->data, left->data, left_bytes);
+    if (right->length)
+        memcpy((char *)result->data + left_bytes, right->data, (size_t)right->length * width);
+    result->length = length;
+    return result;
+}
+
 static int compare_int(const void *left, const void *right) {
     int64_t a = *(const int64_t *)left, b = *(const int64_t *)right;
     return (a > b) - (a < b);
@@ -584,25 +640,23 @@ DynArray *dyn_array_sorted(DynArray *arr) {
 DynArray* dyn_array_push_struct(DynArray* arr, const void* struct_ptr, size_t struct_size) {
     assert(arr != NULL && "DynArray: NULL array");
     assert(struct_ptr != NULL && "DynArray: NULL struct pointer");
-    /* My current native array ABI stores width in one byte. */
-    if (struct_size == 0 || struct_size > UINT8_MAX) darray_allocation_failure();
-    /* I snapshot a borrowed element before growth can invalidate its address. */
-    unsigned char snapshot[UINT8_MAX];
-    memcpy(snapshot, struct_ptr, struct_size);
+    if (struct_size == 0) darray_allocation_failure();
+    void *old_data = NULL;
     /* Auto-promote empty arrays to ELEM_STRUCT on first struct push.
      * This handles empty array literals [] whose element type couldn't
      * be inferred at compile time (e.g. bare [] passed as function args). */
     if (arr->length == 0 && arr->elem_type != ELEM_STRUCT) {
         arr->elem_type = ELEM_STRUCT;
-        if (arr->data) { free(arr->data); arr->data = NULL; }
+        old_data = arr->data;
+        arr->data = NULL;
         arr->elem_size = 0;
     }
-    assert(arr->elem_type == ELEM_STRUCT && "DynArray: Type mismatch");
+    if (arr->elem_type != ELEM_STRUCT) darray_allocation_failure();
 
     /* Set struct size and allocate on first push */
     if (arr->elem_size == 0) {
         size_t bytes;
-        if (!struct_size || !darray_storage_size(arr->capacity, struct_size, &bytes))
+        if (!darray_storage_size(arr->capacity, struct_size, &bytes))
             darray_allocation_failure();
         arr->data = darray_aligned_alloc(bytes);
         if (arr->data == NULL) {
@@ -614,12 +668,13 @@ DynArray* dyn_array_push_struct(DynArray* arr, const void* struct_ptr, size_t st
     if (arr->elem_size != struct_size) darray_allocation_failure();
     
     if (arr->length >= arr->capacity) {
-        dyn_array_grow(arr);
+        old_data = dyn_array_grow_storage(arr);
     }
     
     /* Copy struct into array */
     void* dest = (uint8_t*)arr->data + (arr->length * arr->elem_size);
-    memcpy(dest, snapshot, struct_size);
+    memmove(dest, struct_ptr, struct_size);
+    free(old_data);
     arr->length++;
     
     return arr;

@@ -13,6 +13,7 @@
  * pass.
  */
 
+#include "../runtime/ffi_path.h"
 #include <stdlib.h>
 #include <string.h>
 #include "nvm_v2_sections.h"
@@ -283,8 +284,9 @@ static NvmV2Result validate_cross_section(const NvmV2Module *m,
         if (!index_ok(im->signature_idx, ns, false)) return NVM_V2_ERR_INDEX_RANGE;
         if (im->kind == NVM_V2_IMPORT_ARTIFACT) {
             const NvmV2Constant *path = &m->constants.items[im->module_name_idx];
-            if (path->tag != TAG_STRING || !path->length || !path->payload ||
-                path->payload[0] != '/' || memchr(path->payload, 0, path->length))
+            if (path->tag != TAG_STRING ||
+                !nl_ffi_artifact_path((const char *)path->payload, path->length) ||
+                memchr(path->payload, 0, path->length))
                 return NVM_V2_ERR_SECTION_TYPE;
         }
     }

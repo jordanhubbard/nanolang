@@ -30,6 +30,7 @@ NvmAffineAnalysis nvm_affine_analyze_instructions(const NvmModule *module,
 
 /* I check every function's bounded value signature and all direct-call edges,
  * including unreachable code. This graph check alone grants no execution. */
+bool nvm_affine_call_graph(const NvmModule *module,bool *uses_borrows);
 bool nvm_affine_value_call_graph(const NvmModule *module);
 
 /* I analyze the documented scalar/record-observation/selected-union/owned-transfer subset without changing

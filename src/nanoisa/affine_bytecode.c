@@ -117,7 +117,7 @@ static bool pop_scalar(Frame *f,uint8_t tag) {
     f->count--;return true;
 }
 typedef struct {
-    bool value_graph, globals_valid, effect_globals;
+    bool graph, value_graph, globals_valid, effect_globals;
     uint32_t global_count;
     NvmOwnershipGlobal globals[NVM_OWNERSHIP_MAX_GLOBALS];
     /* Allowed input states and returning state relations, one summary per
@@ -132,10 +132,11 @@ typedef struct {
     uint32_t escapes[NVM_OWNED_MAX_FUNCTIONS][NVM_OWNERSHIP_MAX_EFFECTS];
 } AnalysisCalls;
 
-bool nvm_affine_value_call_graph(const NvmModule *m) {
+bool nvm_affine_call_graph(const NvmModule *m,bool *uses_borrows) {
     if (!m || !m->functions || !m->function_count ||
         m->function_count>NVM_OWNED_MAX_FUNCTIONS || m->header.entry_point!=0) return false;
-    bool edges[NVM_OWNED_MAX_FUNCTIONS][NVM_OWNED_MAX_FUNCTIONS]={{false}};
+    unsigned values[NVM_OWNED_MAX_FUNCTIONS]={0}, references[NVM_OWNED_MAX_FUNCTIONS]={0};
+    unsigned borrowed=0;
     for (uint32_t f=0;f<m->function_count;f++) {
         const NvmFunctionEntry *fn=&m->functions[f];
         if ((!f && (fn->arity || fn->result_count!=1 ||
@@ -143,38 +144,54 @@ bool nvm_affine_value_call_graph(const NvmModule *m) {
             fn->local_count>NVM_AFFINE_MAX_LOCALS ||
             fn->code_length>NVM_AFFINE_MAX_INSTRUCTIONS*ISA_MAX_INSTRUCTION_SIZE) return false;
         NvmAffineState *state=nvm_affine_state_create(m,f,fn->local_count);
-        NvmAffineType parameters[NVM_AFFINE_MAX_PARAMETERS],result;uint16_t count=0,fields=0;
-        bool valid=nvm_affine_value_parameters(state,parameters,NVM_AFFINE_MAX_PARAMETERS,&count) && count==fn->arity &&
-            nvm_affine_value_result(state,&result,&fields);
+        NvmAffineType parameters[NVM_AFFINE_MAX_PARAMETERS],result;
+        NvmReferenceMode modes[NVM_AFFINE_MAX_PARAMETERS];
+        uint16_t count=0,fields=0;
+        bool valid=nvm_affine_call_parameters(state,parameters,modes,NVM_AFFINE_MAX_PARAMETERS,&count) &&
+            count==fn->arity && nvm_affine_value_result(state,&result,&fields);
         nvm_affine_state_free(state);
         if (!valid) return false;
+        for(uint16_t p=0;p<count;p++) if(modes[p]) borrowed|=1u<<f;
         VmDecodedFunction decoded={0};char error[VM_DECODE_ERROR_SIZE];
         if (!vm_decode_function(m,f,&decoded,error)) return false;
         if (!decoded.instruction_count || decoded.instruction_count>NVM_AFFINE_MAX_INSTRUCTIONS) valid=false;
         for (uint32_t i=0;i<decoded.instruction_count && valid;i++) {
             const DecodedInstruction *in=&decoded.instructions[i].instruction;
-            if (in->opcode==OP_CALL) {
+            if (in->opcode==OP_CALL || in->opcode==OP_CALL_REF) {
                 uint32_t target=in->operands[0].u32;
                 if (!target || target>=m->function_count) valid=false;
-                else edges[f][target]=true;
-            } else if (in->opcode==OP_CALL_REF || in->opcode==OP_TAIL_CALL ||
+                else if(in->opcode==OP_CALL) values[f]|=1u<<target;
+                else references[f]|=1u<<target;
+            } else if (in->opcode==OP_TAIL_CALL ||
                        in->opcode==OP_CALL_INDIRECT || in->opcode==OP_CALL_MODULE ||
                        in->opcode==OP_CALL_EXTERN) valid=false;
         }
         vm_decoded_function_free(&decoded);
         if (!valid) return false;
     }
+    unsigned edges[NVM_OWNED_MAX_FUNCTIONS];
+    for(uint32_t f=0;f<m->function_count;f++) {
+        if ((values[f]&borrowed) || (references[f]&~borrowed)) return false;
+        edges[f]=values[f]|references[f];
+    }
     for (uint32_t k=0;k<m->function_count;k++)
-        for (uint32_t i=0;i<m->function_count;i++)
-            for (uint32_t j=0;j<m->function_count;j++)
-                edges[i][j]=edges[i][j] || (edges[i][k] && edges[k][j]);
-    for (uint32_t i=0;i<m->function_count;i++) if (edges[i][i]) return false;
+        for (uint32_t f=0;f<m->function_count;f++)
+            if(edges[f]&(1u<<k)) edges[f]|=edges[k];
+    for (uint32_t f=0;f<m->function_count;f++) if(edges[f]&(1u<<f)) return false;
+    if(uses_borrows) *uses_borrows=borrowed!=0;
     return true;
 }
+bool nvm_affine_value_call_graph(const NvmModule *m) {
+    bool borrowed;
+    return nvm_affine_call_graph(m,&borrowed) && !borrowed;
+}
+
 static void analysis_calls_init(AnalysisCalls *calls,const NvmModule *module) {
     calls->globals_valid=nvm_ownership_globals(module,calls->globals,
         NVM_OWNERSHIP_MAX_GLOBALS,&calls->global_count)==NVM_V2_OK;
-    calls->value_graph=calls->globals_valid && nvm_affine_value_call_graph(module);
+    bool borrowed=false;
+    calls->graph=calls->globals_valid && nvm_affine_call_graph(module,&borrowed);
+    calls->value_graph=calls->graph && !borrowed;
     if(calls->value_graph && calls->global_count) {
         for(uint32_t f=0;f<module->function_count;f++) {
             VmDecodedFunction decoded={0};char error[VM_DECODE_ERROR_SIZE];
@@ -198,8 +215,8 @@ static void global_require(Frame *frame,AnalysisCalls *calls,uint32_t function,
 }
 
 static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
-                                   const NvmAffineState *caller,uint32_t reference,AnalysisCalls *calls);
-static bool supported(uint8_t op,bool value_graph) {
+                                   AnalysisCalls *calls);
+static bool supported(uint8_t op,const AnalysisCalls *calls) {
     switch(op) {
     case OP_HALT: case OP_CALL: case OP_CALL_REF: case OP_MATCH_TAG:
     case OP_HANDLER_PUSH: case OP_HANDLER_POP: case OP_PERFORM: case OP_EFFECT_RESUME:
@@ -220,9 +237,10 @@ static bool supported(uint8_t op,bool value_graph) {
     case OP_F64_EQ: case OP_F64_NE: case OP_F64_LT: case OP_F64_LE: case OP_F64_GT: case OP_F64_GE:
     case OP_JMP: case OP_JMP_TRUE: case OP_JMP_FALSE: case OP_RET: case OP_ASSERT:
         return true;
-    case OP_PUSH_STR: case OP_PRINT: case OP_PRINTLN:
+    case OP_PUSH_STR: case OP_PRINT: case OP_PRINTLN: case OP_STR_FROM_INT: case OP_STR_CONCAT:
+        return calls->graph;
     case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL:
-        return value_graph;
+        return calls->value_graph;
     default:return false;
     }
 }
@@ -262,32 +280,42 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
     case OP_ARR_GET: case OP_ARR_SET: case OP_ARR_LEN: case OP_ARR_SLICE: case OP_ARR_REMOVE:
         return array_step(f,in,module,function,pc);
     case OP_NOP: case OP_JMP: case OP_HALT: return NULL;
-    case OP_CALL: {
+    case OP_CALL: case OP_CALL_REF: {
         uint32_t target=in->operands[0].u32;
-        if (!calls->value_graph || !target || target>=module->function_count)
-            return "I require a checked acyclic owned value call";
+        if (!calls->graph || !target || target>=module->function_count)
+            return "I require a checked acyclic owned value call or reference call";
+        bool borrowed=op==OP_CALL_REF;
         NvmAffineState *callee=nvm_affine_state_create(module,target,module->functions[target].local_count);
-        NvmAffineType parameters[NVM_AFFINE_MAX_PARAMETERS],result;uint16_t count=0,fields=0;
-        bool valid=nvm_affine_value_parameters(callee,parameters,NVM_AFFINE_MAX_PARAMETERS,&count) &&
-            nvm_affine_value_result(callee,&result,&fields);
+        NvmAffineType parameters[NVM_AFFINE_MAX_PARAMETERS],result;
+        NvmReferenceMode modes[NVM_AFFINE_MAX_PARAMETERS]={0};
+        uint16_t count=0,fields=0,values=0;
+        bool valid=nvm_affine_call_parameters(callee,parameters,borrowed?modes:NULL,
+                       NVM_AFFINE_MAX_PARAMETERS,&count) && nvm_affine_value_result(callee,&result,&fields) &&
+            (!borrowed || nvm_affine_check_references(callee,f->locals,in->operands[1].u16));
         nvm_affine_state_free(callee);
-        if (!valid || count!=module->functions[target].arity || f->count<count)
-            return "I require a complete consuming argument list";
+        for(uint16_t p=0;p<count;p++) if(!modes[p]) values++;
+        if (!valid || count!=module->functions[target].arity || f->count<values)
+            return "I require exact caller authority and a complete value argument list";
+        uint16_t slot=f->count-values;
         for (uint16_t p=0;p<count;p++) {
-            Value argument=f->stack[f->count-count+p];
+            if(modes[p]) continue;
+            Value argument=f->stack[slot++];
             NvmAffineType parameter=parameters[p];
             if (argument.observation || argument.tag!=parameter.tag ||
                 argument.owned!=nvm_affine_type_is_owned(f->locals,parameter) ||
                 ((argument.owned || argument.tag==TAG_UNION || argument.tag==TAG_STRUCT || argument.tag==TAG_ARRAY) &&
                  !nvm_affine_types_equal(f->locals,(NvmAffineType){argument.tag,argument.layout},parameter)))
-                return "I require exact positional consuming argument types";
+                return "I require exact positional value argument types";
         }
-        NvmAffineAnalysis call=analyze(module,target,NULL,0,calls);
-        if (!call.ok) return "I require complete consuming-helper owner resolution";
+        /* I check aliasing above and analyze the callee with symbolic formals.
+         * Exact layouts and mode-compatible disjoint holds let me reuse that
+         * proof at every call site without rewalking the callee. */
+        NvmAffineAnalysis call=analyze(module,target,calls);
+        if (!call.ok) return "I require complete helper owner resolution";
         if (calls->escape_count[target]) {
             if (!nvm_affine_can_suspend(f->locals))
                 return "I cannot suspend live local owners across an escaping effect call";
-            for (uint16_t i=0;i<f->count-count;i++)
+            for (uint16_t i=0;i<f->count-values;i++)
                 if (f->stack[i].owned || f->stack[i].observation)
                     return "I cannot suspend staged owners across an escaping effect call";
             for (uint16_t i=0;i<calls->escape_count[target];i++)
@@ -298,23 +326,12 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
             global_require(f,calls,function,g,calls->global_allowed[target][g]);
             f->globals[g]=nvm_affine_global_compose(f->globals[g],calls->global_returns[target][g]);
         }
-        f->count-=count;
+        f->count-=values;
         if (result.tag==TAG_VOID) return NULL;
         return push(f,(Value){.tag=result.tag,.root=UINT16_MAX,
                               .owned=nvm_affine_type_is_owned(f->locals,result),.layout=result.layout,
                               .variant=NVM_AFFINE_UNKNOWN_VARIANT})
             ? NULL:"I cannot retain a checked value-call result";
-    }
-    case OP_CALL_REF: {
-        if (function!=0 || module->function_count!=2 || in->operands[0].u32!=1)
-            return "I require entry-to-helper reference calls without recursion";
-        NvmAffineAnalysis call=analyze(module,1,f->locals,in->operands[1].u16,calls);
-        if (!call.ok) return "I require checked caller authority and a non-escaping helper";
-        tag=module->functions[1].result_tag;
-        if (module->functions[1].result_count!=1 ||
-            (tag!=TAG_INT && tag!=TAG_BOOL && tag!=TAG_U8))
-            return "I require a single scalar reference-call result";
-        break;
     }
     case OP_HANDLER_PUSH: return NULL; /* I bind both control-flow edges below. */
     case OP_HANDLER_POP: {
@@ -354,7 +371,7 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
         if (in->operands[0].u8>1) return "I require a Boolean literal";
         tag=TAG_BOOL;break;
     case OP_PUSH_STR: {
-        if (!calls->value_graph)
+        if (!calls->graph)
             return "I require string literals inside an owned value-call graph";
         uint32_t index=in->operands[0].u32;
         if (index>=module->string_count || !module->strings || !module->string_lengths ||
@@ -363,6 +380,13 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
             return "I require an instantiated string literal without embedded NUL";
         tag=TAG_STRING;break;
     }
+    case OP_STR_FROM_INT:
+        if (!pop_scalar(f,TAG_INT)) return "I require an integer to format as a string";
+        tag=TAG_STRING;break;
+    case OP_STR_CONCAT:
+        if (!pop_scalar(f,TAG_STRING) || !pop_scalar(f,TAG_STRING))
+            return "I require two strings to concatenate";
+        tag=TAG_STRING;break;
     case OP_REGION_BEGIN:
         return nvm_affine_region_begin(f->locals)?NULL:"I cannot begin another reference region";
     case OP_REGION_END:
@@ -453,7 +477,7 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
         if (in->operands[0].u8==AGG_RECORD) {
             uint32_t layout=in->operands[1].u32;
             NvmAffineType fields[NVM_AFFINE_MAX_STACK];uint16_t count=0;
-            if (!calls->value_graph || in->operands[2].u16 ||
+            if (!calls->graph || in->operands[2].u16 ||
                 !nvm_affine_record_is_copyable(f->locals,layout) ||
                 !nvm_affine_record_fields(f->locals,layout,fields,NVM_AFFINE_MAX_STACK,&count) ||
                 count!=in->operands[3].u16 || count>f->count)
@@ -493,7 +517,7 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
     }
     case OP_LOAD_GLOBAL: case OP_STORE_GLOBAL: {
         uint32_t index=in->operands[0].u32;
-        if (!calls->value_graph || index>=calls->global_count)
+        if (!calls->graph || index>=calls->global_count)
             return "I require an exact declared global slot";
         NvmOwnershipGlobal declaration=calls->globals[index];
         NvmAffineType type={declaration.tag,declaration.layout};
@@ -515,7 +539,7 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
     }
     case OP_LOAD_LOCAL: {
         local=in->operands[0].u16;
-        if (!nvm_affine_local_info(f->locals,local,&tag,&mode))
+        if (!nvm_affine_local_info(f->locals,local,&tag,&mode) || (mode && calls->graph))
             return "I require a live checked local";
         uint32_t layout=NVM_V2_NO_INDEX;uint16_t variant=NVM_AFFINE_UNKNOWN_VARIANT;
         bool observation=tag==TAG_STRUCT;
@@ -552,12 +576,12 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
         /* Defining a scalar consults its exact declaration. The subsequent
          * lookup makes type disagreement a refusal, never a widening. */
         bool defined=scalar(value.tag) ? nvm_affine_scalar_define(f->locals,local) :
-            calls->value_graph && value.tag==TAG_STRING ? nvm_affine_string_define(f->locals,local) :
-            calls->value_graph && value.tag==TAG_UNION ?
+            calls->graph && value.tag==TAG_STRING ? nvm_affine_string_define(f->locals,local) :
+            calls->graph && value.tag==TAG_UNION ?
                 nvm_affine_union_define(f->locals,local,value.layout,value.variant) :
-            calls->value_graph && value.tag==TAG_STRUCT ?
+            calls->graph && value.tag==TAG_STRUCT ?
                 nvm_affine_record_define(f->locals,local,value.layout) :
-            calls->value_graph && value.tag==TAG_ARRAY ?
+            calls->graph && value.tag==TAG_ARRAY ?
                 nvm_affine_array_define(f->locals,local,value.layout) : false;
         if (!defined ||
             !nvm_affine_local_info(f->locals,local,&tag,&mode) || tag!=value.tag)
@@ -615,32 +639,32 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
         if (!f->count || !f->stack[f->count-1].observation || f->stack[f->count-1].owned ||
             !(nvm_affine_scalar_field(f->locals,f->stack[f->count-1].root,
                                      in->operands[0].u16,&tag) ||
-              (calls->value_graph && nvm_affine_string_field(f->locals,f->stack[f->count-1].root,
+              (calls->graph && nvm_affine_string_field(f->locals,f->stack[f->count-1].root,
                                      in->operands[0].u16,&tag))))
             return "I require a checked scalar field observation";
         f->count--;break;
     case OP_DUP:
         if (!f->count || (f->stack[f->count-1].observation || f->stack[f->count-1].owned))
             return "I refuse to duplicate reference authority";
-        if (!calls->value_graph && f->stack[f->count-1].tag==TAG_STRING)
+        if (!calls->graph && f->stack[f->count-1].tag==TAG_STRING)
             return "I refuse unsupported string duplication";
         if (!push(f,f->stack[f->count-1])) return "I cannot extend my analysis stack";
         return NULL;
     case OP_POP:
         if (!f->count || (f->stack[f->count-1].observation || f->stack[f->count-1].owned))
             return "I require a scalar discard; an observation is not an owned consume";
-        if (!calls->value_graph && f->stack[f->count-1].tag==TAG_STRING)
+        if (!calls->graph && f->stack[f->count-1].tag==TAG_STRING)
             return "I require PRINT or PRINTLN to consume a string";
         f->count--;return NULL;
     case OP_SWAP:
         if (f->count<2 || (f->stack[f->count-1].observation || f->stack[f->count-1].owned) || (f->stack[f->count-2].observation || f->stack[f->count-2].owned))
             return "I require scalar stack permutation";
-        if (!calls->value_graph && (f->stack[f->count-1].tag==TAG_STRING || f->stack[f->count-2].tag==TAG_STRING))
+        if (!calls->graph && (f->stack[f->count-1].tag==TAG_STRING || f->stack[f->count-2].tag==TAG_STRING))
             return "I refuse unsupported string permutation";
         {Value value=f->stack[f->count-1];f->stack[f->count-1]=f->stack[f->count-2];f->stack[f->count-2]=value;}
         return NULL;
     case OP_PRINT: case OP_PRINTLN:
-        if (!calls->value_graph)
+        if (!calls->graph)
             return "I require string output inside an owned value-call graph";
         return pop_scalar(f,TAG_STRING)?NULL:
             "I require one exact immutable string print operand";
@@ -665,7 +689,7 @@ static const char *step(Frame *f,const DecodedInstruction *in,uint16_t locals,co
             return "I require float comparison operands";
         tag=TAG_BOOL;break;
     case OP_EQ: case OP_NE: case OP_LT: case OP_LE: case OP_GT: case OP_GE:
-        if (calls->value_graph && (op==OP_EQ || op==OP_NE) && f->count &&
+        if (calls->graph && (op==OP_EQ || op==OP_NE) && f->count &&
             f->stack[f->count-1].tag==TAG_STRING) {
             if (!pop_scalar(f,TAG_STRING) || !pop_scalar(f,TAG_STRING))
                 return "I require exact STRING equality operands";
@@ -742,7 +766,7 @@ static bool match_refine(Frame *frame,uint16_t variant) {
 extern uint32_t NVM_AFFINE_TEST_VISIT_LIMIT(uint32_t limit);
 #endif
 static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
-                                   const NvmAffineState *caller,uint32_t reference,AnalysisCalls *calls) {
+                                   AnalysisCalls *calls) {
     NvmAffineAnalysis result={0};
     const char *error="I require checked ownership declarations";
     VmDecodedFunction decoded={0};Frame **frames=NULL;Worklist work={0};
@@ -751,7 +775,7 @@ static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
     if (calls->global_count && !calls->value_graph) {
         error="I require a bounded acyclic value graph for global flow";goto done;
     }
-    if (calls->value_graph && !caller) {
+    if (calls->graph) {
         if (calls->status[function]==2) return calls->results[function];
         if (calls->status[function]==1) {error="I refuse recursive owned value analysis";goto done;}
         calls->status[function]=1;
@@ -764,9 +788,6 @@ static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
     }
     NvmAffineState *initial=nvm_affine_state_create(m,function,entry->local_count);
     if (!initial) goto done;
-    if (caller && !nvm_affine_bind_caller(initial,caller,reference)) {
-        nvm_affine_state_free(initial);error="I require exact caller-origin parameter authority";goto done;
-    }
     char detail[VM_DECODE_ERROR_SIZE];
     if (!vm_decode_function(m,function,&decoded,detail)) {
         nvm_affine_state_free(initial);error="I require decodable function control flow";goto done;
@@ -775,8 +796,7 @@ static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
     if (!count || count>NVM_AFFINE_MAX_INSTRUCTIONS) {
         nvm_affine_state_free(initial);error="I exceeded my bounded affine instruction count";goto done;
     }
-    for (uint32_t i=0;i<count;i++) if (!supported(decoded.instructions[i].instruction.opcode,
-                                                  calls->value_graph)) {
+    for (uint32_t i=0;i<count;i++) if (!supported(decoded.instructions[i].instruction.opcode,calls)) {
         result.byte_offset=decoded.instructions[i].byte_offset;
         uint8_t op=decoded.instructions[i].instruction.opcode;
         nvm_affine_state_free(initial);
@@ -816,7 +836,7 @@ static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
             nvm_affine_state_free(initial);error="I require an exact declared global slot";goto done;
         }
     }
-    if (calls->facts && !caller && function==calls->fact_function && count!=calls->fact_capacity) {
+    if (calls->facts && function==calls->fact_function && count!=calls->fact_capacity) {
         nvm_affine_state_free(initial);error="I require exact instruction fact capacity";goto done;
     }
     frames=calloc(count,sizeof(*frames));work.capacity=count;
@@ -951,7 +971,7 @@ static NvmAffineAnalysis analyze(const NvmModule *m,uint32_t function,
             error="I require global initialization before reads and no repeated immutable store";goto done;
         }
     }
-    if (calls->facts && !caller && function==calls->fact_function) {
+    if (calls->facts && function==calls->fact_function) {
         NvmAffineInstructionFact *facts=calloc(count,sizeof(*facts));
         if (!facts) {error="I cannot allocate converged instruction facts";goto done;}
         for (uint32_t i=0;i<count;i++) {
@@ -978,7 +998,7 @@ done:
     if (frames) for (uint32_t i=0;i<decoded.instruction_count;i++) frame_free(frames[i]);
     free(frames);free(work.items);free(work.queued);vm_decoded_function_free(&decoded);
     if (error) snprintf(result.message,sizeof(result.message),"%s",error);
-    if (calls->value_graph && !caller && function<NVM_OWNED_MAX_FUNCTIONS) {
+    if (calls->graph && function<NVM_OWNED_MAX_FUNCTIONS) {
         calls->results[function]=result;calls->status[function]=2;
     }
     return result;
@@ -988,7 +1008,7 @@ done:
 
 NvmAffineAnalysis nvm_affine_analyze_function(const NvmModule *m,uint32_t function) {
     AnalysisCalls calls={0};analysis_calls_init(&calls,m);
-    NvmAffineAnalysis result=analyze(m,function,NULL,0,&calls);
+    NvmAffineAnalysis result=analyze(m,function,&calls);
     if(result.ok && calls.effect_globals) {
         NvmAffineAnalysis globals=effect_global_proof(m,&calls);
         if(!globals.ok)return globals;
@@ -1010,7 +1030,7 @@ NvmAffineAnalysis nvm_affine_analyze_instructions(const NvmModule *m,
         snprintf(result.message,sizeof(result.message),"I cannot stage effect/global instruction facts");return result;
     }
     calls.fact_function=function;calls.fact_capacity=capacity;calls.facts=staged?staged:facts;
-    NvmAffineAnalysis result=analyze(m,function,NULL,0,&calls);
+    NvmAffineAnalysis result=analyze(m,function,&calls);
     if(result.ok && calls.effect_globals) {
         NvmAffineAnalysis globals=effect_global_proof(m,&calls);
         if(!globals.ok)result=globals;

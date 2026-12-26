@@ -31,7 +31,28 @@ static int policy_system(const char *command) {
 #undef system
 #undef access
 
+static void check_mixer_pkg_config_path(void) {
+    const char *modes[] = {"--exists", "--cflags", "--libs"};
+    char command[8192];
+    assert(setenv("PKG_CONFIG", "pkg-config", 1) == 0);
+    assert(setenv("PKG_CONFIG_PATH", "/fixture pkgconfig", 1) == 0);
+    for (size_t i = 0; i < sizeof(modes) / sizeof(modes[0]); i++) {
+        assert(pkg_config_command(command, sizeof(command), "SDL2_mixer", modes[i]));
+#ifdef __APPLE__
+        assert(strstr(command, ":/fixture pkgconfig:/opt/homebrew/opt/readline/lib/pkgconfig:"
+                               "/usr/local/opt/readline/lib/pkgconfig'"));
+#else
+        assert(!strstr(command, "PKG_CONFIG_PATH="));
+#endif
+    }
+    assert(pkg_config_command(command, sizeof(command), "sdl2", "--exists"));
+    assert(!strstr(command, "/opt/readline/"));
+    unsetenv("PKG_CONFIG");
+    unsetenv("PKG_CONFIG_PATH");
+}
+
 int main(void) {
+    check_mixer_pkg_config_path();
     char *packages[] = {"fixture-unavailable-package"};
     ModuleBuildMetadata meta = {0};
     meta.name = "fixture";

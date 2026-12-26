@@ -584,6 +584,7 @@ typedef struct nl_ASTPrint {
     int column;
     int value;
     int value_type;
+    bool is_println;
 } nl_ASTPrint;
 typedef nl_ASTPrint ASTPrint;
 #endif
@@ -645,6 +646,7 @@ typedef struct nl_ASTStruct {
     DynArray * field_types;
     bool is_resource;
     bool is_extern;
+    bool is_pub;
 } nl_ASTStruct;
 typedef nl_ASTStruct ASTStruct;
 #endif

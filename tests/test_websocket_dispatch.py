@@ -23,6 +23,33 @@ class WebSocketDispatch(unittest.TestCase):
     include_flags = []
     policy_expression = "runtime_policy(c,policy)"
 
+    @staticmethod
+    def compile_flags(base, sanitizers, include_flags):
+        flags = [*base, "-std=c11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror", "-g", "-O1", "-I.",
+                  "-DNVM_WEBSOCKET_INDIRECT_VM_PRIVATE", "-DNVM_WEBSOCKET_INDIRECT_NATIVE_PRIVATE"]
+        if sanitizers:
+            flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
+        flags += include_flags
+        flags += shlex.split(subprocess.check_output(["pkg-config", "--cflags", "openssl"], text=True))
+        return flags
+
+    @classmethod
+    def provider_sources(cls):
+        return [
+            "src/nanoisa/websocket_flow.c", "src/nanoisa/websocket_codec.c", "src/nanoisa/websocket_runtime.c",
+            "src/nanoisa/service_websocket_nominal.c", "src/nanoisa/service_websocket_nominal_plan.c",
+            "src/nsi_websocket_plan.c", "src/nsi_websocket_values.c", "src/nsi_websocket_transport.c",
+            "src/nsi_websocket_protocol.c", "src/nsi_socket.c", "src/nsi_socket_resolver.c", "src/nsi_cap.c",
+            *cls.extra_sources,
+        ]
+
+    @staticmethod
+    def provider_hooks(source):
+        if Path(source).stem != "nsi_socket":
+            return []
+        return ["-include", "tests/nanoisa/websocket_dispatch_hooks.h",
+                "-Dsocket=websocket_dispatch_socket", "-Dclose=websocket_dispatch_close"]
+
     def driver_source(self, private_source):
         return private_source
 
@@ -96,22 +123,15 @@ class WebSocketDispatch(unittest.TestCase):
         print("I retain WebSocket dispatch artifacts at", self.artifacts, flush=True)
         compiler = shlex.split(os.environ.get("NANO_WEBSOCKET_CC", "cc"))
         flags = shlex.split(os.environ.get("NANO_WEBSOCKET_CFLAGS", ""))
-        flags += ["-std=c11", "-D_GNU_SOURCE", "-Wall", "-Wextra", "-Werror", "-g", "-O1", "-I.",
-                  "-DNVM_WEBSOCKET_INDIRECT_VM_PRIVATE", "-DNVM_WEBSOCKET_INDIRECT_NATIVE_PRIVATE"]
-        if os.environ.get("NANO_WEBSOCKET_SANITIZERS", "1") != "0":
-            flags += ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"]
-        flags += self.include_flags
-        flags += shlex.split(subprocess.check_output(["pkg-config", "--cflags", "openssl"], text=True))
+        flags = self.compile_flags(flags, os.environ.get("NANO_WEBSOCKET_SANITIZERS", "1") != "0",
+                                   self.include_flags)
         ordinary = shlex.split(os.environ["WEBSOCKET_DISPATCH_OBJECTS"])
         ldflags = shlex.split(os.environ.get("WEBSOCKET_DISPATCH_LDFLAGS", "-lm"))
         ldflags += shlex.split(subprocess.check_output(["pkg-config", "--libs", "openssl"], text=True))
         providers = []
-        for source in ["src/nanoisa/websocket_flow.c", "src/nanoisa/websocket_codec.c", "src/nanoisa/websocket_runtime.c",
-                       "src/nanoisa/service_websocket_nominal.c", "src/nanoisa/service_websocket_nominal_plan.c",
-                       "src/nsi_websocket_plan.c", "src/nsi_websocket_values.c", "src/nsi_websocket_transport.c",
-                       "src/nsi_websocket_protocol.c", "src/nsi_socket.c", "src/nsi_socket_resolver.c", "src/nsi_cap.c"] + self.extra_sources:
+        for source in self.provider_sources():
             obj = self.artifacts / (Path(source).stem + ".o")
-            hooks = ["-include", "tests/nanoisa/websocket_dispatch_hooks.h", "-Dsocket=websocket_dispatch_socket", "-Dclose=websocket_dispatch_close"] if Path(source).stem == "nsi_socket" else []
+            hooks = self.provider_hooks(source)
             self.command(obj.stem + "-build", [*compiler, *flags, *hooks, "-c", source, "-o", str(obj)])
             providers.append(str(obj))
         fixture = self.artifacts / "fixture"

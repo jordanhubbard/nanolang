@@ -1,26 +1,37 @@
 """I retain missing scalar array elements as void until a consumer checks them."""
 from pathlib import Path
 import os
+import shlex
 import subprocess
 import tempfile
 import unittest
+
+if __package__:
+    from .native_test_tools import BIN
+else:
+    from native_test_tools import BIN
+
 ROOT=Path(__file__).resolve().parents[1]
 
 class OptionalArrayReads(unittest.TestCase):
     def checked(self,args):
+        env = os.environ.copy()
+        for name in ('ASAN_OPTIONS', 'UBSAN_OPTIONS'):
+            options = env.get(name)
+            env[name] = f'{options}:halt_on_error=1' if options else 'halt_on_error=1'
         r=subprocess.run(list(map(str,args)),cwd=ROOT,capture_output=True,text=True,timeout=60,
-                         env={**os.environ,'ASAN_OPTIONS':'halt_on_error=1','UBSAN_OPTIONS':'halt_on_error=1'})
+                         env=env)
         self.assertEqual(r.returncode,0,r.stdout+r.stderr)
         return r
     def paired(self,text):
         with tempfile.TemporaryDirectory(prefix='nano-optional-array-') as d:
             p=Path(d);assembly=p/'input.nasm';module=p/'input.nvm';source=p/'output.c';binary=p/'output'
             assembly.write_text(text)
-            self.checked([ROOT/'bin/nanoisa','asm',assembly,'-o',module])
-            self.checked([ROOT/'bin/nano_vm','--verify-only',module])
-            self.checked([ROOT/'bin/nano_vm',module])
-            self.checked([ROOT/'bin/nvm2c',module,'-o',source])
-            self.checked([os.environ.get('CC','cc'),'-std=c11','-O1','-Wall','-Wextra','-Werror',
+            self.checked([BIN / 'nanoisa','asm',assembly,'-o',module])
+            self.checked([BIN / 'nano_vm','--verify-only',module])
+            self.checked([BIN / 'nano_vm',module])
+            self.checked([BIN / 'nvm2c',module,'-o',source])
+            self.checked([*shlex.split(os.environ.get('CC', 'cc')),'-std=c11','-O1','-Wall','-Wextra','-Werror',
                           '-fsanitize=address,undefined','-fno-sanitize-recover=all',source,'-o',binary])
             self.checked([binary])
     def test_deferred_read_does_not_change_returned_array_storage(self):

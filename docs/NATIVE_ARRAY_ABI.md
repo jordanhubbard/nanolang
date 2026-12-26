@@ -286,9 +286,10 @@ Variable-size batch results use ordered single calls to retain this spill path.
 Replies beyond the 16 MiB limit or allocation failure still fail closed after
 native side effects; I do not retry foreign execution or claim rollback.
 
-I currently use native array ABI version 1. `DynArray` still has a one-byte
-element width; I reject records larger than 255 bytes. This change does not
-remove that limit.
+I use native array ABI version 2. I store the element stride as `size_t`, so my
+native arrays can store records and tagged unions wider than 255 bytes. I
+check the capacity times the stride before allocating storage. Rebuild
+array-bearing C providers against my version 2 header.
 
 An array-bearing C export declares its compiled layout version beside its
 definition:
@@ -303,8 +304,8 @@ For NanoVM artifact imports with array parameters or results, I resolve
 `example__nano_array_abi` through the selected artifact handle. I require the
 declaration and function to belong to the same loaded image, and the declared
 version to equal my runtime version. An absent declaration means legacy
-version 1; it will not inherit version 2 when my layout changes. I reject a
-mismatch before foreign execution and cache the failed call descriptor.
+version 1. I reject a mismatch before foreign execution and cache the failed
+call descriptor.
 
 Legacy VM logical imports retain their existing function-resolution policy.
 After resolution I check the declaration in the process namespace against
@@ -327,17 +328,19 @@ their own binding. Its native driver selects loader/export flags for Linux
 and FreeBSD after identifying the host; an unsuccessful host query stops
 compilation. I test the Linux flag selection, not Linux execution, on Darwin.
 
-This is a trusted declaration by C code, not proof of its memory safety,
-signature correctness, pointer provenance or ownership. The separate C-seed
-C-source backend still needs corresponding coverage before I widen the layout.
-Qualified extern
-function-value syntax currently fails typechecking; qualified calls work.
+I trust the C declaration for layout version. Memory safety, signature
+correctness, pointer provenance and ownership require their own checks.
+Qualified extern function-value syntax currently fails typechecking.
+
+My generated filesystem and collection adapters check the artifact marker
+before dispatch. My linked regex adapters require the marker for each
+array-returning function and check it before calling the function.
 
 `make test-array-abi-loader` checks matching and mismatched declarations,
 unmarked legacy artifacts under versions 1 and 2, missing modules, and a
-declaration supplied by another dependency. `make test-vm-ffi` also checks
-actual VM dispatch: matching and legacy array results succeed; an incompatible
-function whose body aborts is rejected without entering it.
+declaration supplied by another dependency. `make test-vm-ffi` executes
+matching providers and rejects explicitly marked version 1, unmarked legacy
+and mismatched providers before entry.
 
 `make test-native-array-abi` checks C-seed generated executables using matching,
 unmarked and incompatible shared libraries, including array arguments and

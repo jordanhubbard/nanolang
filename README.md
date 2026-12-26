@@ -4,11 +4,11 @@
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)
 ![Bootstrap](https://img.shields.io/badge/bootstrap-self--hosting%20in%20progress-yellow.svg)
 
-**I am a programming language designed for machines to write and humans to read, and a secure runtime that hosts least-privilege services on an ordinary kernel.** I require tests, I use unambiguous syntax, and my core is formally proved.
+**I am a programming language designed for machines to write and humans to read.** I use explicit syntax and require shadow tests in my project.
 
-I transpile to C when you need native performance. NanoISA is my verified bytecode VM; it isolates dangerous external calls in a separate process. After 4.0 I added versioned service contracts, unforgeable capabilities, a POSIX fabric, and a trap journal. I do not claim a kernel. My core semantics are mechanically proved in Coq — type soundness, progress, determinism, and the big-step ↔ small-step equivalence proof are all complete and `Admitted`-free.
+I can transpile to C or run verified NanoISA bytecode in NanoVM. I support separate-process FFI on qualified routes. My runtime includes versioned service contracts, capabilities, a POSIX fabric and a trap journal. I track Windows ARM64 isolation and service qualification under #1716. My Coq development proves properties of the formal NanoCore model, including progress, preservation, determinism and equivalence between its evaluation relations. See [my formal development](formal/README.md) for the theorem statements and proof scope.
 
-I published v5.0.0 with the language/runtime changes in [my release contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned scope deferred: the [full remaining roadmap](docs/ROADMAP.md), including NanoISA-only compilation and matching compiler bytecode, moved to v5.2.0, and my [changelog](CHANGELOG.md) records what was and was not qualified. Those architecture gates remain unfinished.
+I published v5.0.0 with the changes in [my language and runtime contract](docs/RELEASE_5.0.md). I published v5.1.0 with its planned architecture work deferred. My [v5.2.0 hardening release notes](docs/RELEASE_5.2.md) record the fixes, the three-platform matrix and the gates for the pinned literate-ai 1.5.2 cycle and `make examples`. I track the remaining architecture and service work in [my roadmap](docs/ROADMAP.md).
 
 ## Documentation
 
@@ -21,6 +21,8 @@ I published v5.0.0 with the language/runtime changes in [my release contract](do
 - [NanoISA VM Architecture](docs/NANOISA.md) - How my virtual machine is structured.
 - [Formal Verification](formal/README.md) - My Coq proof suite.
 - [Performance Monitoring and LLM Optimization](docs/PERFORMANCE_MONITORING.md) - `-pg` JSON, OS collectors, and a measured optimization loop.
+- [Platform Compatibility Matrix](docs/PLATFORMS.md) - My required release platforms (Linux amd64, macOS arm64, Windows arm64) and their current evidence.
+- [NanoLang 5.2](docs/RELEASE_5.2.md) - The 5.2.0 hardening release: correctness fixes, the platform matrix, literate-ai 1.5.2 and pre-release gates, and what remains open.
 - [NanoLang 5.0](docs/RELEASE_5.0.md) - Language-contract changes, dependency shadows by default, module/cache hardening, and explicit unfinished runtime boundaries.
 - [NanoLang 4.5](docs/RELEASE_4.5.md) - Previous public cut covering 4.1–4.5: Forth evidence, NSI, capabilities, POSIX fabric, isolated Nano Emacs, effects-to-policy, trap journal.
 - [NanoLang 4.0](docs/RELEASE_4.0.md) - NanoISA v2, the verifier, and measured dispatch.
@@ -234,11 +236,16 @@ make build          # Build my compiler (bin/nanoc)
 make lsp            # Build my language server (bin/nanolang-lsp)
 make dap            # Build my debugger (bin/nanolang-dap)
 make vm             # Build my VM backend (bin/nano_virt, bin/nano_vm, bin/nano_cop, bin/nano_vmd)
-make test           # Run my full test suite
+make test-quick     # Run my per-PR test tier (what CI and scripts/release.sh run)
+make test           # Run my full suite (daily CI uses 12 unit shards and one job for the rest)
 make test-vm        # Run my tests through the NanoVM backend
-make test-quick     # Run my quick language tests
-make examples       # Build my examples
+make examples       # Build my examples (a pre-release qualification gate)
+make litai-sdlc     # Run my pinned literate-ai 1.5.2 build/test/qualify/package cycle
+make docs-site-check # Build docs/ with mkdocs --strict
 ```
+
+[CONTRIBUTING.md](CONTRIBUTING.md) describes my literate-ai 1.5.2 SDLC cycle
+and the pre-release gates a release candidate must pass.
 
 My self-hosted bootstrap tracks Nano and C sources, headers, JSON manifests,
 and directory membership under `src_nano`, `src`, `modules`, `std`, and
@@ -278,12 +285,19 @@ I have categorized my games and demos in **[examples/README.md](examples/README.
 
 ## Platform Support
 
-**I am fully supported on:**
-- Ubuntu 22.04+ (x86_64, ARM64)
-- macOS 14+ (Apple Silicon)
-- FreeBSD
+My [platform compatibility matrix](docs/PLATFORMS.md) is the detailed record.
+For 5.2.0 my required release platforms are:
 
-**Windows:** You may use me via WSL2 with Ubuntu.
+| Platform | Runner | State |
+| --- | --- | --- |
+| Linux x86_64 (`linux-amd64`) | Ubuntu 24.04 | Qualified; ships `.deb` and `.tar.gz` |
+| macOS arm64 (`macos-arm64`) | Xcode 27 | Qualified; ships `.tar.gz` |
+| Windows arm64 (`windows-arm64`) | Windows 11 arm64 | Qualified candidate in native MSYS2 CLANGARM64 (`.zip`, #1685) |
+
+I also qualify `make examples` on Linux arm64 (Ubuntu 24.04) before each
+release. FreeBSD builds with `gmake` but no workflow qualifies it.
+
+For the Linux build on Windows, I support [WSL2 with Ubuntu](docs/BUILDING_WSL2.md).
 
 ## For LLM Training
 

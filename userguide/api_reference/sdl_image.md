@@ -99,6 +99,11 @@
 
 #### `extern fn IMG_LoadTGA_RW(_src: int) -> int`
 
+SDL_image 2 has no `IMG_isTGA` format probe. When the caller already knows
+the stream contains TGA data, I decode it with `(IMG_LoadTGA_RW src)`. A
+nonzero result is a surface the caller frees with `SDL_FreeSurface`. The
+caller closes the input stream on success or failure.
+
 **Parameters:**
 | Name | Type |
 |------|------|
@@ -253,16 +258,6 @@
 
 
 #### `extern fn IMG_isSVG(_src: int) -> int`
-
-**Parameters:**
-| Name | Type |
-|------|------|
-| `_src` | `int` |
-
-**Returns:** `int`
-
-
-#### `extern fn IMG_isTGA(_src: int) -> int`
 
 **Parameters:**
 | Name | Type |

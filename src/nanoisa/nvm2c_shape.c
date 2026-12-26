@@ -18,7 +18,11 @@ struct NvmShapeNode {
 typedef struct { NvmShapeId a, b; } ShapePair;
 
 static const char *kind_name(NvmShapeKind kind) {
-    static const char *names[] = {"unknown", "int", "string", "array", "record", "map", "optional", "bool", "float", "numeric", "variant-scalar", "variant-int-array", "function", "u8"};
+    static const char *names[] = {
+        "unknown", "int", "string", "array", "record", "map", "optional",
+        "bool", "float", "numeric", "variant-scalar", "variant-int-array",
+        "function", "u8", "byte-integer", "reserved", "variant-record", "variant-provenance"
+    };
     return names[kind];
 }
 
@@ -69,7 +73,9 @@ void nvm_shape_destroy(NvmShapeGraph *g) {
 
 NvmShapeId nvm_shape_new(NvmShapeGraph *g, NvmShapeKind kind) {
     if (g->error) return 0;
-    if (kind < NVM_SHAPE_UNKNOWN || kind > NVM_SHAPE_U8)
+    if (kind < NVM_SHAPE_UNKNOWN ||
+        (kind > NVM_SHAPE_BYTE_INTEGER && kind != NVM_SHAPE_VARIANT_RECORD &&
+         kind != NVM_SHAPE_VARIANT_PROVENANCE))
         return fail(g, "I cannot create an invalid shape kind");
     if (g->count >= UINT32_MAX)
         return fail(g, "I cannot represent another shape ID");
@@ -129,7 +135,8 @@ int nvm_shape_function_add(NvmShapeGraph *g, NvmShapeId id, uint32_t target) {
 size_t nvm_shape_function_count(NvmShapeGraph *g, NvmShapeId id) {
     NvmShapeId root = nvm_shape_root(g, id);
     if (!root) return 0;
-    if (g->nodes[root - 1].kind != NVM_SHAPE_FUNCTION) {
+    if (g->nodes[root - 1].kind != NVM_SHAPE_FUNCTION &&
+        g->nodes[root - 1].kind != NVM_SHAPE_VARIANT_PROVENANCE) {
         fail(g, "I require a function shape before inspecting callable targets");
         return 0;
     }
@@ -150,7 +157,9 @@ static int allows_edge(NvmShapeKind kind, uint32_t index) {
     return kind == NVM_SHAPE_UNKNOWN || kind == NVM_SHAPE_RECORD ||
            (kind == NVM_SHAPE_MAP && index < 2) ||
            (kind == NVM_SHAPE_OPTIONAL && index == 0) ||
-           (kind == NVM_SHAPE_ARRAY && index == 0);
+           (kind == NVM_SHAPE_ARRAY && index == 0) ||
+           (kind == NVM_SHAPE_VARIANT_RECORD && index == 0) ||
+           (kind == NVM_SHAPE_VARIANT_PROVENANCE && index < 3);
 }
 
 NvmShapeId nvm_shape_lookup(NvmShapeGraph *g, NvmShapeId id, uint32_t index) {
@@ -188,6 +197,11 @@ int nvm_shape_unify(NvmShapeGraph *g, NvmShapeId a, NvmShapeId b) {
         if (!left || !right) break;
         if (left == right) continue;
         NvmShapeNode *x = &g->nodes[left - 1], *y = &g->nodes[right - 1];
+        /* I widen only two explicitly constructed finite payload sets.
+         * Exact scalar and record nodes retain their original constraints. */
+        int record_variant = (x->kind == NVM_SHAPE_VARIANT_RECORD && (y->kind == NVM_SHAPE_VARIANT_SCALAR || y->kind == NVM_SHAPE_VARIANT_INT_ARRAY)) ||
+                             (y->kind == NVM_SHAPE_VARIANT_RECORD && (x->kind == NVM_SHAPE_VARIANT_SCALAR || x->kind == NVM_SHAPE_VARIANT_INT_ARRAY));
+        if (record_variant) x->kind = y->kind = NVM_SHAPE_VARIANT_RECORD;
         if (x->kind != NVM_SHAPE_UNKNOWN && y->kind != NVM_SHAPE_UNKNOWN && x->kind != y->kind) {
             snprintf(g->error_detail, sizeof g->error_detail,
                      "I found conflicting aggregate shape kinds %s/%s at nodes %u/%u",
@@ -259,7 +273,13 @@ int nvm_shape_convert(NvmShapeGraph *g, NvmShapeId source, NvmShapeId target) {
                                     g->conversion_count + 1, sizeof *next);
     if (!next) return 0;
     g->conversions = next;
-    g->conversions[g->conversion_count++] = (NvmShapeConversion){source, target, 0};
+    g->conversions[g->conversion_count++] = (NvmShapeConversion){source, target, 0, 0};
+    return 1;
+}
+
+int nvm_shape_checked_payload(NvmShapeGraph *g, NvmShapeId source, NvmShapeId target) {
+    if (!nvm_shape_convert(g, source, target)) return 0;
+    g->conversions[g->conversion_count - 1].checked_payload = 1;
     return 1;
 }
 
@@ -314,7 +334,7 @@ int nvm_shape_array_alias(NvmShapeGraph *g, NvmShapeId caller, NvmShapeId callee
                                     g->array_alias_count + 1, sizeof *next);
     if (!next) return 0;
     g->array_aliases = next;
-    g->array_aliases[g->array_alias_count++] = (NvmShapeConversion){caller, callee, 0};
+    g->array_aliases[g->array_alias_count++] = (NvmShapeConversion){caller, callee, 0, 0};
     return 1;
 }
 
@@ -327,7 +347,7 @@ int nvm_shape_array_write(NvmShapeGraph *g, NvmShapeId array, NvmShapeId value) 
                                     g->array_write_count + 1, sizeof *next);
     if (!next) return 0;
     g->array_writes = next;
-    g->array_writes[g->array_write_count++] = (NvmShapeConversion){array, value, 0};
+    g->array_writes[g->array_write_count++] = (NvmShapeConversion){array, value, 0, 0};
     return nvm_shape_alias_view(g, value, nvm_shape_child(g, array, 0));
 }
 
@@ -356,7 +376,7 @@ static int propagate_array_writes(NvmShapeGraph *g) {
     return !g->error;
 }
 
-typedef struct { NvmShapeId source, target; int exact, alias_view; } FlowPair;
+typedef struct { NvmShapeId source, target; int exact, alias_view, optional_payload; } FlowPair;
 
 int nvm_shape_array_read(NvmShapeGraph *g, NvmShapeId element, NvmShapeId result) {
     if (!nvm_shape_root(g, element) || !nvm_shape_root(g, result)) return 0;
@@ -407,16 +427,42 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
     size_t count = 0, capacity = 0, cursor = 0;
     FlowPair *queue = grow(g, NULL, &capacity, 1, sizeof *queue);
     if (!queue) return 0;
-    queue[count++] = (FlowPair){conversion.source, conversion.target, 0, conversion.alias_view};
+    NvmShapeId producer = conversion.source;
+    if (conversion.checked_payload) {
+        /* I wait for producer storage; a later pass revisits this use. */
+        NvmShapeKind kind = nvm_shape_kind(g, producer);
+        if (kind == NVM_SHAPE_UNKNOWN) { free(queue); return !g->error; }
+        if (kind == NVM_SHAPE_OPTIONAL) producer = nvm_shape_child(g, producer, 0);
+        if (nvm_shape_kind(g, producer) == NVM_SHAPE_VARIANT_RECORD &&
+            nvm_shape_kind(g, conversion.target) == NVM_SHAPE_RECORD)
+            producer = nvm_shape_child(g, producer, 0);
+        if (nvm_shape_kind(g, producer) == NVM_SHAPE_VARIANT_PROVENANCE) {
+            NvmShapeKind view = nvm_shape_kind(g, conversion.target);
+            if (view == NVM_SHAPE_RECORD || view == NVM_SHAPE_ARRAY || view == NVM_SHAPE_MAP)
+                producer = nvm_shape_child(g, producer, view == NVM_SHAPE_RECORD ? 0 : view == NVM_SHAPE_ARRAY ? 1 : 2);
+        }
+        if (!producer) { free(queue); return 0; }
+    }
+    queue[count++] = (FlowPair){producer, conversion.target,
+        conversion.checked_payload, conversion.alias_view, 0};
     while (cursor < count && !g->error) {
         FlowPair pair = queue[cursor++];
         NvmShapeId source = nvm_shape_root(g, pair.source), target = nvm_shape_root(g, pair.target);
         if (!source || !target) break;
+        /* I do not join shape roots during a conversion walk. Reuse the
+         * resolved roots when checking pairs processed by this walk. */
+        queue[cursor - 1].source = source;
+        queue[cursor - 1].target = target;
         if (source == target) continue;
         int seen = 0;
-        for (size_t i = 0; i + 1 < cursor; ++i)
-            if (nvm_shape_root(g, queue[i].source) == source &&
-                nvm_shape_root(g, queue[i].target) == target && queue[i].exact == pair.exact && queue[i].alias_view == pair.alias_view) seen = 1;
+        for (size_t i = 0; i + 1 < cursor; ++i) {
+            if (queue[i].source == source && queue[i].target == target &&
+                queue[i].exact == pair.exact && queue[i].alias_view == pair.alias_view &&
+                queue[i].optional_payload == pair.optional_payload) {
+                seen = 1;
+                break;
+            }
+        }
         if (seen) continue;
         uint16_t tags = g->nodes[source - 1].value_tags;
         if (tags & ~g->nodes[target - 1].value_tags) {
@@ -425,8 +471,10 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         }
         NvmShapeKind from = g->nodes[source - 1].kind, to = g->nodes[target - 1].kind;
         if (from == NVM_SHAPE_UNKNOWN) {
-            if (final && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY)) {
-                fail(g, "I require proved scalar producers for variant scalar storage"); break;
+            if (final && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY || to == NVM_SHAPE_VARIANT_RECORD)) {
+                fail(g, to == NVM_SHAPE_VARIANT_RECORD ?
+                    "I require proved producers for finite record variant storage" :
+                    "I require proved scalar producers for variant scalar storage"); break;
             }
             continue;
         }
@@ -445,7 +493,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             NvmShapeId payload = nvm_shape_child(g, source, 0);
             FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
             if (!next || !payload) break;
-            queue = next; queue[count++] = (FlowPair){payload, target, 1, pair.alias_view};
+            queue = next; queue[count++] = (FlowPair){payload, target, 1, pair.alias_view, 0};
             continue;
         }
         if (!pair.exact && from == NVM_SHAPE_OPTIONAL &&
@@ -464,19 +512,54 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             if (!payload || !flow_kind(g, payload, to, changed)) break;
             to = NVM_SHAPE_OPTIONAL;
         }
-        if (!pair.exact && (from == NVM_SHAPE_STRING || from == NVM_SHAPE_INT ||
+        /* A constructor-proved record member uses its existing tagged native
+         * snapshot. I do not box records into other optional destinations. */
+        if (!pair.exact && from == NVM_SHAPE_RECORD && to == NVM_SHAPE_OPTIONAL) {
+            NvmShapeId payload = nvm_shape_lookup(g, target, 0);
+            if (payload && nvm_shape_kind(g, payload) == NVM_SHAPE_VARIANT_RECORD) {
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next) break;
+                queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0};
+                continue;
+            }
+        }
+        /* I retain a present field's payload when a checked shared-record
+         * view boxes it, including below an optional ancestor. Exact storage
+         * outside that alias view still forbids this injection. */
+        if ((!pair.exact || pair.alias_view) && (from == NVM_SHAPE_STRING || from == NVM_SHAPE_INT ||
                             from == NVM_SHAPE_BOOL || from == NVM_SHAPE_FLOAT || from == NVM_SHAPE_ARRAY ||
                             from == NVM_SHAPE_MAP || from == NVM_SHAPE_FUNCTION || from == NVM_SHAPE_U8) && to == NVM_SHAPE_OPTIONAL) {
             NvmShapeId payload = nvm_shape_child(g, target, 0);
             FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
             if (!next || !payload) break;
-            queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view};
+            queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0};
             continue;
+        }
+        /* I widen an inferred boxed payload to its producer's finite set.
+         * A nested projection can first acquire INT from a sibling arm;
+         * that is destination storage, not an exact scalar constraint.
+         * Bare scalars, array elements and exact payloads remain exact. */
+        if (pair.optional_payload && g->nodes[target - 1].conversion_kind &&
+            from == NVM_SHAPE_VARIANT_SCALAR &&
+            (to == NVM_SHAPE_INT || to == NVM_SHAPE_BOOL || to == NVM_SHAPE_FLOAT ||
+             to == NVM_SHAPE_STRING || to == NVM_SHAPE_U8)) {
+            if (!flow_kind(g, target, from, changed)) break;
+            to = from;
+        }
+        /* A finite record/scalar producer can widen finite scalar storage;
+         * neither side is an exact scalar or an unconstrained boxed value. */
+        if (from == NVM_SHAPE_VARIANT_RECORD && (to == NVM_SHAPE_VARIANT_SCALAR || to == NVM_SHAPE_VARIANT_INT_ARRAY)) {
+            if (!flow_kind(g, target, NVM_SHAPE_VARIANT_RECORD, changed)) break;
+            to = NVM_SHAPE_VARIANT_RECORD;
         }
         /* An explicitly declared union destination accepts either exact
          * numeric member without changing the producer or OPTIONAL itself. */
         if (to == NVM_SHAPE_NUMERIC &&
             (from == NVM_SHAPE_INT || from == NVM_SHAPE_FLOAT)) continue;
+        /* Issue #1148: an accepted byte/integer join admits only these two
+         * exact producers; FLOAT and every other kind still refuse. */
+        if (to == NVM_SHAPE_BYTE_INTEGER &&
+            (from == NVM_SHAPE_INT || from == NVM_SHAPE_U8)) continue;
         /* Only an explicitly seeded variant payload set accepts these
          * exact scalar producers. I do not change their source constraints. */
         if (to == NVM_SHAPE_VARIANT_SCALAR &&
@@ -496,6 +579,45 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 fail(g, "I require an exact integer element for variant array storage"); break;
             }
         }
+        /* I keep callable provenance distinct from physical payload layout.
+         * Only copied literal targets populate its callable set. Containers
+         * retain separate record and array graphs; scalar tags were copied
+         * above and do not become executable identities. */
+        if (to == NVM_SHAPE_VARIANT_PROVENANCE && from != NVM_SHAPE_VARIANT_PROVENANCE) {
+            if (from == NVM_SHAPE_FUNCTION) {
+                NvmShapeNode *producer_node = &g->nodes[source - 1];
+                for (size_t i = 0; i < producer_node->function_count && !g->error; ++i)
+                    function_add(g, &g->nodes[target - 1], producer_node->functions[i], changed);
+                continue;
+            }
+            if (from == NVM_SHAPE_RECORD || from == NVM_SHAPE_ARRAY || from == NVM_SHAPE_MAP) {
+                NvmShapeId member = nvm_shape_child(g, target, from == NVM_SHAPE_RECORD ? 0 : from == NVM_SHAPE_ARRAY ? 1 : 2);
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next || !member) break;
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                continue;
+            }
+            continue;
+        }
+        if (to == NVM_SHAPE_VARIANT_RECORD) {
+            if (from == NVM_SHAPE_ARRAY) {
+                NvmShapeId element = nvm_shape_lookup(g, source, 0);
+                NvmShapeKind member = element ? nvm_shape_kind(g, element) : NVM_SHAPE_UNKNOWN;
+                if (member == NVM_SHAPE_INT) continue;
+                if (member == NVM_SHAPE_UNKNOWN && !final) continue;
+                fail(g, "I require an exact integer element for finite record/array storage"); break;
+            }
+            if (from == NVM_SHAPE_VARIANT_INT_ARRAY || from == NVM_SHAPE_VARIANT_SCALAR || from == NVM_SHAPE_INT ||
+                from == NVM_SHAPE_BOOL || from == NVM_SHAPE_FLOAT ||
+                from == NVM_SHAPE_STRING || from == NVM_SHAPE_U8) continue;
+            if (from == NVM_SHAPE_RECORD) {
+                NvmShapeId member = nvm_shape_child(g, target, 0);
+                FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
+                if (!next || !member) break;
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                continue;
+            }
+        }
         if (from != to) {
             snprintf(g->error_detail, sizeof g->error_detail,
                      "I cannot convert aggregate storage %s to %s at nodes %u/%u",
@@ -503,7 +625,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             fail(g, g->error_detail); break;
         }
         if (from == NVM_SHAPE_ARRAY && !nvm_shape_array_alias(g, source, target)) break;
-        if (from == NVM_SHAPE_FUNCTION) {
+        if (from == NVM_SHAPE_FUNCTION || from == NVM_SHAPE_VARIANT_PROVENANCE) {
             NvmShapeNode *producer = &g->nodes[source - 1], *storage = &g->nodes[target - 1];
             for (size_t i = 0; i < producer->function_count && !g->error; ++i)
                 function_add(g, storage, producer->functions[i], changed);
@@ -517,9 +639,18 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 /* I preserve cycles and sharing when creating missing target
                  * edges, without equating an existing destination view. */
                 NvmShapeKind child_kind = nvm_shape_kind(g, child_source);
-                for (size_t j = 0; j < cursor; ++j)
+                /* A producer may already refer to the receiving storage.
+                 * I preserve that explicit back edge instead of recursively
+                 * cloning the destination as it acquires this very field. */
+                if (child_source == nvm_shape_root(g, conversion.target) &&
+                    (child_kind == NVM_SHAPE_RECORD || child_kind == NVM_SHAPE_ARRAY ||
+                     child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL ||
+                     child_kind == NVM_SHAPE_VARIANT_RECORD || child_kind == NVM_SHAPE_VARIANT_PROVENANCE))
+                    child_target = child_source;
+                for (size_t j = 0; !child_target && j < cursor; ++j)
                     if ((child_kind == NVM_SHAPE_RECORD || child_kind == NVM_SHAPE_ARRAY ||
-                         child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL) &&
+                         child_kind == NVM_SHAPE_MAP || child_kind == NVM_SHAPE_OPTIONAL ||
+                         child_kind == NVM_SHAPE_VARIANT_RECORD || child_kind == NVM_SHAPE_VARIANT_PROVENANCE) &&
                         nvm_shape_root(g, queue[j].source) == child_source &&
                         nvm_shape_kind(g, queue[j].target) == child_kind) {
                         child_target = nvm_shape_root(g, queue[j].target); break;
@@ -540,7 +671,8 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             queue[count++] = (FlowPair){child_source, child_target,
                 pair.exact || from == NVM_SHAPE_OPTIONAL || from == NVM_SHAPE_MAP,
                 pair.alias_view || (from == NVM_SHAPE_ARRAY &&
-                    nvm_shape_kind(g, child_source) == NVM_SHAPE_RECORD)};
+                    nvm_shape_kind(g, child_source) == NVM_SHAPE_RECORD),
+                from == NVM_SHAPE_OPTIONAL};
         }
     }
     free(queue);

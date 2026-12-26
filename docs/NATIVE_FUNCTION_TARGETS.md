@@ -160,7 +160,7 @@ checks that the integrated translator rejects mismatched arity/result counts.
 Including my archived source-generated returned-function module raises this to
 300 checks and proves the expected four call-site target sets. The complete
 fixture passes with fresh ASan/UBSan objects and leak detection enabled; this measures target analysis. I retain the [analysis checkpoint](
-evidence/native-callable-analysis-20261007/README.md) and its initial failures.
+https://github.com/jordanhubbard/nanolang/blob/49e9f24abf90c28473c1c117110cdfb51d8bef7b/docs/evidence/native-callable-analysis-20261007/README.md) and its initial failures.
 
 My [native execution checkpoint](evidence/native-callable-execution-20261007/README.md)
 passes all three original returned-call methods, sixteen VM/native parity methods
@@ -178,7 +178,7 @@ My [native function-array checkpoint](evidence/native-function-arrays-20261007/R
 adds empty construction, checked writes, alias/global mutations, optional reads,
 identity comparisons, printing and observed collection. The combined callable
 suite passes 28 methods. My clean [compiler-product checkpoint at f701198ad](
-evidence/compiler-product-f701198ad/README.md) passes 89 methods; it predates the
+https://github.com/jordanhubbard/nanolang/blob/49e9f24abf90c28473c1c117110cdfb51d8bef7b/docs/evidence/compiler-product-f701198ad/README.md) passes 89 methods; it predates the
 record-field and array storage repairs and does not qualify their revision.
 
 My [self-hosted container checkpoint](evidence/selfhost-function-containers-20261008/README.md)

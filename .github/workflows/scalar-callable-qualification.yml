@@ -1,0 +1,64 @@
+name: Scalar callable allocation qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work]
+    paths:
+      - '.github/workflows/scalar-callable-qualification.yml'
+      - 'src/env.c'
+      - 'src/eval.c'
+      - 'tests/test_eval.c'
+      - 'tests/test_eval_scalar_callable_allocations.c'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  darwin:
+    runs-on: macos-26
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install providers
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Build the evaluator fixtures from fresh providers
+        id: build
+        run: |
+          mkdir -p .test_output/1140
+          test "$(uname -m)" = arm64
+          git rev-parse HEAD | tee .test_output/1140/revision.txt
+          uname -a | tee .test_output/1140/host.txt
+          xcodebuild -version | tee .test_output/1140/xcode.txt
+          cc --version | tee .test_output/1140/compiler.txt
+          shasum -a 256 "$(xcrun --find clang)" "$(command -v make)" \
+            > .test_output/1140/tools.sha256
+          make -f Makefile.gnu -j2 obj/test_eval obj/test_interpreter_ffi_native.so \
+            obj/test_eval_scalar_callable_allocations 2>&1 | tee .test_output/1140/build.log
+      - name: Measure the live allocator and verify provider identity
+        run: |
+          find obj lib -type f \( -name '*.o' -o -name '*.a' -o -name '*.so' \) \
+            -exec shasum -a 256 {} + | sort > .test_output/1140/providers.sha256
+          shasum -a 256 obj/test_eval obj/test_eval_scalar_callable_allocations \
+            >> .test_output/1140/providers.sha256
+          obj/test_eval_scalar_callable_allocations 4096 \
+            2>&1 | tee .test_output/1140/scalar.log
+          obj/test_eval_scalar_callable_allocations 4096 --original-frame \
+            2>&1 | tee .test_output/1140/original-frame.log
+          obj/test_eval_scalar_callable_allocations 4096 --record-temporaries \
+            2>&1 | tee .test_output/1140/record-temporaries.log
+          shasum -c .test_output/1140/tools.sha256
+          shasum -c .test_output/1140/providers.sha256
+          git diff --exit-code HEAD
+      - name: Run the original evaluator suite
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: make -f Makefile.gnu test-eval 2>&1 | tee .test_output/1140/test-eval.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scalar-callable-darwin-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .test_output/1140
+          retention-days: 30

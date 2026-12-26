@@ -1,4 +1,7 @@
+#include "math_host_contracts.h"
 #include "runtime/shadow_timeout.h"
+#include "runtime/ffi_path.h"
+#include "nanoisa/regex_host_contracts.h"
 #include "nanolang.h"
 #include "module_builder.h"
 #include "nanovirt/codegen.h"
@@ -30,9 +33,86 @@ void free_ffi_bindings(FfiBinding *bindings, int count) {
     if (!bindings) return;
     for (int i = 0; i < count; i++) {
         free(bindings[i].artifact);
-        module_metadata_free(bindings[i].metadata);
+        if (!bindings[i].borrowed_metadata) module_metadata_free(bindings[i].metadata);
     }
     free(bindings);
+}
+
+/* I compare the source annotation as well as its erased wire tag (#1187). */
+static bool regex_source_type(Type type, const char *name, uint8_t tag) {
+    if (tag == TAG_OPAQUE)
+        return (type == TYPE_STRUCT || type == TYPE_OPAQUE) && name && !strcmp(name, "Regex");
+    return (tag == TAG_STRING && type == TYPE_STRING) ||
+           (tag == TAG_INT && type == TYPE_INT) ||
+           (tag == TAG_ARRAY && type == TYPE_ARRAY) ||
+           (tag == TAG_VOID && type == TYPE_VOID);
+}
+
+/* The provider module must itself declare the opaque Regex type and exactly
+ * one extern with the declared runtime signature, array element included. */
+static bool regex_source_contract(ASTNode *ast, const NanoRegexHostContract *contract) {
+    if (!ast || ast->type != AST_PROGRAM || !contract) return false;
+    ASTNode *declaration = NULL;
+    bool opaque = false;
+    for (int i = 0; i < ast->as.program.count; ++i) {
+        ASTNode *item = ast->as.program.items[i];
+        if (item->type == AST_OPAQUE_TYPE && !strcmp(item->as.opaque_type.name, "Regex")) opaque = true;
+        if (item->type != AST_FUNCTION || !item->as.function.is_extern ||
+            strcmp(item->as.function.name, contract->name)) continue;
+        if (declaration) return false;
+        declaration = item;
+    }
+    if (!opaque || !declaration || declaration->as.function.param_count != contract->argc ||
+        !regex_source_type(declaration->as.function.return_type,
+                           declaration->as.function.return_struct_type_name, contract->result)) return false;
+    if (contract->result == TAG_ARRAY && declaration->as.function.return_element_type !=
+        (contract->array_element == TAG_INT ? TYPE_INT : TYPE_STRING)) return false;
+    for (int i = 0; i < contract->argc; ++i) {
+        Parameter *parameter = &declaration->as.function.params[i];
+        if (!regex_source_type(parameter->type, parameter->struct_type_name, contract->parameters[i])) return false;
+    }
+    return true;
+}
+
+/* I normalize exact logical runtime declarations after artifact selection.
+ * An explicit module manifest keeps its provider namespace, including when
+ * it supplies only library metadata. */
+static bool normalize_scalar_runtime_imports(NvmModule *module, ModuleList *modules,
+                                            FfiBinding *bindings, const char *input) {
+    for (uint32_t i = 0; i < module->import_count; i++) {
+        NvmImportEntry *imp = &module->imports[i];
+        if (imp->kind != NVM_IMPORT_FFI) continue;
+        const char *name = nvm_get_string(module, imp->module_name_idx);
+        const char *symbol = nvm_get_string(module, imp->function_name_idx);
+        const NanoRegexHostContract *regex = nano_regex_host_contract(symbol);
+        unsigned argc = regex ? regex->argc : nano_math_host_arity(symbol);
+        if (!name || !name[0] || !argc) continue;
+        bool exact = imp->param_count == argc && imp->return_type == (regex ? regex->result : TAG_FLOAT) &&
+            module->import_param_types && module->import_param_types[i];
+        for (uint16_t p = 0; exact && p < imp->param_count; ++p)
+            if (module->import_param_types[i][p] != (regex ? regex->parameters[p] : TAG_FLOAT)) exact = false;
+        if (!exact) continue;
+        const char *resolved = resolve_module_path(name, input);
+        char *canonical = realpath(resolved ? resolved : name, NULL);
+        free((void *)resolved);
+        bool runtime = false;
+        for (int j = 0; j < modules->count; j++) {
+            char *candidate = realpath(modules->module_paths[j], NULL);
+            bool match = strcmp(name, modules->module_paths[j]) == 0 ||
+                         (canonical && candidate && strcmp(canonical, candidate) == 0);
+            free(candidate);
+            if (!match) continue;
+            runtime = !bindings[j].artifact && !bindings[j].metadata &&
+                (!regex || regex_source_contract(get_cached_module_ast(modules->module_paths[j]), regex));
+            break;
+        }
+        free(canonical);
+        if (!runtime) continue;
+        uint32_t empty = nvm_add_string(module, "", 0);
+        if (empty == UINT32_MAX) return false;
+        imp->module_name_idx = empty;
+    }
+    return true;
 }
 
 bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
@@ -81,6 +161,7 @@ bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
         }
         free(canonical);
     }
+    if (!normalize_scalar_runtime_imports(module, modules, bindings, input)) return false;
     uint32_t contract = 0;
     for (uint32_t i = 0; i < module->import_count; i++) {
         while (contract < module->callback_contract_count &&
@@ -99,7 +180,18 @@ bool bind_ffi_imports(NvmModule *module, ModuleList *modules,
     return nvm_callback_contracts_valid(module);
 }
 
-bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
+/* I derive the library from the exact object generation held by the caller. */
+static char *ffi_generation_library(const char *object_file, const char *name) {
+    const char *end = object_file ? strrchr(object_file, '/') : NULL;
+    char library[1024];
+    if (!end || (size_t)(end - object_file) >= sizeof(library)) return NULL;
+    int length = snprintf(library, sizeof(library), "%.*s/lib%s.%s",
+                          (int)(end - object_file), object_file, name, NL_FFI_LIBRARY_EXTENSION);
+    return length > 0 && (size_t)length < sizeof(library) ? realpath(library, NULL) : NULL;
+}
+
+static bool prepare_ffi_bindings(ModuleList *modules, FfiBinding *bindings,
+                                 const NativeForeignModule *native_modules) {
     for (int i = 0; i < modules->count; i++) {
         char *dir = strdup(modules->module_paths[i]);
         if (!dir) return false;
@@ -115,7 +207,9 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
             free(dir);
             return false;
         }
-        ModuleBuildMetadata *meta = module_load_metadata(dir);
+        ModuleBuildMetadata *meta = native_modules ? native_modules[i].metadata : module_load_metadata(dir);
+        bindings[i].metadata = meta;
+        bindings[i].borrowed_metadata = native_modules != NULL;
         free(dir);
         if (!meta) {
             if (access(manifest, F_OK) == 0 || errno != ENOENT) {
@@ -126,39 +220,17 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
         }
         if (!meta->name || !meta->name[0]) {
             fprintf(stderr, "I require a name in imported module metadata: %s\n", manifest);
-            module_metadata_free(meta);
             return false;
         }
         bool ok = !meta->callback_adapters_count || meta->c_sources_count > 0;
         if (meta->c_sources_count > 0) {
-            ModuleBuildInfo *info = module_build(NULL, meta);
-            ok = info != NULL;
-            if (ok) {
-                /* I derive the library from the returned object generation,
-                 * never from a second read of the mutable current pointer. */
-                char *generation = info->object_file ? strdup(info->object_file) : NULL;
-                char *end = generation ? strrchr(generation, '/') : NULL;
-                ok = end != NULL;
-                if (ok) {
-                    *end = '\0';
-                    char library[1024];
-#ifdef __APPLE__
-                    const char *extension = "dylib";
-#else
-                    const char *extension = "so";
-#endif
-                    int n = snprintf(library, sizeof(library), "%s/lib%s.%s", generation, meta->name, extension);
-                    ok = n > 0 && (size_t)n < sizeof(library);
-                    if (ok) {
-                        bindings[i].artifact = realpath(library, NULL);
-                        ok = bindings[i].artifact != NULL;
-                    }
-                }
-                free(generation);
-            }
+            ModuleBuildInfo *info = native_modules ? NULL : module_build(NULL, meta);
+            const char *object_file = native_modules ? native_modules[i].object_file :
+                                      info ? info->object_file : NULL;
+            bindings[i].artifact = ffi_generation_library(object_file, meta->name);
+            ok = bindings[i].artifact != NULL;
             module_build_info_free(info);
         }
-        bindings[i].metadata = meta;
         if (!ok) {
             fprintf(stderr, "I could not build foreign support for %s\n", modules->module_paths[i]);
             return false;
@@ -167,8 +239,29 @@ bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
     return true;
 }
 
-bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
-                           const char *input, FfiBinding *bindings, bool include_imports) {
+bool build_ffi_modules(ModuleList *modules, FfiBinding *bindings) {
+    return prepare_ffi_bindings(modules, bindings, NULL);
+}
+
+/* I execute only verified shadow bytecode. My caller owns supervision. */
+static bool execute_shadow_module(NvmModule *tests, Environment *env) {
+    vm_ffi_set_env(env);
+    VmState vm;
+    vm_init(&vm, tests);
+    VmResult status = vm_execute(&vm);
+    if (status != VM_OK) {
+        fprintf(stderr, "I failed a shadow: %s\n", vm.error_msg[0] ? vm.error_msg : vm_error_string(status));
+        if (status == VM_ERR_ASSERT_FAILED) vm_stack_trace(&vm, stderr);
+    }
+    if (vm.cop_pid > 0) vm_ffi_cop_stop(&vm);
+    vm_destroy(&vm);
+    vm_ffi_shutdown();
+    return status == VM_OK;
+}
+
+static bool run_shadows(ASTNode *program, Environment *env, ModuleList *modules,
+                        const char *input, FfiBinding *bindings, bool include_imports,
+                        bool already_supervised) {
     int shadow_seconds = nl_shadow_timeout_seconds(10);
     if (shadow_seconds < 0) return false;
     bool present = false;
@@ -192,6 +285,11 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
         nvm_module_free(tests.module);
         return false;
     }
+    if (already_supervised) {
+        bool passed = execute_shadow_module(tests.module, env);
+        nvm_module_free(tests.module);
+        return passed;
+    }
     int completion[2];
     if (pipe(completion) != 0) {
         fprintf(stderr, "I could not create the shadow completion channel\n");
@@ -208,26 +306,22 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nano-virt-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         /* I bound test execution, not its authority: this is not a sandbox. */
         signal(SIGALRM, SIG_DFL);
         alarm((unsigned)shadow_seconds);
         if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);
-        vm_ffi_set_env(env);
-        VmState vm;
-        vm_init(&vm, tests.module);
-        VmResult status = vm_execute(&vm);
-        if (status != VM_OK) {
-            fprintf(stderr, "I failed a shadow: %s\n", vm.error_msg[0] ? vm.error_msg : vm_error_string(status));
-            if (status == VM_ERR_ASSERT_FAILED) vm_stack_trace(&vm, stderr);
-        }
-        if (vm.cop_pid > 0) vm_ffi_cop_stop(&vm);
-        vm_destroy(&vm);
-        vm_ffi_shutdown();
+        bool passed = execute_shadow_module(tests.module, env);
         unsigned char done = 1;
-        bool completed = status == VM_OK && write(completion[1], &done, 1) == 1;
+        bool completed = passed && write(completion[1], &done, 1) == 1;
         close(completion[1]);
         fflush(NULL);
         _exit(completed ? 0 : 1);
@@ -239,21 +333,10 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
     bool timed_out = false;
     bool clock_failed = false;
     if (child > 0) {
-        struct timespec start, now, pause = {0, 10000000};
-        bool clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-        for (;;) {
-            waited = waitpid(child, &status, WNOHANG);
-            if (waited == child || (waited < 0 && errno != EINTR)) break;
-            clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-            timed_out = !clock_failed && (now.tv_sec - start.tv_sec > shadow_seconds ||
-                (now.tv_sec - start.tv_sec == shadow_seconds && now.tv_nsec >= start.tv_nsec));
-            if (clock_failed || timed_out) {
-                kill(child, SIGKILL);
-                do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-                break;
-            }
-            nanosleep(&pause, NULL);
-        }
+        int supervised = nl_shadow_supervise_child(child, shadow_seconds, &status);
+        waited = supervised == NL_SHADOW_CHILD_WAIT_FAILED ? -1 : child;
+        timed_out = supervised == NL_SHADOW_CHILD_TIMED_OUT;
+        clock_failed = supervised == NL_SHADOW_CHILD_CLOCK_FAILED;
     }
     int supervision_error = child < 0 ? fork_error : errno;
     unsigned char done = 0;
@@ -278,12 +361,23 @@ bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
     return true;
 }
 
+bool check_shadows(ASTNode *program, Environment *env, ModuleList *modules,
+                   const char *input, FfiBinding *bindings, bool include_imports) {
+    return run_shadows(program, env, modules, input, bindings, include_imports, false);
+}
+
 /* I select the callback-aware VM only for module graphs declaring retained
  * foreign policies. I never retry a failed shadow in a different backend. */
 int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modules,
-                           const char *input, bool include_imports) {
+                           const char *input, bool include_imports,
+                           const NativeForeignModule *native_modules) {
     bool needed = false;
-    for (int i = 0; modules && i < modules->count; i++) {
+    for (int i = 0; modules && i < modules->count && !needed; i++) {
+        if (native_modules) {
+            const ModuleBuildMetadata *meta = native_modules[i].metadata;
+            needed = meta && meta->callback_adapters_count;
+            continue;
+        }
         char *dir = strdup(modules->module_paths[i]);
         if (!dir) return -1;
         char *slash = strrchr(dir, '/');
@@ -298,8 +392,15 @@ int check_callback_shadows(ASTNode *program, Environment *env, ModuleList *modul
     if (!needed) return 0;
     FfiBinding *bindings = calloc((size_t)modules->count, sizeof(*bindings));
     if (!bindings) return -1;
-    bool passed = build_ffi_modules(modules, bindings) &&
-        check_shadows(program, env, modules, input, bindings, include_imports);
+#ifdef _WIN32
+    /* I am already in nanoc's supervised child. A second re-exec would
+     * re-enter nanoc before reaching NanoVirt's shadow call site. */
+    const bool already_supervised = true;
+#else
+    const bool already_supervised = false;
+#endif
+    bool passed = prepare_ffi_bindings(modules, bindings, native_modules) &&
+        run_shadows(program, env, modules, input, bindings, include_imports, already_supervised);
     free_ffi_bindings(bindings, modules->count);
     return passed ? 1 : -1;
 }

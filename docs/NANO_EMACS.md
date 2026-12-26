@@ -16,24 +16,26 @@ protocol (create, destroy, bind buffer, eval string, drain `ed_*`
 commands). That protocol is not COP. I do not overload
 `COP_MSG_FFI_REQ` as eval.
 
-Build the worker with `make nano_emacs_worker`. Override the path with
-`NANO_EMACS_WORKER` if you need to. The child never links SDL and never
-re-enters the frame.
+Build my worker with `make nano_emacs_worker` and run the editor from my
+repository root. On Windows my worker is `bin/nano_emacs_worker.exe`.
+Set `NANO_EMACS_WORKER` to launch it from another path.
 
 `make test-nano-eval` still links `nano_eval.c` directly. That in-process
 session is the walker unit test. The live editor does not use it.
 
 ## Crash restart
 
-If the walker dies mid-eval, the frame stays up. I echo that the walker
-crashed, restart `bin/nano_emacs_worker`, and re-bind the buffers I
-still hold. The next C-x C-e talks to the new child.
+If my worker dies or an IPC exchange takes more than five seconds, I
+terminate and reap the worker, start a fresh one, and restore the
+buffer and point. My next evaluation uses the replacement worker.
 
 ## freeze-defun
 
 `C-x C-z` and `M-x freeze-defun` extract the top-level `fn` at point,
-timeout-compile it with `nano_virt --emit-nvm`, and run `nano_vm` as a
-grandchild of the frame. `C-x C-e` stays walker eval.
+compile it with `nano_virt --emit-nvm`, and run the resulting module
+under `nano_vm`. I launch each tool as a separate child and use a
+temporary directory for the source and module. I allow 30 seconds
+for compilation and 10 seconds for the VM.
 
 Frozen v1 is pure: a result or an error in the echo line. I refuse a
 fn that calls `ed_*`. A freeze-child crash or timeout does not kill the
@@ -42,8 +44,9 @@ frame.
 ## Tests
 
 - `make test-nano-eval` — in-process walker.
-- `make test-nano-emacs-worker` — pipe protocol, kill-mid-eval, freeze
-  of a pure fn.
+- `make test-nano-emacs-worker` checks my pipe protocol, crash and
+  timeout recovery, and freeze child supervision. On Windows ARM64,
+  run it in CLANGARM64 with `CC=clang AR=llvm-ar`.
 - `make test-nano-emacs` — timeout compile of the editor.
 
 Capability-supervised isolation of the same children is documented in

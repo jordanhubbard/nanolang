@@ -7,6 +7,13 @@ import tempfile
 import unittest
 from tests import test_file_cyclic
 
+from tests.record_heap_compile_profiles import PROVIDERS, compile_flags, provider_input
+from tests.record_query_compile_profiles import ALLOCATOR, ALLOCATION_FLAGS
+
+FIXTURE = 'tests/nanovm/test_record_map_ordinary_heap.c'
+RUNTIME = True
+
+
 class RecordMapOrdinaryHeap(unittest.TestCase):
     command = test_file_cyclic.FileCyclic.command
 
@@ -14,29 +21,18 @@ class RecordMapOrdinaryHeap(unittest.TestCase):
         self.artifacts = Path(tempfile.mkdtemp(prefix='nano-record-map-ordinary-heap-'))
         print(f'I retain heap artifacts at {self.artifacts}', flush=True)
         cc = shlex.split(os.environ.get('RECORD_ARRAY_VM_CC', 'cc'))
-        flags = [*shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')),
-                 '-std=c11', '-D_DEFAULT_SOURCE', '-O1', '-g', '-Wall', '-Wextra', '-Werror',
-                 '-DNANO_RECORD_MAP_PRIVATE_RUNTIME', '-DNANO_RECORD_ARRAY_PRIVATE_RUNTIME', '-DNANO_RECORD_MAP_PRIVATE_HEAP', '-Isrc']
-        providers = ['src/nanovm/heap.c', 'src/nanovm/heap_cycles.c', 'src/nanovm/value.c',
-                     'src/nanoisa/isa.c']
+        flags = compile_flags(shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')), RUNTIME)
         (self.artifacts / 'selection.json').write_text(json.dumps({'cc': cc, 'flags': flags,
-            'providers': providers}, indent=2) + '\n')
+            'providers': PROVIDERS}, indent=2) + '\n')
         products = []
-        for source in providers:
+        for source in PROVIDERS:
             obj = self.artifacts / (Path(source).stem + '.o')
-            compiled = source
-            if source.endswith('/heap.c'):
-                whitebox = self.artifacts / 'heap-whitebox.c'
-                whitebox.write_text('#include ' + json.dumps(str(Path(source).resolve())) + '\n'
-                    'bool test_shared_slot(const VmHashMap *m,NanoValue k,uint32_t *s,bool *f)'
-                    '{return hm_find_slot(m,k,s,f);}\n')
-                compiled = str(whitebox)
-            self.command(Path(source).stem + '-build', [*cc, *flags, '-DRA_ALLOC_WRAP',
-                '-include', 'tests/nanoisa/record_array_alloc.h', '-c', compiled, '-o', str(obj)])
+            compiled = provider_input(Path.cwd(), self.artifacts, source)
+            self.command(Path(source).stem + '-build', [*cc, *flags, *ALLOCATION_FLAGS, '-c', compiled, '-o', str(obj)])
             products.append(str(obj))
         exe = self.artifacts / 'heap'
-        self.command('harness-build', [*cc, *flags, 'tests/nanovm/test_record_map_ordinary_heap.c',
-            'tests/nanoisa/record_array_alloc.c', *products, '-lm', '-o', str(exe)])
+        self.command('harness-build', [*cc, *flags, FIXTURE,
+            ALLOCATOR, *products, '-lm', '-o', str(exe)])
         output = self.command('heap-run', [str(exe)])
         self.assertIn(b'no VM dispatch or admission', output)
         print(output.decode(), flush=True)

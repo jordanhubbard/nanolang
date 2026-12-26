@@ -9,25 +9,29 @@ import unittest
 from tests.native_process import native_link_flags, run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
-DRIVER = r'''from "src_nano/typecheck.nano" import FieldMetadata, NSType, TypeKind, lookup_field_type
+DRIVER = r'''from "src_nano/parser.nano" import Parser, parser_init_ast_lists, parser_store_struct
+from "src_nano/typecheck.nano" import TypeKind, lookup_field_type
 fn main() -> int {
-    let mut metadata: array<FieldMetadata> = []
+    let mut parser: Parser = (parser_init_ast_lists)
     let mut i: int = 0
     while (< i 256) {
-        set metadata (array_push metadata FieldMetadata { struct_name: "Unused", field_name: (int_to_string i), field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
+        set parser (parser_store_struct parser "Unused" 1 [(int_to_string i)] ["int"] false false false 1 1)
         set i (+ i 1)
     }
-    set metadata (array_push metadata FieldMetadata { struct_name: "Parser", field_name: "count", field_type_kind: TypeKind.TYPE_BOOL, field_type_is_list: false, field_type_name: "" })
-    set metadata (array_push metadata FieldMetadata { struct_name: "Parser", field_name: "count", field_type_kind: TypeKind.TYPE_INT, field_type_is_list: false, field_type_name: "" })
+    set parser (parser_store_struct parser "Parser" 1 ["count"] ["bool"] false false false 1 1)
+    set parser (parser_store_struct parser "Parser" 1 ["count"] ["int"] false false false 1 1)
     set i 0
     while (< i 100) {
-        assert (== (lookup_field_type metadata "parser" "count").kind TypeKind.TYPE_INT)
-        assert (== (lookup_field_type metadata "Parser" "missing").kind TypeKind.TYPE_UNKNOWN)
+        assert (== (lookup_field_type parser "parser" "count").kind TypeKind.TYPE_INT)
+        assert (== (lookup_field_type parser "Parser" "missing").kind TypeKind.TYPE_UNKNOWN)
         set i (+ i 1)
     }
     return 0
 }
-shadow main { assert (== (lookup_field_type [] "Missing" "field").kind TypeKind.TYPE_UNKNOWN) }
+shadow main {
+    let parser: Parser = (parser_init_ast_lists)
+    assert (== (lookup_field_type parser "Missing" "field").kind TypeKind.TYPE_UNKNOWN)
+}
 '''
 
 

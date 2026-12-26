@@ -8,5 +8,6 @@
   "frameworks": ["GLUT"],
   "ldflags_linux": ["-lglut"],
   "ldflags_freebsd": ["-lglut"],
+  "ldflags_windows": ["-lfreeglut", "-lopengl32", "-lwinmm", "-lgdi32"],
   "notes": "macOS uses only GLUT.framework. Linux and FreeBSD use FreeGLUT. Mixing Apple GLUT and Homebrew FreeGLUT in one process leaves the primitive renderer in inconsistent global state."
 }

@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -33,6 +34,71 @@ class NativeHostStrings(unittest.TestCase):
                       '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                       source, '-o', binary, '-lm', '-ldl'])
         return self.command([binary, *args], env={**environment})
+
+    def test_string_join_vm_and_sanitized_native_agree(self):
+        with tempfile.TemporaryDirectory(prefix='nano-host-join-') as tmp:
+            work = Path(tmp)
+            source = work / 'join.nano'
+            source.write_text('''
+fn join_words(words: array<string>, separator: string) -> string {
+    return (str_join words separator)
+}
+shadow join_words { assert (== (join_words ["aa", "bb"] ",") "aa,bb") }
+fn main() -> int {
+    let empty: array<string> = []
+    let kept: string = (join_words ["aa", "bb"] ",")
+    for i in (range 0 4096) {
+        assert (== (join_words ["x", "y"] "") "xy")
+    }
+    (println kept)
+    (println (join_words empty ","))
+    (println (join_words ["only"] "::"))
+    (println (join_words ["λ", "", "z"] "::"))
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', encoding='utf-8')
+            module, generated, binary = (work / name for name in ('join.nvm', 'join.c', 'join'))
+            self.command([ROOT / 'bin/nano_virt', source, '-o', module])
+            self.command([ROOT / 'bin/nano_vm', '--verify-only', module])
+            vm = self.command([ROOT / 'bin/nano_vm', module])
+            self.command([ROOT / 'bin/nvm2c', module, '-o', generated])
+            cc = shlex.split(os.environ.get('CC', 'cc'))
+            self.command([*cc, '-std=c11', '-O1', '-g', '-Wall', '-Wextra', '-Werror',
+                          '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
+                          generated, '-o', binary, '-lm'])
+            native = self.command([binary])
+            self.assertEqual(vm.stdout, 'aa,bb\n\nonly\nλ::::z\n')
+            self.assertEqual(native.stdout, vm.stdout)
+            self.assertEqual(native.stderr, '')
+
+    def test_string_join_requires_exact_import_and_string_array(self):
+        cases = (
+            ('"other" "vm_str_join" string array string', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" string array', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" int array string', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" string string string', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" string string array', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" string array int', '', 'exact builtin host ABI'),
+            ('"" "vm_str_join" string array string\n.import_kind 0 coprocess', '',
+             'exact builtin host ABI'),
+            ('"" "vm_str_join" string array string',
+             'ARR_NEW 1\nPUSH_STR separator\nCALL_EXTERN 0\nPOP\n', 'argument kind mismatch'),
+        )
+        with tempfile.TemporaryDirectory(prefix='nano-host-join-refusal-') as tmp:
+            asm, module, output = (Path(tmp) / name for name in ('join.nasm', 'join.nvm', 'join.c'))
+            for import_entry, body, diagnostic in cases:
+                with self.subTest(import_entry=import_entry, body=body):
+                    asm.write_text(f'.import {import_entry}\n.string separator ","\n'
+                                   '.entry main\n.function main 0 0 0 int 1\n'
+                                   f'{body}PUSH_I64 0\nRET\n.end\n')
+                    self.command([ROOT / 'bin/nanoisa', 'asm', asm, '-o', module])
+                    output.write_text('previous output\n')
+                    result = subprocess.run([ROOT / 'bin/nvm2c', module, '-o', output],
+                                            capture_output=True, text=True, timeout=90)
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn(diagnostic, result.stderr)
+                    self.assertEqual(output.read_text(), 'previous output\n')
 
     def test_argv_environment_copies_without_allocating_string_opcodes(self):
         text = ('.import "" "get_argv" string int\n.import "" "vm_getenv" string string\n'

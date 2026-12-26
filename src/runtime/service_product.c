@@ -36,37 +36,7 @@ static bool write_bytes(int fd,const void *bytes,size_t size) {
 static bool remove_file(const char *path) {
     return !path || unlink(path)==0 || errno==ENOENT;
 }
-/* I bound external native compilation separately from the shadow deadline. */
-static bool compile_native(const char *command) {
-    struct timespec start,now,pause={0,10000000};
-    if(clock_gettime(CLOCK_MONOTONIC,&start))return false;
-    pid_t child=fork();
-    if(child==0) {
-        if(setpgid(0,0))_exit(1);
-        execl("/bin/sh","sh","-c",command,(char *)NULL);_exit(1);
-    }
-    if(child<0)return false;
-    (void)setpgid(child,child);
-    int status=0;bool ok=false;
-    for(;;) {
-        pid_t done=waitpid(child,&status,WNOHANG);
-        if(done==child){ok=WIFEXITED(status)&&WEXITSTATUS(status)==0;break;}
-        if(done<0 && errno!=EINTR)break;
-        if(clock_gettime(CLOCK_MONOTONIC,&now) || now.tv_sec-start.tv_sec>=120)break;
-        nanosleep(&pause,NULL);
-    }
-    bool terminated=kill(-child,SIGKILL)==0 || errno==ESRCH;
-    if(!ok) {
-        (void)kill(child,SIGKILL);
-        /* I never wait indefinitely for native compiler cleanup. */
-        for(unsigned i=0;i<100;i++) {
-            pid_t done=waitpid(child,&status,WNOHANG);
-            if(done==child || (done<0 && errno==ECHILD))break;
-            nanosleep(&pause,NULL);
-        }
-    }
-    return ok && terminated;
-}
+#include "native_compile.h"
 
 static const char launcher[] =
 "\n#include <stdio.h>\n"
@@ -190,7 +160,12 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
     if(emitted!=0) {
         fprintf(stderr,"I cannot validate service output: %s\n",diagnostic);return 1;
     }
-    char *parent=strdup(options->output?options->output:"/tmp/nano-file-run");
+    const char *temporary = "/tmp";
+#ifdef _WIN32
+    temporary = getenv("TMPDIR");
+    if (!temporary || !*temporary) { free(native); return 1; }
+#endif
+    char *parent=options->output?strdup(options->output):joined(temporary,"nano-file-run");
     if(!parent){free(native);return 1;}
     char *slash=strrchr(parent,'/');
     if(!slash)strcpy(parent,".");else if(slash==parent)slash[1]=0;else *slash=0;
@@ -238,9 +213,15 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             int fd=open(source,O_CREAT|O_EXCL|O_WRONLY,0600);if(fd<0)goto done;
             bool written=write_bytes(fd,native,strlen(native)) && (mixed?write_mixed_launcher(fd,&policy):write_bytes(fd,websocket?websocket_launcher:tcp?socket_launcher:launcher,strlen(websocket?websocket_launcher:tcp?socket_launcher:launcher)));
             if(close(fd))written=false;
-            if(!written || mkdir(include,0700) || symlink(root_source,link))goto done;
+            if(!written)goto done;
+#ifdef _WIN32
+            char *qinclude=module_quote_path(root_source);
+#else
+            if(mkdir(include,0700) || symlink(root_source,link))goto done;
+            char *qinclude=module_quote_path(directory);
+#endif
             char *qsource=module_quote_path(source),*qproduct=module_quote_path(product);
-            char *qinclude=module_quote_path(directory),*qarchive=module_quote_path(archive);
+            char *qarchive=module_quote_path(archive);
             char *command=NULL;
             /* I inherit build instrumentation unless my caller explicitly overrides it. */
             const char *ldflags=options->ldflags;
@@ -248,6 +229,9 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             bool ready=qsource&&qproduct&&qinclude&&qarchive;
             if(ready)ready=module_append_fragment(&command,options->compiler?options->compiler:"cc") &&
                 module_append_fragment(&command,"-std=c11") &&
+#ifdef _WIN32
+                module_append_fragment(&command,"-DNL_SERVICE_SOURCE_TREE") &&
+#endif
                 module_append_fragment(&command,options->cflags?options->cflags:"-O1") &&
                 module_append_fragment(&command,"-I") && module_append_fragment(&command,qinclude) &&
                 module_append_fragment(&command,qsource) && module_append_fragment(&command,qarchive) &&
@@ -258,7 +242,13 @@ int nl_service_publish(const uint8_t *bytes,size_t size,const NlServiceShadow *s
             bool compiled=ready && compile_native(command);
             free(command);free(qsource);free(qproduct);free(qinclude);free(qarchive);
             if(!compiled || chmod(product,0700))goto done;
-            int completed=open(product,O_RDONLY);
+            int completed=open(product,
+#ifdef _WIN32
+                               O_RDWR
+#else
+                               O_RDONLY
+#endif
+                               );
             if(completed<0)goto done;
             bool synced=fsync(completed)==0;
             if(close(completed))synced=false;

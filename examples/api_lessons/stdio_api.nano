@@ -14,8 +14,9 @@ from "modules/std/io/stdio.nano" import fopen, fclose, fflush, file_size, stdio_
 from "modules/std/fs.nano" import write, delete, exists
 
 fn stdio_size_after_write() -> int {
-    let path: string = "/tmp/nanolang_stdio_api.txt"
-    (write path "abcde")
+    let path: string = (mktemp "nanolang_stdio_api_")
+    assert (!= path "")
+    assert (== (write path "abcde") 0)
     assert (exists path)
     assert (stdio_file_readable path)
     let size: int = (file_size path)

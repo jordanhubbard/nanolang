@@ -18,6 +18,8 @@
 #include "services_indirect_public.h"
 #include "file_cli.h"
 
+#include <errno.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -160,21 +162,38 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    if (!out) {
-        fputs(c, stdout);
+    const char *destination = out ? out : "stdout";
+    FILE *output = out ? fopen(out, "w") : stdout;
+    if (!output) {
+        fprintf(stderr, "I cannot open C output '%s': %s\n",
+                destination, strerror(errno));
         free(c);
-        return 0;
+        return 1;
     }
-    {
-        FILE *f = fopen(out, "w");
-        if (!f) {
-            fprintf(stderr, "I cannot write '%s'\n", out);
-            free(c);
-            return 1;
-        }
-        fputs(c, f);
-        fclose(f);
+
+    /* I let POSIX stdio report broken pipes and file size limits as write errors. */
+#if defined(SIGPIPE) && !defined(_WIN32)
+    signal(SIGPIPE, SIG_IGN);
+#endif
+#if defined(SIGXFSZ) && !defined(_WIN32)
+    signal(SIGXFSZ, SIG_IGN);
+#endif
+    const char *failed_operation = NULL;
+    int output_error = 0;
+    if (fputs(c, output) == EOF) {
+        failed_operation = "write";
+        output_error = errno;
+    }
+    int finish_status = out ? fclose(output) : fflush(output);
+    if (finish_status != 0 && !failed_operation) {
+        failed_operation = out ? "close" : "flush";
+        output_error = errno;
     }
     free(c);
+    if (failed_operation) {
+        fprintf(stderr, "I cannot %s C output '%s': %s\n",
+                failed_operation, destination, strerror(output_error));
+        return 1;
+    }
     return 0;
 }

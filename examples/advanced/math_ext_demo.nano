@@ -106,7 +106,7 @@ shadow compound_interest {
 
 fn continuous_compound_interest(principal: float, rate: float, time: float) -> float {
     /* FV = P * e^(r*t) */
-    return (* principal (exp (* rate time)))
+    unsafe { return (* principal (exp (* rate time))) }
 }
 
 shadow continuous_compound_interest {
@@ -189,7 +189,7 @@ shadow wave_interference {
 
 fn decibels(power: float, reference: float) -> float {
     /* dB = 10 * log10(P / P_ref) */
-    return (* 10.0 (log10 (/ power reference)))
+    unsafe { return (* 10.0 (log10 (/ power reference))) }
 }
 
 shadow decibels {
@@ -200,7 +200,7 @@ shadow decibels {
 
 fn ph_from_concentration(h_concentration: float) -> float {
     /* pH = -log10([H+]) */
-    return (- 0.0 (log10 h_concentration))
+    unsafe { return (- 0.0 (log10 h_concentration)) }
 }
 
 shadow ph_from_concentration {

@@ -109,6 +109,67 @@ shadow main { assert true }
         )
         self.assertEqual(executed.returncode, 0, executed.stdout + executed.stderr)
 
+    def test_guarded_union_match_returns_from_every_arm(self):
+        source = """union Shape { Dot { x: int }, Seg { a: int, b: int } }
+fn extent(s: Shape) -> int {
+    match s {
+        Dot(d) => { return d.x }
+        Seg(g) if (== g.a g.b) => { return 7 }
+        Seg(g) => { return (- g.b g.a) }
+    }
+}
+shadow extent {
+    assert (== (extent Shape.Dot { x: 2 }) 2)
+    assert (== (extent Shape.Seg { a: 4, b: 4 }) 7)
+    assert (== (extent Shape.Seg { a: 1, b: 4 }) 3)
+}
+fn main() -> int {
+    assert (== (extent Shape.Dot { x: 2 }) 2)
+    assert (== (extent Shape.Seg { a: 4, b: 4 }) 7)
+    assert (== (extent Shape.Seg { a: 1, b: 4 }) 3)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+"""
+        result, output = self.compile(source)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        executed = subprocess.run(
+            [str(output)], capture_output=True, text=True, timeout=10
+        )
+        self.assertEqual(executed.returncode, 0, executed.stdout + executed.stderr)
+
+    def test_guarded_arm_can_continue_after_nested_matches(self):
+        source = """fn select(value: int) -> int {
+    let mut result: int = 0
+    match value {
+        4 if (> value 0) => {
+            match value {
+                4 if (< value 5) => { set result 7 }
+                _ => { return 81 }
+            }
+        }
+        _ => { return 13 }
+    }
+    return (+ result 1)
+}
+shadow select {
+    assert (== (select 4) 8)
+    assert (== (select 0) 13)
+}
+fn main() -> int {
+    assert (== (select 4) 8)
+    assert (== (select 0) 13)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+"""
+        result, output = self.compile(source)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        executed = subprocess.run(
+            [str(output)], capture_output=True, text=True, timeout=10
+        )
+        self.assertEqual(executed.returncode, 0, executed.stdout + executed.stderr)
+
     def test_generic_union_calls_keep_exact_payloads_and_run_once(self):
         source = """union Result<T, E> { Ok { value: T }, Err { error: E } }
 union Option<T> { Some { value: T }, None {} }

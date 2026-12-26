@@ -1,0 +1,58 @@
+name: Documentation site (mkdocs --strict)
+
+# I build docs/ with mkdocs.yml under --strict, so a broken file link, missing
+# anchor or unresolvable relative link fails the pull request that adds it. The
+# user guide keeps its own build in userguide_pages.yml.
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "tools/docs/**"
+      - "scripts/mkdocs_repo_links.py"
+      - "tests/test_mkdocs_repo_links.py"
+      - "Makefile.gnu"
+      - ".github/workflows/docs-site.yml"
+  push:
+    branches: [ main ]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "tools/docs/**"
+      - "scripts/mkdocs_repo_links.py"
+      - "tests/test_mkdocs_repo_links.py"
+      - "Makefile.gnu"
+      - ".github/workflows/docs-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-site-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch the archived evidence tree
+        run: |
+          revision="$(python3 -c 'from scripts.mkdocs_repo_links import EVIDENCE_REVISION; print(EVIDENCE_REVISION)')"
+          git fetch --depth=1 --filter=blob:none origin "$revision"
+
+      - name: Test the repository-link hook
+        run: make test-mkdocs-repo-links
+
+      - name: Build docs/ with mkdocs --strict
+        run: make docs-site-check

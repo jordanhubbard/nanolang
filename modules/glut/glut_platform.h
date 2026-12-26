@@ -12,7 +12,10 @@
     /* macOS: GLUT.framework uses GLUT/glut.h */
     #include <GLUT/glut.h>
 #else
-    /* Linux/Windows: FreeGLUT uses GL/glut.h */
+    #ifdef _WIN32
+        /* I link my Windows module against the FreeGLUT archive. */
+        #define FREEGLUT_STATIC
+    #endif
     #include <GL/glut.h>
 #endif
 

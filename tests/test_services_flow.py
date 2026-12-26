@@ -27,10 +27,13 @@ class ServicesFlow(unittest.TestCase):
                 '-c', f'src/nanoisa/{source}.c', '-o', str(obj)])
             objects.insert(0, str(obj))
         exe = self.artifacts / name
+        # I rescan the compiler archive for decoders referenced by service policy.
+        libraries = (['lib/libnano_services_runtime.a', *support.ServiceModule.compiler_archives(objects)]
+                     if websocket else [])
         self.command(f'{name}-build', [*self.compiler, *self.flags,
             *(['-DSERVICE_ALLOC_TEST'] if instrument else []),
             'tests/nanoisa/test_mixed_websocket_flow.c' if websocket else 'tests/nanoisa/test_services_flow.c',
-            *objects, *(['lib/libnano_services_runtime.a'] if websocket else []), *self.linkflags, '-o', str(exe)])
+            *objects, *libraries, *self.linkflags, '-o', str(exe)])
         output = self.command(f'{name}-run', [str(exe)], extra={})
         self.assertIn('PASS', output)
         print(output.strip(), flush=True)

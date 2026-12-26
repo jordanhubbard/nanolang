@@ -9,9 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class NamedScalarCallbacks(unittest.TestCase):
     @classmethod
-    def command(cls, *args, ok=True):
+    def command(cls, *args, ok=True, timeout=900):
         result = subprocess.run(list(map(str, args)), cwd=ROOT, capture_output=True,
-                                text=True, timeout=900)
+                                text=True, timeout=timeout)
         if (result.returncode == 0) != ok:
             raise AssertionError(f'{args}: {result.returncode}\n{result.stdout}\n{result.stderr}')
         return result
@@ -23,7 +23,9 @@ class NamedScalarCallbacks(unittest.TestCase):
         cls.emitters = []
         for compiler in ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2'):
             emitter = cls.work / (compiler + '-emit')
-            cls.command(ROOT/'bin'/compiler, ROOT/'src_nano/nanoisa_emit.nano', '-o', emitter)
+            # A fresh self-hosted emitter includes the entire frontend and native C translation.
+            cls.command(ROOT/'bin'/compiler, ROOT/'src_nano/nanoisa_emit.nano', '-o', emitter,
+                        timeout=1800)
             cls.emitters.append(emitter)
 
     def source(self, text):

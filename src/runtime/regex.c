@@ -3,7 +3,9 @@
  * Built-in runtime support (not a module)
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup() */
+#endif
 
 #include <regex.h>
 #include <stdlib.h>
@@ -11,6 +13,10 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "dyn_array.h"
+
+NANO_EXPORT_ARRAY_ABI(nl_regex_find_all);
+NANO_EXPORT_ARRAY_ABI(nl_regex_groups);
+NANO_EXPORT_ARRAY_ABI(nl_regex_split);
 
 typedef struct {
     regex_t compiled;

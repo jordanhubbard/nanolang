@@ -32,13 +32,17 @@ class HostedFailureTests(unittest.TestCase):
         self.assertEqual(classify(job(), [], log).category, "test")
 
     def test_docker_deadline_classifies_an_active_snapshot_fetch(self):
-        fetch = "#11 1479.2 Ign:324 https://snapshot.ubuntu.com/ubuntu/20261019T000000Z noble/main"
         timeout = "Command '['docker', 'build', '.github/containers/instrumented']' timed out after 1500 seconds"
         image = job("Build and inspect the pinned image")
-        self.assertTrue(classify(image, [], fetch + "\n" + timeout).retryable)
+        for progress in ("Ign", "Get"):
+            with self.subTest(progress=progress):
+                fetch = f"#11 1479.2 {progress}:312 https://snapshot.ubuntu.com/ubuntu/20261019T000000Z noble/main"
+                self.assertTrue(classify(image, [], fetch + "\n" + timeout).retryable)
+                self.assertFalse(classify(image, [], fetch + "\n#11 DONE 1480.0s\n" + timeout).retryable)
+                self.assertFalse(classify(job(), [], fetch + "\n" + timeout).retryable)
+                other_archive = fetch.replace("snapshot.ubuntu.com", "archive.ubuntu.com")
+                self.assertFalse(classify(image, [], other_archive + "\n" + timeout).retryable)
         self.assertFalse(classify(image, [], timeout).retryable)
-        self.assertFalse(classify(image, [], fetch + "\n#11 DONE 1480.0s\n" + timeout).retryable)
-        self.assertFalse(classify(job(), [], fetch + "\n" + timeout).retryable)
 
     def test_capture_tool_identity_failure_requires_requalification(self):
         log = "ValueError: I require the qualified capture clang identity; requalify changed tools."

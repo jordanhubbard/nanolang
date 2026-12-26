@@ -72,6 +72,7 @@ class MixerCallbacks(unittest.TestCase):
 
     def test_audio_callbacks_and_isolation(self):
         env = dict(os.environ, SDL_AUDIODRIVER="dummy")
+        vm = os.environ.get("NANO_VM", str(ROOT / "bin/nano_vm"))
         with tempfile.TemporaryDirectory(prefix="nano-mixer-") as directory:
             output = Path(directory) / "callbacks.nvm"
             compiled = subprocess.run([
@@ -79,10 +80,10 @@ class MixerCallbacks(unittest.TestCase):
                 "--emit-nvm", "-o", str(output)], cwd=ROOT, env=env,
                 capture_output=True, timeout=30)
             self.assertEqual(compiled.returncode, 0, compiled.stderr)
-            executed = subprocess.run([str(ROOT / "bin/nano_vm"), str(output)],
+            executed = subprocess.run([vm, str(output)],
                                       cwd=ROOT, env=env, capture_output=True, timeout=20)
             self.assertEqual(executed.returncode, 0, executed.stderr)
-            isolated = subprocess.run([str(ROOT / "bin/nano_vm"), "--isolate-ffi", str(output)],
+            isolated = subprocess.run([vm, "--isolate-ffi", str(output)],
                                       cwd=ROOT, env=env, capture_output=True, timeout=20)
             self.assertNotEqual(isolated.returncode, 0)
             self.assertIn(b"isolated FFI", isolated.stderr)

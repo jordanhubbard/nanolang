@@ -3,6 +3,8 @@ import "src_nano/parser.nano"
 from "src_nano/compiler/lexer.nano" import tokenize_string
 import "src_nano/compiler/module_bindings.nano"
 
+let mut nb_private_reference: string = ""
+
 fn nb_key(name: string) -> string { return (+ "#type:" name) }
 shadow nb_key { assert (== (nb_key "Handle") "#type:Handle") }
 
@@ -19,6 +21,7 @@ shadow nb_external {
 }
 
 pub fn nb_register(parser: Parser, prefix: string) -> bool {
+    set nb_private_reference ""
     let mut i: int = 0
     while (< i parser.structs_count) {
         let def: ASTStruct = (parser_get_struct_def parser i)
@@ -137,8 +140,16 @@ pub fn nb_import(parser: Parser, imp: ASTImport, target_owner: int) -> void {
                 }
             } else {
                 let mut name: string = def.name
-                if (!= imp.module_name "") { set name (+ imp.module_name (+ "." name)) }
-                (mb_add owner (nb_key name) target)
+                if (!= imp.module_name "") {
+                    set name (+ imp.module_name (+ "." name))
+                    if (and (not def.is_pub) (!= owner target_owner)) {
+                        (mb_add owner (+ "#private-record-alias:" name) def.name)
+                        (mb_add owner (+ "#private-record:" target) def.name)
+                    }
+                }
+                if (not (mb_has owner (+ "#private-record-alias:" name))) {
+                    (mb_add owner (nb_key name) target)
+                }
             }
         }
         set i (+ i 1)
@@ -195,13 +206,46 @@ pub fn nb_import(parser: Parser, imp: ASTImport, target_owner: int) -> void {
     }
 }
 shadow nb_import {
-    let tokens: List<LexerToken> = (tokenize_string "struct Handle { fd: int }\nmodule \"owned.nano\" as lib\n" "nominal.nano" (list_CompilerDiagnostic_new))
+    let tokens: List<LexerToken> = (tokenize_string "pub struct Handle { fd: int }\nstruct Hidden { fd: int }\nmodule \"owned.nano\" as lib\n" "nominal.nano" (list_CompilerDiagnostic_new))
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "nominal.nano")
-    (mb_reset [1, 2])
+    (mb_reset [1, 3])
     assert (nb_register parser "__test_")
     (nb_import parser (parser_get_import parser 0) 0)
     assert (== (mb_lookup 1 (nb_key "lib.Handle")) "Handle")
+    assert (not (mb_has 1 (nb_key "lib.Hidden")))
+    assert (== (nb_private_field_record "Hidden" 3) "Hidden")
+    assert (== (nb_private_field_record "Hidden" 2) "")
+    assert (== (nb_private_field_record "Handle" 3) "")
+    (nb_type "fn(array<lib.Hidden>)->int" 3)
+    assert (== nb_private_reference "lib.Hidden")
+    set nb_private_reference ""
     (mb_reset [])
+}
+
+pub fn nb_private_field_record(name: string, line: int) -> string {
+    let key: string = (+ "#private-record:" name)
+    let found: string = (mb_lookup (mb_owner line) key)
+    if (== found key) { return "" }
+    return found
+}
+shadow nb_private_field_record {
+    (mb_reset [1, 3])
+    (mb_add 1 "#private-record:renamed" "Hidden")
+    assert (== (nb_private_field_record "renamed" 3) "Hidden")
+    assert (== (nb_private_field_record "renamed" 2) "")
+    (mb_reset [])
+}
+
+pub fn nb_check_visibility() -> bool {
+    if (== nb_private_reference "") { return true }
+    (println (+ "E009 PRIVATE ACCESS: I cannot name private record '" (+ nb_private_reference "'.")))
+    return false
+}
+shadow nb_check_visibility {
+    assert (nb_check_visibility)
+    set nb_private_reference "lib.Hidden"
+    assert (not (nb_check_visibility))
+    set nb_private_reference ""
 }
 
 fn nb_name_char(value: int) -> bool {
@@ -222,12 +266,16 @@ fn nb_scoped_type(spelling: string, line: int, formals: array<string>) -> string
             while (and (< i (str_length spelling)) (nb_name_char (char_at spelling i))) { set i (+ i 1) }
             let name: string = (str_substring spelling start (- i start))
             let key: string = (nb_key name)
-            let target: string = (mb_lookup (mb_owner line) key)
+            let owner: int = (mb_owner line)
+            let target: string = (mb_lookup owner key)
             let mut formal: bool = false
             let mut parameter: int = 0
             while (< parameter (array_length formals)) {
                 if (== name (at formals parameter)) { set formal true }
                 set parameter (+ parameter 1)
+            }
+            if (and (not formal) (and (== nb_private_reference "") (str_contains name "."))) {
+                if (mb_has owner (+ "#private-record-alias:" name)) { set nb_private_reference name }
             }
             if (or formal (== target key)) { set result (+ result name) }
             else { set result (+ result target) }
@@ -301,7 +349,7 @@ pub fn nb_rewrite(parser: Parser) -> void {
     let mut structs_index: int = 0
     while (< structs_index parser.structs_count) {
         let item: ASTStruct = (list_ASTStruct_get parser.structs structs_index)
-        (list_ASTStruct_set parser.structs structs_index (ASTStruct { node_type: item.node_type, line: item.line, column: item.column, name: (nb_type item.name item.line), field_start: item.field_start, field_count: item.field_count, field_names: item.field_names, field_types: (nb_types item.field_types item.line), is_resource: item.is_resource, is_extern: item.is_extern }))
+        (list_ASTStruct_set parser.structs structs_index (ASTStruct { node_type: item.node_type, line: item.line, column: item.column, name: (nb_type item.name item.line), field_start: item.field_start, field_count: item.field_count, field_names: item.field_names, field_types: (nb_types item.field_types item.line), is_resource: item.is_resource, is_extern: item.is_extern, is_pub: item.is_pub }))
         set structs_index (+ structs_index 1)
     }
     let mut struct_literals_index: int = 0

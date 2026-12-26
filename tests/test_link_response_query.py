@@ -15,6 +15,8 @@ from tests import test_bytecode_shadows as shadows
 
 
 class LinkResponseQuery(unittest.TestCase):
+    native_grammars = (2,) if sys.platform == "darwin" else (1, 3)
+
     def query(self, args, directory):
         command = args if isinstance(args, str) else shlex.join(list(map(str, args)))
         result = subprocess.run([str(shadows.ROOT / "obj/test_module_generation_probe"),
@@ -28,6 +30,28 @@ class LinkResponseQuery(unittest.TestCase):
         path.write_text(f"#!{sys.executable}\n" + body)
         path.chmod(0o700)
         return path
+
+    def gnu_tool(self, directory, body, name="tool"):
+        return self.tool(directory, "import sys\n"
+                         "if any(arg.startswith('-Wl,@') for arg in sys.argv[1:]):\n"
+                         "    print('nano-response-probe=aqb:cd:e\\\\f:gh:j\\nk:end', file=sys.stderr)\n"
+                         "    raise SystemExit(1)\n" + body, name)
+
+    def test_gnu_banner_requires_a_complete_grammar_observation(self):
+        with tempfile.TemporaryDirectory(prefix="nano-query-gnu-") as tmp:
+            directory = Path(tmp)
+            escaped = "aqb:cd:e\\f:gh:j\nk:end"
+            posix = r"a\qb:c\d:e\f:gh:jk:end"
+            for value, status, expected in ((escaped, 1, 1), (posix, 1, 3),
+                    (r"aqb:cd:e\f:gh:jk:end", 1, 0), (escaped, 0, 0), ("", 1, 0),
+                    (escaped + "\nnano-response-probe=" + escaped, 1, 0)):
+                with self.subTest(value=value, status=status):
+                    tool = self.tool(directory, "import sys\n"
+                        "if any(arg.startswith('-Wl,@') for arg in sys.argv[1:]):\n"
+                        f"    print({'nano-response-probe=' + value!r}, file=sys.stderr)\n"
+                        f"    raise SystemExit({status})\n"
+                        "print('GNU ld (fixture) 2.40')\n")
+                    self.assertEqual(self.private_query(shlex.quote(str(tool)), directory)[0], expected)
 
     def private_query(self, command, directory, env=None, unchecked=False):
         result = subprocess.run([str(shadows.ROOT / "obj/test_module_generation_probe"),
@@ -76,7 +100,7 @@ class LinkResponseQuery(unittest.TestCase):
                         # I isolate output-pin behavior here. These raw indirect
                         # fixtures intentionally do not meet public admission.
                         grammar, error = self.private_query(recipe.stdout.decode().strip(), directory, env, unchecked=True)
-                        self.assertEqual(grammar, 2 if sys.platform == "darwin" else 1, error)
+                        self.assertIn(grammar, self.native_grammars, error)
                         self.assertEqual([(path.read_bytes(), path.stat().st_mtime_ns) for path in protected], before)
                         self.assertEqual(list(directory.glob(".nano-link-query-*")), [])
 
@@ -110,7 +134,7 @@ class LinkResponseQuery(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="nano-query-forms-") as tmp:
             directory = Path(tmp)
             record = directory / "arguments.json"
-            tool = self.tool(directory, "import json,sys\nfrom pathlib import Path\n"
+            tool = self.gnu_tool(directory, "import json,sys\nfrom pathlib import Path\n"
                 f"Path({str(record)!r}).write_text(json.dumps(sys.argv[1:]))\n"
                 "print('GNU ld (fixture) 2.40')\n")
             cases = (["-shared", "fixture.o", "-fPIC", "-O2", "-D", "ANSWER=42", "-Iinclude"],
@@ -145,13 +169,13 @@ class LinkResponseQuery(unittest.TestCase):
             response.unlink()
             command = shlex.join([compiler, "-dynamiclib" if sys.platform == "darwin" else "-shared", "fixture.o"])
             command += json.loads(captured.stdout)[0]
-            self.assertEqual(self.private_query(command, directory)[0], 2 if sys.platform == "darwin" else 1)
+            self.assertIn(self.private_query(command, directory)[0], self.native_grammars)
             self.assertEqual(set(path.name for path in directory.iterdir()), {"fixture.o"})
 
     def test_private_output_cleanup_and_visible_control_rejection(self):
         with tempfile.TemporaryDirectory(prefix="nano-private-query-cleanup-") as tmp:
             directory = Path(tmp)
-            tool = self.tool(directory, "from pathlib import Path\nimport sys\n"
+            tool = self.gnu_tool(directory, "from pathlib import Path\nimport sys\n"
                 "Path(sys.argv[sys.argv.index('-o')+1]).write_text('private')\n"
                 "print('GNU ld (fixture) 2.40')\n")
             command = shlex.quote(str(tool))
@@ -172,7 +196,7 @@ class LinkResponseQuery(unittest.TestCase):
     def test_private_query_allocation_failures_clean_up_and_retry(self):
         with tempfile.TemporaryDirectory(prefix="nano-private-query-allocation-") as tmp:
             directory = Path(tmp)
-            tool = self.tool(directory, "from pathlib import Path\nimport sys\n"
+            tool = self.gnu_tool(directory, "from pathlib import Path\nimport sys\n"
                 "Path(sys.argv[sys.argv.index('-o')+1]).write_text('private')\n"
                 "print('GNU ld (fixture) 2.40')\n")
             outcomes = set()
@@ -200,13 +224,12 @@ class LinkResponseQuery(unittest.TestCase):
             command = [compiler, "-dynamiclib" if sys.platform == "darwin" else "-shared",
                        "-B" + str(directory) + "/", str(obj), "-o", str(output)]
             observed = self.query(command, directory)
-            expected = 2 if sys.platform == "darwin" else 1
             reports = []
-            if observed != expected:
+            if observed not in self.native_grammars:
                 for option in ("-Wl,--version", "-Wl,-version_details"):
                     result = subprocess.run([*command, option], capture_output=True, timeout=8)
                     reports.append((result.returncode, result.stdout, result.stderr))
-            self.assertEqual(observed, expected, reports)
+            self.assertIn(observed, self.native_grammars, reports)
             recorded = [json.loads(line) for line in log.read_text().splitlines()]
             self.assertTrue(any("--version" in args for args in recorded))
             if sys.platform == "darwin": self.assertTrue(any("-version_details" in args for args in recorded))
@@ -215,7 +238,7 @@ class LinkResponseQuery(unittest.TestCase):
             if sys.platform == "darwin": self.assertGreater(output.stat().st_size, 0)
             else: self.assertFalse(output.exists())
             output.unlink(missing_ok=True)
-            self.assertEqual(self.private_query(shlex.join(command), directory)[0], expected)
+            self.assertEqual(self.private_query(shlex.join(command), directory)[0], observed)
             self.assertFalse(output.exists())
             alternate_log = directory / "alternate-called"
             alternate = "ld64.lld" if sys.platform == "darwin" else "ld.gold"
@@ -242,7 +265,7 @@ class LinkResponseQuery(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="nano-link-query-literal-") as tmp:
             directory = Path(tmp)
             log = directory / "args.json"
-            tool = self.tool(directory, "import json,sys\n"
+            tool = self.gnu_tool(directory, "import json,sys\n"
                              f"open({str(log)!r}, 'w').write(json.dumps(sys.argv[1:]))\n"
                              "print('GNU ld (fixture) 2.40')\n", 'tool with "quotes"')
             arguments = ["space here", "comma,here", "$(touch forbidden)", "'quote'", "back\\slash"]
@@ -278,7 +301,9 @@ class LinkResponseQuery(unittest.TestCase):
             supported = {"version": "1267", "architectures": ["arm64"],
                          "tapi": {"version_string": "Apple TAPI version 21.0.0"}}
             for report, expected in ((supported, 2), ({**supported, "version": "27037.1"}, 2),
+                                     ({**supported, "version": "27106.1"}, 2),
                                      ({**supported, "version": "27037.2"}, 0),
+                                     ({**supported, "version": "27106.2"}, 0),
                                      ({**supported, "version": "unknown"}, 0),
                                      ({**supported, "architectures": []}, 0),
                                      ({**supported, "tapi": {}}, 0)):
@@ -310,7 +335,7 @@ class LinkResponseQuery(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="nano-link-query-background-") as tmp:
             directory = Path(tmp)
             marker = directory / "late-side-effect"
-            tool = self.tool(directory, "import os,time\n"
+            tool = self.gnu_tool(directory, "import os,time\n"
                 "if os.fork() == 0:\n"
                 "    os.close(1); os.close(2)\n"
                 "    time.sleep(0.5)\n"
@@ -324,7 +349,7 @@ class LinkResponseQuery(unittest.TestCase):
     def test_argument_allocation_failure_retries_in_same_process(self):
         with tempfile.TemporaryDirectory(prefix="nano-link-query-allocation-") as tmp:
             directory = Path(tmp)
-            tool = self.tool(directory, "print('GNU ld (fixture) 2.40')\n")
+            tool = self.gnu_tool(directory, "print('GNU ld (fixture) 2.40')\n")
             command = shlex.join([str(tool), "one", "two"])
             outcomes = set()
             for budget in range(8):

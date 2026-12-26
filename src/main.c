@@ -1,9 +1,12 @@
 #include "runtime/shadow_timeout.h"
+#include "runtime/shadow_observation.h"
 #include "nanovirt/shadow_runner.h"
 #include "nanolang.h"
+#include "self_exe.h"
 #include "colors.h"
 #include "version.h"
 #include "module_builder.h"
+#include "module_symbol.h"
 #include "shell_path.h"
 #include "interpreter_ffi.h"
 #include "reflection.h"
@@ -143,32 +146,7 @@ const char *get_project_root(void) {
 }
 
 static void resolve_project_root(const char *argv0) {
-    char exe_path[PATH_MAX];
-    if (realpath(argv0, exe_path) == NULL) {
-        /* Fallback: use CWD */
-        if (getcwd(g_project_root, sizeof(g_project_root)) == NULL) {
-            strcpy(g_project_root, ".");
-        }
-        return;
-    }
-    /* Strip binary name: /path/to/bin/nanoc_c -> /path/to/bin */
-    char *slash = strrchr(exe_path, '/');
-    if (slash) {
-        *slash = '\0';
-        /* Strip bin/: /path/to/bin -> /path/to */
-        slash = strrchr(exe_path, '/');
-        if (slash) {
-            *slash = '\0';
-        }
-    }
-    {
-        size_t n = strlen(exe_path);
-        if (n >= sizeof(g_project_root)) {
-            n = sizeof(g_project_root) - 1;
-        }
-        memcpy(g_project_root, exe_path, n);
-        g_project_root[n] = '\0';
-    }
+    nl_resolve_project_root(argv0, g_project_root, sizeof(g_project_root));
 }
 
 static void json_escape(FILE *out, const char *s) {
@@ -310,19 +288,15 @@ static void human_diag(const char *id) {
 static void load_process_catalogs(const char *argv0) {
     const char *env = getenv("NANO_CATALOG_DIR");
     char path[4096];
-    const char *slash;
 
     if (env && env[0] && nl_catalog_load_locale(&g_process_locale, env)) return;
     if (nl_catalog_load_locale(&g_process_locale, "catalogs/messages")) return;
-    if (!argv0) return;
-    slash = strrchr(argv0, '/');
-    if (slash) {
-        size_t n = (size_t)(slash - argv0);
-        if (n + 32 < sizeof path) {
-            memcpy(path, argv0, n);
-            snprintf(path + n, sizeof path - n, "/../catalogs/messages");
-            nl_catalog_load_locale(&g_process_locale, path);
-        }
+    (void)argv0;
+    /* My project root comes from my executable, not argv[0], so a bare
+     * `nanoc` found on PATH still finds <root>/catalogs/messages. */
+    if (!g_project_root[0]) return;
+    if (snprintf(path, sizeof path, "%s/catalogs/messages", g_project_root) < (int)sizeof path) {
+        nl_catalog_load_locale(&g_process_locale, path);
     }
 }
 
@@ -464,7 +438,8 @@ static int determinize_macho_uuid_and_signature(const char *path) {
 
 static bool check_interpreted_shadows(ASTNode *program, Environment *env,
                                       ModuleList *modules, const char *input,
-                                      CompilerOptions *opts) {
+                                      CompilerOptions *opts, const NativeModuleObjects *objects) {
+    bool observe = nl_shadow_observation_enabled();
     if (opts->llm_shadow_json_path) {
         FILE *report = fopen(opts->llm_shadow_json_path, "w");
         if (!report) {
@@ -496,18 +471,26 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         return false;
     }
     fflush(NULL);
+#ifdef _WIN32
+    /* Windows has no fork: a fresh copy of me reaches this point and runs the
+     * shadows, sharing only the completion channel (#1685). */
+    pid_t child = nl_win_fork_reexec("nanoc-shadows", &completion[1], 1);
+#else
     pid_t child = fork();
+#endif
     if (child == 0) {
         close(completion[0]);
         /* I isolate compiler state, not host authority. */
         signal(SIGALRM, SIG_DFL);
         alarm((unsigned)shadow_seconds);
         if (dup2(STDERR_FILENO, STDOUT_FILENO) < 0) _exit(1);
+        nl_shadow_observe_phase(observe, "dispatch-start", shadow_seconds);
         int callback_status = check_callback_shadows(program, env, modules, input,
-                                                     opts->test_imports);
+                                                     opts->test_imports, objects->foreign_modules);
         bool passed = callback_status != 0 ? callback_status > 0 :
             run_shadow_tests_scope(program, env, modules, input,
                                    opts->test_imports, opts->verbose);
+        nl_shadow_observe_phase(observe, "dispatch-returned", passed);
         if (callback_status != 0 && opts->llm_shadow_json_path) {
             FILE *report = fopen(opts->llm_shadow_json_path, "w");
             if (!report) passed = false;
@@ -522,7 +505,10 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         unsigned char done = 1;
         if (passed && write(completion[1], &done, 1) != 1) passed = false;
         close(completion[1]);
+        nl_shadow_observe_phase(observe, "completion-written", passed);
+        nl_shadow_observe_phase(observe, "flush-start", 0);
         fflush(NULL);
+        nl_shadow_observe_phase(observe, "flush-end", 0);
         _exit(passed ? 0 : 1);
     }
     int fork_error = errno;
@@ -532,28 +518,20 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         fprintf(stderr, "I cannot start shadow execution: %s\n", strerror(fork_error));
         return false;
     }
-    struct timespec start, now, pause = {0, 10000000};
-    bool clock_ok = clock_gettime(CLOCK_MONOTONIC, &start) == 0;
-    bool timed_out = false, clock_failed = false;
     int status = 0;
-    pid_t waited;
-    for (;;) {
-        waited = waitpid(child, &status, WNOHANG);
-        if (waited == child || (waited < 0 && errno != EINTR)) break;
-        clock_failed = !clock_ok || clock_gettime(CLOCK_MONOTONIC, &now) != 0;
-        timed_out = !clock_failed && (now.tv_sec - start.tv_sec > shadow_seconds ||
-            (now.tv_sec - start.tv_sec == shadow_seconds && now.tv_nsec >= start.tv_nsec));
-        if (clock_failed || timed_out) {
-            kill(child, SIGKILL);
-            do { waited = waitpid(child, &status, 0); } while (waited < 0 && errno == EINTR);
-            break;
-        }
-        nanosleep(&pause, NULL);
-    }
+    struct timespec start;
+    bool start_ok = false;
+    int supervised = nl_shadow_supervise_child_with_start(child, shadow_seconds, &status,
+            &start, observe ? &start_ok : NULL);
+    pid_t waited = supervised == NL_SHADOW_CHILD_WAIT_FAILED ? -1 : child;
+    bool timed_out = supervised == NL_SHADOW_CHILD_TIMED_OUT;
+    bool clock_failed = supervised == NL_SHADOW_CHILD_CLOCK_FAILED;
     int wait_error = errno;
     unsigned char done = 0;
     bool completed = read(completion[0], &done, 1) == 1 && done == 1;
     close(completion[0]);
+    nl_shadow_observe_status(observe, child, waited, status, timed_out,
+                             clock_failed, completed, shadow_seconds, start_ok ? &start : NULL);
     if (waited < 0) {
         fprintf(stderr, "I cannot supervise shadow execution: %s\n", strerror(wait_error));
         return false;
@@ -568,6 +546,100 @@ static bool check_interpreted_shadows(ASTNode *program, Environment *env,
         return false;
     }
     return true;
+}
+
+typedef struct {
+    ASTNode *program;
+    const char *source;
+    char *module;
+} CSourceOwner;
+typedef struct {
+    Environment *env;
+    CSourceOwner *owners;
+    size_t count;
+} CSourceResolution;
+
+/* I reuse my checked owner-scoped lookup and return only its original AST
+ * declaration. I borrow bodies and source owners for this synchronous call. */
+static ASTNode *resolve_c_source_function(void *opaque, ASTNode *owner, const char *name) {
+    CSourceResolution *graph = opaque;
+    CSourceOwner *unit = NULL;
+    for (size_t i = 0; i < graph->count; i++)
+        if (graph->owners[i].program == owner) { unit = &graph->owners[i]; break; }
+    if (!unit) return NULL;
+    char *saved_module = graph->env->current_module;
+    const char *saved_file = env_current_file(graph->env);
+    graph->env->current_module = unit->module;
+    env_set_current_file(graph->env, unit->source);
+    Function *function = env_get_function(graph->env, name);
+    graph->env->current_module = saved_module;
+    env_set_current_file(graph->env, saved_file);
+    if (!function || function->lexical_scope) return NULL;
+    ASTNode *found = NULL;
+    for (size_t i = 0; i < graph->count; i++) {
+        ASTNode *program = graph->owners[i].program;
+        for (int j = 0; j < program->as.program.count; j++) {
+            ASTNode *declaration = program->as.program.items[j];
+            if (declaration->type != AST_FUNCTION) continue;
+            bool exact = function->body && function->body == declaration->as.function.body;
+            if (function->is_extern && declaration->as.function.is_extern && function->source_file &&
+                !strcmp(function->source_file, graph->owners[i].source)) {
+                const char *original = function->alias_of ? function->alias_of : function->name;
+                const char *dot = strrchr(original, '.');
+                exact = !strcmp(dot ? dot + 1 : original, declaration->as.function.name);
+            }
+            if (exact) { if (found && found != declaration) return NULL; found = declaration; }
+        }
+    }
+    return found;
+}
+
+static int emit_checked_c_graph(ASTNode *root, Environment *env, ModuleList *modules,
+                                 const char *input, const char *output, const CBOptions *options) {
+    size_t count = (size_t)modules->count + 1, declarations = 0;
+    CSourceOwner *owners = calloc(count, sizeof *owners);
+    ASTNode **items = NULL;
+    CBSourceDeclaration *entries = NULL;
+    int result = 1;
+    if (!owners) goto done;
+    for (size_t i = 0; i < count; i++) {
+        bool entry = i + 1 == count;
+        owners[i].source = entry ? input : modules->module_paths[i];
+        owners[i].program = entry ? root : get_cached_module_ast(owners[i].source);
+        if (!owners[i].program || owners[i].program->type != AST_PROGRAM) goto done;
+        owners[i].module = entry ? (env->current_module ? strdup(env->current_module) : NULL) :
+                                  module_program_name(owners[i].program, owners[i].source);
+        if ((!entry || env->current_module) && !owners[i].module) goto done;
+        size_t size = (size_t)owners[i].program->as.program.count;
+        if (size > INT_MAX - declarations) goto done;
+        declarations += size;
+    }
+    if (declarations > SIZE_MAX / sizeof *items || declarations > SIZE_MAX / sizeof *entries) goto done;
+    items = calloc(declarations ? declarations : 1, sizeof *items);
+    entries = calloc(declarations ? declarations : 1, sizeof *entries);
+    if (!items || !entries) goto done;
+    size_t used = 0;
+    for (size_t i = 0; i < count; i++) {
+        ASTNode *program = owners[i].program;
+        for (int j = 0; j < program->as.program.count; j++) {
+            ASTNode *node = program->as.program.items[j];
+            if (node->type == AST_IMPORT || node->type == AST_MODULE_DECL || node->type == AST_SHADOW) continue;
+            items[used] = node;
+            entries[used++] = (CBSourceDeclaration){node, program};
+        }
+    }
+    ASTNode merged = {0};
+    merged.type = AST_PROGRAM;
+    merged.as.program.items = items;
+    merged.as.program.count = (int)used;
+    CSourceResolution resolution = {env, owners, count};
+    CBSourceGraph graph = {root, entries, used, &resolution, resolve_c_source_function};
+    result = c_backend_emit_graph(&merged, &graph, output, input, options);
+done:
+    if (owners) for (size_t i = 0; i < count; i++) free(owners[i].module);
+    free(entries); free(items); free(owners);
+    if (result) fputs("I could not emit my checked C source graph.\n", stderr);
+    return result;
 }
 
 /* Compile nanolang source to executable */
@@ -715,7 +787,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     }
 
     /* Compile modules early so extern C functions are available for shadow tests (via FFI). */
-    char *module_objs = NULL;
+    NativeModuleObjects module_objects = {0};
     char module_compile_flags[2048] = "";
 
     /* Enable structured JSON diagnostics when the caller requested them via
@@ -880,7 +952,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         }
         if (opts->verbose) printf("Emitting C → %s\n", c_out);
         CBOptions cb_opts = {0}; cb_opts.verbose = opts->verbose;
-        int c_rc = c_backend_emit(program, c_out, input_file, &cb_opts);
+        int c_rc = emit_checked_c_graph(program, env, modules, input_file, c_out, &cb_opts);
         if (c_rc == 0 && opts->verbose) {
             printf("✓ C source emitted to %s\n", c_out);
             printf("  Compile with: gcc -std=c11 %s -o prog\n", c_out);
@@ -1127,9 +1199,18 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         return 0;
     }
 
-    /* Phase 4.5: Build imported modules (object + shared libs) */
-    if (modules->count > 0) {
-        if (!compile_modules(modules, env, &module_objs,
+    /* Phase 4.5: Build imported modules (object + shared libs).
+     * On Windows, a re-execed shadow child runs after the parent already built
+     * every module object and FFI library, and exits immediately after shadows
+     * without linking (#1724). Skipping redundant module compilation here keeps
+     * the shadow deadline focused on shadow execution. */
+#ifdef _WIN32
+    bool skip_module_compile = nl_win_is_reexec_role("nanoc-shadows");
+#else
+    bool skip_module_compile = false;
+#endif
+    if (modules->count > 0 && !skip_module_compile) {
+        if (!compile_modules(modules, env, &module_objects,
                              module_compile_flags, sizeof(module_compile_flags),
                              opts->verbose)) {
             fprintf(stderr, "Error: Failed to compile modules\n");
@@ -1143,7 +1224,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
             llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
             llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
             nl_list_CompilerDiagnostic_free(diags);
-            free(module_objs);
+            free_native_module_objects(&module_objects);
             return 1;
         }
     }
@@ -1186,7 +1267,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     } else {
         unsetenv("NANO_LLM_SHADOW_JSON");
     }
-    if (!check_interpreted_shadows(program, env, modules, input_file, opts)) {
+    if (!check_interpreted_shadows(program, env, modules, input_file, opts, &module_objects)) {
         human_diag(NL_DIAG_SHADOW_FAILED);
         diags_push_id(diags, CompilerPhase_PHASE_RUNTIME, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_SHADOW_FAILED);
         free_ast(program);
@@ -1200,7 +1281,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
         unsetenv("NANO_LLM_SHADOW_JSON");
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
     if (opts->verbose) printf("✓ Shadow tests passed\n");
@@ -1241,7 +1322,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
     
@@ -1277,21 +1358,46 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         }
     }
 
-    /* Write C code to temporary file in /tmp (or keep in output dir if --keep-c) */
-    char temp_c_file[512];
+    /* NANO_CFLAGS is passed to the native compiler driver. */
+    const char *nano_cflags = getenv("NANO_CFLAGS");
+    if (!nano_cflags) nano_cflags = "";
+    bool feedback_profile = strstr(nano_cflags, "-fprofile-generate") ||
+                            strstr(nano_cflags, "-fprofile-use");
+
+    const char *output_slash = strrchr(output_file, '/');
+#ifdef _WIN32
+    const char *backslash = strrchr(output_file, '\\');
+    if (backslash && (!output_slash || backslash > output_slash)) output_slash = backslash;
+#endif
+    const char *output_name = output_slash ? output_slash + 1 : output_file;
+
+    char temp_c_file[PATH_MAX], profile_source_dir[PATH_MAX], logical_c_file[PATH_MAX];
+    bool have_profile_source_dir = false;
+    int c_path_length;
     if (opts->keep_c) {
-        /* Keep in output directory if --keep-c is set */
-        snprintf(temp_c_file, sizeof(temp_c_file), "%s.c", output_file);
+        c_path_length = snprintf(temp_c_file, sizeof(temp_c_file), "%s.c", output_file);
+    } else if (feedback_profile) {
+        /* GCC uses the C basename for profile paths and source locations for
+         * profile checksums. I give it stable names inside a private directory. */
+        int logical_length = snprintf(logical_c_file, sizeof(logical_c_file), "%s.c", output_file);
+        int directory_length = snprintf(profile_source_dir, sizeof(profile_source_dir),
+                                        "%s/.nano-profile-XXXXXX", get_tmp_dir());
+        have_profile_source_dir = logical_length >= 0 && (size_t)logical_length < sizeof(logical_c_file) &&
+            directory_length >= 0 && (size_t)directory_length < sizeof(profile_source_dir) &&
+            mkdtemp(profile_source_dir);
+        c_path_length = have_profile_source_dir
+            ? snprintf(temp_c_file, sizeof(temp_c_file), "%s/%s.c", profile_source_dir, output_name) : -1;
     } else {
-        /* Use TMPDIR (or /tmp) for temporary files */
-        snprintf(temp_c_file, sizeof(temp_c_file), "%s/nanoc_%d_%s.c",
-                 get_tmp_dir(), (int)getpid(), strrchr(output_file, '/') ? strrchr(output_file, '/') + 1 : output_file);
+        c_path_length = snprintf(temp_c_file, sizeof(temp_c_file), "%s/nanoc_%d_%s.c",
+                                 get_tmp_dir(), (int)getpid(), output_name);
     }
 
-    FILE *c_file = fopen(temp_c_file, "w");
+    FILE *c_file = c_path_length >= 0 && (size_t)c_path_length < sizeof(temp_c_file)
+        ? fopen(temp_c_file, "w") : NULL;
     if (!c_file) {
+        if (have_profile_source_dir) rmdir(profile_source_dir);
         fprintf(stderr, "%s: %s\n", nl_catalog_text(NL_DIAG_C_TEMP),
-                nl_utf8_cstr_or_marker(temp_c_file));
+                nl_utf8_cstr_or_marker(c_path_length >= 0 ? temp_c_file : output_file));
         diags_push_id(diags, CompilerPhase_PHASE_BACKEND, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_C_TEMP);
         free(c_code);
         free_ast(program);
@@ -1302,10 +1408,11 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free(source);
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
-        free(module_objs);
+        free_native_module_objects(&module_objects);
         return 1;
     }
 
+    if (have_profile_source_dir) fprintf(c_file, "#line 1 %s\n", module_c_literal(logical_c_file));
     fprintf(c_file, "%s", c_code);
     fclose(c_file);
     if (opts->verbose) printf("✓ Generated C code: %s\n", temp_c_file);
@@ -1394,6 +1501,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     
     /* Build library flags */
     char lib_flags[2048] = "-lm";
+    if (env->needs_legacy_capture_ffi) strcat(lib_flags, " -lffi");
 #ifdef __linux__
     strcat(lib_flags, " -ldl"); /* I resolve native array ABI declarations. */
 #endif
@@ -1698,6 +1806,32 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     export_dynamic_flag = "-rdynamic";
 #elif defined(__FreeBSD__)
     export_dynamic_flag = "-Wl,-E";
+#elif defined(_WIN32)
+    /* Native Windows (#1685): my runtime sources use POSIX names, so I build
+     * the program with the same compat layer that built me, and link it
+     * statically so the executable runs outside an MSYS2 shell. */
+    char windows_compat_flags[12288];
+    windows_compat_flags[0] = '\0';
+    {
+        char compat_dir[8192], compat_include[8192], compat_header[8192], compat_source[8192];
+        int a = snprintf(compat_dir, sizeof(compat_dir), "%s/src/platform/windows", get_project_root());
+        int b = snprintf(compat_include, sizeof(compat_include), "%s/include", compat_dir);
+        int c = snprintf(compat_header, sizeof(compat_header), "%s/nl_posix_compat.h", compat_dir);
+        int d = snprintf(compat_source, sizeof(compat_source), "%s/nl_posix_compat.c", compat_dir);
+        if (a < 0 || b < 0 || c < 0 || d < 0 || (size_t)a >= sizeof(compat_dir) ||
+            (size_t)b >= sizeof(compat_include) || (size_t)c >= sizeof(compat_header) ||
+            (size_t)d >= sizeof(compat_source)) include_paths_valid = false;
+        include_paths_valid = module_append_include(windows_compat_flags, sizeof(windows_compat_flags), compat_include) &&
+            module_append_path_flag(windows_compat_flags, sizeof(windows_compat_flags), "-include ", compat_header) &&
+            module_append_path_flag(runtime_files, sizeof(runtime_files), "", compat_source) &&
+            include_paths_valid;
+        /* Windows' 1 MiB default main stack is far below POSIX's 8 MiB. */
+        const char *windows_libs = " -static -Wl,--stack,16777216 -ldl -lsystre -ltre -lintl -liconv"
+                                   " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread";
+        if (strlen(windows_libs) >= sizeof(runtime_files) - strlen(runtime_files)) include_paths_valid = false;
+        else strcat(runtime_files, windows_libs);
+    }
+    export_dynamic_flag = windows_compat_flags;
 #endif
 
     /* Profiling flags for gprof support (-pg option) */
@@ -1718,21 +1852,45 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         }
     }
 
-    /* Extra C flags from environment — set NANO_CFLAGS to inject flags into every compilation.
-     * Example: NANO_CFLAGS="-pg" make launcher  — instruments the launcher and every example it builds. */
-    const char *nano_cflags = getenv("NANO_CFLAGS");
-    if (!nano_cflags) nano_cflags = "";
-
-    char *quoted_output = module_quote_path(output_file);
+    /* I link beside the destination and publish only after the driver succeeds. */
+    size_t parent_length = (size_t)(output_name - output_file);
+    struct stat destination;
+    /* I leave special destinations such as /dev/null to the compiler driver. */
+    bool stage_output = stat(output_file, &destination) != 0 || S_ISREG(destination.st_mode);
+    char link_directory[PATH_MAX], link_output[PATH_MAX];
+    int directory_length = parent_length < sizeof(link_directory)
+        ? snprintf(link_directory, sizeof(link_directory), "%.*s.nano-output-XXXXXX",
+                   (int)parent_length, output_file) : -1;
+    bool have_link_directory = stage_output && *output_name && directory_length >= 0 &&
+        (size_t)directory_length < sizeof(link_directory) && mkdtemp(link_directory);
+    if (stage_output && !have_link_directory) {
+        fprintf(stderr, "I cannot prepare a private native output beside '%s'.\n", output_file);
+    }
+    int output_length = have_link_directory
+        ? snprintf(link_output, sizeof(link_output), "%s/%s", link_directory, output_name) : -1;
+    char *quoted_output = !stage_output ? module_quote_path(output_file) :
+        output_length >= 0 && (size_t)output_length < sizeof(link_output)
+        ? module_quote_path(link_output) : NULL;
+    /* I derive the profile prefix from the requested executable. I pass it
+     * after NANO_CFLAGS because GCC's -save-temps=obj also sets the dump directory. */
+    char profile_prefix[PATH_MAX], profile_output_flags[PATH_MAX * 4 + 16] = "";
+    if (stage_output && (feedback_profile || opts->coverage || strstr(nano_cflags, "--coverage") ||
+                         strstr(nano_cflags, "-ftest-coverage") || strstr(nano_cflags, "-fprofile-arcs"))) {
+        int length = snprintf(profile_prefix, sizeof(profile_prefix), "%s-", output_file);
+        include_paths_valid = length >= 0 && (size_t)length < sizeof(profile_prefix) &&
+            module_append_path_flag(profile_output_flags, sizeof(profile_output_flags),
+                                    "-dumpdir ", profile_prefix) && include_paths_valid;
+    }
     char *quoted_temp_source = module_quote_path(temp_c_file);
     int cmd_len = quoted_output && quoted_temp_source ? snprintf(compile_cmd, sizeof(compile_cmd),
-            "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s -o %s %s %s %s %s %s",
-            cc, profile_flags, coverage_flags, nano_cflags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objs ? module_objs : "", runtime_files, lib_path_flags, lib_flags) : -1;
+            "%s -std=c99 -Wall -Wextra -Werror -Wno-error=unused-function -Wno-error=unused-parameter -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=logical-not-parentheses -Wno-error=duplicate-decl-specifier %s %s %s %s %s %s -o %s %s %s %s %s %s",
+            cc, profile_flags, coverage_flags, nano_cflags, profile_output_flags, include_flags_with_tmp, export_dynamic_flag, quoted_output, quoted_temp_source, module_objects.link_args ? module_objects.link_args : "", runtime_files, lib_path_flags, lib_flags) : -1;
     free(quoted_output);
     free(quoted_temp_source);
-    free(module_objs);
     
     if (!include_paths_valid || cmd_len < 0 || cmd_len >= (int)sizeof(compile_cmd)) {
+        free_native_module_objects(&module_objects);
+        if (have_link_directory) rmdir(link_directory);
         human_diag(NL_DIAG_CC_CMD);
         fprintf(stderr, "I could not represent all compiler arguments (%d command bytes, limit %zu).\n", cmd_len, sizeof(compile_cmd));
         fprintf(stderr, "Try reducing the number of modules or shortening paths.\n");
@@ -1746,6 +1904,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free(source);
         if (!opts->keep_c) {
             remove(temp_c_file);
+            if (have_profile_source_dir) rmdir(profile_source_dir);
         }
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
@@ -1755,14 +1914,42 @@ static int compile_file(const char *input_file, const char *output_file, Compile
 
     if (opts->verbose) printf("Compiling C code: %s\n", compile_cmd);
     int result = system(compile_cmd);
+    free_native_module_objects(&module_objects);
 
+    const char *published_output = output_file;
+#ifdef _WIN32
+    /* MinGW can supply the .exe suffix itself. Preserve that spelling. */
+    char suffixed_output[PATH_MAX];
+    struct stat staged;
+    if (stage_output && stat(link_output, &staged) != 0 &&
+        (size_t)output_length + sizeof(".exe") <= sizeof(link_output)) {
+        memcpy(link_output + output_length, ".exe", sizeof(".exe"));
+        int length = snprintf(suffixed_output, sizeof(suffixed_output), "%s.exe", output_file);
+        if (length >= 0 && (size_t)length < sizeof(suffixed_output)) published_output = suffixed_output;
+    }
+#endif
     if (result == 0) {
         if (deterministic_outputs_enabled()) {
 #ifdef __APPLE__
-            (void)determinize_macho_uuid_and_signature(output_file);
+            (void)determinize_macho_uuid_and_signature(stage_output ? link_output : output_file);
 #endif
         }
-        if (opts->verbose) printf("✓ Compilation successful: %s\n", output_file);
+        if (stage_output && rename(link_output, published_output) != 0) {
+            fprintf(stderr, "I cannot publish native output '%s': %s\n", published_output, strerror(errno));
+            result = -1;
+        }
+    }
+    if (have_link_directory) {
+        if (result != 0) remove(link_output);
+        rmdir(link_directory);
+    }
+    if (!opts->keep_c) {
+        remove(temp_c_file);
+        if (have_profile_source_dir) rmdir(profile_source_dir);
+    }
+
+    if (result == 0) {
+        if (opts->verbose) printf("✓ Compilation successful: %s\n", published_output);
     } else {
         human_diag(NL_DIAG_CC_FAILED);
         diags_push_id(diags, CompilerPhase_PHASE_BACKEND, DiagnosticSeverity_DIAG_ERROR, NL_DIAG_CC_FAILED);
@@ -1774,19 +1961,10 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         free_module_list(modules);
         clear_module_cache();
         free(source);
-        /* Remove temporary C file unless --keep-c */
-        if (!opts->keep_c) {
-            remove(temp_c_file);
-        }
         llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 1, diags);
         llm_emit_diags_toon(opts->llm_diags_toon_path, input_file, output_file, 1, diags);
         nl_list_CompilerDiagnostic_free(diags);
         return 1;  /* Return error if C compilation failed */
-    }
-
-    /* Remove temporary C file unless --keep-c (cleanup on both success and failure) */
-    if (!opts->keep_c) {
-        remove(temp_c_file);
     }
 
     llm_emit_diags_json(opts->llm_diags_json_path, input_file, output_file, 0, diags);
@@ -1808,6 +1986,10 @@ static int compile_file(const char *input_file, const char *output_file, Compile
 
 /* Main entry point */
 int main(int argc, char *argv[]) {
+#ifdef _WIN32
+    int worker_status = nl_service_shadow_worker();
+    if (worker_status >= 0) return worker_status;
+#endif
     /* Store argc/argv for runtime access */
     g_argc = argc;
     g_argv = argv;
@@ -1920,18 +2102,13 @@ int main(int argc, char *argv[]) {
             if (install_script) { strcpy(install_script, nano_root); strcat(install_script, install_suffix); }
         }
         if (!install_script || 0) {
-            /* Fall back: look relative to argv[0] */
-            free(install_script);
-            char *argv0_copy = strdup(argv[0]);
-            char *last_slash = strrchr(argv0_copy, '/');
-            if (last_slash) { *last_slash = '\0';
-                size_t len = strlen(argv0_copy) + strlen(install_suffix) + 1;
-                install_script = malloc(len);
-                if (install_script) { strcpy(install_script, argv0_copy); strcat(install_script, install_suffix); }
-            }
-            free(argv0_copy);
-            if (!install_script) install_script = strdup("./scripts/nanoc-install.sh");
+            /* Fall back: my project root, found from my executable. */
+            const char *root = get_project_root();
+            size_t len = strlen(root) + strlen(install_suffix) + 1;
+            install_script = malloc(len);
+            if (install_script) { strcpy(install_script, root); strcat(install_script, install_suffix); }
         }
+        if (!install_script) { perror("malloc"); return 1; }
         /* Build argv for install script */
         size_t script_argc = (size_t)argc + (add_mode ? 1 : 0);
         const char **script_argv = malloc((script_argc + 1) * sizeof(char *));

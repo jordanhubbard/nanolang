@@ -13,6 +13,16 @@ from tests.native_process import run_captured
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def provider_sources(objects):
+    sources = list(array_vm.PROVIDERS)
+    for obj in objects:
+        if '/nanoisa/' in obj:
+            source = 'src/nanoisa/' + Path(obj).stem + '.c'
+            if (ROOT / source).is_file():
+                sources.append(source)
+    return list(dict.fromkeys(sources))
+
+
 class RecordMapPublic(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -28,13 +38,7 @@ class RecordMapPublic(unittest.TestCase):
             raise ValueError('I require zero/four/eight/twelve complete original producer inputs.')
         # Rebuild the real transport ownership closure, including section-codec
         # allocations; retained frontend/common objects keep their attribution.
-        cls.sources = list(array_vm.PROVIDERS)
-        for obj in cls.objects:
-            if '/nanoisa/' in obj:
-                source = 'src/nanoisa/' + Path(obj).stem + '.c'
-                if (ROOT / source).is_file():
-                    cls.sources.append(source)
-        cls.sources = list(dict.fromkeys(cls.sources))
+        cls.sources = provider_sources(cls.objects)
         names = {Path(source).stem for source in cls.sources}
         cls.objects = [obj for obj in cls.objects if Path(obj).stem not in names]
         # Make's query/common closures can share an archive. Keep its final

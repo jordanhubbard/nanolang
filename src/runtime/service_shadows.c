@@ -97,6 +97,97 @@ static NlServiceShadowReport execute(const NlServiceShadow *suite, size_t count,
     return report;
 }
 
+#ifdef _WIN32
+/*
+ * I pass the already lowered suite through an inherited temporary stream.
+ * The worker uses those exact bytes, even if the source changes after lowering.
+ * My File and TCP hosts do not start subprocesses.
+ */
+static const char worker_role[] = "service-shadows";
+static const char worker_fds[] = "NL_SERVICE_SHADOW_FDS";
+
+int nl_service_shadow_worker(void) {
+    if (!nl_win_is_reexec_role(worker_role)) return -1;
+    const char *spec = getenv(worker_fds);
+    int fds[3], parsed = 0;
+    if (!spec || sscanf(spec, "%d,%d,%d%n", &fds[0], &fds[1], &fds[2], &parsed) != 3 ||
+        spec[parsed] || fds[0] < 3 || fds[1] < 3 || fds[2] < 3 ||
+        fds[0] == fds[1] || fds[1] == fds[2] || fds[0] == fds[2]) return 1;
+    if (nl_win_fork_reexec(worker_role, NULL, 0) != 0) return 1;
+    _putenv_s(worker_fds, "");
+
+    FILE *input = fdopen(fds[0], "rb");
+    FILE *log = fdopen(fds[1], "ab");
+    if (!input || !log || dup2(fds[1], STDOUT_FILENO) < 0 ||
+        dup2(fds[1], STDERR_FILENO) < 0) return 1;
+
+    size_t header[2];
+    if (fread(header, sizeof header, 1, input) != 1 ||
+        (header[0] != 1 && header[0] != 2) || header[1] > 4096) return 1;
+    const unsigned catalog = (unsigned)header[0];
+    const size_t count = header[1];
+    NlServiceShadow *suite = calloc(count ? count : 1, sizeof *suite);
+    if (!suite) return 1;
+    NlServiceShadowReport report = {NL_SERVICE_SHADOW_SYSTEM, 0};
+    size_t i;
+    for (i = 0; i < count; ++i) {
+        size_t sizes[3];
+        if (fread(sizes, sizeof sizes, 1, input) != 1 ||
+            sizes[0] == 0 || sizes[1] == 0 || sizes[1] > 4096 ||
+            sizes[2] == 0 || sizes[2] > 4096) break;
+        uint8_t *bytes = malloc(sizes[0]);
+        char *origin = calloc(sizes[1] + 1, 1);
+        char *name = calloc(sizes[2] + 1, 1);
+        suite[i] = (NlServiceShadow){bytes, sizes[0], origin, name};
+        if (!bytes || !origin || !name ||
+            fread(bytes, sizes[0], 1, input) != 1 ||
+            fread(origin, sizes[1], 1, input) != 1 ||
+            fread(name, sizes[2], 1, input) != 1) break;
+    }
+    if (i == count && fgetc(input) == EOF && !ferror(input))
+        report = execute(suite, count, catalog, catalog == 1, catalog == 2, NULL, log);
+    for (size_t j = 0; j < count; ++j) {
+        free((void *)suite[j].bytes);
+        free((void *)suite[j].origin);
+        free((void *)suite[j].name);
+    }
+    free(suite);
+    fclose(input);
+    if (fclose(log)) report.status = NL_SERVICE_SHADOW_SYSTEM;
+    ssize_t sent = write(fds[2], &report, sizeof report);
+    close(fds[2]);
+    return sent == sizeof report ? 0 : 1;
+}
+
+static pid_t start_windows_worker(const NlServiceShadow *suite, size_t count,
+                                  unsigned catalog, FILE *log, int completion) {
+    FILE *input = nl_win_tmpfile();
+    if (!input) return -1;
+    size_t header[] = {catalog, count};
+    bool ready = fwrite(header, sizeof header, 1, input) == 1;
+    for (size_t i = 0; ready && i < count; ++i) {
+        size_t sizes[] = {suite[i].size, strlen(suite[i].origin), strlen(suite[i].name)};
+        ready = fwrite(sizes, sizeof sizes, 1, input) == 1 &&
+            fwrite(suite[i].bytes, sizes[0], 1, input) == 1 &&
+            fwrite(suite[i].origin, sizes[1], 1, input) == 1 &&
+            fwrite(suite[i].name, sizes[2], 1, input) == 1;
+    }
+    int fds[] = {fileno(input), fileno(log), completion};
+    char spec[64];
+    snprintf(spec, sizeof spec, "%d,%d,%d", fds[0], fds[1], fds[2]);
+    pid_t child = -1;
+    if (ready && fflush(input) == 0 && fseek(input, 0, SEEK_SET) == 0 &&
+        _putenv_s(worker_fds, spec) == 0) {
+        child = nl_win_fork_reexec(worker_role, fds, 3);
+        _putenv_s(worker_fds, "");
+    }
+    int saved = errno;
+    fclose(input);
+    errno = saved;
+    return child;
+}
+#endif
+
 static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t count,
                                             unsigned catalog, bool files, bool tcp, const NvmWebSocketHostPolicy *websocket, const char *path) {
     NlServiceShadowReport report = {NL_SERVICE_SHADOW_INVALID, 0};
@@ -136,6 +227,13 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         close(channel[0]); close(channel[1]); fclose(log); return report;
     }
     fflush(NULL);
+#ifdef _WIN32
+    pid_t child = -1;
+    errno = ENOSYS;
+    if (catalog == 1 || catalog == 2)
+        child = start_windows_worker(suite, count, catalog, log, channel[1]);
+    int fork_error = errno;
+#else
     pid_t child = fork();
     int fork_error = errno;
     if (!child) {
@@ -153,6 +251,7 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         close(channel[1]);
         _exit(sent == sizeof result ? 0 : 1);
     }
+#endif
     close(channel[1]);
     bool close_failed = fclose(log) != 0;
     if (child < 0) { fprintf(stderr,"I cannot start my shadow child: %s.\n",strerror(fork_error));close(channel[0]);return report; }
@@ -169,6 +268,9 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         if (elapsed(start, (unsigned)seconds, &clock_failed)) { timeout = true; break; }
         nanosleep(&pause, NULL);
     }
+    /* I sample completion at reap and apply lateness only to a valid success. */
+    bool reaped_late = waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 &&
+        elapsed(start, (unsigned)seconds, &clock_failed);
     /* I remove descendants on successful completion as well as failure. */
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {
@@ -198,6 +300,10 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     }
     if (received.completed > count ||
         (received.status == NL_SERVICE_SHADOW_OK && received.completed != count)) return report;
+    if (reaped_late && received.status == NL_SERVICE_SHADOW_OK) {
+        report.status = NL_SERVICE_SHADOW_TIMEOUT;
+        return report;
+    }
     return received;
 }
 

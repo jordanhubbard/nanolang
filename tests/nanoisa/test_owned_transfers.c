@@ -36,9 +36,9 @@ static void decision(const char *body,bool parameter,bool record_result,bool exp
     NvmVerifyResult admission=nvm_verify(m);
     CHECK(admission.ok==(expected && !parameter && !record_result));
     if (!admission.ok) {
-        /* Failed affine analysis precedes runtime signature admission. */
+        /* I distinguish instruction dataflow from entry call-graph admission. */
         const char *guard=expected
-            ? "scalar entry and exact bounded value-result helper signatures"
+            ? "bounded acyclic owned call graph with exact parameter modes"
             : "ownership instruction dataflow";
         if (!strstr(admission.error_msg,guard)) fprintf(stderr,"Admission reason: %s; expected: %s\n%s",admission.error_msg,guard,body);
         CHECK(strstr(admission.error_msg,guard));

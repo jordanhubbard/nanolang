@@ -27,6 +27,7 @@
  */
 
 #include "docgen_md.h"
+#include "docgen.h"
 #include "nanolang.h"
 #include "utf8.h"
 #include <stdio.h>
@@ -485,7 +486,8 @@ bool emit_doc_md(const char *output_path, ASTNode *program,
                    item->as.struct_def.is_pub &&
                    item->as.struct_def.name) {
 
-            const char *name = item->as.struct_def.name;
+            const char *name = docgen_source_name(
+                item->as.struct_def.name, item->as.struct_def.original_name);
             const char *doc  = mddocmap_find(&dmap, item->line);
 
             if (!first_decl) fputs("\n---\n\n", out);
@@ -516,7 +518,8 @@ bool emit_doc_md(const char *output_path, ASTNode *program,
                    item->as.enum_def.is_pub &&
                    item->as.enum_def.name) {
 
-            const char *name = item->as.enum_def.name;
+            const char *name = docgen_source_name(
+                item->as.enum_def.name, item->as.enum_def.original_name);
             const char *doc  = mddocmap_find(&dmap, item->line);
 
             if (!first_decl) fputs("\n---\n\n", out);
@@ -536,7 +539,8 @@ bool emit_doc_md(const char *output_path, ASTNode *program,
                    item->as.union_def.is_pub &&
                    item->as.union_def.name) {
 
-            const char *name = item->as.union_def.name;
+            const char *name = docgen_source_name(
+                item->as.union_def.name, item->as.union_def.original_name);
             const char *doc  = mddocmap_find(&dmap, item->line);
 
             if (!first_decl) fputs("\n---\n\n", out);

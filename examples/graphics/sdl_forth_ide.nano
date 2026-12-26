@@ -13,6 +13,7 @@ unsafe module "modules/sdl_ttf/sdl_ttf_helpers.nano"
 unsafe module "modules/sdl_term/sdl_term.nano"
 module "modules/pty/pty.nano"
 module "modules/filesystem/filesystem.nano"
+module "modules/std/fs.nano" as fs
 
 # === LAYOUT ===
 
@@ -210,11 +211,35 @@ shadow terminal_cells {
 }
 
 fn start_forth_child(pty_fd: int) -> int {
-    return (nl_pty_fork_exec pty_fd "bin/forth" "--interactive" "FORTH_RAW_IO" "1")
+    let program: string = (cond
+        ((fs.exists "bin/forth.exe") "bin/forth.exe")
+        ((fs.exists "bin/forth") "bin/forth")
+        ((fs.exists "../bin/forth.exe") "../bin/forth.exe")
+        (else "../bin/forth")
+    )
+    return (nl_pty_fork_exec pty_fd program "--interactive" "FORTH_RAW_IO" "1")
 }
 
 shadow start_forth_child {
-    assert true
+    let pty_fd: int = (nl_pty_open 24 80)
+    assert (>= pty_fd 0)
+    if (>= pty_fd 0) {
+        let pid: int = (start_forth_child pty_fd)
+        assert (> pid 0)
+        if (> pid 0) {
+            let mut output: string = ""
+            let mut attempts: int = 0
+            while (and (< attempts 100) (not (str_contains output "Nano Forth"))) {
+                set output (+ output (nl_pty_read pty_fd))
+                set attempts (+ attempts 1)
+                (SDL_Delay 20)
+            }
+            assert (str_contains output "Nano Forth")
+            (nl_pty_resize pty_fd pid 30 100)
+            assert (== (nl_pty_write pty_fd "BYE\r") 4)
+        }
+        (nl_pty_close pty_fd)
+    }
 }
 
 # === MAIN ===

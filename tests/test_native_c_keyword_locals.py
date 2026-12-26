@@ -5,6 +5,11 @@ emitter used to print raw `signed` as a C identifier, so the C compiler
 refused the program. I now give such locals and parameters a private
 `__nl_kw_` spelling. I compare pure native fixtures against NanoVirt/VM and
 exercise a pair of foreign calls with colliding C spellings in a native fixture.
+
+A nested binding may also read the outer binding of the same name in its own
+initializer (#1633). C starts the new variable's scope before its
+initializer, so I evaluate such an initializer into a private
+`__nl_shadow_init_` temporary first.
 """
 import os
 from pathlib import Path
@@ -18,11 +23,13 @@ FIXTURES = ROOT / 'tests/fixtures/native_c_keyword_locals'
 EXPECTED = {
     'locals_params.nano': '40\n14\n',
     'bindings.nano': '105\n5\n60\n6\n42\nhey0!0!0!\n',
-    'effect_handler.nano': '1004\n1002\n',
+    'effect_handler.nano': '1004\n1002\n2002\n1000\n',
+    'shadow_initializers.nano': 'nanolang\n4\n37\n12\n14\n100\n101\nnano\n4\n7\n10\n7\n5\n42\n',
     'private_prefix.nano': '48\n307\n',
     'gnu_alignof.nano': '42\n',
     'gnu_complex.nano': '42\n',
 }
+SELF_READING_SHADOWS = set(EXPECTED) - {'private_prefix.nano', 'gnu_alignof.nano', 'gnu_complex.nano'}
 GNU_COMPLEX_KEYWORDS = ('__real', '__real__', '__imag', '__imag__', '__complex', '__complex__')
 HEADER_PROBE = r'''
 #include "native_local_names.h"
@@ -97,6 +104,8 @@ class NativeCKeywordLocals(unittest.TestCase):
                     for keyword in GNU_COMPLEX_KEYWORDS:
                         self.assertRegex(text, rf'\bint64_t __nl_kw_{keyword}\b')
                         self.assertNotRegex(text, rf'\bint64_t {keyword}\b')
+                if name in SELF_READING_SHADOWS:
+                    self.assertIn('__nl_shadow_init_', text)
 
     def test_keyword_parameter_keeps_foreign_callees_visible(self):
         header = self.work / 'foreign.h'

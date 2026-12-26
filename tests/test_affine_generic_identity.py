@@ -1,32 +1,30 @@
 """I retain concrete union payload types before checking ownership boundaries."""
 from pathlib import Path
-import os
-import subprocess
 import tempfile
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-COMPILER_ROOT = Path(os.environ.get("NANOLANG_AFFINE_COMPILER_ROOT", ROOT / "bin"))
-COMPILERS = os.environ.get("NANOLANG_AFFINE_COMPILERS", "nanoc_c,nanoc_stage1,nanoc_stage2").split(",")
+if __package__:
+    from .affine_test_support import check_execution, compile_product, compiler_routes
+else:
+    from affine_test_support import check_execution, compile_product, compiler_routes
 
 
 class GenericAffineIdentity(unittest.TestCase):
     def check(self, source, accepted, modules=None):
-        for compiler in COMPILERS:
-            with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix="nano-generic-affine-") as directory:
+        for compiler, target in compiler_routes():
+            with self.subTest(compiler=compiler, target=target), tempfile.TemporaryDirectory(prefix="nano-generic-affine-") as directory:
                 work = Path(directory)
                 program = work / "main.nano"
-                output = work / "program"
+                output = work / ("program.nvm" if target == "nvm" else "program")
                 for name, contents in (modules or {}).items():
                     (work / name).write_text(contents)
                 program.write_text(source)
                 output.write_bytes(b"prior artifact")
-                result = subprocess.run([str(COMPILER_ROOT / compiler), str(program), "-o", str(output)], cwd=ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, target, program, output)
                 messages = result.stdout + result.stderr
                 if accepted:
                     self.assertEqual(result.returncode, 0, messages)
-                    run = subprocess.run([str(output)], capture_output=True, text=True, timeout=10)
-                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    check_execution(self, target, output)
                 else:
                     self.assertGreater(result.returncode, 0, messages)
                     self.assertRegex(messages, r"(?i)(ownership|resource-bearing)")

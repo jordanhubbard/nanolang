@@ -13,6 +13,7 @@ This is an experiment, not production forwarded-response capture.
 import argparse
 import errno
 import json
+import os
 from pathlib import Path
 import shlex
 import shutil
@@ -66,7 +67,8 @@ def measure(compiler):
         directory = Path(tmp)
 
         def run(args):
-            return subprocess.run(list(map(str, args)), cwd=directory, capture_output=True, timeout=15)
+            return subprocess.run(list(map(str, args)), cwd=directory, env=dict(os.environ, NANO_CC=compiler),
+                                  capture_output=True, timeout=15)
 
         member, obj, archive = directory / "member.c", directory / "member.o", directory / "selected.a"
         member.write_text("long long selected(void) { return 42; }\n")
@@ -75,6 +77,13 @@ def measure(compiler):
             if result.returncode: raise RuntimeError(result.stderr.decode())
         source = directory / "main.c"
         source.write_text("extern long long selected(void); long long answer(void) { return selected(); }\n")
+        shared = "-dynamiclib" if sys.platform == "darwin" else "-shared"
+        query = shlex.join(map(str, [compiler, shared, "-fPIC", source, "-o", directory / "probe.so"]))
+        observed = run([probe, "private-link-response-grammar", query, directory])
+        grammars = {b"1": "gnu", b"2": "apple", b"3": "gnu-posix"}
+        grammar = grammars.get(observed.stdout.strip()) if observed.returncode == 0 else None
+        if grammar is None:
+            raise RuntimeError("I could not classify the selected linker's response grammar")
         for name in ("with space.a", "back\\slash.a", "comma,name.a", "with\r\nline.a"):
             shutil.copyfile(archive, directory / name)
         (directory / "inner.rsp").write_text("selected.a\n")
@@ -107,7 +116,7 @@ def measure(compiler):
             "double_quotes": '"with space.a"\n',
             "embedded_quotes": 'sel"ected".a\n',
             "escaped_space": "with\\ space.a\n",
-            "quoted_backslash": "'back\\\\slash.a'\n",
+            "quoted_backslash": ('"back\\slash.a"' if grammar == "gnu-posix" else "'back\\\\slash.a'") + "\n",
             "comma": "comma,name.a\n",
             "vertical_tab": "selected.a\v-lm\n",
             "form_feed": "selected.a\f-lm\n",
@@ -117,19 +126,20 @@ def measure(compiler):
             "aliased_response_spelling": "@inner.rsp @./inner.rsp\n",
             "symlink_response_alias": "@inner.rsp @symlink.rsp\n",
             "hardlink_response_alias": "@inner.rsp @hardlink.rsp\n",
-            "unterminated_quote": "'selected.a\n",
             "unterminated_quote_without_newline": "'selected.a",
             "trailing_backslash": "selected.a\\",
             "empty_quoted_argument": "'' selected.a\n",
-            "quoted_crlf": '"with\r\nline.a"\n',
             "nested_unterminated_quote": "'@inner.rsp",
             "nested_trailing_backslash": "@inner.rsp\\",
         }
+        # My POSIX transport leaves line breaks inside words to the original link.
+        if grammar != "gnu-posix":
+            inputs["unterminated_quote"] = "'selected.a\n"
+            inputs["quoted_crlf"] = '"with\r\nline.a"\n'
 
         def link(label, arguments):
             output = directory / (label + ".so")
-            result = run([compiler, "-dynamiclib" if sys.platform == "darwin" else "-shared", "-fPIC",
-                          source, "-o", output, *arguments])
+            result = run([compiler, shared, "-fPIC", source, "-o", output, *arguments])
             answer = None
             if result.returncode == 0:
                 loaded = run([sys.executable, "-c", "import ctypes,sys; lib=ctypes.CDLL(sys.argv[1]); "
@@ -150,7 +160,6 @@ def measure(compiler):
             admitted = not any(word.startswith("@") for word in words)
             native = link(name + "-native", ["-Wl,@" + str(response)])
             candidate = link(name + "-candidate", [word for value in words for word in ("-Xlinker", value)]) if admitted else None
-            grammar = "apple" if sys.platform == "darwin" else "gnu"
             graph = run([probe, "capture-link-response", grammar, graph_directory, response])
             if graph.returncode: raise RuntimeError("I could not capture the fixture response graph")
             graph_path = Path(graph.stdout.decode().strip())
@@ -209,7 +218,7 @@ def measure(compiler):
             case["materialized_equivalent"] = materialized is not None and outcomes_agree(native, materialized)
             case["argument_equivalent"] = argument_equivalent(case)
             cases.append(case)
-    return {"platform": sys.platform, "compiler": compiler, "cases": cases}
+    return {"platform": sys.platform, "compiler": compiler, "grammar": grammar, "cases": cases}
 
 
 def equivalent(case):

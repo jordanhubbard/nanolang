@@ -6,7 +6,9 @@
  * nl_os_* functions but are actual callable symbols.
  */
 
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L  /* For strdup(), mkdtemp() */
+#endif
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -17,7 +19,6 @@
 #include <dirent.h>
 #include <ctype.h>
 #include <math.h>
-#include <time.h>
 #include "runtime/dyn_array.h"
 #include "runtime/process_capture.h"
 #include "runtime/file_bytes.h"
@@ -31,6 +32,11 @@ char *mkdtemp(char *);
 #endif
 
 /* ── OS / File System ─────────────────────────────────────────────── */
+
+/* I export the same integer ABI as my legacy C transpiler's inline probe. */
+int64_t nl_isatty(int64_t fd) {
+    return (int64_t)isatty((int)fd);
+}
 
 const char *nl_exec_capture(const char *command) {
     static __thread char output[65536];
@@ -51,23 +57,6 @@ int64_t nl_exec_shell(const char *command) {
     return (int64_t)system(command);
 }
 
-int64_t nl_timing_get_microseconds(void) {
-    struct timespec now;
-    if (clock_gettime(CLOCK_REALTIME, &now)) return -1;
-    return (int64_t)now.tv_sec * 1000000 + now.tv_nsec / 1000;
-}
-
-int64_t nl_timing_get_nanoseconds(void) {
-    struct timespec now;
-    if (clock_gettime(CLOCK_MONOTONIC, &now)) return -1;
-    return (int64_t)now.tv_sec * 1000000000 + now.tv_nsec;
-}
-
-int64_t nl_get_time_ms(void) {
-    int64_t us = nl_timing_get_microseconds();
-    return us < 0 ? -1 : us / 1000;
-}
-
 char *vm_getcwd(void) {
     char buf[1024];
     if (getcwd(buf, sizeof(buf)) == NULL) return strdup("");
@@ -81,6 +70,8 @@ int64_t vm_chdir(const char *path) {
 char *vm_file_read(const char *path) {
     return nl_read_file_text(path);
 }
+
+NANO_EXPORT_ARRAY_ABI(vm_file_read_bytes);
 
 DynArray *vm_file_read_bytes(const char *path) {
     return nl_read_file_bytes(path);
@@ -103,6 +94,8 @@ int64_t vm_dir_exists(const char *path) {
 int64_t vm_dir_create(const char *path) {
     return mkdir(path, 0755) == 0 ? 0 : -1;
 }
+
+NANO_EXPORT_ARRAY_ABI(vm_dir_list);
 
 DynArray *vm_dir_list(const char *path) {
     DynArray *arr = dyn_array_new(ELEM_STRING);
@@ -276,6 +269,8 @@ char *vm_str_trim_right(const char *str) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_format);
+
 char *vm_format(const char *template, DynArray *arguments) {
     if (!template || !arguments || arguments->elem_type != ELEM_STRING ||
         arguments->elem_size != sizeof(char *) || arguments->length < 0 ||
@@ -317,6 +312,8 @@ char *vm_format(const char *template, DynArray *arguments) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_str_join);
+
 char *vm_str_join(DynArray *parts, const char *separator) {
     if (!parts || !separator || parts->elem_type != ELEM_STRING ||
         parts->elem_size != sizeof(char *) || parts->length < 0 ||
@@ -352,35 +349,49 @@ char *vm_str_join(DynArray *parts, const char *separator) {
     return result;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_array_sort);
+
 DynArray *vm_array_sort(DynArray *array) {
     return dyn_array_sorted(array);
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_bytes_from_string);
+
 DynArray *vm_bytes_from_string(const char *str) {
-    DynArray *arr = dyn_array_new(ELEM_INT);
-    if (!str) return arr;
-    size_t len = strlen(str);
-    for (size_t i = 0; i < len; i++) {
-        dyn_array_push_int(arr, (int64_t)(unsigned char)str[i]);
-    }
+    size_t len = str ? strlen(str) : 0;
+    if (len > INT64_MAX) return NULL;
+    /* I retain the historical integer element tag for existing VM bytecode. */
+    DynArray *arr = dyn_array_new_with_capacity(ELEM_INT, (int64_t)len);
+    if (!arr) return NULL;
+    for (size_t i = 0; i < len; ++i)
+        dyn_array_push_int(arr, (unsigned char)str[i]);
     return arr;
 }
 
+NANO_EXPORT_ARRAY_ABI(vm_string_from_bytes);
+
 char *vm_string_from_bytes(DynArray *arr) {
-    if (!arr) return strdup("");
+    if (!arr || arr->length < 0 || arr->length > arr->capacity ||
+        (arr->length && !arr->data) || (uint64_t)arr->length >= SIZE_MAX ||
+        (arr->elem_type != ELEM_U8 && arr->elem_type != ELEM_INT))
+        return strdup("");
     size_t len = (size_t)arr->length;
     char *buf = malloc(len + 1);
     if (!buf) return strdup("");
-    for (size_t i = 0; i < len; i++) {
-        buf[i] = arr->elem_type == ELEM_U8
-            ? (char)dyn_array_get_u8(arr, (int64_t)i)
-            : (char)dyn_array_get_int(arr, (int64_t)i);
+    if (arr->elem_type == ELEM_U8) {
+        if (len) memcpy(buf, arr->data, len);
+    } else {
+        /* I keep the historical VM word-array input at this legacy C ABI. */
+        for (size_t i = 0; i < len; i++)
+            buf[i] = (char)(unsigned char)dyn_array_get_int(arr, (int64_t)i);
     }
     buf[len] = '\0';
     return buf;
 }
 
 /* ── Process ──────────────────────────────────────────────────────── */
+
+NANO_EXPORT_ARRAY_ABI(vm_process_run);
 
 DynArray *vm_process_run(const char *cmd) {
     return nl_process_run_capture(cmd);

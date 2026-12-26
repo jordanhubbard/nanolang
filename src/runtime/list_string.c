@@ -1,4 +1,6 @@
+#ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
+#endif
 #include "list_string.h"
 #include <stdlib.h>
 #include <stdio.h>

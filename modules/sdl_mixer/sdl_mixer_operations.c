@@ -24,10 +24,9 @@ const char *nl_mix_GetError(void) {
     pthread_mutex_unlock(&error_lock);
     return error_snapshot;
 }
-int64_t nl_mix_ClearError(void) {
+void nl_mix_ClearError(void) {
     SDL_ClearError();
     nl_mix_record_error("");
-    return 0;
 }
 
 int64_t nl_mix_Init(int64_t flags) {

@@ -1,0 +1,24 @@
+struct Apple { x: int }
+struct Berry { y: int }
+
+fn take(xs: List<Berry>) -> int { return (list_Berry_length xs) }
+shadow take { assert (== (take (list_Berry_new)) 0) }
+
+fn first() -> int {
+    let rejected: Apple = Apple { x: 4 }
+    return rejected.x
+}
+shadow first { assert (== (first) 4) }
+
+fn second() -> int {
+    let rejected: List<Berry> = (list_Berry_new)
+    (list_Berry_push rejected Berry { y: 2 })
+    return (take rejected)
+}
+shadow second { assert (== (second) 1) }
+
+fn main() -> int {
+    println (+ (first) (second))
+    return 0
+}
+shadow main { assert (== (main) 0) }

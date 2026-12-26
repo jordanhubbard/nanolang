@@ -9,14 +9,14 @@ Welcome to NanoLang! This chapter will get you up and running with a working Nan
 ### Prerequisites
 
 Before installing NanoLang, ensure you have:
-- A Unix-like operating system (Linux, macOS, FreeBSD, or Windows with WSL2)
+- I qualify my 5.2.0 toolchain on Linux x86_64, macOS arm64, and native Windows 11 ARM64 with MSYS2 CLANGARM64. See [my platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md).
 - GCC or Clang compiler
 - Make build tool
 - Git
 
 ### Installing NanoLang
 
-Clone the repository and build the compiler:
+On Linux and macOS, clone my repository and build my compiler.
 
 ```bash
 git clone https://github.com/jordanhubbard/nanolang.git
@@ -24,13 +24,13 @@ cd nanolang
 make build
 ```
 
-This creates the NanoLang compiler at `bin/nanoc`.
+I install my compiler in `bin/nanoc` in the checkout.
 
 ### Platform-Specific Notes
 
-**macOS users:** The build works on both Apple Silicon and Intel Macs.
+**macOS users:** I qualify releases on Apple Silicon (macOS arm64, Xcode 27). Intel Macs are not qualified.
 
-**Windows users:** Install WSL2 (Windows Subsystem for Linux) first:
+**Windows users.** I qualify a native Windows 11 ARM64 ZIP with MSYS2 CLANGARM64. Follow the included `PLATFORM.md` when using the ZIP. My [platform matrix](https://github.com/jordanhubbard/nanolang/blob/main/docs/PLATFORMS.md) records its test coverage. For my Linux build on Windows, install WSL2 with Ubuntu.
 
 ```powershell
 # In PowerShell (as Administrator)
@@ -79,7 +79,7 @@ Let's break down each part:
 - Every program needs a `main()` function that returns `int`
 - Function calls use prefix notation: `(function arg1 arg2)`
 - Operators support both prefix `(+ a b)` and infix `a + b` notation
-- Shadow tests are mandatory for all functions (except `main` can have a trivial test)
+- My project policy requires meaningful shadow tests for ordinary named functions. My compiler warns when a required shadow is missing. It exempts `main` and certain foreign or generated functions.
 
 ### Compiling and Running
 

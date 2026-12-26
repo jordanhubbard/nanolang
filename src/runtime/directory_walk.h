@@ -11,8 +11,8 @@
 
 typedef struct {
     char *path;
-    dev_t device;
-    ino_t inode;
+    uint64_t device;
+    uint64_t inode;
     bool visited;
 } NlWalkDirectory;
 
@@ -30,6 +30,19 @@ static void nl_walk_enqueue(NlWalkDirectory **queue, size_t *count, size_t *capa
     (*queue)[(*count)++] = (NlWalkDirectory){.path = path};
 }
 
+static bool nl_walk_identity(DIR *dir, NlWalkDirectory *directory) {
+#ifdef _WIN32
+    (void)dir;
+    return nl_win_directory_identity(directory->path, &directory->device, &directory->inode) == 0;
+#else
+    struct stat identity;
+    if (fstat(dirfd(dir), &identity) != 0) return false;
+    directory->device = (uint64_t)identity.st_dev;
+    directory->inode = (uint64_t)identity.st_ino;
+    return true;
+#endif
+}
+
 /* I follow links, but visit each opened directory identity once. I keep one
  * DIR open at a time and do not consume C stack in proportion to tree depth. */
 static DynArray* nl_fs_walkdir(const char* root) {
@@ -43,17 +56,14 @@ static DynArray* nl_fs_walkdir(const char* root) {
     for (size_t current = 0; current < count; ++current) {
         char *path = queue[current].path;
         DIR *dir = opendir(path);
-        struct stat identity;
         bool seen = false;
-        if (dir && fstat(dirfd(dir), &identity) == 0) {
+        if (dir && nl_walk_identity(dir, &queue[current])) {
             for (size_t prior = 0; prior < current; ++prior) {
-                if (queue[prior].visited && queue[prior].device == identity.st_dev &&
-                    queue[prior].inode == identity.st_ino) { seen = true; break; }
+                if (queue[prior].visited && queue[prior].device == queue[current].device &&
+                    queue[prior].inode == queue[current].inode) { seen = true; break; }
             }
             if (!seen) {
                 queue[current].visited = true;
-                queue[current].device = identity.st_dev;
-                queue[current].inode = identity.st_ino;
                 struct dirent *entry;
                 while ((entry = readdir(dir)) != NULL) {
                     if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) continue;

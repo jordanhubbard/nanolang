@@ -16,30 +16,65 @@ PROVIDERS = [*CARRIER_PROVIDERS, 'src/nanovm/file_vm_indirect_private.c',
              'src/nanoisa/nvm2c_file_indirect_private.c']
 
 
+DISPATCH_FIXTURE = 'tests/nanoisa/test_file_indirect_dispatch.c'
+NATIVE_BUFFER = 'tests/nanoisa/test_file_indirect_native_buffer.c'
+DISPATCH_HOOKS = ['-include', 'tests/nanoisa/file_indirect_dispatch_hooks.h',
+                 '-Dnvm_file_runtime_begin=dispatch_begin',
+                 '-Dnvm_file_runtime_frame_call=dispatch_call',
+                 '-Dnvm_file_runtime_frame_return=dispatch_return',
+                 '-Dnvm_file_runtime_service=dispatch_service',
+                 '-Dnvm_file_runtime_indirect_destroy=dispatch_destroy']
+
+
+def compile_flags(extra, sanitizers, public=False):
+    engine = ['-DNVM_FILE_PUBLIC_ENGINE'] if public else []
+    flags = [*extra, '-std=c11', '-D_DEFAULT_SOURCE', *engine,
+             '-DNVM_FILE_INDIRECT_VM_PRIVATE',
+             '-DNVM_FILE_INDIRECT_NATIVE_PRIVATE', '-g', '-Wall', '-Wextra',
+             '-Werror', '-I.', '-Isrc', '-Isrc/nanoisa']
+    if sanitizers:
+        flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+    return flags
+
+
+def provider_profiles(providers, instrument):
+    alloc = ['-include', 'tests/nanoisa/file_runtime_hooks.h',
+             '-Dmalloc=file_test_malloc', '-Dcalloc=file_test_calloc',
+             '-Drealloc=file_test_realloc', '-Dfree=file_test_free']
+    for source in providers:
+        stem = Path(source).stem
+        if instrument and stem in ('file_runtime', 'file_vm_indirect_private'):
+            continue
+        hooks = alloc if instrument and stem not in ('vm_ffi', 'file_host_grant') else []
+        if stem == 'nsi_file':
+            if not instrument:
+                hooks = ['-include', 'tests/nanoisa/file_runtime_hooks.h']
+            hooks += ['-DFILE_RUNTIME_HOST_HOOKS']
+        if stem == 'vm_ffi':
+            hooks = ['-Dffi_loader_init=file_runtime_loader_init',
+                     '-Dffi_loader_open=file_runtime_loader_open', '-Dfork=file_runtime_fork']
+        if stem in ('file_vm_indirect_private', 'file_indirect_public_vm'):
+            hooks += DISPATCH_HOOKS
+        actual = ('tests/nanoisa/file_indirect_dispatch_values.c'
+                  if instrument and stem == 'nsi_file_values' else source)
+        yield stem, actual, hooks.copy()
+
+
 class FileIndirectDispatch(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.artifacts = Path(tempfile.mkdtemp(prefix='nano-file-indirect-dispatch-'))
         print(f'I retain indirect dispatch artifacts at {cls.artifacts}', flush=True)
         cls.compiler = shlex.split(os.environ.get('NANO_FILE_RUNTIME_CC', 'cc'))
-        cls.flags = [*shlex.split(os.environ.get('NANO_FILE_RUNTIME_CFLAGS', '')),
-                     '-std=c11', '-D_DEFAULT_SOURCE', '-DNVM_FILE_INDIRECT_VM_PRIVATE',
-                     '-DNVM_FILE_INDIRECT_NATIVE_PRIVATE', '-g', '-Wall', '-Wextra',
-                     '-Werror', '-I.', '-Isrc', '-Isrc/nanoisa']
-        if os.environ.get('NANO_FILE_RUNTIME_SANITIZERS', '1') != '0':
-            cls.flags += ['-fsanitize=address,undefined', '-fno-omit-frame-pointer']
+        cls.flags = compile_flags(shlex.split(os.environ.get('NANO_FILE_RUNTIME_CFLAGS', '')),
+                                  os.environ.get('NANO_FILE_RUNTIME_SANITIZERS', '1') != '0')
         stems = {Path(p).stem for p in PROVIDERS}
         cls.objects = list(dict.fromkeys(p for p in shlex.split(os.environ['FILE_RUNTIME_OBJECTS'])
                                         if Path(p).stem not in stems))
         cls.native_base = list(dict.fromkeys(p for p in shlex.split(os.environ['FILE_INDIRECT_NATIVE_LINK_OBJECTS'])
                                             if Path(p).stem not in stems))
         cls.ldflags = shlex.split(os.environ.get('FILE_RUNTIME_LDFLAGS', '-lm -lcrypto -lffi'))
-        cls.hooks = ['-include', 'tests/nanoisa/file_indirect_dispatch_hooks.h',
-                     '-Dnvm_file_runtime_begin=dispatch_begin',
-                     '-Dnvm_file_runtime_frame_call=dispatch_call',
-                     '-Dnvm_file_runtime_frame_return=dispatch_return',
-                     '-Dnvm_file_runtime_service=dispatch_service',
-                     '-Dnvm_file_runtime_indirect_destroy=dispatch_destroy']
+        cls.hooks = DISPATCH_HOOKS
         (cls.artifacts / 'inputs.json').write_text(json.dumps({
             'compiler': cls.compiler, 'flags': cls.flags, 'providers': PROVIDERS,
             'ordinary_objects': cls.objects, 'native_only_objects': cls.native_base,
@@ -53,25 +88,7 @@ class FileIndirectDispatch(unittest.TestCase):
 
     def providers(self, name, instrument):
         objects = []
-        alloc = ['-include', 'tests/nanoisa/file_runtime_hooks.h',
-                 '-Dmalloc=file_test_malloc', '-Dcalloc=file_test_calloc',
-                 '-Drealloc=file_test_realloc', '-Dfree=file_test_free']
-        for source in PROVIDERS:
-            stem = Path(source).stem
-            if instrument and stem in ('file_runtime', 'file_vm_indirect_private'):
-                continue
-            hooks = alloc if instrument and stem != 'vm_ffi' else []
-            if stem == 'nsi_file':
-                if not instrument:
-                    hooks = ['-include', 'tests/nanoisa/file_runtime_hooks.h']
-                hooks += ['-DFILE_RUNTIME_HOST_HOOKS']
-            if stem == 'vm_ffi':
-                hooks = ['-Dffi_loader_init=file_runtime_loader_init',
-                         '-Dffi_loader_open=file_runtime_loader_open', '-Dfork=file_runtime_fork']
-            if stem == 'file_vm_indirect_private':
-                hooks += self.hooks
-            actual = ('tests/nanoisa/file_indirect_dispatch_values.c'
-                      if instrument and stem == 'nsi_file_values' else source)
+        for stem, actual, hooks in provider_profiles(PROVIDERS, instrument):
             obj = self.artifacts / f'{name}-{stem}.o'
             self.command(f'{name}-{stem}-build', [*self.compiler, *self.flags, '-O1', *hooks,
                                                 '-c', actual, '-o', str(obj)])
@@ -103,13 +120,13 @@ class FileIndirectDispatch(unittest.TestCase):
 
     def qualify(self, name, instrument):
         objects = self.providers(name, instrument)
-        fixture = 'tests/nanoisa/test_file_indirect_dispatch.c'
+        fixture = DISPATCH_FIXTURE
         mode = ['-DHOSTED_INSTRUMENT'] if instrument else []
         directory = self.artifacts / f'{name}-cases'
         directory.mkdir()
         capture = self.artifacts / f'{name}-capture'
         self.command(f'{name}-capture-build', [*self.compiler, *self.flags, '-O1', *mode,
-            '-DFILE_INDIRECT_CAPTURE', fixture, 'tests/nanoisa/test_file_indirect_native_buffer.c',
+            '-DFILE_INDIRECT_CAPTURE', fixture, NATIVE_BUFFER,
             *objects, *self.objects, *self.ldflags, '-o', str(capture)])
         output = self.command(f'{name}-capture-run', [str(capture), str(directory)])
         self.assertIn(b'PASS indirect VM capture:', output)

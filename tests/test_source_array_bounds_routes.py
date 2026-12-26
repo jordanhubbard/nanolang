@@ -24,7 +24,7 @@ import shlex
 import tempfile
 import unittest
 
-from tests.native_process import native_compile_timeout, run_captured
+from tests.native_process import native_link_flags, run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
 BIN = ROOT / 'bin'
@@ -93,7 +93,8 @@ def _route_aot(work, src):
     cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', os.environ.get('CC', 'cc')))
     for argv in ([BIN / 'nano_virt', src, '--emit-nvm', '-o', nvm],
                  [BIN / 'nvm2c', nvm, '-o', c_out],
-                 [*cc, '-std=c11', '-O1', c_out, BIN / 'nano_aot_runtime.o', '-lm', '-lpthread', '-ldl', '-o', exe]):
+                 [*cc, '-std=c11', '-O1', c_out, BIN / 'nano_aot_runtime.o',
+                  *native_link_flags(), '-lm', '-lpthread', '-ldl', '-o', exe]):
         build = run_captured(argv, timeout=0, build=True, cwd=ROOT)
         if build.returncode != 0:
             return ('build', build)

@@ -11,6 +11,7 @@ import time
 import unittest
 from tests import test_record_array_vm as array_vm
 from tests import test_record_array_execution as execution
+from tests.record_query_compile_profiles import ALLOCATOR, ALLOCATION_FLAGS
 from tests.native_process import run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,13 +22,28 @@ CASES = ['alias-replacement', 'missing-void', 'missing-assert', 'unused-declarat
          'initializer', 'tail-duplicates', 'nonzero-layout', 'growth', 'concat-lifetime', 'concat-empty', 'delete-concat-lifetime', 'delete-concat-empty']
 
 
+def compile_flags(extra):
+    return [*extra,
+                  '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror', *MACROS]
+
+
+def provider_sources(allocator):
+    return (execution.PROVIDERS + ['src/nanoisa/nvm2c_callables.c', 'src/nanoisa/nvm2c_shape.c']
+                 if allocator else array_vm.PROVIDERS)
+
+
+def fixture_profile(allocator):
+    source = 'tests/nanoisa/test_record_map_native_alloc.c' if allocator else 'tests/nanoisa/test_record_map_native.c'
+    flags = [] if allocator else ['-DMAP_NATIVE_WHITEBOX']
+    return source, flags
+
+
 class RecordMapNative(unittest.TestCase):
     def setUp(self):
         self.work = Path(tempfile.mkdtemp(prefix='nano-record-map-native-'))
         print('I retain private native evidence at', self.work, flush=True)
         self.cc = shlex.split(os.environ.get('RECORD_ARRAY_VM_CC', 'cc'))
-        self.flags = [*shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')),
-                      '-std=c11', '-D_DEFAULT_SOURCE', '-g', '-O1', '-Wall', '-Wextra', '-Werror', *MACROS]
+        self.flags = compile_flags(shlex.split(os.environ.get('RECORD_ARRAY_VM_CFLAGS', '')))
         self.objects = shlex.split(os.environ['RECORD_ARRAY_VM_OBJECTS'])
         self.ldflags = shlex.split(os.environ.get('RECORD_ARRAY_VM_LDFLAGS', '-lm -lcrypto -lffi -pthread'))
         self.modules = shlex.split(os.environ.get('RECORD_MAP_MODULES', ''))
@@ -57,21 +73,19 @@ class RecordMapNative(unittest.TestCase):
         return p.stdout
 
     def driver(self, allocator=False):
-        providers = (execution.PROVIDERS + ['src/nanoisa/nvm2c_callables.c', 'src/nanoisa/nvm2c_shape.c']
-                     if allocator else array_vm.PROVIDERS)
+        providers = provider_sources(allocator)
         names = {Path(s).stem for s in providers} | {'nvm2c'}
         objects = [p for p in self.objects if Path(p).stem not in names]
         objects = objects_before_archives(objects)
         products = []
         for source in providers:
             obj = self.work/(Path(source).stem+'.o')
-            wrap = ['-DRA_ALLOC_WRAP', '-include', 'tests/nanoisa/record_array_alloc.h'] if allocator else []
+            wrap = list(ALLOCATION_FLAGS) if allocator else []
             self.command(Path(source).stem+'-build', self.cc+self.flags+wrap+['-c', source, '-o', str(obj)], build=True)
             products.append(str(obj))
-        source = 'tests/nanoisa/test_record_map_native_alloc.c' if allocator else 'tests/nanoisa/test_record_map_native.c'
+        source, flags = fixture_profile(allocator)
         exe = self.work/'driver'
-        flags = [] if allocator else ['-DMAP_NATIVE_WHITEBOX']
-        self.command('driver-build', self.cc+self.flags+flags+[source, 'tests/nanoisa/record_array_alloc.c']+
+        self.command('driver-build', self.cc+self.flags+flags+[source, ALLOCATOR]+
                      products+objects+self.ldflags+['-o', str(exe)], build=True)
         return exe
 

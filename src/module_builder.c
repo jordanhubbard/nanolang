@@ -8,9 +8,14 @@
 #include "module_builder.h"
 #include "module_link_response.h"
 #include "runtime/module_build_dir.h"
+#include "runtime/ffi_path.h"
 #ifdef __linux__
 #include "runtime/assembler_capture.h"
 #include <elf.h>
+#if defined(__has_include) && __has_include(<linux/fsverity.h>)
+#include <linux/fsverity.h>
+#include <sys/ioctl.h>
+#endif
 #endif
 #include "utf8.h"
 #include "shell_path.h"
@@ -25,6 +30,7 @@
 #include <errno.h>
 #include <ctype.h>
 #include <limits.h>
+#include <stdint.h>
 #include <time.h>
 #include <dirent.h>
 #include <fcntl.h>
@@ -33,13 +39,14 @@
 #include <spawn.h>
 #include <poll.h>
 #include <signal.h>
+#include <openssl/evp.h>
 
 // JSON parsing (simple, minimal implementation for module.json)
 #include "cJSON.h"
 
 bool module_builder_verbose = false;
 static bool module_builder_can_prompt_sudo = false;
-static char *module_capture_response_fragment(const char *fragment);
+static char *module_capture_response_fragment(const ModuleBuildMetadata *meta, const char *fragment);
 static bool module_response_metadata(const ModuleBuildMetadata *meta, ModuleBuildMetadata *copy);
 static void module_response_metadata_free(const ModuleBuildMetadata *meta, ModuleBuildMetadata *copy);
 static bool module_response_driver(const ModuleBuildMetadata *meta);
@@ -49,6 +56,9 @@ static bool module_flags_need_capture(char **flags, size_t count);
 static bool module_coalesce_cflags(char **flags, size_t count);
 static bool module_flag_operand_state(const char *fragment, bool *operand);
 static char **module_response_group(const ModuleBuildMetadata *meta, size_t group, size_t *count);
+static int64_t module_link_query_clock(void);
+static void module_trace_evidence(const char *phase, uint64_t expected,
+                                  uint64_t observed, bool accepted);
 
 /* I require explicit host authority before running package-registry probes,
  * install overrides, package managers, or sudo from the module builder. */
@@ -332,6 +342,12 @@ static char **module_platform_ldflags(const ModuleBuildMetadata *meta, size_t *c
     *count = meta->ldflags_freebsd_count;
     return meta->ldflags_freebsd;
 #else
+#ifdef _WIN32
+    if (meta->ldflags_windows_count) {
+        *count = meta->ldflags_windows_count;
+        return meta->ldflags_windows;
+    }
+#endif
     *count = meta->ldflags_linux_count;
     return meta->ldflags_linux;
 #endif
@@ -376,6 +392,103 @@ static uint64_t hash_file_fnv1a(const char *path) {
     bool failed = ferror(fp) != 0;
     if (fclose(fp) != 0) failed = true;
     return failed ? 0 : h;
+}
+
+static bool module_same_tool_file(const struct stat *a, const struct stat *b) {
+    return a->st_dev == b->st_dev && a->st_ino == b->st_ino &&
+        a->st_mode == b->st_mode && a->st_size == b->st_size &&
+        a->st_ctime == b->st_ctime && a->st_mtime == b->st_mtime
+#ifdef __APPLE__
+        && a->st_ctimespec.tv_nsec == b->st_ctimespec.tv_nsec
+        && a->st_mtimespec.tv_nsec == b->st_mtimespec.tv_nsec
+#elif !defined(_WIN32)
+        && a->st_ctim.tv_nsec == b->st_ctim.tv_nsec
+        && a->st_mtim.tv_nsec == b->st_mtim.tv_nsec
+#endif
+        ;
+}
+
+/* My existing context and assembler fingerprints carry 64-bit fields. */
+static uint64_t module_tool_digest_prefix(const unsigned char *bytes) {
+    uint64_t digest = 0;
+    for (size_t i = 0; i < sizeof(digest); i++) digest = (digest << 8) | bytes[i];
+    return digest;
+}
+
+static uint64_t module_verity_tool_digest(int fd) {
+#ifdef FS_IOC_MEASURE_VERITY
+    union {
+        struct fsverity_digest header;
+        unsigned char bytes[sizeof(struct fsverity_digest) + 64];
+    } measurement = {0};
+    measurement.header.digest_size = sizeof(measurement.bytes) - sizeof(measurement.header);
+    if (ioctl(fd, FS_IOC_MEASURE_VERITY, &measurement) == 0 &&
+        measurement.header.digest_size >= sizeof(uint64_t))
+        return module_tool_digest_prefix(measurement.bytes + sizeof(measurement.header));
+#else
+    (void)fd;
+#endif
+    return 0;
+}
+
+static uint64_t module_read_tool_digest(int fd, off_t remaining, int64_t deadline) {
+    EVP_MD_CTX *context = EVP_MD_CTX_new();
+    if (!context) return 0;
+    bool ok = EVP_DigestInit_ex(context, EVP_sha256(), NULL) == 1;
+    unsigned char buffer[65536];
+    while (ok && remaining) {
+        int64_t now = deadline != INT64_MAX ? module_link_query_clock() : 0;
+        if (now < 0 || now >= deadline) { ok = false; break; }
+        size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
+        ssize_t count = read(fd, buffer, wanted);
+        if (count < 0 && errno == EINTR) continue;
+        if (count <= 0) { ok = false; break; }
+        ok = EVP_DigestUpdate(context, buffer, (size_t)count) == 1;
+        remaining -= count;
+    }
+    unsigned char bytes[EVP_MAX_MD_SIZE];
+    ok = ok && EVP_DigestFinal_ex(context, bytes, NULL) == 1;
+    EVP_MD_CTX_free(context);
+    return ok ? module_tool_digest_prefix(bytes) : 0;
+}
+
+/* I reopen the selected path for each observation. Linux fs-verity supplies
+ * a content digest for an immutable inode. Ordinary files need a fresh hash:
+ * writes to an already dirty shared mapping can leave stat fields unchanged. */
+static uint64_t module_tool_digest(const char *path, int64_t deadline) {
+    const bool bounded = deadline != INT64_MAX;
+    int64_t now = bounded ? module_link_query_clock() : 0;
+    if (now < 0 || now >= deadline) {
+        module_trace_evidence("tool-hash-deadline", 1, 0, false);
+        return 0;
+    }
+    /* I follow installed tool symlinks and admit only regular descriptors. */
+    int flags = O_RDONLY | O_NONBLOCK | O_CLOEXEC;
+#ifdef _WIN32
+    flags |= O_BINARY;
+#endif
+    int fd = open(path, flags);
+    if (fd < 0) return 0;
+    struct stat before, after;
+    bool ok = !fstat(fd, &before) && S_ISREG(before.st_mode) && before.st_size >= 0;
+    uint64_t digest = ok ? module_verity_tool_digest(fd) : 0;
+    const bool verity = digest != 0;
+    if (ok && !verity) digest = module_read_tool_digest(fd, before.st_size, deadline);
+    ok = ok && !fstat(fd, &after) && module_same_tool_file(&before, &after);
+#ifndef _WIN32
+    struct stat named;
+    ok = ok && !stat(path, &named) && module_same_tool_file(&after, &named);
+#endif
+    if (close(fd)) ok = false;
+    if (bounded) now = module_link_query_clock();
+    ok = ok && now >= 0 && now < deadline && digest;
+    if (!ok) {
+        module_trace_evidence(now >= deadline ? "tool-hash-deadline" : "tool-hash-input", 1, 0, false);
+        return 0;
+    }
+    module_trace_evidence(verity ? "tool-digest-verity" : "tool-digest-read",
+                          before.st_size, before.st_size, true);
+    return digest;
 }
 
 /* I preserve an explicit module driver (including C++) before the default CC.
@@ -439,13 +552,15 @@ static uint64_t module_build_context(const ModuleBuildMetadata *meta) {
     const char *cc = module_selected_compiler(meta);
     char *driver = module_compiler_path(cc);
     char *cwd = getcwd(NULL, 0);
-    struct stat st;
-    uint64_t driver_hash = driver && stat(driver, &st) == 0 && S_ISREG(st.st_mode)
-        ? hash_file_fnv1a(driver) : 0;
+    uint64_t driver_hash = driver && cwd ? module_tool_digest(driver, INT64_MAX) : 0;
     if (!cwd || !driver_hash) { free(driver); free(cwd); return 0; }
     uint64_t hash = 14695981039346656037ULL;
     hash_context_field(&hash, "nanolang-c-build-context-v46-aliasing-snapshot-flags");
+    hash_context_field(&hash, "tool-digest-sha256-or-fsverity-v1");
     hash_context_field(&hash, "retained-callback-adapters-v1");
+    /* Response capture now follows the selected driver's observed grammar. */
+    hash_context_field(&hash, "driver-response-grammar-v1");
+    hash_context_field(&hash, "linker-response-grammar-v1");
     for (size_t i = 0; i < meta->callback_adapters_count; i++) {
         const ModuleCallbackAdapter *adapter = &meta->callback_adapters[i];
         hash_context_field(&hash, adapter->function_name);
@@ -501,27 +616,39 @@ static char *hash_cache_path(const char *module_dir) {
     return out;
 }
 
-/* Load hash cache JSON for a module (caller must cJSON_Delete) */
+/* Load hash cache JSON for a module (caller must cJSON_Delete).
+   I admit only a regular file (open follows a symlink to one) whose
+   descriptor size is positive and representable, and I refuse directories,
+   FIFOs, devices, failed stats, short reads and files that grew while I read
+   them before any allocation is sized from them. */
 static cJSON *load_hash_cache(const char *module_dir) {
     char *path = hash_cache_path(module_dir);
     if (!path) return NULL;
-    FILE *fp = fopen(path, "r");
+    int fd = open(path, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
     free(path);
-    if (!fp) return NULL;
-    fseek(fp, 0, SEEK_END);
-    long sz = ftell(fp);
-    fseek(fp, 0, SEEK_SET);
-    if (sz <= 0) { fclose(fp); return NULL; }
-    char *buf = malloc((size_t)sz + 1);
-    if (!buf) { fclose(fp); return NULL; }
-    size_t read_size = fread(buf, 1, (size_t)sz, fp);
-    if (read_size != (size_t)sz || ferror(fp)) {
-        fclose(fp);
-        free(buf);
+    if (fd < 0) return NULL;
+    struct stat st;
+    if (fstat(fd, &st) != 0 || !S_ISREG(st.st_mode) || st.st_size <= 0 ||
+        (uintmax_t)st.st_size >= (uintmax_t)SIZE_MAX) {
+        close(fd);
         return NULL;
     }
-    buf[sz] = '\0';
-    fclose(fp);
+    size_t size = (size_t)st.st_size;
+    char *buf = malloc(size + 1);
+    if (!buf) { close(fd); return NULL; }
+    size_t total = 0;
+    while (total < size) {
+        ssize_t n = read(fd, buf + total, size - total);
+        if (n < 0 && errno == EINTR) continue;
+        if (n <= 0) { free(buf); close(fd); return NULL; }
+        total += (size_t)n;
+    }
+    char extra;
+    ssize_t tail;
+    do { tail = read(fd, &extra, 1); } while (tail < 0 && errno == EINTR);
+    close(fd);
+    if (tail != 0) { free(buf); return NULL; }
+    buf[size] = '\0';
     cJSON *root = cJSON_Parse(buf);
     free(buf);
     return root;
@@ -649,7 +776,7 @@ static bool hash_depfile_into_cache(cJSON *root, const char *depfile_path) {
     if (!fp) return false;
     if (fseek(fp, 0, SEEK_END) != 0) { fclose(fp); return false; }
     long size = ftell(fp);
-    if (size <= 0 || (unsigned long)size >= SIZE_MAX ||
+    if (size <= 0 || (size_t)size >= SIZE_MAX ||
         fseek(fp, 0, SEEK_SET) != 0) { fclose(fp); return false; }
     char *buf = malloc((size_t)size + 1);
     if (!buf) { fclose(fp); return false; }
@@ -954,12 +1081,12 @@ static uint64_t module_source_hash(const char *directory, const char *source) {
     return n >= 0 && (size_t)n < sizeof(path) ? hash_file_fnv1a(path) : 0;
 }
 
-/* Update the on-disk hash cache after a successful build */
+/* I write the context checked around the build. Resampling here could
+ * associate a newly installed tool with objects from the previous one. */
 static void module_update_hash_cache(const char *module_dir, ModuleBuildMetadata *meta,
-                                     const char *build_dir, uint64_t preprocessing,
+                                     const char *build_dir, uint64_t context, uint64_t preprocessing,
                                      const cJSON *link_observation __attribute__((unused))) {
     if (!meta || meta->c_sources_count == 0) return;
-    uint64_t context = module_build_context(meta);
     if (!context) return;
     cJSON *root = cJSON_CreateObject();
     if (!root) return;
@@ -1564,13 +1691,24 @@ static bool pkg_config_command(char *cmd, size_t capacity, const char *package, 
 #ifdef __APPLE__
     char search[4096];
     const char *inherited = getenv("PKG_CONFIG_PATH");
-    int n = snprintf(search, sizeof(search), "/opt/homebrew/opt/%s/lib/pkgconfig:/usr/local/opt/%s/lib/pkgconfig:%s",
-                     package, package, inherited ? inherited : "");
+    /* I resolve SDL2_mixer's private fluidsynth dependency, which requires
+     * keg-only readline even for a dynamic build's existence and flag queries. */
+    const char *mixer_deps = strcmp(package, "SDL2_mixer") == 0
+        ? ":/opt/homebrew/opt/readline/lib/pkgconfig:/usr/local/opt/readline/lib/pkgconfig"
+        : "";
+    int n = snprintf(search, sizeof(search),
+                     "/opt/homebrew/opt/%s/lib/pkgconfig:/usr/local/opt/%s/lib/pkgconfig%s%s%s",
+                     package, package, inherited && *inherited ? ":" : "",
+                     inherited ? inherited : "", mixer_deps);
     if (n < 0 || (size_t)n >= sizeof(search) ||
         !module_append_path_flag(cmd, capacity, "PKG_CONFIG_PATH=", search)) return false;
 #endif
-    return module_append_path_flag(cmd, capacity, "", tool) &&
-           module_append_path_flag(cmd, capacity, "", mode) &&
+    if (!module_append_path_flag(cmd, capacity, "", tool)) return false;
+#ifdef _WIN32
+    /* I use the private flags when linking Windows static archives. */
+    if (strcmp(mode, "--exists") != 0 && !module_build_append(cmd, capacity, " --static")) return false;
+#endif
+    return module_append_path_flag(cmd, capacity, "", mode) &&
            module_append_path_flag(cmd, capacity, "-- ", package) &&
            module_build_append(cmd, capacity, " 2>/dev/null");
 }
@@ -1624,6 +1762,16 @@ static char* get_pkg_config_flags(const char *package, const char *flag_type) {
     while (count > first && strchr(" \t\r\n", result[count - 1])) count--;
     memmove(result, result + first, count - first);
     result[count - first] = 0;
+#ifdef _WIN32
+    /* CLANGARM64 Bullet ships DLL import archives without static archives. */
+    if (!strcmp(package, "bullet") && !strcmp(flag_type, "--libs") && result[0]) {
+        size_t size = strlen(result) + sizeof("-Wl,-Bdynamic  -Wl,-Bstatic");
+        char *dynamic = malloc(size);
+        if (dynamic) snprintf(dynamic, size, "-Wl,-Bdynamic %s -Wl,-Bstatic", result);
+        free(result);
+        return dynamic;
+    }
+#endif
     /* An allocated empty string is success; NULL is always a failed query. */
     return result;
 }
@@ -1670,7 +1818,7 @@ static bool module_pkg_flags_capture(ModuleBuildMetadata *meta, ModulePkgFlags *
         char **source = group ? flags->libs : flags->cflags;
         for (size_t i = 0; i < flags->count && success; i++) {
             if (!source[i]) continue;
-            expanded[group][i] = module_capture_response_fragment(source[i]);
+            expanded[group][i] = module_capture_response_fragment(meta, source[i]);
             if (!expanded[group][i]) success = false;
             else if (module_response_pending(expanded[group][i])) complete = false;
         }
@@ -2008,6 +2156,7 @@ static ModuleBuildMetadata* module_load_metadata_at_directory(const char *module
     PARSE_STRING_ARRAY("ldflags_macos", ldflags_macos, ldflags_macos_count);
     PARSE_STRING_ARRAY("ldflags_linux", ldflags_linux, ldflags_linux_count);
     PARSE_STRING_ARRAY("ldflags_freebsd", ldflags_freebsd, ldflags_freebsd_count);
+    PARSE_STRING_ARRAY("ldflags_windows", ldflags_windows, ldflags_windows_count);
     PARSE_STRING_ARRAY("frameworks", frameworks, frameworks_count);
     PARSE_STRING_ARRAY("dependencies", dependencies, dependencies_count);
     PARSE_STRING_ARRAY("system_packages", system_packages, system_packages_count);
@@ -2221,6 +2370,7 @@ void module_metadata_free(ModuleBuildMetadata *meta) {
     FREE_STRING_ARRAY(ldflags_macos, ldflags_macos_count);
     FREE_STRING_ARRAY(ldflags_linux, ldflags_linux_count);
     FREE_STRING_ARRAY(ldflags_freebsd, ldflags_freebsd_count);
+    FREE_STRING_ARRAY(ldflags_windows, ldflags_windows_count);
     FREE_STRING_ARRAY(frameworks, frameworks_count);
     FREE_STRING_ARRAY(dependencies, dependencies_count);
     FREE_STRING_ARRAY(system_packages, system_packages_count);
@@ -2292,11 +2442,8 @@ static bool module_needs_rebuild_with_flags(const char *module_dir, ModuleBuildM
     if (!slib_dir) {
         return true;
     }
-    #ifdef __APPLE__
-    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib", slib_dir, meta->name);
-    #else
-    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.so", slib_dir, meta->name);
-    #endif
+    snprintf(shared_lib, sizeof(shared_lib), "%s/lib%s.%s", slib_dir, meta->name,
+             NL_FFI_LIBRARY_EXTENSION);
     free(slib_dir);
     struct stat library_stat;
     if (lstat(shared_lib, &library_stat) != 0 || !S_ISREG(library_stat.st_mode) ||
@@ -2507,9 +2654,124 @@ static int module_flag_word(const char **cursor, char *word, size_t capacity) {
     return started ? 1 : 0;
 }
 
+typedef enum {
+    MODULE_RESPONSE_GRAMMAR_UNKNOWN = 0,
+    /* libiberty before GCC 15 and LLVM's GNU tokenizer: a backslash quotes
+     * the next byte everywhere, including inside either quote. */
+    MODULE_RESPONSE_GRAMMAR_ESCAPED = 1,
+    /* Observed with Ubuntu GCC 15.2.0-16ubuntu1: single quotes are literal and
+     * a double-quoted backslash quotes only \ " $ and backquote. */
+    MODULE_RESPONSE_GRAMMAR_POSIX = 2
+} ModuleResponseGrammar;
+
+/* I classify the selected driver by what it actually does with a probe
+ * response file, never by its version banner. A driver I cannot classify
+ * keeps every response reference on its original compiler path. */
+static const char module_response_grammar_probe[] =
+    "-DNANO_RESPONSE_PROBE_1=\"a\\qb\"\n"
+    "-DNANO_RESPONSE_PROBE_2='c\\d'\n"
+    "-DNANO_RESPONSE_PROBE_3=\"e\\\\f\"\n"
+    "-DNANO_RESPONSE_PROBE_4=g\\h\n";
+
+static ModuleResponseGrammar module_response_grammar_classify(const char *const values[4]) {
+    static const char *const escaped[4] = {"aqb", "cd", "e\\f", "gh"};
+    static const char *const posix[4] = {"a\\qb", "c\\d", "e\\f", "gh"};
+    bool is_escaped = true, is_posix = true;
+    for (size_t i = 0; i < 4; i++) {
+        if (!values[i]) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+        is_escaped = is_escaped && !strcmp(values[i], escaped[i]);
+        is_posix = is_posix && !strcmp(values[i], posix[i]);
+    }
+    return is_escaped ? MODULE_RESPONSE_GRAMMAR_ESCAPED :
+           is_posix ? MODULE_RESPONSE_GRAMMAR_POSIX : MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+}
+
+static ModuleResponseGrammar module_response_grammar_query(const char *driver) {
+    const char *temporary = getenv("TMPDIR");
+    if (!temporary || !*temporary) temporary = "/tmp";
+    char directory[2048] = {0}, path[2304] = {0}, command[12288] = {0};
+    if (!module_build_append(directory, sizeof(directory), "%s/nano-response-grammar-XXXXXX", temporary) ||
+        !mkdtemp(directory)) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    ModuleResponseGrammar grammar = MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    bool ok = module_build_append(path, sizeof(path), "%s/probe.rsp", directory);
+    int fd = ok ? open(path, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC | O_NOFOLLOW, 0600) : -1;
+    if (fd >= 0) {
+        size_t length = sizeof(module_response_grammar_probe) - 1, written = 0;
+        while (written < length) {
+            ssize_t amount = write(fd, module_response_grammar_probe + written, length - written);
+            if (amount < 0 && errno == EINTR) continue;
+            if (amount <= 0) break;
+            written += (size_t)amount;
+        }
+        ok = written == length;
+        if (close(fd)) ok = false;
+    } else ok = false;
+    ok = ok && module_append_path_flag(command, sizeof(command), "", driver) &&
+         module_build_append(command, sizeof(command), " -E -dM -x c /dev/null") &&
+         module_append_path_flag(command, sizeof(command), "@", path) &&
+         module_build_append(command, sizeof(command), " 2>/dev/null </dev/null");
+    FILE *pipe = ok ? popen(command, "r") : NULL;
+    if (pipe) {
+        char line[4096];
+        char *values[4] = {0};
+        bool valid = true;
+        while (fgets(line, sizeof(line), pipe)) {
+            size_t length = strlen(line);
+            if (!length || line[length - 1] != '\n') { valid = false; continue; }
+            line[--length] = 0;
+            static const char prefix[] = "#define NANO_RESPONSE_PROBE_";
+            if (strncmp(line, prefix, sizeof(prefix) - 1)) continue;
+            const char *rest = line + sizeof(prefix) - 1;
+            unsigned index = (unsigned)(rest[0] - '1');
+            if (index > 3 || rest[1] != ' ' || values[index]) { valid = false; continue; }
+            if (!(values[index] = strdup(rest + 2))) valid = false;
+        }
+        if (ferror(pipe)) valid = false;
+        if (pclose(pipe) != 0) valid = false;
+        if (valid) grammar = module_response_grammar_classify((const char *const *)values);
+        for (size_t i = 0; i < 4; i++) free(values[i]);
+    }
+    if (path[0]) unlink(path);
+    rmdir(directory);
+    return grammar;
+}
+
+/* One build asks for the grammar of the same driver several times. I reuse
+ * a result only for the identical resolved file at the identical identity. */
+static ModuleResponseGrammar module_driver_response_grammar(const ModuleBuildMetadata *meta) {
+    static char *cached_driver = NULL;
+    static struct stat cached_stat;
+    static ModuleResponseGrammar cached_grammar = MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    char *driver = module_compiler_path(module_selected_compiler(meta));
+    if (!driver) return MODULE_RESPONSE_GRAMMAR_UNKNOWN;
+    struct stat st;
+    if (stat(driver, &st) || !S_ISREG(st.st_mode)) { free(driver); return MODULE_RESPONSE_GRAMMAR_UNKNOWN; }
+    if (cached_driver && !strcmp(cached_driver, driver) && cached_stat.st_dev == st.st_dev &&
+        cached_stat.st_ino == st.st_ino && cached_stat.st_size == st.st_size &&
+        cached_stat.st_mtime == st.st_mtime && cached_stat.st_ctime == st.st_ctime) {
+        free(driver);
+        return cached_grammar;
+    }
+    ModuleResponseGrammar grammar = module_response_grammar_query(driver);
+    free(cached_driver);
+    cached_driver = driver;
+    cached_stat = st;
+    cached_grammar = grammar;
+    return grammar;
+}
+
 /* GNU response words are not shell words: dollar signs and operators are
- * literal, and a backslash quotes the next byte even inside single quotes. */
-static int module_response_word(const char **cursor, char *word, size_t capacity) {
+ * literal. In the escaped grammar a backslash quotes the next byte even
+ * inside single quotes. In the POSIX grammar I decode only forms I have
+ * compared with the real driver; a backslash or raw line break whose meaning
+ * I have not observed keeps the original compiler path (EINVAL). */
+static int module_response_word(const char **cursor, char *word, size_t capacity,
+                                ModuleResponseGrammar grammar) {
+    if (grammar != MODULE_RESPONSE_GRAMMAR_ESCAPED && grammar != MODULE_RESPONSE_GRAMMAR_POSIX) {
+        errno = EINVAL;
+        return -1;
+    }
+    bool posix = grammar == MODULE_RESPONSE_GRAMMAR_POSIX;
     const unsigned char *p = (const unsigned char *)*cursor;
     while (*p && strchr(" \t\r\n\v\f", *p)) p++;
     if (!*p) { *cursor = (const char *)p; return 0; }
@@ -2517,11 +2779,18 @@ static int module_response_word(const char **cursor, char *word, size_t capacity
     unsigned char quote = 0;
     while (*p) {
         unsigned char c = *p++;
-        if (c == '\\') {
+        if (posix && quote == '\'') {
+            if (c == '\'') { quote = 0; continue; }
+            if (c == '\n' || c == '\r') { errno = EINVAL; return -1; }
+        } else if (c == '\\') {
             if (!*p) { errno = EINVAL; return -1; }
-            c = *p++;
+            if (posix && (*p == '\n' || *p == '\r')) { errno = EINVAL; return -1; }
+            if (posix && quote == '"' && !strchr("\\\"$`", *p)) {
+                /* The backslash is ordinary text; the next byte is read normally. */
+            } else c = *p++;
         } else if (quote) {
             if (c == quote) { quote = 0; continue; }
+            if (posix && (c == '\n' || c == '\r')) { errno = EINVAL; return -1; }
         } else if (c == '\'' || c == '"') { quote = c; continue; }
         else if (strchr(" \t\r\n\v\f", c)) break;
         if (used + 1 >= capacity) { errno = E2BIG; return -1; }
@@ -2534,7 +2803,7 @@ static int module_response_word(const char **cursor, char *word, size_t capacity
 }
 
 static bool module_expand_response_word(const char *word, char *output, size_t capacity,
-                                       unsigned depth, size_t *bytes) {
+                                       unsigned depth, size_t *bytes, ModuleResponseGrammar grammar) {
     if (word[0] != '@') {
         if (!module_append_path_flag(output, capacity, "", word)) { errno = E2BIG; return false; }
         return true;
@@ -2572,8 +2841,8 @@ static bool module_expand_response_word(const char *word, char *output, size_t c
         const char *cursor = data;
         char argument[4096];
         int status = 0;
-        while (ok && (status = module_response_word(&cursor, argument, sizeof(argument))) > 0)
-            ok = module_expand_response_word(argument, output, capacity, depth + 1, bytes);
+        while (ok && (status = module_response_word(&cursor, argument, sizeof(argument), grammar)) > 0)
+            ok = module_expand_response_word(argument, output, capacity, depth + 1, bytes, grammar);
         if (status < 0) ok = false;
     }
     int failure = errno;
@@ -2582,7 +2851,7 @@ static bool module_expand_response_word(const char *word, char *output, size_t c
     return ok;
 }
 
-static char *module_capture_response_fragment(const char *fragment) {
+static char *module_capture_response_fragment(const ModuleBuildMetadata *meta, const char *fragment) {
     if (!fragment) return NULL;
     if (!strchr(fragment, '@') || strstr(fragment, "--driver-mode")) return strdup(fragment);
     const char *cursor = fragment;
@@ -2591,12 +2860,19 @@ static char *module_capture_response_fragment(const char *fragment) {
     /* I validate the entire shell fragment before opening any response file. */
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {}
     if (status < 0) return strdup(fragment);
+    bool reference = false;
+    cursor = fragment;
+    while (module_flag_word(&cursor, word, sizeof(word)) > 0) reference = reference || word[0] == '@';
+    /* An unclassified driver keeps its own response-file interpretation.
+     * Without a reference I only normalize literal words; no grammar applies. */
+    ModuleResponseGrammar grammar = reference ? module_driver_response_grammar(meta) : MODULE_RESPONSE_GRAMMAR_ESCAPED;
+    if (grammar == MODULE_RESPONSE_GRAMMAR_UNKNOWN) return strdup(fragment);
     char *output = calloc(65536, 1);
     if (!output) return NULL;
     cursor = fragment;
     size_t bytes = 0;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
-        if (!module_expand_response_word(word, output, 65536, 0, &bytes)) {
+        if (!module_expand_response_word(word, output, 65536, 0, &bytes, grammar)) {
             int failure = errno;
             free(output);
             /* Large command fragments and noncanonical response quoting keep
@@ -2770,13 +3046,13 @@ static bool module_assembler_argument(const char **cursor, char *argument, char 
 /* NULL output validates eligibility. Otherwise I select phases while keeping
  * every forwarded operand paired and every decoded argument literal. */
 static bool module_phase_flags(const char *fragment, char *output, size_t capacity,
-                               bool linker_captured, unsigned phases) {
+                               bool linker_operands, unsigned phases) {
     if (!fragment) return false;
     const char *cursor = fragment;
     char word[4096], argument[4096], combined[4096], third[4096], fourth[4096];
     int status;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
-        if (linker_captured && !strcmp(word, "-Xlinker")) {
+        if (linker_operands && !strcmp(word, "-Xlinker")) {
             if (module_flag_word(&cursor, argument, sizeof(argument)) != 1 || argument[0] == '@') return false;
             if (output && (phases & MODULE_FLAG_LINKER) &&
                 (!module_append_path_flag(output, capacity, "", word) ||
@@ -2812,8 +3088,8 @@ static bool module_phase_flags(const char *fragment, char *output, size_t capaci
     return status == 0;
 }
 
-static bool module_retained_flags(const char *fragment, char *output, size_t capacity, bool linker_captured) {
-    return module_phase_flags(fragment, output, capacity, linker_captured, MODULE_FLAG_C);
+static bool module_retained_flags(const char *fragment, char *output, size_t capacity, bool linker_operands) {
+    return module_phase_flags(fragment, output, capacity, linker_operands, MODULE_FLAG_C);
 }
 
 /* I remove admitted assembler arguments from link-only jobs, including the
@@ -2871,6 +3147,9 @@ static char ***module_response_group_slot(ModuleBuildMetadata *meta, size_t grou
     return group == 1 ? &meta->cflags_macos : &meta->ldflags_macos;
 #elif defined(__FreeBSD__)
     return group == 1 ? &meta->cflags_freebsd : &meta->ldflags_freebsd;
+#elif defined(_WIN32)
+    if (group != 1 && meta->ldflags_windows_count) return &meta->ldflags_windows;
+    return group == 1 ? &meta->cflags_linux : &meta->ldflags_linux;
 #else
     return group == 1 ? &meta->cflags_linux : &meta->ldflags_linux;
 #endif
@@ -2913,7 +3192,7 @@ static bool module_response_metadata(const ModuleBuildMetadata *meta, ModuleBuil
         *slot = count ? calloc(count, sizeof(char *)) : NULL;
         if (count && !*slot) goto failed;
         for (size_t i = 0; i < count; i++)
-            if (!((*slot)[i] = module_capture_response_fragment(flags[i]))) goto failed;
+            if (!((*slot)[i] = module_capture_response_fragment(meta, flags[i]))) goto failed;
     }
     if (module_response_metadata_pending(copy)) {
         module_response_metadata_free(meta, copy);
@@ -3007,6 +3286,11 @@ static char *module_response_transport(const ModuleBuildMetadata *meta, const Mo
     if (module_response_pending(fragment)) return strdup(fragment);
     size_t length = strlen(fragment);
     if (length > 65536) return strdup(fragment);
+    /* My double-quoted transport words escape only backslash and quote, which
+     * both observed grammars decode alike. I have not observed a POSIX-grammar
+     * driver's quoted line breaks, so such words stay on the direct path. */
+    ModuleResponseGrammar grammar = module_driver_response_grammar(meta);
+    if (grammar == MODULE_RESPONSE_GRAMMAR_UNKNOWN) return strdup(fragment);
     char *data = malloc(length * 4 + 16);
     if (!data) return NULL;
     size_t used = 0;
@@ -3014,6 +3298,7 @@ static char *module_response_transport(const ModuleBuildMetadata *meta, const Mo
     char word[4096];
     int status;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0) {
+        if (grammar == MODULE_RESPONSE_GRAMMAR_POSIX && strpbrk(word, "\r\n")) { status = -1; break; }
         data[used++] = '"';
         for (const char *p = word; *p; p++) {
             if (*p == '\\' || *p == '"') data[used++] = '\\';
@@ -3042,10 +3327,12 @@ typedef struct {
 } ModuleLinkResponseGraph;
 
 /* I locate nested-reference token spans without rewriting surrounding bytes.
- * These two explicit grammars differ in their unquoted whitespace set. Both
- * tested linkers accept an open quote at EOF and discard a trailing escape. */
+ * Apple uses a smaller whitespace set. The GNU POSIX grammar also keeps
+ * single-quoted backslashes and limits escaping inside double quotes. I leave
+ * line breaks inside words to the original command on the POSIX path. */
 static int module_link_response_word(const char **cursor, const char **begin, const char **end,
                                      char *word, size_t capacity, ModuleLinkResponseGrammar grammar) {
+    bool posix = grammar == MODULE_LINK_RESPONSE_GNU_POSIX;
     const char *space = grammar == MODULE_LINK_RESPONSE_APPLE ? " \t\r\n" : " \t\r\n\v\f";
     const char *p = *cursor;
     while (*p && strchr(space, *p)) p++;
@@ -3056,10 +3343,12 @@ static int module_link_response_word(const char **cursor, const char **begin, co
     while (*p) {
         char c = *p;
         if (!quote && strchr(space, c)) break;
+        if (posix && (c == '\r' || c == '\n')) { errno = EINVAL; return -1; }
         p++;
-        if (c == '\\') {
+        if (c == '\\' && !(posix && quote == '\'')) {
             if (!*p) break;
-            c = *p++;
+            if (posix && (*p == '\r' || *p == '\n')) { errno = EINVAL; return -1; }
+            if (!posix || quote != '"' || strchr("\\\"$`", *p)) c = *p++;
         } else if (quote) {
             if (c == quote) { quote = 0; continue; }
         } else if (c == '\'' || c == '"') { quote = c; continue; }
@@ -3191,7 +3480,8 @@ static const char *module_link_response_node(ModuleLinkResponseGraph *graph, con
 static char **module_capture_link_graph(const ModuleBuildMetadata *meta, const char *const *sources,
                                         size_t count, ModuleLinkResponseGrammar grammar, bool arguments) {
     if ((!arguments && (!meta || !meta->module_dir)) || !sources || !count || count > 64 ||
-        (grammar != MODULE_LINK_RESPONSE_GNU && grammar != MODULE_LINK_RESPONSE_APPLE)) {
+        (grammar != MODULE_LINK_RESPONSE_GNU && grammar != MODULE_LINK_RESPONSE_GNU_POSIX &&
+         grammar != MODULE_LINK_RESPONSE_APPLE)) {
         errno = EINVAL; return NULL;
     }
     for (size_t i = 0; i < count; i++)
@@ -3280,7 +3570,8 @@ invalid:
  * The caller supplies the shared deadline and output policy. Query requests
  * are not universally read-only; their caller owns disposable output paths. */
 static bool module_process_output_options(char **args, char *output, size_t capacity, int64_t deadline,
-                                          bool diagnostics, bool require_output, int input, bool capture_phase) {
+                                          bool diagnostics, bool require_output, int input, bool capture_phase,
+                                          int expected_exit) {
     int64_t now = module_link_query_clock();
     if (now < 0 || now >= deadline) {
         module_trace_evidence("tool-deadline-before-spawn", 0, 0, false);
@@ -3345,7 +3636,9 @@ static bool module_process_output_options(char **args, char *output, size_t capa
         now = module_link_query_clock();
         if (now < 0 || now >= deadline) { ok = false; break; }
         struct pollfd descriptor = {.fd = eof ? -1 : descriptors[0], .events = POLLIN};
-        int ready = poll(&descriptor, 1, (int)(deadline - now < 25 ? deadline - now : 25));
+        /* I observe exit promptly once the closed output pipe cannot wake poll. */
+        int interval = eof ? 1 : 25;
+        int ready = poll(&descriptor, 1, (int)(deadline - now < interval ? deadline - now : interval));
         if (ready < 0 && errno != EINTR) { ok = false; break; }
         if (ready > 0) {
             char buffer[1024];
@@ -3377,7 +3670,7 @@ static bool module_process_output_options(char **args, char *output, size_t capa
         now = module_link_query_clock();
         ok = now >= 0 && now < deadline;
     }
-    ok = ok && eof && reaped && WIFEXITED(status) && WEXITSTATUS(status) == 0 && (!require_output || used);
+    ok = ok && eof && reaped && WIFEXITED(status) && WEXITSTATUS(status) == expected_exit && (!require_output || used);
     /* A successful reporter can leave descendants after closing its pipe too.
      * I retain no background process from this private query group. */
     (void)kill(-child, SIGKILL);
@@ -3403,7 +3696,7 @@ static bool module_process_output_options(char **args, char *output, size_t capa
 
 static bool module_process_output_input(char **args, char *output, size_t capacity, int64_t deadline,
                                         bool diagnostics, bool require_output, int input) {
-    return module_process_output_options(args, output, capacity, deadline, diagnostics, require_output, input, false);
+    return module_process_output_options(args, output, capacity, deadline, diagnostics, require_output, input, false, 0);
 }
 
 static bool module_process_output(char **args, char *output, size_t capacity, int64_t deadline,
@@ -3415,9 +3708,47 @@ static bool module_link_query_output(char **args, char *output, size_t capacity,
     return module_process_output(args, output, capacity, deadline, false, true);
 }
 
+/* I forward one private response through the selected driver. An invalid
+ * emulation makes GNU ld report the decoded word before opening its output.
+ * I keep --version as an output guard if the driver drops the response.
+ * The path has no comma because -Wl splits at commas. A separate -Xlinker
+ * @word would let the compiler driver expand the response at its own layer. */
+static ModuleLinkResponseGrammar module_gnu_link_response_grammar(char **args, size_t count,
+                                                                 int64_t deadline) {
+    static const char probe[] =
+        "-m nano-response-probe=\"a\\qb\":'c\\d':\"e\\\\f\":g\\h:\"j\\\nk\":end\n";
+    static const char escaped[] = "aqb:cd:e\\f:gh:j\nk:end\n";
+    static const char posix[] = "a\\qb:c\\d:e\\f:gh:jk:end\n";
+    static const char marker[] = "nano-response-probe=";
+    char directory[] = "/tmp/nano-link-grammar-XXXXXX";
+    if (!mkdtemp(directory)) return 0;
+    char argument[sizeof(directory) + sizeof("-Wl,@/probe.rsp")];
+    snprintf(argument, sizeof(argument), "-Wl,@%s/probe.rsp", directory);
+    const char *path = argument + sizeof("-Wl,@") - 1;
+    FILE *file = fopen(path, "w");
+    bool ok = file && fputs(probe, file) >= 0;
+    if (file && fclose(file)) ok = false;
+    char output[8193];
+    args[count] = argument;
+    args[count + 1] = "-Wl,--version";
+    if (ok) ok = module_process_output_options(args, output, sizeof(output), deadline,
+                                               true, true, -1, false, 1);
+    args[count] = args[count + 1] = NULL;
+    if (unlink(path) && errno != ENOENT) ok = false;
+    if (rmdir(directory)) ok = false;
+    if (!ok) return 0;
+    char *value = strstr(output, marker);
+    if (!value) return 0;
+    value += sizeof(marker) - 1;
+    if (strstr(value, marker)) return 0;
+    if (!strncmp(value, escaped, sizeof(escaped) - 1)) return MODULE_LINK_RESPONSE_GNU;
+    if (!strncmp(value, posix, sizeof(posix) - 1)) return MODULE_LINK_RESPONSE_GNU_POSIX;
+    return 0;
+}
+
 static ModuleLinkResponseGrammar module_link_response_grammar_command(const char *command) {
     if (!command || strnlen(command, 65537) > 65536) return 0;
-    char **args = calloc(2050, sizeof(char *));
+    char **args = calloc(2051, sizeof(char *));
     if (!args) return 0;
     const char *cursor = command;
     char word[4096];
@@ -3435,8 +3766,9 @@ static ModuleLinkResponseGrammar module_link_response_grammar_command(const char
         char output[8193];
         args[count] = "-Wl,--version";
         if (module_link_query_output(args, output, sizeof(output), deadline) &&
-            !strncmp(output, "GNU ld (", 8) && strchr(output, '\n')) grammar = MODULE_LINK_RESPONSE_GNU;
-        if (!grammar) {
+            !strncmp(output, "GNU ld (", 8) && strchr(output, '\n')) {
+            grammar = module_gnu_link_response_grammar(args, count, deadline);
+        } else {
             args[count] = "-Wl,-version_details";
             if (module_link_query_output(args, output, sizeof(output), deadline)) {
                 const char *end = NULL;
@@ -3448,7 +3780,8 @@ static ModuleLinkResponseGrammar module_link_response_grammar_command(const char
                 /* I admit the installed Apple implementation covered by my
                  * identity/grammar corpus, not every JSON-speaking linker. */
                 if (cJSON_IsString(version) &&
-                    (!strcmp(version->valuestring, "1267") || !strcmp(version->valuestring, "27037.1")) &&
+                    (!strcmp(version->valuestring, "1267") || !strcmp(version->valuestring, "27037.1") ||
+                     !strcmp(version->valuestring, "27106.1")) &&
                     cJSON_IsArray(architectures) && cJSON_GetArraySize(architectures) > 0 &&
                     cJSON_IsString(vendor) && !strncmp(vendor->valuestring, "Apple TAPI version ", 19))
                     grammar = MODULE_LINK_RESPONSE_APPLE;
@@ -3499,6 +3832,22 @@ static char *module_shared_link_fragment(const ModuleBuildMetadata *meta, const 
 #endif
     };
     bool ok = true;
+#ifdef _WIN32
+    /* My FFI DLLs share SDL's window, renderer and event state. I resolve
+     * their SDL references from import archives before my static flags. */
+    bool uses_sdl = false;
+    for (size_t i = 0; i < meta->pkg_config_count && ok; i++) {
+        const char *package = meta->pkg_config[i];
+        if (!strcmp(package, "sdl2")) {
+            uses_sdl = true;
+        } else if (!strcmp(package, "SDL2_ttf") || !strcmp(package, "SDL2_image") ||
+                   !strcmp(package, "SDL2_mixer")) {
+            uses_sdl = true;
+            ok = module_build_append(fragment, capacity, " -l:lib%s.dll.a", package);
+        }
+    }
+    if (uses_sdl) ok &= module_build_append(fragment, capacity, " -l:libSDL2.dll.a");
+#endif
     for (size_t group = 0; group < 5 && ok; group++) {
         for (size_t i = 0; i < counts[group] && ok; i++) {
 #ifdef __APPLE__
@@ -3612,7 +3961,7 @@ static bool module_append_include_arguments(const ModuleBuildMetadata *meta, con
 }
 
 static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const ModulePkgFlags *flags,
-                                          const char *fragment, bool retained, unsigned phases,
+                                          const char *fragment, bool retained, unsigned phases, bool linker_operands,
                                           char *output, size_t capacity) {
     if (phases != (MODULE_FLAG_BOTH | MODULE_FLAG_ASSEMBLER)) {
         size_t length = strlen(fragment);
@@ -3620,7 +3969,7 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
         size_t size = length * 4 + 16;
         char *selected = calloc(size, 1);
         if (!selected) return false;
-        bool admitted = module_phase_flags(fragment, selected, size, flags->linker_grammar, phases);
+        bool admitted = module_phase_flags(fragment, selected, size, linker_operands, phases);
         bool ok = admitted && module_append_compiler_fragment(meta, flags, selected, false, output, capacity);
         free(selected);
         if (admitted || (phases & MODULE_FLAG_ASSEMBLER)) return ok;
@@ -3636,8 +3985,9 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
     while ((literal_status = module_flag_word(&literal_cursor, literal_word, sizeof(literal_word))) > 0) {}
     if (literal_status < 0)
         return module_append_compiler_fragment(meta, flags, fragment, false, output, capacity);
-    /* Compile-only fallback jobs still must not receive literal linker operands.
-     * Capturing linker provenance controls caching, not the driver's phase. */
+    /* I leave linker operands to the link job and assembler operands to the
+     * compile or assembly job, even when I cannot retain the source inputs. */
+    bool preprocess = phases == MODULE_FLAG_BOTH;
     size_t length = strlen(fragment);
     if (length > (SIZE_MAX - 16) / 4) return false;
     size_t size = length * 4 + 16;
@@ -3648,9 +3998,9 @@ static bool module_append_source_fragment(const ModuleBuildMetadata *meta, const
     int status;
     bool ok = true;
     while ((status = module_flag_word(&cursor, word, sizeof(word))) > 0 && ok) {
-        if (!strcmp(word, "-Xlinker")) {
+        if (!strcmp(word, "-Xlinker") || (preprocess && !strcmp(word, "-Xassembler"))) {
             ok = module_flag_word(&cursor, word, sizeof(word)) == 1;
-        } else {
+        } else if (!preprocess || !module_wa_options(word, false)) {
             bool operand = module_flag_takes_operand(word);
             ok = module_append_path_flag(filtered, size, "", word);
             if (ok && operand)
@@ -3698,6 +4048,17 @@ static bool module_external_assembler(const ModuleBuildMetadata *meta, const Mod
     return module_assembler_option(meta, flags, false);
 }
 
+static bool module_source_linker_operands(const ModuleBuildMetadata *meta, const ModulePkgFlags *flags) {
+#ifdef __linux__
+    /* I retain assembler search inputs even when the live link owns its
+     * response file. Linux checks the live link's output before cache reuse. */
+    if (!flags->linker_grammar && module_assembler_option(meta, flags, true)) return true;
+#else
+    (void)meta;
+#endif
+    return flags->linker_grammar != 0;
+}
+
 static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_t capacity,
                                   ModuleCPhase phase, const ModulePkgFlags *snapshot) {
     prefix[0] = 0;
@@ -3709,6 +4070,7 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
         (phase == MODULE_C_ASSEMBLE_UNIT ? MODULE_FLAG_DEBUG : 0) : retained ?
         MODULE_FLAG_C | (integrated_retained ? MODULE_FLAG_ASSEMBLER : 0) :
         phase == MODULE_C_PREPROCESS ? MODULE_FLAG_BOTH : (MODULE_FLAG_BOTH | MODULE_FLAG_ASSEMBLER);
+    bool linker_operands = module_source_linker_operands(meta, snapshot);
     /* Clang drops -Wa include paths from its -S and -E driver jobs. I preserve the
      * real integrated -c job's frontend search order, changing only its output
      * action to assembly or preprocessing. External assembly keeps its separate
@@ -3728,13 +4090,16 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
 #if !defined(__APPLE__)
     if (!retained && !assembler) ok &= module_build_append(prefix, capacity, " -D_POSIX_C_SOURCE=200809L");
 #endif
+#ifdef _WIN32
+    if (!retained && !assembler) ok &= module_append_platform_cflags(prefix, capacity);
+#endif
     for (size_t i = 0; i < meta->pkg_config_count; i++) {
 #ifdef __APPLE__
         if (module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
 #endif
         const char *flags = snapshot->cflags[i];
         if (flags && flags[0]) {
-            ok &= module_append_source_fragment(meta, snapshot, flags, retained, phases, prefix, capacity);
+            ok &= module_append_source_fragment(meta, snapshot, flags, retained, phases, linker_operands, prefix, capacity);
         } else if (!flags) ok = false;
     }
     if (!retained && !assembler) ok &= module_append_include_arguments(meta, snapshot, prefix, capacity);
@@ -3743,7 +4108,7 @@ static bool module_compile_prefix(ModuleBuildMetadata *meta, char *prefix, size_
         char **flags = group ? module_platform_cflags(meta, &count) : meta->cflags;
         for (size_t i = 0; i < count; i++) {
             if (!flags[i][0]) continue;
-            ok &= module_append_source_fragment(meta, snapshot, flags[i], retained, phases, prefix, capacity);
+            ok &= module_append_source_fragment(meta, snapshot, flags[i], retained, phases, linker_operands, prefix, capacity);
         }
     }
     return ok;
@@ -3809,17 +4174,18 @@ static unsigned module_source_kind(const char *source) {
 
 static ModuleSnapshotMode module_snapshot_mode(const ModuleBuildMetadata *meta, const ModulePkgFlags *captured) {
     if (!captured || captured->count != meta->pkg_config_count) return MODULE_SNAPSHOT_NONE;
+    bool linker_operands = module_source_linker_operands(meta, captured);
     for (size_t i = 0; i < captured->count; i++) {
 #ifdef __APPLE__
         if (module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
 #endif
-        if (!module_retained_flags(captured->cflags[i], NULL, 0, captured->linker_grammar)) return MODULE_SNAPSHOT_NONE;
+        if (!module_retained_flags(captured->cflags[i], NULL, 0, linker_operands)) return MODULE_SNAPSHOT_NONE;
     }
     for (size_t group = 0; group < 2; group++) {
         size_t count = meta->cflags_count;
         char **flags = group ? module_platform_cflags(meta, &count) : meta->cflags;
         for (size_t i = 0; i < count; i++)
-            if (!module_retained_flags(flags[i], NULL, 0, captured->linker_grammar)) return MODULE_SNAPSHOT_NONE;
+            if (!module_retained_flags(flags[i], NULL, 0, linker_operands)) return MODULE_SNAPSHOT_NONE;
     }
     bool assembler_sources = false;
     for (size_t group = 0; group < 2; group++) {
@@ -4219,6 +4585,7 @@ static bool module_unit_assembly_prefix(ModuleBuildMetadata *meta, const ModuleP
                                          char *prefix, size_t capacity, const char *descriptor) {
     if (!module_compile_prefix(meta, prefix, capacity, MODULE_C_ASSEMBLE_UNIT, flags)) return false;
     bool debug = false;
+    bool linker_operands = module_source_linker_operands(meta, flags);
     for (size_t group = 0; group < 3; group++) {
         size_t count = group ? meta->cflags_count : flags->count;
         char **fragments = group ? meta->cflags : flags->cflags;
@@ -4228,7 +4595,7 @@ static bool module_unit_assembly_prefix(ModuleBuildMetadata *meta, const ModuleP
             if (!group && module_pkg_is_native_framework(meta, meta->pkg_config[i])) continue;
 #endif
             char selected[4096] = {0}, word[4096];
-            if (!module_phase_flags(fragments[i], selected, sizeof(selected), flags->linker_grammar,
+            if (!module_phase_flags(fragments[i], selected, sizeof(selected), linker_operands,
                                     MODULE_FLAG_DEBUG)) return false;
             const char *cursor = selected;
             while (module_flag_word(&cursor, word, sizeof(word)) > 0) debug = strcmp(word, "-g0") != 0;
@@ -4384,43 +4751,9 @@ static size_t module_assembler_report(char *report, char **args, char *storage, 
 }
 
 static bool module_assembler_tool_hash(uint64_t *hash, const char *tool, int64_t deadline) {
-    int64_t now = module_link_query_clock();
-    if (now < 0 || now >= deadline) {
-        module_trace_evidence("tool-hash-deadline", 1, 0, false);
-        return false;
-    }
     if (tool[0] != '/') return false;
-    /* I allow installed tool symlinks, but never wait for a FIFO writer or
-     * hash an endless device. The descriptor determines the admitted kind.
-     * Regular-file I/O still relies on the host filesystem returning. */
-    int fd = open(tool, O_RDONLY | O_NONBLOCK | O_CLOEXEC);
-    if (fd < 0) return false;
-    struct stat before, after;
-    bool ok = !fstat(fd, &before) && S_ISREG(before.st_mode) && before.st_size >= 0;
-    off_t remaining = ok ? before.st_size : 0;
-    uint64_t bytes = 14695981039346656037ULL;
-    unsigned char buffer[4096];
-    while (ok && remaining) {
-        now = module_link_query_clock();
-        if (now < 0 || now >= deadline) { ok = false; break; }
-        size_t wanted = remaining < (off_t)sizeof(buffer) ? (size_t)remaining : sizeof(buffer);
-        ssize_t count = read(fd, buffer, wanted);
-        if (count < 0 && errno == EINTR) continue;
-        if (count <= 0) { ok = false; break; }
-        for (ssize_t i = 0; i < count; i++) {
-            bytes ^= buffer[i];
-            bytes *= 1099511628211ULL;
-        }
-        remaining -= count;
-    }
-    now = module_link_query_clock();
-    ok = ok && now >= 0 && now < deadline && !fstat(fd, &after) &&
-        before.st_size == after.st_size;
-    if (close(fd)) ok = false;
-    if (!ok || !bytes) {
-        module_trace_evidence(now >= deadline ? "tool-hash-deadline" : "tool-hash-input", 1, 0, false);
-        return false;
-    }
+    uint64_t bytes = module_tool_digest(tool, deadline);
+    if (!bytes) return false;
     char digest[24];
     snprintf(digest, sizeof(digest), "%llu", (unsigned long long)bytes);
     hash_context_field(hash, tool);
@@ -4435,13 +4768,13 @@ static bool module_clang_native_stdin(char **args, size_t words, char *report, s
                                       int64_t deadline, const char *input, const char *original,
                                       const char *object, uint64_t *fingerprint, bool integrated) {
     args[words] = "-###"; args[words + 1] = NULL;
-    if (!module_process_output_options(args, report, report_size, deadline, true, true, -1, true)) return false;
+    if (!module_process_output_options(args, report, report_size, deadline, true, true, -1, true, 0)) return false;
     char storage[16384], *job[256];
     words = module_assembler_report(report, job, storage, sizeof(storage));
     if (!words || !module_assembler_tool_hash(fingerprint, job[0], deadline)) return false;
     if (!integrated) {
         job[words] = "-###"; job[words + 1] = NULL;
-        if (!module_process_output_options(job, report, report_size, deadline, true, true, -1, true)) return false;
+        if (!module_process_output_options(job, report, report_size, deadline, true, true, -1, true, 0)) return false;
         words = module_assembler_report(report, job, storage, sizeof(storage));
     }
     if (words < 2 || strcmp(job[1], "-cc1as") || !module_assembler_tool_hash(fingerprint, job[0], deadline)) return false;
@@ -4477,7 +4810,7 @@ static bool module_clang_native_stdin(char **args, size_t words, char *report, s
         ok = fd >= 0;
     }
     report[0] = 0;
-    if (ok) ok = module_process_output_options(job, report, report_size, deadline, true, false, fd, true);
+    if (ok) ok = module_process_output_options(job, report, report_size, deadline, true, false, fd, true, 0);
     if (fd >= 0 && close(fd)) ok = false;
     return ok;
 }
@@ -4621,15 +4954,18 @@ static bool module_dynamic_elf(const char *path) {
 }
 
 static bool module_tool_output(const char *command, char *output, size_t capacity) {
-    FILE *pipe = popen(command, "r");
-    if (!pipe) return false;
-    size_t size = fread(output, 1, capacity - 1, pipe);
-    bool ok = !ferror(pipe) && feof(pipe) && !memchr(output, 0, size);
-    char discard[1024];
-    while (fread(discard, 1, sizeof(discard), pipe)) {}
-    if (pclose(pipe)) ok = false;
-    output[size] = 0;
-    return ok && size;
+    if (!command || !output || capacity < 2) return false;
+    int64_t deadline;
+    if (!module_capture_deadline(&deadline)) return false;
+    int64_t started = module_link_query_clock();
+    if (started < 0) return false;
+    char *args[] = {"/bin/sh", "-c", (char *)command, NULL};
+    /* My former fread/feof guard refused capacity-1 bytes. I retain that bound. */
+    bool ok = module_link_query_output(args, output, capacity - 1, deadline);
+    int64_t finished = module_link_query_clock();
+    module_trace_evidence("tool-query-ms", deadline > started ? (uint64_t)(deadline - started) : 0,
+                         finished >= started ? (uint64_t)(finished - started) : 0, ok);
+    return ok;
 }
 
 static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModulePkgFlags *flags,
@@ -4669,7 +5005,8 @@ static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModuleP
                 assembler, (int)(banner > 200 ? 200 : banner), version);
         ok = false;
     }
-    uint64_t assembler_hash = ok && module_dynamic_elf(assembler) ? hash_file_fnv1a(assembler) : 0;
+    uint64_t assembler_hash = ok && module_dynamic_elf(assembler)
+        ? module_tool_digest(assembler, INT64_MAX) : 0;
     char copied[2048] = {0}, wrapper[2048] = {0};
     ModuleAssemblyCapture bytes = {directory, 0, 0, fingerprint};
     ok = assembler_hash && module_build_append(copied, sizeof(copied), "%s/__as_helper.so", directory) &&
@@ -5178,7 +5515,9 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
     bool query = shared_lib == NULL;
     const char *cc = module_selected_compiler(meta);
     lib_cmd[0] = 0;
-    #ifdef __APPLE__
+#ifdef _WIN32
+    command_ok &= module_build_append(lib_cmd, capacity, "%s -shared -static -Wl,--export-all-symbols", cc);
+#elif defined(__APPLE__)
     /* On macOS, allow unresolved symbols so modules can reference symbols
      * provided by the host process (compiler/interpreter) at dlopen() time.
      */
@@ -5190,7 +5529,15 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
     #endif
     /* Link the shared library from the module object (supports multi-source modules) */
     if (shared_lib) command_ok &= module_append_path_flag(lib_cmd, capacity, "-o ", shared_lib);
-    if (object_file) command_ok &= module_append_path_flag(lib_cmd, capacity, "", object_file);
+    if (object_file) {
+#ifdef _WIN32
+        command_ok &= module_build_append(lib_cmd, capacity, " -Wl,--whole-archive");
+#endif
+        command_ok &= module_append_path_flag(lib_cmd, capacity, "", object_file);
+#ifdef _WIN32
+        command_ok &= module_build_append(lib_cmd, capacity, " -Wl,--no-whole-archive");
+#endif
+    }
     else return false;
     /* I preserve package order while selecting link-phase arguments. */
     for (size_t i = 0; i < meta->pkg_config_count; i++) {
@@ -5234,8 +5581,41 @@ static bool module_shared_link_command(ModuleBuildMetadata *meta, const ModulePk
         command_ok &= module_build_append(object, sizeof(object), "%s/__shared_%zu.o", build_dir, i);
         command_ok &= module_append_path_flag(lib_cmd, capacity, "", object);
     }
+#ifdef _WIN32
+    if (!query) {
+        char dir[4096], import_lib[4200] = {0}, compat[4200] = {0};
+        command_ok &= module_platform_compat_dir(dir, sizeof(dir)) &&
+            module_build_append(import_lib, sizeof(import_lib),
+                                "%s/../../../lib/windows/libnano_ffi_runtime.dll.a", dir) &&
+            module_build_append(compat, sizeof(compat), "%s/nl_posix_compat.c", dir) &&
+            module_append_platform_cflags(lib_cmd, capacity) &&
+            module_append_path_flag(lib_cmd, capacity, "-x c ", compat) &&
+            module_build_append(lib_cmd, capacity, " -x none") &&
+            module_append_path_flag(lib_cmd, capacity, "", import_lib) &&
+            module_build_append(lib_cmd, capacity, " -lws2_32 -lbcrypt -lcrypt32 -luser32 -ladvapi32 -lpthread");
+    }
+#endif
     return command_ok;
 }
+
+#ifdef __APPLE__
+/* I retain the admitted shared-link recipe when adding dependency recording.
+ * Shell quoting can expand each path byte to at most four bytes. The fixed
+ * suffix, path flag, surrounding quotes and terminator fit within 64 bytes. */
+static char *module_recorded_link_command(const char *command, const char *record) {
+    size_t command_length = strlen(command), record_length = strlen(record);
+    if (command_length > 65536 || record_length > 2047) return NULL;
+    size_t capacity = command_length + 4 * record_length + 64;
+    char *recorded = calloc(capacity, 1);
+    if (!recorded ||
+        !module_build_append(recorded, capacity, "%s -Xlinker -dependency_info", command) ||
+        !module_append_path_flag(recorded, capacity, "-Xlinker ", record)) {
+        free(recorded);
+        return NULL;
+    }
+    return recorded;
+}
+#endif
 
 /* I pin the primary output at both layers without dropping selection flags.
  * The caller still admits auxiliary output options and indirect controls; this
@@ -5515,6 +5895,7 @@ failed:
 
 static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__((unused)),
                                            ModuleBuildMetadata *meta, const char *staging,
+                                           uint64_t *context_before,
                                            uint64_t *preprocessing_before,
                                            const ModulePkgFlags *flags,
                                            cJSON **link_observation __attribute__((unused))) {
@@ -5541,7 +5922,6 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
         return NULL;
     }
 
-    // Check if rebuild needed
     bool needs_rebuild = module_needs_rebuild_with_flags(meta->module_dir, meta, flags);
 
     char *build_dir = needs_rebuild && staging ? strdup(staging) : module_get_artifact_dir(meta->module_dir);
@@ -5576,6 +5956,13 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
 #endif
 
     if (needs_rebuild) {
+        /* I observe a publication context only when I will compile. A cache
+         * hit already brackets its preprocessing check with tool observations. */
+        *context_before = module_build_context(meta);
+        if (!*context_before) {
+            preprocessing_before = NULL;
+            link_observation = NULL;
+        }
         ModuleSnapshotMode mode = preprocessing_before ? module_snapshot_mode(meta, flags) : MODULE_SNAPSHOT_NONE;
         bool external_capture = mode == MODULE_SNAPSHOT_CLANG_EXTERNAL;
         bool admitted = mode != MODULE_SNAPSHOT_NONE;
@@ -5652,6 +6039,24 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             /* I retain every object path even when a large module closure
              * exceeds the former fixed command buffer. Quoting remains exact. */
             char *combine_cmd = NULL;
+#ifdef _WIN32
+            (void)cc; /* the archiver, not the compiler driver, combines here */
+            /* lld's COFF linker has no relocatable (-r) link. I combine the
+             * units into an archive under the same object path; lld reads
+             * archives by content, not by name, when it links the program. */
+            {
+                const char *archiver = getenv("AR");
+                char *quoted_output = module_quote_path(object_file);
+                command_ok &= quoted_output &&
+                    module_append_fragment(&combine_cmd, "rm -f") &&
+                    module_append_fragment(&combine_cmd, quoted_output) &&
+                    module_append_fragment(&combine_cmd, "&&") &&
+                    module_append_fragment(&combine_cmd, archiver && *archiver ? archiver : "llvm-ar") &&
+                    module_append_fragment(&combine_cmd, "rcs") &&
+                    module_append_fragment(&combine_cmd, quoted_output);
+                free(quoted_output);
+            }
+#else
             command_ok &= module_append_fragment(&combine_cmd, cc);
 #ifdef __APPLE__
             command_ok &= module_append_fragment(&combine_cmd, "-nostdlib -r");
@@ -5662,6 +6067,7 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             command_ok &= quoted_output && module_append_fragment(&combine_cmd, "-o") &&
                           module_append_fragment(&combine_cmd, quoted_output);
             free(quoted_output);
+#endif
             for (size_t i = 0; i < meta->c_sources_count; i++) {
                 char *quoted = src_objects[i] ? module_quote_path(src_objects[i]) : NULL;
                 command_ok &= quoted && module_append_fragment(&combine_cmd, quoted);
@@ -5687,13 +6093,8 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
         
         /* Also create shared library for interpreter FFI */
         char shared_lib[1024] = {0};
-        #ifdef __APPLE__
-        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.dylib",
-                 build_dir, meta->name);
-        #else
-        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.so",
-                 build_dir, meta->name);
-        #endif
+        command_ok &= module_build_append(shared_lib, sizeof(shared_lib), "%s/lib%s.%s",
+                                          build_dir, meta->name, NL_FFI_LIBRARY_EXTENSION);
 
         char shared_dir[1024];
         snprintf(shared_dir, sizeof(shared_dir), "%s", build_dir);
@@ -5748,11 +6149,11 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
             /* I preserve an ordinary link when dependency capture is not
              * supported. I admit my retained compiler argument transports,
              * but not indirect user response inputs hidden from this format. */
-            char recorded_command[8192] = {0}, link_record[2048] = {0};
+            char *recorded_command = NULL;
+            char link_record[2048] = {0};
             bool capture = command_ok && link_observation && module_link_response_safe(meta, flags, lib_cmd) &&
                 module_build_append(link_record, sizeof(link_record), "%s/.link-dependencies", build_dir) &&
-                module_build_append(recorded_command, sizeof(recorded_command), "%s -Xlinker -dependency_info", lib_cmd) &&
-                module_append_path_flag(recorded_command, sizeof(recorded_command), "-Xlinker ", link_record);
+                (recorded_command = module_recorded_link_command(lib_cmd, link_record)) != NULL;
             bool final_link = false;
             if (capture) {
                 lib_result = system(recorded_command);
@@ -5778,6 +6179,7 @@ static ModuleBuildInfo* module_build_staged(ModuleBuilder *builder __attribute__
                 if (link_record[0]) (void)unlink(link_record);
                 lib_result = command_ok ? system(lib_cmd) : -1;
             }
+            free(recorded_command);
 #else
             lib_result = command_ok ? system(lib_cmd) : -1;
 #endif
@@ -5830,11 +6232,7 @@ static bool module_validate_artifacts(const char *stage, ModuleBuildMetadata *me
     char name[512];
     snprintf(name, sizeof(name), "%s.o", meta->name);
     if (!module_validate_file(stage, name)) return false;
-#ifdef __APPLE__
-    snprintf(name, sizeof(name), "lib%s.dylib", meta->name);
-#else
-    snprintf(name, sizeof(name), "lib%s.so", meta->name);
-#endif
+    snprintf(name, sizeof(name), "lib%s.%s", meta->name, NL_FFI_LIBRARY_EXTENSION);
     if (!module_validate_file(stage, name)) return false;
     for (size_t i = 0; i < meta->c_sources_count; i++) {
         if (meta->c_sources_count == 1) snprintf(name, sizeof(name), "%s.d", meta->name);
@@ -5939,6 +6337,13 @@ static bool module_sync_fd(int fd) {
 }
 
 static bool module_sync_directory(const char *path, bool ancestors) {
+#ifdef _WIN32
+    /* I flush regular files and publish both renames with MOVEFILE_WRITE_THROUGH.
+     * Windows has no FlushFileBuffers operation on directory handles. */
+    (void)ancestors;
+    struct stat st;
+    return lstat(path, &st) == 0 && S_ISDIR(st.st_mode);
+#else
     int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC | O_NOFOLLOW);
     if (fd < 0) return false;
     bool ok = false;
@@ -5967,6 +6372,7 @@ static bool module_sync_directory(const char *path, bool ancestors) {
     }
     if (fd >= 0 && close(fd) != 0) ok = false;
     return ok;
+#endif
 }
 
 /* I flush only regular files in my private generation, never symlink targets
@@ -5982,20 +6388,26 @@ static bool module_sync_generation(const char *path) {
         struct dirent *entry = readdir(directory);
         if (!entry) { if (errno) ok = false; break; }
         if (!strcmp(entry->d_name, ".") || !strcmp(entry->d_name, "..")) continue;
+#ifdef _WIN32
+        int file = openat(fd, entry->d_name, O_RDWR | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+#else
         int file = openat(fd, entry->d_name, O_RDONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
+#endif
         if (file < 0) { ok = false; break; }
         struct stat st;
         ok = fstat(file, &st) == 0 && S_ISREG(st.st_mode) && module_sync_fd(file);
         if (close(file) != 0) ok = false;
     }
+#ifndef _WIN32
     if (ok) ok = module_sync_fd(fd);
+#endif
     if (closedir(directory) != 0) ok = false;
     return ok;
 }
 
 static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBuildMetadata *meta,
                                                const ModulePkgFlags *flags) {
-    if (meta->c_sources_count == 0) return module_build_staged(builder, meta, NULL, NULL, flags, NULL);
+    if (meta->c_sources_count == 0) return module_build_staged(builder, meta, NULL, NULL, NULL, flags, NULL);
     /* Names become artifact basenames, never paths or shell fragments. */
     if (!meta->name || !meta->name[0] || strlen(meta->name) > 255 ||
         strspn(meta->name, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-") != strlen(meta->name)) {
@@ -6036,11 +6448,11 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
     if (!staged)
         module_trace_evidence(locked != 0 ? "build-lock-acquire" : "build-stage-create", 1, 0, false);
     if (staged) {
-        uint64_t context_before = module_build_context(meta);
+        uint64_t context_before = 0;
         uint64_t preprocessing_before = 0;
         cJSON *link_observation = NULL;
-        info = module_build_staged(builder, meta, stage, context_before ? &preprocessing_before : NULL,
-                                   flags, context_before ? &link_observation : NULL);
+        info = module_build_staged(builder, meta, stage, &context_before, &preprocessing_before,
+                                   flags, &link_observation);
         if (info && info->needs_rebuild) {
             char generation[2048], pointer[2048], temporary[2048], target[2048];
             int g = snprintf(generation, sizeof(generation), "%s/.nano-gen-%s", cache, stage + strlen(stage) - 6);
@@ -6068,7 +6480,8 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
             module_trace_evidence("publish-context", context_before, context_after,
                                  same_inputs && context_before == context_after);
             if (same_inputs && context_before == context_after)
-                module_update_hash_cache(meta->module_dir, meta, stage, preprocessing_before, link_observation);
+                module_update_hash_cache(meta->module_dir, meta, stage, context_after,
+                                         preprocessing_before, link_observation);
             /* I never mutate a published generation. The old pointer remains
              * valid until the complete replacement is visible in one rename. */
             bool renamed = false, linked = false, published = false;
@@ -6077,7 +6490,18 @@ static ModuleBuildInfo* module_build_with_flags(ModuleBuilder *builder, ModuleBu
             if (ok) ok = lstat(generation, &st) != 0 && errno == ENOENT;
             if (ok) ok = renamed = rename(stage, generation) == 0;
             if (ok) ok = module_sync_directory(cache, true);
-            if (ok) ok = linked = symlink(strrchr(generation, '/') + 1, temporary) == 0;
+            if (ok) {
+                const char *name = strrchr(generation, '/') + 1;
+#ifdef _WIN32
+                int marker = open(temporary, O_WRONLY | O_CREAT | O_EXCL | O_CLOEXEC, 0600);
+                linked = marker >= 0;
+                ok = linked && write(marker, name, strlen(name)) == (ssize_t)strlen(name) &&
+                    module_sync_fd(marker);
+                if (linked && close(marker) != 0) ok = false;
+#else
+                ok = linked = symlink(name, temporary) == 0;
+#endif
+            }
             if (ok) ok = published = rename(temporary, pointer) == 0;
             if (ok) ok = module_sync_directory(cache, false);
             if (linked) (void)unlink(temporary);
@@ -6223,17 +6647,26 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
         for (size_t i = 0; i < roots.count; i++) free(roots.sources[i]);
         return true; /* I leave the complete previous path intact on decline. */
     }
-    ModuleBuildMetadata candidate[2] = {*meta, *meta};
-    ModulePkgFlags packages[2] = {{0}, {0}};
-    bool ready[2] = {false, false};
-    int capture_error[2] = {0, 0};
-    /* Both candidates own their selected inputs before either tool query can
+    static const ModuleLinkResponseGrammar grammars[] = {
+        MODULE_LINK_RESPONSE_GNU, MODULE_LINK_RESPONSE_APPLE, MODULE_LINK_RESPONSE_GNU_POSIX
+    };
+    enum { grammar_count = sizeof(grammars) / sizeof(grammars[0]) };
+    ModuleBuildMetadata candidate[grammar_count];
+    ModulePkgFlags packages[grammar_count] = {0};
+    bool ready[grammar_count] = {0}, any_ready = false;
+    bool apple_identity_conflict = false;
+    /* All candidates own their selected inputs before either tool query can
      * mutate an original response. I do not claim one filesystem-wide epoch. */
-    for (size_t index = 0; index < 2; index++) {
+    for (size_t index = 0; index < grammar_count; index++) {
+        candidate[index] = *meta;
         roots.arguments = module_capture_link_arguments((const char *const *)roots.sources,
-            roots.count, index == 0 ? MODULE_LINK_RESPONSE_GNU : MODULE_LINK_RESPONSE_APPLE);
-        if (!roots.arguments) { capture_error[index] = errno; continue; }
+            roots.count, grammars[index]);
+        if (!roots.arguments) {
+            if (grammars[index] == MODULE_LINK_RESPONSE_APPLE) apple_identity_conflict = errno == ELOOP;
+            continue;
+        }
         ready[index] = module_forwarded_candidate(meta, flags, &candidate[index], &packages[index], &roots);
+        any_ready |= ready[index];
         for (size_t i = 0; i < roots.count; i++) free(roots.arguments[i]);
         free(roots.arguments);
     }
@@ -6242,7 +6675,7 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
     bool ok = true;
     char *parent = NULL, *command = NULL;
     char source_dir[2048] = {0}, source_file[2048] = {0};
-    if ((ready[0] || ready[1]) && module_ensure_build_dir(meta->module_dir)) {
+    if (any_ready && module_ensure_build_dir(meta->module_dir)) {
         parent = module_get_build_dir(meta->module_dir);
         command = calloc(65537, 1);
     }
@@ -6258,16 +6691,16 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
         source_ready = fd >= 0;
         if (fd >= 0 && close(fd)) source_ready = false;
     }
-    for (size_t index = 0; source_ready && index < 2; index++) {
+    for (size_t index = 0; source_ready && index < grammar_count; index++) {
         if (!ready[index]) continue;
         if (!module_shared_link_command(&candidate[index], &packages[index], source_file, NULL, NULL, command, 65537)) continue;
         ModuleLinkResponseGrammar grammar = module_query_link_response_grammar(command, parent);
-        if (grammar == (index == 0 ? MODULE_LINK_RESPONSE_GNU : MODULE_LINK_RESPONSE_APPLE)) {
+        if (grammar == grammars[index]) {
             chosen = (int)index;
             packages[index].linker_grammar = grammar;
             break;
         }
-        if (grammar == MODULE_LINK_RESPONSE_APPLE && capture_error[1] == ELOOP) {
+        if (grammar == MODULE_LINK_RESPONSE_APPLE && apple_identity_conflict) {
             fprintf(stderr, "I reject repeated or cyclic response identities for the selected Apple linker\n");
             ok = false;
             break;
@@ -6276,7 +6709,7 @@ static bool module_install_forwarded(const ModuleBuildMetadata *original, Module
     if (source_owned) module_remove_staging(source_dir);
     free(parent);
     free(command);
-    for (size_t index = 0; index < 2; index++) {
+    for (size_t index = 0; index < grammar_count; index++) {
         if ((int)index == chosen) continue;
         module_response_metadata_free(meta, &candidate[index]);
         module_pkg_flags_free(&packages[index]);

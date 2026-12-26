@@ -10,9 +10,9 @@ My user subsequently selected the full 5.0 roadmap, including NanoISA-only
 compilation and matching compiler bytecode. This document records the narrower
 published artifact; it does not replace the acceptance criteria in
 [my roadmap](ROADMAP.md) and [One IR contract](NANOISA_ONLY.md). Those criteria
-remain mandatory. I preserve this tag as history and will publish new evidence
-only after the full contract passes. My next release, v5.1.0, must satisfy
-that full contract; it is not limited to the native map lifetime repair.
+remain open. I published `v5.1.0` with that scope deferred. I record the
+`v5.2.0` hardening changes and the remaining work in
+[my 5.2.0 notes](RELEASE_5.2.md).
 
 ## What changes
 

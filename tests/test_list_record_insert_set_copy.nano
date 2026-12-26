@@ -1,0 +1,95 @@
+# Purpose: I keep my own copy of a record that list_<Record>_insert or
+# list_<Record>_set stores, as push does, so the caller's record can be
+# rebound or dropped without changing or freeing what the list holds (#1639).
+# Features: generic record lists, nested records, string fields, shadow tests
+
+struct Tag { name: string, weight: int }
+struct Item { id: int, label: string, tag: Tag }
+
+fn make_item(id: int, label: string, tag_name: string) -> Item {
+    return Item { id: id, label: label, tag: Tag { name: tag_name, weight: (* id 10) } }
+}
+
+shadow make_item {
+    let item: Item = (make_item 3 "three" "odd")
+    assert (== item.id 3)
+    assert (== item.tag.weight 30)
+}
+
+# I insert and set a record that is a local of this call; it is released
+# when I return, while the list keeps its own copies.
+fn store_local(items: List<Item>, index: int) -> void {
+    let local: Item = (make_item 7 "seven" "local")
+    (list_Item_insert items index local)
+    (list_Item_set items (+ index 1) local)
+}
+
+shadow store_local {
+    let items: List<Item> = (list_Item_new)
+    (list_Item_push items (make_item 1 "one" "pushed"))
+    (list_Item_push items (make_item 2 "two" "pushed"))
+    (store_local items 0)
+    assert (== (list_Item_length items) 3)
+    let first: Item = (list_Item_get items 0)
+    let second: Item = (list_Item_get items 1)
+    assert (== first.label "seven")
+    assert (== second.tag.name "local")
+    (list_Item_free items)
+}
+
+# I rebind the original after storing it; the stored values keep the old
+# fields, including the nested record and its string.
+fn rebound_after_store() -> List<Item> {
+    let items: List<Item> = (list_Item_new)
+    let mut original: Item = (make_item 1 "one" "before")
+    (list_Item_push items original)
+    (list_Item_insert items 0 original)
+    (list_Item_push items (make_item 9 "nine" "filler"))
+    (list_Item_set items 2 original)
+    set original (make_item 99 "changed" "after")
+    assert (== original.id 99)
+    assert (== original.tag.name "after")
+    return items
+}
+
+shadow rebound_after_store {
+    let items: List<Item> = (rebound_after_store)
+    assert (== (list_Item_length items) 3)
+    let inserted: Item = (list_Item_get items 0)
+    let pushed: Item = (list_Item_get items 1)
+    let replaced: Item = (list_Item_get items 2)
+    assert (== inserted.id 1)
+    assert (== inserted.label "one")
+    assert (== inserted.tag.name "before")
+    assert (== inserted.tag.weight 10)
+    assert (== pushed.id 1)
+    assert (== replaced.id 1)
+    assert (== replaced.label "one")
+    assert (== replaced.tag.name "before")
+    (list_Item_free items)
+}
+
+fn describe(item: Item) -> string {
+    return (+ (+ (+ (int_to_string item.id) ":") (+ item.label "/")) item.tag.name)
+}
+
+shadow describe {
+    assert (== (describe (make_item 4 "four" "even")) "4:four/even")
+}
+
+fn main() -> int {
+    let items: List<Item> = (rebound_after_store)
+    (store_local items 1)
+    let mut i: int = 0
+    while (< i (list_Item_length items)) {
+        (println (describe (list_Item_get items i)))
+        set i (+ i 1)
+    }
+    let count: int = (list_Item_length items)
+    (list_Item_free items)
+    if (== count 4) { return 0 } else { return 1 }
+}
+
+shadow main {
+    assert (== (main) 0)
+}

@@ -47,7 +47,8 @@ class NativeByteArrays(unittest.TestCase):
                                 '    return result;\n}\n')
         self.command(*shlex.split(os.environ.get('CC', 'clang')), '-std=c11',
                      '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
-                     '-fno-sanitize-recover=all', native_c, '-lm', '-o', binary)
+                     '-fno-sanitize-recover=all', native_c, ROOT / 'bin/nano_aot_runtime.o',
+                     '-lm', '-o', binary)
         native = self.command(binary)
         self.assertEqual(vm.stdout, native.stdout)
 
@@ -96,6 +97,26 @@ class NativeByteArrays(unittest.TestCase):
                 'PUSH_I64 300\nI64_EQ\nASSERT\n'
                 'LOAD_GLOBAL 0\nARR_POP\nTYPE_CHECK 0\nASSERT\n')
         self.paired('integer-pop', body)
+
+    def test_conversion_words_preserve_integer_writes_until_decoding(self):
+        imports = ('.import "" "vm_bytes_from_string" array string\n'
+                   '.import "" "vm_string_from_bytes" string array\n'
+                   '.import "" "vm_array_sort" array array\n'
+                   '.string initial "X"\n'
+                   '.string decoded "AB"\n'
+                   '.string sorted "BA"\n')
+        body = ('PUSH_STR initial\nCALL_EXTERN 0\n'
+                'PUSH_I64 0\nPUSH_I64 321\nARR_SET\n'
+                'PUSH_I64 -190\nARR_PUSH\nSTORE_LOCAL 0\n'
+                'LOAD_LOCAL 0\nPUSH_I64 0\nARR_GET\nPUSH_I64 321\nI64_EQ\nASSERT\n'
+                'LOAD_LOCAL 0\nARR_POP\nPUSH_I64 -190\nI64_EQ\nASSERT\n'
+                'LOAD_LOCAL 0\nPUSH_I64 -190\nARR_PUSH\n'
+                'PUSH_I64 0\nPUSH_I64 2\nARR_SLICE\n'
+                'DUP\nCALL_EXTERN 1\nPUSH_STR decoded\nSTR_EQ\nASSERT\n'
+                'CALL_EXTERN 2\n'
+                'DUP\nPUSH_I64 0\nARR_GET\nPUSH_I64 -190\nI64_EQ\nASSERT\n'
+                'CALL_EXTERN 1\nPUSH_STR sorted\nSTR_EQ\nASSERT\n')
+        self.paired('conversion-words', body, imports)
 
     def test_tagged_record_pop_preserves_owned_child(self):
         body = ('PUSH_STR retained\nAGG_PACK 0 0 0 1\nARR_LITERAL 8 1\n'

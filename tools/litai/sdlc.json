@@ -1,0 +1,57 @@
+{
+  "schema": "nanolang/litai-sdlc-plan@1",
+  "description": "My release SDLC cycle under the pinned literate-ai (tools/litai/pin.json). literate-ai owns the pin, authority and version gate and the receipt; my native Make lifecycle executes build, test, qualification and packaging, as the literate-ai 1.5.2 native profile requires.",
+  "required_platforms": ["linux-amd64", "macos-arm64", "windows-arm64"],
+  "environment": {
+    "NANO_SHADOW_TIMEOUT_SECONDS": "120",
+    "NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS": "60",
+    "BOOTSTRAP_NANOISA_TIMEOUT": "5400"
+  },
+  "stages": [
+    {
+      "id": "authority",
+      "summary": "pinned literate-ai bootstrap, project validate (authority review current), status (adopted, original-source release authority, native execution) and version authority",
+      "steps": [
+        {"kind": "litai-authority"}
+      ]
+    },
+    {
+      "id": "build",
+      "summary": "platform compiler and self-hosted component build (plus full three-stage NanoISA bootstrap on Unix)",
+      "steps": [
+        {"kind": "command", "platforms": ["linux-amd64", "macos-arm64"], "argv": ["make", "build"], "timeout_seconds": 5400},
+        {"kind": "command", "platforms": ["linux-amd64", "macos-arm64"], "argv": ["make", "bootstrap3", "BOOTSTRAP_NANOISA_TIMEOUT=5400"], "timeout_seconds": 5400},
+        {"kind": "command", "platforms": ["windows-arm64"], "argv": ["make", "modules-index", "platform-release-binaries", "--jobs=4"], "timeout_seconds": 3600},
+        {"kind": "command", "platforms": ["windows-arm64"], "argv": ["make", "stage2", "stage3"], "timeout_seconds": 3600}
+      ]
+    },
+    {
+      "id": "test",
+      "summary": "hosted CI test tier (make test-quick on Unix; SDLC controls, POSIX compat, and 92-case native platform suite across C/interp/VM on Windows ARM64)",
+      "steps": [
+        {"kind": "command", "platforms": ["linux-amd64", "macos-arm64"], "argv": ["make", "test-quick", "TEST_TIMEOUT=3600", "CMD_TIMEOUT=1800"], "timeout_seconds": 7200},
+        {"kind": "command", "platforms": ["windows-arm64"], "argv": ["make", "test-litai-sdlc"], "timeout_seconds": 600},
+        {"kind": "command", "platforms": ["windows-arm64"], "argv": ["{python}", "scripts/native_platform_suite.py", "run", "--platform", "{platform}", "--release", "{release}", "--commit", "{commit}", "--out", "{out}/native-suite"], "timeout_seconds": 3600}
+      ]
+    },
+    {
+      "id": "qualify",
+      "summary": "pre-release qualification: release platform declaration, escaped-example regressions (Unix) and a built-compiler smoke",
+      "steps": [
+        {"kind": "command", "argv": ["{python}", "scripts/release_platform_gate.py", "validate"], "timeout_seconds": 120},
+        {"kind": "command", "platforms": ["linux-amd64", "macos-arm64"], "argv": ["make", "test-examples-regressions"], "timeout_seconds": 3600},
+        {"kind": "hello-smoke", "compiler": "bin/nanoc", "timeout_seconds": 600}
+      ]
+    },
+    {
+      "id": "package",
+      "summary": "install or stage into a fresh prefix, smoke the installed compiler, archive the prefix with its sha256",
+      "steps": [
+        {"kind": "command", "platforms": ["linux-amd64", "macos-arm64"], "argv": ["make", "install", "PREFIX={prefix}"], "timeout_seconds": 3600},
+        {"kind": "command", "platforms": ["windows-arm64"], "argv": ["{python}", "scripts/package_platform_release.py", "--platform", "{platform}", "--release", "{release}", "--stage-dir", "{prefix}"], "timeout_seconds": 600},
+        {"kind": "hello-smoke", "compiler": "{prefix}/bin/nanoc", "nanolang_root": "{prefix}", "timeout_seconds": 600},
+        {"kind": "archive", "source": "{prefix}"}
+      ]
+    }
+  ]
+}

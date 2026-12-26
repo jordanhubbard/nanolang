@@ -62,7 +62,16 @@ IS_SELFHOSTED := $(or $(findstring nanoc_stage1,$(COMPILER)),$(findstring nanoc_
 # The readline module links libreadline via pkg-config. Skip readline-
 # dependent examples when it is not installed so `make examples` stays green
 # on hosts without the development package.
-READLINE_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1; then pkg-config --exists readline >/dev/null 2>&1 && echo yes; elif [ -x /opt/homebrew/bin/pkg-config ]; then /opt/homebrew/bin/pkg-config --exists readline >/dev/null 2>&1 && echo yes; fi')
+READLINE_AVAILABLE := $(shell \
+	if [ "$$(uname -s)" = Darwin ]; then \
+		kegs=/opt/homebrew/opt/readline/lib/pkgconfig:/usr/local/opt/readline/lib/pkgconfig; \
+		export PKG_CONFIG_PATH="$${PKG_CONFIG_PATH:+$$PKG_CONFIG_PATH:}$$kegs"; \
+	fi; \
+	if command -v pkg-config >/dev/null 2>&1; then \
+		pkg-config --exists readline >/dev/null 2>&1 && echo yes; \
+	elif [ -x /opt/homebrew/bin/pkg-config ]; then \
+		/opt/homebrew/bin/pkg-config --exists readline >/dev/null 2>&1 && echo yes; \
+	fi)
 # SDL2 links via pkg-config sdl2; ncurses/mujoco are probed by compiler/loader.
 SDL_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1; then pkg-config --exists sdl2 >/dev/null 2>&1 && echo yes; elif [ -x /opt/homebrew/bin/pkg-config ]; then /opt/homebrew/bin/pkg-config --exists sdl2 >/dev/null 2>&1 && echo yes; fi')
 NCURSES_AVAILABLE := $(shell sh -c 'if command -v pkg-config >/dev/null 2>&1 && (pkg-config --exists ncursesw >/dev/null 2>&1 || pkg-config --exists ncurses >/dev/null 2>&1); then echo yes; elif [ -x /opt/homebrew/bin/pkg-config ] && (/opt/homebrew/bin/pkg-config --exists ncursesw >/dev/null 2>&1 || /opt/homebrew/bin/pkg-config --exists ncurses >/dev/null 2>&1); then echo yes; elif command -v ncurses-config >/dev/null 2>&1; then echo yes; elif [ -f /usr/include/ncurses.h ] || [ -f /usr/local/include/ncurses.h ] || [ -f /opt/homebrew/include/ncurses.h ]; then echo yes; fi')
@@ -577,6 +586,8 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	@echo "Building NanoVM example bytecode (vm_*.nvm)"
 	@echo "=========================================="
 	@built=0; skipped=0; failures=''; \
+	log=$$(mktemp "$${TMPDIR:-/tmp}/nano-vm-examples.XXXXXX") || exit 1; \
+	trap 'rm -f "$$log"' 0; \
 	all='$(ALL_VM_SOURCES)'; \
 	for src in $$all; do \
 	    [ -f "$$src" ] || { echo "  ✗ $$src (listed but missing)"; skipped=$$((skipped+1)); continue; }; \
@@ -587,14 +598,13 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	    else \
 	        stem=$$base; \
 	    fi; \
-	    out="$(BIN_DIR)/vm_$$stem.nvm"; \
 	    grants=$$(sed -n 's/^\# Grants:[[:space:]]*//p' "$$src" | head -n 1); \
-	    if $(VM_COMPILER) "$$src" $$grants --emit-nvm -o "$$out" >/tmp/vm_example_build.log 2>&1; then \
+	    if (cd .. && "$(abspath $(VM_COMPILER))" "examples/$$src" $$grants --emit-nvm -o "$(abspath $(BIN_DIR))/vm_$$stem.nvm") >"$$log" 2>&1; then \
 	        echo "  ✓ vm_$$stem.nvm"; \
 	        built=$$((built+1)); \
 	    else \
-	        reason=$$(grep -m1 '^error:' /tmp/vm_example_build.log | sed 's/^error: //'); \
-	        [ -n "$$reason" ] || reason=$$(tail -1 /tmp/vm_example_build.log); \
+	        reason=$$(grep -m1 '^error:' "$$log" | sed 's/^error: //'); \
+	        [ -n "$$reason" ] || reason=$$(tail -1 "$$log"); \
 	        [ -n "$$reason" ] || reason="nano_virt exited $$? with no diagnostic (crash?)"; \
 	        echo "  ⊘ skipped $$src ($$reason)"; \
 	        failures="$$failures\n    $$src: $$reason"; \
@@ -687,8 +697,9 @@ test: $(COMPILER) $(BIN_DIR)/run_examples$(BIN_SUFFIX)$(BIN_EXT)
 
 # I derive my standalone provider closure from the compiler's module manifest.
 FORTH_SEE_SOURCES = $(addprefix ../modules/forth_see/,$(shell python3 -c 'import json; print(" ".join(json.load(open("../modules/forth_see/module.json"))["c_sources"]))'))
-../modules/forth_see/.build/libforth_see.so: $(FORTH_SEE_SOURCES) ../modules/forth_see/module.json ../modules/forth_see/forth_see.h ../modules/nanoisa/nanoisa.h
-	@mkdir -p ../modules/forth_see/.build
+FORTH_SEE_BUILD_DIR ?= ../modules/forth_see/.build
+$(FORTH_SEE_BUILD_DIR)/libforth_see.so: $(FORTH_SEE_SOURCES) ../modules/forth_see/module.json ../modules/forth_see/forth_see.h ../modules/nanoisa/nanoisa.h
+	@mkdir -p "$(@D)"
 	$(CC) -Wall -Wextra -Werror -std=c99 -D_GNU_SOURCE -fPIC -shared \
 	    -I../modules/forth_see -I../modules/nanoisa -I../src/nanoisa -I../src \
 	    -o $@ $(FORTH_SEE_SOURCES) -lm
@@ -699,15 +710,15 @@ $(BIN_DIR)/nl_forth_interpreter_vm: language/nl_forth_interpreter.nano $(BIN_DIR
 	@echo "Building $@..."
 	$(BIN_DIR)/nano_virt $< --emit-nvm -o $@
 
-../build/test_forth_see: ../tests/nanoisa/test_forth_see.c ../modules/forth_see/.build/libforth_see.so
+../build/test_forth_see: ../tests/nanoisa/test_forth_see.c $(FORTH_SEE_BUILD_DIR)/libforth_see.so
 	@mkdir -p ../build
 	$(CC) -Wall -Wextra -Werror -std=c99 -I../modules/forth_see \
-	    -o $@ $< -L../modules/forth_see/.build -lforth_see
+	    -o $@ $< -L$(FORTH_SEE_BUILD_DIR) -lforth_see
 
 .PHONY: test-forth-see
 test-forth-see: $(BIN_DIR)/nl_forth_interpreter_vm ../build/test_forth_see
-	@DYLD_LIBRARY_PATH=../modules/forth_see/.build \
-	    LD_LIBRARY_PATH=../modules/forth_see/.build \
+	@DYLD_LIBRARY_PATH=$(FORTH_SEE_BUILD_DIR) \
+	    LD_LIBRARY_PATH=$(FORTH_SEE_BUILD_DIR) \
 	    ../build/test_forth_see $(BIN_DIR)/nl_forth_interpreter_vm
 
 test-forth: test-forth-see
@@ -717,7 +728,7 @@ test-forth: test-forth-see
 	@echo "=========================================="
 	@cd .. && FORTH_FILE=examples/language/forth/run_tests.fs bin/nano_vm bin/nl_forth_interpreter_vm
 
-run-forth: $(BIN_DIR)/nl_forth_interpreter_vm ../modules/forth_see/.build/libforth_see.so
+run-forth: $(BIN_DIR)/nl_forth_interpreter_vm $(FORTH_SEE_BUILD_DIR)/libforth_see.so
 	@cd .. && FORTH_INTERACTIVE=1 bin/nano_vm bin/nl_forth_interpreter_vm
 
 $(BIN_DIR)/forth:

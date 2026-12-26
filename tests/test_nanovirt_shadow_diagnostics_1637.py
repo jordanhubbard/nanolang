@@ -123,6 +123,21 @@ class ShadowDiagnostics1637(unittest.TestCase):
                     self.assertIn('TYPE MISMATCH', combined)
                     self.assertEqual(output.read_bytes(), PRIOR)
 
+    def test_void_if_tail_inside_match_arm_compiles_cleanly(self):
+        example = ROOT / 'examples/language/nl_result_propagation.nano'
+        with tempfile.TemporaryDirectory(prefix='nano-1637-') as tmp:
+            output = Path(tmp) / 'nl_result_propagation.nvm'
+            result = self.compile(example, output, '--emit-nvm')
+            combined = result.stdout + result.stderr
+            self.assertEqual(result.returncode, 0, combined)
+            self.assertNotIn('TYPE MISMATCH', combined)
+            self.assertNotIn('E001', combined)
+            self.assertIn('PASS', combined)
+            run = subprocess.run([str(NANO_VM), str(output)], cwd=ROOT,
+                                 capture_output=True, text=True, timeout=30)
+            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+            self.assertIn('PASS', run.stdout)
+
 
 if __name__ == '__main__':
     unittest.main()

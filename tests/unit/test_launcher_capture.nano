@@ -180,9 +180,15 @@ fn kill_escalates_to_sigkill() -> string {
 shadow kill_escalates_to_sigkill {
     let logged: string = (kill_escalates_to_sigkill)
     assert (str_contains logged "ignoring-term")
-    # SIGTERM was trapped away, so the reap only completes because pm_kill
-    # escalated to SIGKILL instead of blocking the launcher forever.
-    assert (str_contains logged "I reaped this process with status -9")
+    let mut windows: bool = false
+    unsafe { set windows (== (getenv "OS") "Windows_NT") }
+    if windows {
+        # My TERM request terminates the Windows job.
+        assert (str_contains logged "I reaped this process with status -15")
+    } else {
+        # My POSIX child ignores SIGTERM, so I wait for SIGKILL status.
+        assert (str_contains logged "I reaped this process with status -9")
+    }
 }
 
 fn kill_stops_descendant() -> bool {

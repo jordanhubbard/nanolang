@@ -157,8 +157,7 @@ extern fn Mix_PausedMusic() -> int
 extern fn nl_mix_set_post_mix(_callback: fn(Mix_UserData, Mix_AudioBuffer, int) -> void, _arg: Mix_UserData) -> int
 extern fn nl_mix_clear_post_mix() -> void
 
-# Query mixing channels
-# Returns number of channels in use
+# I query the number of allocated mixer channels without changing it.
 extern fn Mix_GetNumChannels() -> int
 
 # === Error Handling ===
@@ -168,5 +167,5 @@ extern fn Mix_GetNumChannels() -> int
 # A successful operation clears it; read it before starting another operation.
 extern fn Mix_GetError() -> string
 
-# I clear the adapter error snapshot and return zero.
-extern fn Mix_ClearError() -> int
+# I clear the current thread's SDL error and my mixer error snapshot.
+extern fn Mix_ClearError() -> void

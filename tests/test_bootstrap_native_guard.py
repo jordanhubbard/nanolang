@@ -1,4 +1,5 @@
 """I check bootstrap's native-host allowance and generated-product refusal."""
+import hashlib
 import os
 import json
 from pathlib import Path
@@ -97,7 +98,17 @@ class BootstrapNativeGuard(unittest.TestCase):
             rejected = subprocess.run([wrapper, product, '-o', work / 'product'],
                                       env=environment, capture_output=True, timeout=30)
             self.assertEqual(rejected.returncode, 91)
-            self.assertTrue(marker.exists())
+            record = json.loads(marker.read_text())
+            arguments = [str(product), '-o', str(work / 'product')]
+            self.assertEqual(record['argv'], [str(wrapper), *arguments])
+            self.assertEqual(record['compiler_argv'], ['cc', *arguments])
+            self.assertEqual(record['cwd'], os.getcwd())
+            self.assertEqual(record['input_identities'], [{
+                'argument': str(product),
+                'resolved': str(product.resolve()),
+                'admitted': False,
+                'sha256': hashlib.sha256(product.read_bytes()).hexdigest(),
+            }])
             self.assertFalse((work / 'product').exists())
             self.assertEqual(calls.read_text(), 'native-host-artifact\n')
             probe = subprocess.run([wrapper, '-E', host], env=environment,

@@ -1,5 +1,7 @@
 """I require complete owned patterns and execute their transferred bindings."""
 from pathlib import Path
+import os
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -12,24 +14,50 @@ shadow close { assert (== (close Handle { fd: 7 }) 7) }
 
 
 class OwnedRecordPatterns(unittest.TestCase):
+    def check_native(self, module, vm_stdout):
+        source = module.with_suffix(".c")
+        binary = module.parent / "native"
+        cc = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC") or os.environ.get("CC") or "cc")
+        commands = (
+            ([ROOT / "bin/nvm2c", module, "-o", source], 120),
+            ([*cc, "-std=c11", "-Wall", "-Wextra", "-Werror",
+              "-fno-sanitize-recover=all", source, "-lm", "-o", binary], 120),
+            ([binary], 10),
+        )
+        for command, timeout in commands:
+            result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=timeout)
+            self.assertEqual(result.returncode, 0, f"{command[0]}\n{result.stdout}{result.stderr}")
+        self.assertEqual(result.stdout, vm_stdout)
+
     def check_case(self, source, accepted, stdout=None, diagnostic=None, prefix=PREFIX):
-        for compiler in ("nanoc_c", "nanoc_stage1", "nanoc_stage2", "nano_virt"):
-            with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix="nano-owned-pattern-") as tmp:
+        routes = (
+            ("nanoc_c", False),
+            ("nanoc_stage1", False),
+            ("nanoc_stage2", False),
+            ("nano_virt", True),
+            ("nanoc_stage1", True),
+            ("nanoc_stage2", True),
+        )
+        for compiler, emit_nvm in routes:
+            target = "nvm" if emit_nvm else "native"
+            with self.subTest(compiler=compiler, target=target), tempfile.TemporaryDirectory(prefix="nano-owned-pattern-") as tmp:
                 path = Path(tmp) / "case.nano"
-                output = Path(tmp) / ("case.nvm" if compiler == "nano_virt" else "program")
+                output = Path(tmp) / ("case.nvm" if emit_nvm else "program")
                 path.write_text(prefix + source)
                 output.write_bytes(b"prior artifact")
                 command = [str(ROOT / "bin" / compiler), str(path), "-o", str(output)]
-                if compiler == "nano_virt":
+                if emit_nvm:
                     command.append("--emit-nvm")
                 result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120)
                 if accepted:
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                    run = [str(output)] if compiler != "nano_virt" else [str(ROOT / "bin/nano_vm"), str(output)]
+                    run = [ROOT / "bin/nano_vm", output] if emit_nvm else [output]
                     result = subprocess.run(run, cwd=ROOT, capture_output=True, text=True, timeout=10)
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     if stdout is not None:
                         self.assertEqual(result.stdout, stdout)
+                    if emit_nvm:
+                        self.check_native(output, result.stdout)
                 else:
                     self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
                     if diagnostic is not None:

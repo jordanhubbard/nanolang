@@ -11,13 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class NativeShadowEmitter(unittest.TestCase):
+    compilers = ("nanoc_c", "nanoc_stage2")
+
     @classmethod
     def setUpClass(cls):
         cls.workspace = tempfile.TemporaryDirectory(prefix="nano-native-shadows-")
         cls.directory = Path(cls.workspace.name)
         cls.addClassCleanup(cls.workspace.cleanup)
         cls.emitters = []
-        for compiler in ("nanoc_c", "nanoc_stage2"):
+        for compiler in cls.compilers:
             emitter = cls.directory / compiler
             result = cls.run_command([ROOT / "bin" / compiler,
                                       ROOT / "tests/selfhost_shadow_emitter.nano", "-o", emitter], 300)
@@ -79,7 +81,7 @@ class NativeShadowEmitter(unittest.TestCase):
         source = self.directory / "isolated.nano"
         source.write_text('fn main()->int { (println "product") return 7 } '
                           'shadow main { assert (== (main) 7) }')
-        for compiler in ("nanoc_c", "nanoc_stage2"):
+        for compiler in self.compilers:
             with self.subTest(compiler=compiler):
                 binary = self.directory / ("isolated-" + compiler)
                 compiled = self.run_command([ROOT / "bin" / compiler, source, "-o", binary], 90)
@@ -164,7 +166,7 @@ class NativeShadowEmitter(unittest.TestCase):
                 self.assertEqual(output.read_text(), "preserve me")
 
     def test_record_string_survives_callee_locals(self):
-        for compiler in ("nanoc_c", "nanoc_stage2"):
+        for compiler in self.compilers:
             with self.subTest(compiler=compiler):
                 binary = self.directory / "string-lifetime"
                 result = self.run_command([ROOT / "bin" / compiler,
@@ -175,4 +177,7 @@ class NativeShadowEmitter(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    if "--c-seed-only" in sys.argv:
+        sys.argv.remove("--c-seed-only")
+        NativeShadowEmitter.compilers = ("nanoc_c",)
     unittest.main()

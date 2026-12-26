@@ -10,6 +10,28 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def assert_sanitizer_shells(jobs):
+    container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell'
+    host_shells = {
+        'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
+        'Require successful instrumented Stage 1': 'bash',
+        'Require the retained instrumented Stage 2 checkpoint': 'bash',
+        'Show sanitizer error logs on failure': 'bash',
+        'Pack the exact sanitizer source': 'bash',
+        'Check out the retained sanitizer source': 'bash',
+    }
+    for name in ('sanitizers-stage1', 'sanitizers-stage2', 'sanitizers-units'):
+        job = jobs[name]
+        assert 'instrumented-image' in job['needs']
+        assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
+        assert 'needs.instrumented-image.outputs.image-id' in job['env']['NANO_CI_IMAGE_ID']
+        for step in job['steps']:
+            step_name = step['name']
+            if 'run' in step:
+                assert step.get('shell') == host_shells.get(step_name), f'I found an unexpected shell for {name}: {step_name}.'
+            assert step_name not in ('Install dependencies', 'Install Python dependencies')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archive', type=Path)
@@ -25,36 +47,37 @@ def main():
     producer = temporary / 'container-smoke-producer.sh'
     producer.write_text(r'''echo 'container-output=retained' >> "$GITHUB_OUTPUT"
 echo 'I retained the container summary.' >> "$GITHUB_STEP_SUMMARY"
-python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint
+python3 -m unittest tests.test_ci_container tests.test_ci_bootstrap_checkpoint tests.test_ci_test_shard tests.test_ci_workflow
+bash tests/test_release_workflow.sh
 python3 - <<'INNER'
 import json, os, subprocess, sys
 from pathlib import Path
 sys.path.insert(0, '/workspace/scripts')
 import ci_bootstrap_checkpoint as checkpoint
+from ci_container_smoke import assert_sanitizer_shells
 import yaml
 jobs = yaml.safe_load(Path('/workspace/.github/workflows/ci.yml').read_text())['jobs']
-container_shell = 'bash scripts/ci-log-step.sh {0} python3 scripts/ci_container.py shell'
-host_shells = {
-    'Verify and load the immutable instrumented image': 'bash scripts/ci-log-step.sh {0} bash --noprofile --norc -eo pipefail',
-    'Require successful instrumented Stage 1': 'bash',
-    'Show sanitizer error logs on failure': 'bash',
-}
-for name in ('sanitizers-stage1', 'sanitizers'):
-    job = jobs[name]
-    assert 'instrumented-image' in job['needs']
-    assert job['defaults']['run']['shell'] == container_shell, f'I require the logged container shell for {name}.'
-    assert 'needs.instrumented-image.outputs.image-id' in job['env']['NANO_CI_IMAGE_ID']
-    for step in job['steps']:
-        step_name = step['name']
-        if 'run' in step:
-            assert step.get('shell') == host_shells.get(step_name), f'I found an unexpected shell for {name}: {step_name}.'
-        assert step_name not in ('Install dependencies', 'Install Python dependencies')
+assert_sanitizer_shells(jobs)
 root = Path('/ci-temp/container-checkpoint-probe')
 (root/'bin').mkdir(parents=True, exist_ok=True)
 (root/'tiny.c').write_text('int main(void) { volatile int n = 7; return n == 7 ? 0 : 1; }\n')
 subprocess.run(['cc','-O1','-g','-fsanitize=address,undefined',str(root/'tiny.c'),'-o',str(root/'bin/nanoc_stage1')],check=True)
 (root/'bin/probe').write_bytes((root/'bin/nanoc_stage1').read_bytes()); (root/'bin/probe').chmod(0o755)
 subprocess.run([str(root/'bin/probe')],check=True)
+subprocess.run([sys.executable, 'scripts/embed_managed_runtime.py',
+                '--header', str(root/'managed_runtime_ir.h'),
+                '--manifest', str(root/'managed_runtime_ir.json')], check=True)
+wasm = root/'probe.wasm'
+(root/'wasm.c').write_text('int nano_entry(void) { return 42; }\n')
+subprocess.run(['clang', '--target=wasm32-unknown-unknown', '-nostdlib',
+                '-Wl,--no-entry', '-Wl,--export=nano_entry', str(root/'wasm.c'), '-o', str(wasm)], check=True)
+run = subprocess.run(['wasmtime', 'run', '--invoke', 'nano_entry', str(wasm)],
+                     check=True, capture_output=True, text=True)
+assert run.stdout.strip() == '42'
+subprocess.run(['node', '-e',
+                'const m = new WebAssembly.Module(require("fs").readFileSync(process.argv[1]));'
+                'if (new WebAssembly.Instance(m).exports.nano_entry() !== 42) process.exit(1);',
+                str(wasm)], check=True)
 clang = ['clang', '-O1', '-g', '-fsanitize=address,undefined,function', '-fno-sanitize-recover=all']
 (root/'provider.c').write_text('int probe(void) { return 7; }\n')
 (root/'caller.c').write_text('int probe(void);\nint main(void) { return probe() == 7 ? 0 : 1; }\n')

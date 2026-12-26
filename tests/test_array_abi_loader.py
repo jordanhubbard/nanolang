@@ -28,8 +28,8 @@ class ArrayAbiLoader(unittest.TestCase):
 
             shared = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared", "-fPIC"]
             dependency = build("dependency.dylib", """
-                #include <stdint.h>
-                const uint32_t borrowed__nano_array_abi = 1;
+                #include "runtime/dyn_array.h"
+                NANO_EXPORT_ARRAY_ABI(borrowed);
                 int dependency(void) { return 7; }
                 """, shared)
             library = build("artifact.dylib", """
@@ -45,6 +45,7 @@ class ArrayAbiLoader(unittest.TestCase):
             probe = build("probe", """
                 #include "runtime/ffi_loader.h"
                 #include "runtime/native_array_abi.h"
+                #include "runtime/dyn_array.h"
                 #include <assert.h>
                 #include <string.h>
                 #include <sys/wait.h>
@@ -58,23 +59,20 @@ class ArrayAbiLoader(unittest.TestCase):
                     assert(ffi_loader_init(false));
                     assert(ffi_loader_open("fixture", argv[1]));
                     const char *names[] = {"matching", "mismatch", "legacy", "borrowed"};
-                    const bool accepted[] = {true, false, true, false};
+                    const uint32_t accepted[] = {NANO_DYN_ARRAY_ABI_VERSION, 0, 1, 0};
                     char error[512];
                     for (int i = 0; i < 4; ++i) {
                         void *fn = ffi_loader_resolve_module(names[i], "fixture");
                         assert(fn);
-                        assert(ffi_loader_check_array_abi("fixture", names[i], fn, 1,
-                                                         error, sizeof error) == accepted[i]);
-                        assert(accepted[i] ? !error[0] : strstr(error, "native array ABI") != NULL);
-                        assert(ffi_loader_check_array_abi(NULL, names[i], fn, 1,
-                                                         error, sizeof error) == accepted[i]);
-                        assert(!ffi_loader_check_array_abi(NULL, names[i], fn, 2,
-                                                          error, sizeof error));
-                        assert(!ffi_loader_check_array_abi("fixture", names[i], fn, 2,
-                                                          error, sizeof error));
                         assert(!ffi_loader_check_array_abi("absent", names[i], fn, 1,
                                                           error, sizeof error));
-                        for (uint32_t expected = 1; expected <= 2; ++expected) {
+                        for (uint32_t expected = 1; expected <= NANO_DYN_ARRAY_ABI_VERSION; ++expected) {
+                            bool matches = expected == accepted[i];
+                            assert(ffi_loader_check_array_abi("fixture", names[i], fn, expected,
+                                                             error, sizeof error) == matches);
+                            assert(matches ? !error[0] : strstr(error, "native array ABI") != NULL);
+                            assert(ffi_loader_check_array_abi(NULL, names[i], fn, expected,
+                                                             error, sizeof error) == matches);
                             pid_t child = fork();
                             assert(child >= 0);
                             if (!child) {
@@ -85,7 +83,7 @@ class ArrayAbiLoader(unittest.TestCase):
                             }
                             int status;
                             assert(waitpid(child, &status, 0) == child);
-                            if (expected == 1 && accepted[i])
+                            if (matches)
                                 assert(WIFEXITED(status) && WEXITSTATUS(status) == 0);
                             else
                                 assert(WIFSIGNALED(status) && WTERMSIG(status) == SIGABRT);

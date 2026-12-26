@@ -7,17 +7,17 @@
 #define NANOLANG_DYN_ARRAY_H
 
 #include "gc.h"
+#include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>
 
-#define NANO_DYN_ARRAY_ABI_VERSION 1u
+#define NANO_DYN_ARRAY_ABI_VERSION 2u
 /* I attach the compiled layout version to each array-bearing foreign export. */
 #define NANO_EXPORT_ARRAY_ABI(function) \
     __attribute__((visibility("default"))) const uint32_t function##__nano_array_abi = NANO_DYN_ARRAY_ABI_VERSION
 
-/* I share my exact existing C types with standalone generated adapters.
- * Equal layout alone does not make a different function pointer type valid.
- * I keep enum values, member names/types/order and ABI version unchanged. */
+/* I share my exact C types with standalone generated adapters.
+ * Equal layout alone does not make a different function pointer type valid. */
 #define NANO_DYN_ARRAY_ABI_TYPES \
     typedef enum { \
         ELEM_INT = 1, ELEM_U8 = 8, ELEM_FLOAT = 2, ELEM_STRING = 3, \
@@ -25,7 +25,7 @@
     } ElementType; \
     typedef struct { \
         int64_t length; int64_t capacity; ElementType elem_type; \
-        uint8_t elem_size; void *data; \
+        size_t elem_size; void *data; \
     } DynArray;
 
 #ifndef NANO_DYN_ARRAY_ABI_TYPES_DEFINED
@@ -45,8 +45,8 @@ static inline bool dyn_array_has_storage(const DynArray *array, ElementType type
 /* I return NULL when construction or cloning cannot allocate representable
  * storage. Growth, reserve and first struct insertion abort on allocation or
  * capacity overflow: those APIs cannot report failure, and callers must not
- * continue writing into old storage. Struct width is currently 1..255 bytes
- * in this native ABI. Cloning copies flat record bytes, not owned child graphs. */
+ * continue writing into old storage. Cloning copies flat record bytes,
+ * not owned child graphs. */
 /* Create new empty dynamic array */
 DynArray* dyn_array_new(ElementType elem_type);
 
@@ -112,6 +112,10 @@ void dyn_array_reserve(DynArray* arr, int64_t new_capacity);
 
 /* Clone array (deep copy) */
 DynArray* dyn_array_clone(DynArray* arr);
+
+/* I copy both arrays' element slots in order into a new array. */
+DynArray* dyn_array_concat(const DynArray* left, const DynArray* right);
+
 /* I sort a new scalar array. NaNs sort last; equal elements are not stable.
  * NULL reports invalid metadata, unsupported elements or allocation failure. */
 DynArray* dyn_array_sorted(DynArray* arr);
