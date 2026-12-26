@@ -5291,3 +5291,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T21:22:49Z] I reconcile my work branch with main and preserve my declared-owner and nominal collision checks (#1840). (task:01a2af14, by:Software Engineer/software_engineer)
 - [2026-12-25T23:04:56Z] I check the nominal match-arm diagnostic before shadow execution or native output publication (#1841). (task:01a2af70, by:Software Engineer/software_engineer)
 - [2026-12-26T00:52:56Z] I make SQLite and example foreign calls explicit, restore typed list operations, and retain distinct playlist paths (#1842). (task:01a2afcc, by:Software Engineer/software_engineer)
+- [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
