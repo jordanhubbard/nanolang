@@ -28,6 +28,7 @@ class RetainedRunnerTests(unittest.TestCase):
             Path(".bootstrap3.built").touch()
             Path("bin/nanoc").symlink_to("nanoc_stage2")
             Path("Makefile").write_text(
+                "SHELL := /usr/bin/env bash\n"
                 "CMD_TIMEOUT ?= 600\n"
                 "test-nested:\n"
                 "\t@$(MAKE) -k test-alarm test-padding\n"
@@ -70,6 +71,7 @@ class RetainedRunnerTests(unittest.TestCase):
             self.assertEqual([item["make_exit"] for item in diagnostics],
                              [2, 2, 2, 2, 0, -signal.SIGKILL])
             self.assertIn("Alarm clock", diagnostics[0]["alarm_diagnostic"])
+            self.assertRegex(diagnostics[1]["alarm_diagnostic"], r"line \d+:\s+\d+ Alarm clock")
             self.assertEqual(diagnostics[-1]["deadline_seconds"], 3)
             self.assertFalse(Path("unexpected").exists())
             self.assertTrue(all(len(item["host_load_at_start"]) == 3 for item in diagnostics))

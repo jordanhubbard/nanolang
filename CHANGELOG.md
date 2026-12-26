@@ -5306,3 +5306,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
 - [2026-12-26T16:29:17Z] I audit my original 483-case dispatch, native recipe and deadline gaps, and retained golden acceptance policy (#1044). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T16:41:44Z] I split my retained Make cases into bounded actions and record recipe alarms and case deadlines in command diagnostics (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T16:55:46Z] I preserve Bash recipe alarms in my retained test diagnostics. (task:01a274ef, by:Software Engineer/software_engineer)

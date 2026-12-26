@@ -16,11 +16,13 @@ TAIL_BYTES = 4096
 CASE_ID = re.compile(r"[A-Za-z0-9_.-]+")
 # GNU Make reports a recipe killed by SIGALRM, including in recursive Make.
 # A recipe that handles the signal in its shell may emit the shell diagnostic
-# followed by Make's Error 142. I require both lines for that form.
+# followed by Make's Error 142. Bash includes the line number, PID and command.
+# I require both lines for a shell-handled alarm.
 MAKE_ERROR = rb"^(?:g?make)(?:\[\d+\])?: \*\*\* \[[^\n]+\] "
 ALARM = rb"Alarm clock(?:: 14)?"
 MAKE_ALARM = re.compile(MAKE_ERROR + ALARM + rb"\s*$")
 SHELL_ALARM = re.compile(rb"^(?:.*: )?" + ALARM + rb"\s*$")
+BASH_ALARM = re.compile(rb"^[^\n]+: line \d+:[ \t]+\d+[ \t]+" + ALARM + rb"[ \t]+\S")
 MAKE_ALARM_EXIT = re.compile(MAKE_ERROR + rb"Error 142\s*$")
 
 
@@ -32,7 +34,7 @@ def alarm_diagnostic(log_path):
                 return line.decode("utf-8", "replace").strip()
             if shell_alarm is not None and MAKE_ALARM_EXIT.match(line):
                 return (shell_alarm + line).decode("utf-8", "replace").strip()
-            shell_alarm = line if SHELL_ALARM.match(line) else None
+            shell_alarm = line if SHELL_ALARM.match(line) or BASH_ALARM.match(line) else None
     return None
 
 
