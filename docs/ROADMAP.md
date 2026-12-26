@@ -41,6 +41,15 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+## My retained root identity on Darwin ([#1056](https://github.com/jordanhubbard/nanolang/issues/1056))
+
+I track this framework repair under L2 of my [delivery plan](RELEASE_DELIVERY_PLAN.md).
+My [Literate AI candidate](https://github.com/jordanhubbard/literate-ai/pull/765) addresses [framework issue #764](https://github.com/jordanhubbard/literate-ai/issues/764).
+
+- [x] I reproduce both directions of the simulated Darwin device discrepancy before the fix. At framework commit `720ed37` I pass 28 retained-input and eight dependency tests on Linux. I re-observe the first named ancestor through the current absolute path, require its exact held identity, and keep the full retained lineage checks. I report both device IDs if I cannot confirm the path.
+- [ ] I verify the framework change on a native APFS system/data volume group and adopt a reviewed, checksummed framework distribution.
+- [ ] I replay my original retained lifecycle at that pin with the original corpus and deadlines, exact platform and sanitizer gates, and current verifier-owned receipts.
+
 ## My original JUnit corpus ([#1081](https://github.com/jordanhubbard/nanolang/issues/1081))
 
 - [x] I recover the exact Linux x64 job metadata and raw log for job `128477711690` at requested head `435dae34cc2c`. The blocking language selection passes 19 of 19. My later JUnit selection reports 173 passes, 64 compile failures and zero skips. Its command exits 2 under `continue-on-error` and GitHub records a successful step conclusion. Both suite commands invoke the installed Stage 2 driver through `./bin/nanoc` with runner backend `c`. [Original diagnostics and checkout identity](https://github.com/jordanhubbard/nanolang/tree/2f31bb7c9/docs/evidence/junit-failures-20261107)
