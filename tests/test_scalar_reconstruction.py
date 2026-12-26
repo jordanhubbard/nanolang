@@ -277,6 +277,56 @@ shadow {name} {{ assert (== ({name}) {expected}) }}
                                     for i, fn in enumerate(facts['functions']))
                 self.paired(None, 7, shadows, module_bytes=module.read_bytes())
 
+    def test_ordinary_scalar_formals_from_actual_source_producers(self):
+        source_text = '''fn walk(start: int, limit: int, stop: bool) -> int {
+    let mut step: int = start
+    let mut visits: int = 0
+    while (< step limit) {
+        set visits (+ visits 1)
+        if (== step 2) {
+            if stop { return (+ 40 visits) }
+        }
+        set step (+ step 1)
+    }
+    return visits
+}
+shadow walk {
+    assert (== (walk 3 3 true) 0)
+    assert (== (walk 2 3 true) 41)
+    assert (== (walk 0 3 true) 43)
+    assert (== (walk 0 3 false) 3)
+}
+fn main() -> int { return (- (walk 0 3 true) 1) }
+shadow main { assert (== (main) 42) }
+'''
+        vm = ROOT/'bin/nano_vm'
+        isa = ROOT/'bin/nanoisa'
+        producers = ((vm, COMPILER_DIR/'nanoc_seed.nvm', '--'),
+                     *((producer,) for producer in SOURCE_PRODUCERS))
+        for producer in producers:
+            with self.subTest(producer=producer), tempfile.TemporaryDirectory(prefix='nano-formals-') as d:
+                directory = Path(d)
+                source, module = directory/'input.nano', directory/'input.nvm'
+                source.write_text(source_text)
+                self.checked([*producer, source, '--emit-nvm', '-o', module])
+                source.unlink()
+                self.checked([vm, '--verify-only', module])
+                dump = self.checked([isa, 'dump', module]).stdout
+                facts = json.loads(self.checked([ROOT/'bin/nanoisa_hl_facts', module]).stdout)
+                functions = {fn['name']: i for i, fn in enumerate(facts['functions'])}
+                self.assertEqual(functions.keys(), {'main', 'walk'})
+                self.assertEqual(re.findall(r'(?m)^\.parameters (.+)$', dump),
+                                 [f"{functions['walk']} int int bool"])
+                transported = self.assemble(directory, dump).read_bytes()
+                self.assertEqual(transported, module.read_bytes())
+
+                walk_name = f"nlr_f{functions['walk']}_walk"
+                main_name = f"nlr_f{functions['main']}_main"
+                walk_shadow = re.search(r'(?ms)^shadow walk \{.*?^\}', source_text).group()
+                shadows = (walk_shadow.replace('walk', walk_name) + '\n' +
+                           f'shadow {main_name} {{ assert (== ({main_name}) 42) }}')
+                self.paired(None, 42, shadows, names=('while (',), module_bytes=transported)
+
     def test_diamond_both_results_and_definite_assignment(self):
         for flag in (0,1):
             with self.subTest(flag=flag):
