@@ -2,7 +2,7 @@ name: Darwin translator function-type qualification
 
 on:
   push:
-    branches: [vteam/nanolang-work, vteam/nanolang-work-01a2b0c1-999]
+    branches: [vteam/nanolang-work]
     paths:
       - .github/workflows/darwin-translator-function-types.yml
       - tests/test_array_adapter_function_types.py

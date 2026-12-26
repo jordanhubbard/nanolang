@@ -26,22 +26,23 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def resolve_function_type_clang():
-    override = os.environ.get("NANO_FUNCTION_TYPE_CC")
+def resolve_function_type_clang(env=None):
+    environ = os.environ if env is None else env
+    override = environ.get("NANO_FUNCTION_TYPE_CC")
     if override:
         return shlex.split(override)
-    cc = os.environ.get("CC")
+    cc = environ.get("CC")
     if cc:
         candidate = shlex.split(cc)
         if candidate:
             try:
                 version = subprocess.run([candidate[0], "--version"], capture_output=True,
-                                         text=True, timeout=15)
+                                         text=True, timeout=15, env=environ)
             except OSError:
                 version = None
             if version and version.returncode == 0 and "clang" in (version.stdout + version.stderr).lower():
                 return candidate
-    return shlex.split(shutil.which("clang") or "")
+    return shlex.split(shutil.which("clang", path=environ.get("PATH")) or "")
 
 
 CLANG = resolve_function_type_clang()
@@ -176,6 +177,38 @@ class ArrayAdapterFunctionTypes(unittest.TestCase):
             '_Static_assert(sizeof(((DynArray *)0)->elem_size) == sizeof(size_t), "width");\n'
             'int main(void) { return 0; }\n')
         self.run_checked([*CLANG, "-std=c11", "-Wall", "-Wextra", "-Werror", "-Isrc", "-fsyntax-only", probe])
+
+    def test_compiler_selection_prefers_explicit_and_clang_cc(self):
+        with tempfile.TemporaryDirectory(prefix="nano-ft-cc-") as tmp:
+            root = Path(tmp)
+            path_dir = root / "path"
+            path_dir.mkdir()
+            path_clang = path_dir / "clang"
+            path_clang.write_text("#!/bin/sh\necho 'Apple clang version 21.0.0'\n")
+            path_clang.chmod(0o700)
+            brew_clang = root / "homebrew-clang"
+            brew_clang.write_text("#!/bin/sh\necho 'Homebrew clang version 21.1.0'\n")
+            brew_clang.chmod(0o700)
+            gcc = root / "gcc"
+            gcc.write_text("#!/bin/sh\necho 'gcc (Ubuntu) 13.3.0'\n")
+            gcc.chmod(0o700)
+
+            base = {"PATH": str(path_dir)}
+            # Explicit NANO_FUNCTION_TYPE_CC always wins.
+            self.assertEqual(
+                resolve_function_type_clang({**base, "CC": str(gcc), "NANO_FUNCTION_TYPE_CC": str(brew_clang)}),
+                [str(brew_clang)],
+            )
+            # Clang CC beats a different clang wrapper earlier on PATH (Darwin capture wrapper gap).
+            self.assertEqual(
+                resolve_function_type_clang({**base, "CC": str(brew_clang)}),
+                [str(brew_clang)],
+            )
+            # Non-Clang CC (e.g., Linux cc/gcc) falls through to clang on PATH.
+            self.assertEqual(
+                resolve_function_type_clang({**base, "CC": str(gcc)}),
+                [str(path_clang)],
+            )
 
 
 if __name__ == "__main__":
