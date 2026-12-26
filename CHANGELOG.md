@@ -5285,3 +5285,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
 - [2026-12-26T04:39:19Z] I test fresh Stage 1 bootstraps from long checkouts and verify that NanoISA retains long import names (#1055). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:42:11Z] I release owned Json values in the original OPL golden and cases paths (#1848). (task:01a2b0c1, by:Software Engineer/software_engineer)
