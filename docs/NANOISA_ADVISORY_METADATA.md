@@ -35,7 +35,7 @@ bytes. The lookup APIs below interpret one version at a time.
 | Declared purity | I retain the emitted function's source `is_pure` flag. | `nano.purity.v1` | `nvm_function_purity` |
 | Inferred purity and possible effects | I analyze bounded reachable bodies and retain checked global bindings when the producer has that context. A closed empty effect mask is my inferred pure result. | `nano.effects.v1` | `nvm_function_effects` |
 | Generic bindings | I retain each resolved type variable from the emitted specialization and its original declaration identity. | `nano.generic.v1` | `nvm_generic_binding_at` |
-| Match exhaustiveness | I retain the existing checker's totality result at an emitted match site. | `nano.match.v1` | `nvm_match_coverage_at` |
+| Match exhaustiveness | I retain the ordinary checker's result or the ownership-aware checker's complete named-union coverage at an emitted match site. | `nano.match.v1` | `nvm_match_coverage_at` |
 | Affine completion | I retain successful resource-flow completion for the checked source function. | `nano.affine.v1` | `nvm_function_affine` |
 | Affine binding use | I retain the resource-flow checker's observation or consumption at the emitted identifier site. | `nano.affine-use.v1` | `nvm_affine_use_at` |
 | Call borrow | I pair the checker's accepted call-argument hold with the actual emitted occurrence. | `nano.borrow-place.v1` | `nvm_borrow_place_at` |
@@ -191,14 +191,19 @@ u32, then the counted source-path bytes without a terminator or string-pool
 reference. A rewriter must remap function indices or discard these records.
 
 Coverage 0 is UNKNOWN, 1 is checked total integer coverage, and 2 is checked
-total named-union coverage. I initialize the parsed field to UNKNOWN and
-retain success only from my existing coverage checker. My known scrutinee
-domain is not a coverage proof. Unchecked case lowering retains UNKNOWN even when its
-separate defensive coverage/backstop checks succeed. My C return lowering may
-invoke the real expression checker before emitting a match, and I retain that
-checked result. Active generic instantiations remain UNKNOWN: I do not reuse a
-shared template fact as a demonstrated per-instance check. I do not serialize a
-claim that every function, arm body, guard type, or resource path is valid.
+total named-union coverage. In ordinary lowering I initialize the parsed field
+to UNKNOWN and retain success from my coverage checker. My C return lowering
+can invoke the expression checker before emitting a match and retain its
+result. Ordinary case lowering without a checker result and ordinary generic
+function instantiations retain UNKNOWN.
+
+In both ownership-aware lowerers I resolve the scrutinee's concrete union
+layout and check every declared variant before emitting coverage 2 for a
+statement or value match. I require unguarded arms for a resource-bearing
+union. This fact records totality over variants. My ownership, type, and
+verifier checks still decide whether I publish the module.
+I exercise local and imported resource matches and two concrete generic
+union layouts in `test-match-coverage-metadata`.
 
 Coordinate provenance 1 means original C-frontend source coordinates.
 Provenance 2 means positions in my self-hosted flattened parser input; the

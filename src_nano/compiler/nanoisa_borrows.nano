@@ -6,7 +6,7 @@ import "src_nano/compiler/module_introspection.nano"
 from "src_nano/compiler/declaration_ownership.nano" import declaration_local_lets
 from "src_nano/compiler/lexer.nano" import tokenize_string
 from "src_nano/compiler/type_substitution.nano" import substitute_type_parameters
-from "src_nano/compiler/module_bindings.nano" import mb_active, mb_lookup, mb_owner, mb_reset, mb_resolve
+from "src_nano/compiler/module_bindings.nano" import mb_active, mb_lookup, mb_owner, mb_reset, mb_resolve, mb_source
 
 let mut nb_effect_keys: array<int> = []
 let mut nb_effect_owners: array<int> = []
@@ -995,6 +995,24 @@ shadow nb_match_coverage {
     assert (nb_match_coverage parser (parser_get_match parser 0) (parser_get_union parser 0))
 }
 
+fn nb_retain_match(parser: Parser, matched: ASTMatch) -> int {
+    let mut source_path: string = (mb_source (mb_owner matched.line))
+    if (== source_path "") { set source_path parser.file_name }
+    let mut line: string = (+ ".match_coverage " (int_to_string matched.line))
+    set line (+ line (+ " " (int_to_string matched.column)))
+    return (nb_emit (+ line (+ " 2 2 \"" (+ (nb_escape_string source_path) "\""))))
+}
+shadow nb_retain_match {
+    let source: string = "fn main() -> int { return match 1 { _ => 0 } }"
+    let path: string = "fallback\"match.nano"
+    let tokens: List<LexerToken> = (tokenize_string source path (list_CompilerDiagnostic_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) path)
+    set nb_error "" let _: int = (nb_reset_locals)
+    let _: int = (nb_retain_match parser (parser_get_match parser 0))
+    assert (str_contains nb_code " 2 2 \"fallback\\\"match.nano\"")
+    let _: int = (nb_reset_locals)
+}
+
 fn nb_match_scope_end(first: int) -> int {
     let _: int = (nb_names_end first)
     let mut i: int = first
@@ -1145,6 +1163,7 @@ fn nb_match_value(parser: Parser, node_id: int, expected: int, expected_layout: 
     if (< instance 0) { return 0 }
     let definition: ASTUnion = (parser_get_union parser (at nb_union_sources instance))
     if (not (nb_match_coverage parser matched definition)) { return (nb_fail "complete named union match coverage") }
+    let _: int = (nb_retain_match parser matched)
     let incoming_count: int = (array_length nb_live)
     let incoming_live: array<bool> = (nb_copy_flags nb_live incoming_count)
     let incoming_pending: array<bool> = (nb_copy_flags nb_disposal_pending incoming_count)
@@ -1227,6 +1246,7 @@ shadow nb_match_value {
     set nb_error "" let _: int = (nb_reset_locals)
     let slot: int = (nb_slot "value" 10 0 0 false) (array_set nb_identities slot (at nb_union_identities 0))
     assert (== (nb_match_value parser 0 1 4294967295) 1)
+    assert (str_contains nb_code ".match_coverage ")
     assert (str_contains nb_code "AGG_GET 0")
     let _: int = (nb_reset_locals)
     set nb_union_owned [] set nb_union_complete [] set nb_union_identities [] set nb_union_spellings [] set nb_union_sources []
@@ -1252,6 +1272,7 @@ fn nb_match_statement(parser: Parser, node_id: int) -> int {
     if (< instance 0) { return 0 }
     let definition: ASTUnion = (parser_get_union parser (at nb_union_sources instance))
     if (not (nb_match_coverage parser matched definition)) { return (nb_fail "complete named scalar union match coverage") }
+    let _: int = (nb_retain_match parser matched)
     let incoming_count: int = (array_length nb_live)
     let incoming_live: array<bool> = (nb_copy_flags nb_live incoming_count)
     let incoming_pending: array<bool> = (nb_copy_flags nb_disposal_pending incoming_count)
@@ -1337,6 +1358,7 @@ shadow nb_match_statement {
     set nb_result 1
     let _: int = (nb_match_statement parser 0)
     assert (== nb_error "") assert nb_returned
+    assert (str_contains nb_code ".match_coverage ")
     assert (str_contains nb_code "MATCH_TAG 0") assert (str_contains nb_code "RET")
     let _: int = (nb_reset_locals) set nb_union_owned [] set nb_union_complete [] set nb_union_identities [] set nb_union_spellings [] set nb_union_sources []
 }
