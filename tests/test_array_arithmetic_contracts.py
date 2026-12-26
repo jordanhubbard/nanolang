@@ -228,6 +228,29 @@ class CSeedArrayArithmetic(ArrayArithmeticContracts, unittest.TestCase):
     direct_seed = True
     refusal_binding = "let result="
 
+    def test_direct_seed_retains_unary_negation_element_kind(self):
+        cases = (
+            ("inline-float", "float", "1.5", "", "(- values)"),
+            ("named-float", "float", "1.5", "    let negated: array<float> = (- values)\n", "negated"),
+            ("inline-int", "int", "3", "", "(- values)"),
+        )
+        for label, element, value, binding, receiver in cases:
+            with self.subTest(case=label):
+                work = self.workspace(label)
+                source, product = work / "main.nano", work / "program"
+                source.write_text(f"""fn main() -> int {{
+    let values: array<{element}> = [{value}]
+{binding}    assert (== (at {receiver} 0) -{value})
+    return 0
+}}
+shadow main {{ assert (== (main) 0) }}
+""")
+                self.command(work, "build", [BIN / "nanoc_c", source, "--keep-c", "-o", product],
+                             build=True)
+                self.command(work, "run", [product])
+                generated = product.with_suffix(".c").read_text()
+                self.assertRegex(generated, rf"if \(!\([^\n]*\bnl_array_at_{element}\(")
+
     def test_unannotated_empty_literals_keep_nano_virt_int_storage(self):
         self.exercise('''fn main() -> int {
     let empty = []

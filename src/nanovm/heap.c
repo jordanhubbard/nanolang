@@ -5,6 +5,7 @@
 #include "heap.h"
 #include "record_map_heap_private.h"
 #include "../binary64_format.h"
+#include "../utf8.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
@@ -314,6 +315,13 @@ void vm_release(VmHeap *heap, NanoValue v) {
             free(s);
             break;
         }
+        case TAG_BSTRING: {
+            VmBString *b = v.as.bstring;
+            heap->stats.freed += sizeof(VmBString) + b->length + 1;
+            heap->stats.num_objects--;
+            free(b);
+            break;
+        }
         case TAG_ARRAY:
             release_array(heap, v.as.array);
             break;
@@ -560,6 +568,127 @@ VmString *vm_string_from_int(VmHeap *heap, int64_t v) {
     int len = snprintf(buf, sizeof(buf), "%lld", (long long)v);
     if (len < 0 || (size_t)len >= sizeof(buf)) return NULL;
     return vm_string_new(heap, buf, (uint32_t)len);
+}
+
+/* ========================================================================
+ * Binary String Allocation & Operations (length-aware, NUL-preserving)
+ * ======================================================================== */
+
+static int vm_bstr_utf8_seq_len(uint8_t first_byte) {
+    if ((first_byte & 0x80u) == 0) return 1;
+    if ((first_byte & 0xE0u) == 0xC0u) return 2;
+    if ((first_byte & 0xF0u) == 0xE0u) return 3;
+    if ((first_byte & 0xF8u) == 0xF0u) return 4;
+    return 0;
+}
+
+VmBString *vm_bstring_new(VmHeap *heap, const uint8_t *data, uint32_t length) {
+    if (!heap || (uint64_t)length + sizeof(VmBString) + 1 > SIZE_MAX || (!data && length))
+        return NULL;
+    size_t sz = sizeof(VmBString) + (size_t)length + 1;
+    VmBString *b = malloc(sz);
+    if (!b) return NULL;
+    b->header.ref_count = 1;
+    b->header.obj_type = TAG_BSTRING;
+    b->header.colour = VM_GC_BLACK;
+    b->header.buffered = 0;
+    b->length = length;
+    b->is_utf8 = false;
+    if (length > 0) memcpy(b->data, data, length);
+    b->data[length] = 0;
+    heap->stats.allocated += sz;
+    heap->stats.allocation_calls++;
+    heap->stats.num_objects++;
+    return b;
+}
+
+VmBString *vm_bstring_concat(VmHeap *heap, const VmBString *a, const VmBString *b) {
+    if (!heap || !a || !b) return NULL;
+    uint64_t total = (uint64_t)a->length + (uint64_t)b->length;
+    if (total > UINT32_MAX || total + sizeof(VmBString) + 1 > SIZE_MAX) return NULL;
+    uint32_t new_len = (uint32_t)total;
+    size_t sz = sizeof(VmBString) + (size_t)new_len + 1;
+    VmBString *out = malloc(sz);
+    if (!out) return NULL;
+    out->header.ref_count = 1;
+    out->header.obj_type = TAG_BSTRING;
+    out->header.colour = VM_GC_BLACK;
+    out->header.buffered = 0;
+    out->length = new_len;
+    out->is_utf8 = a->is_utf8 && b->is_utf8;
+    if (a->length > 0) memcpy(out->data, a->data, a->length);
+    if (b->length > 0) memcpy(out->data + a->length, b->data, b->length);
+    out->data[new_len] = 0;
+    heap->stats.allocated += sz;
+    heap->stats.allocation_calls++;
+    heap->stats.num_objects++;
+    return out;
+}
+
+VmBString *vm_bstring_substr(VmHeap *heap, const VmBString *s, int64_t start, int64_t len) {
+    if (!heap || !s) return NULL;
+    if (start < 0 || len < 0) return vm_bstring_new(heap, (const uint8_t *)"", 0);
+    if ((uint64_t)start >= (uint64_t)s->length) {
+        VmBString *empty = vm_bstring_new(heap, (const uint8_t *)"", 0);
+        if (empty) empty->is_utf8 = true;
+        return empty;
+    }
+    uint32_t ustart = (uint32_t)start;
+    uint32_t remaining = s->length - ustart;
+    uint32_t ulen = (uint64_t)len > (uint64_t)remaining ? remaining : (uint32_t)len;
+    VmBString *out = vm_bstring_new(heap, s->data + ustart, ulen);
+    if (out && s->is_utf8) {
+        vm_bstring_validate_utf8(out);
+    }
+    return out;
+}
+
+bool vm_bstring_equal(const VmBString *a, const VmBString *b) {
+    if (a == b) return true;
+    if (!a || !b) return false;
+    if (a->length != b->length) return false;
+    return a->length == 0 || memcmp(a->data, b->data, a->length) == 0;
+}
+
+bool vm_bstring_validate_utf8(VmBString *s) {
+    if (!s) return false;
+    bool valid = nl_utf8_validate((const char *)s->data, s->length, NULL);
+    s->is_utf8 = valid;
+    return valid;
+}
+
+int64_t vm_bstring_utf8_length(const VmBString *s) {
+    if (!s || !s->is_utf8) return -1;
+    int64_t count = 0;
+    uint32_t i = 0;
+    while (i < s->length) {
+        int seq = vm_bstr_utf8_seq_len(s->data[i]);
+        if (seq <= 0 || (uint32_t)seq > s->length - i) return -1;
+        i += (uint32_t)seq;
+        count++;
+    }
+    return count;
+}
+
+int64_t vm_bstring_utf8_char_at(const VmBString *s, int64_t char_index) {
+    if (!s || !s->is_utf8 || char_index < 0) return -1;
+    int64_t current = 0;
+    uint32_t i = 0;
+    while (i < s->length) {
+        uint8_t byte = s->data[i];
+        int seq = vm_bstr_utf8_seq_len(byte);
+        if (seq <= 0 || (uint32_t)seq > s->length - i) return -1;
+        if (current == char_index) {
+            if (seq == 1) return byte;
+            if (seq == 2) return ((int64_t)(byte & 0x1Fu) << 6) | (s->data[i + 1] & 0x3Fu);
+            if (seq == 3) return ((int64_t)(byte & 0x0Fu) << 12) | ((int64_t)(s->data[i + 1] & 0x3Fu) << 6) | (s->data[i + 2] & 0x3Fu);
+            if (seq == 4) return ((int64_t)(byte & 0x07u) << 18) | ((int64_t)(s->data[i + 1] & 0x3Fu) << 12) | ((int64_t)(s->data[i + 2] & 0x3Fu) << 6) | (s->data[i + 3] & 0x3Fu);
+            return -1;
+        }
+        i += (uint32_t)seq;
+        current++;
+    }
+    return -1;
 }
 
 VmString *vm_string_from_float(VmHeap *heap, double v) {
