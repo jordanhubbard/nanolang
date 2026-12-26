@@ -642,6 +642,15 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
     {{"nl_set_remove", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
     {{"nl_set_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_set_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_sb_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
+    {{"nl_sb_with_capacity", "nhost_collection", 1, TAG_VOID, TAG_OPAQUE}, {TAG_INT}},
+    {{"nl_sb_append", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_sb_append_char", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_INT}},
+    {{"nl_sb_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_sb_length", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_sb_capacity", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_sb_to_string", "nhost_collection", 1, TAG_VOID, TAG_STRING}, {TAG_OPAQUE}},
+    {{"nl_sb_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_file_product_new", "nhost_file_product", 3, TAG_VOID, TAG_OPAQUE}, {TAG_STRING, TAG_STRING, TAG_INT}},
     {{"nl_file_product_websocket", "nhost_file_product", 3, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_INT, TAG_STRING}},
     {{"nl_file_product_valid", "nhost_file_product", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
@@ -8204,6 +8213,8 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
         if (!typed_artifact_adapter(host) || host->result == TAG_ARRAY) continue;
+        const bool owned_text = host->result == TAG_STRING &&
+            (context_artifact_adapter(host) || !strcmp(host->name, "nl_sb_to_string"));
         char parameters[192] = "", types[128] = "", arguments[192] = "";
         for (uint8_t p = 0; p < host->argc; ++p) {
             uint8_t tag = host_parameter(host, p);
@@ -8221,14 +8232,14 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             artifact_native_type(host->result, 1), host->c_name, i, host->argc ? parameters : "void");
         nvm2c_printf(b, "    static void *library;\n    static %s (*function)(%s);\n",
             result, host->argc ? types : "void");
-        if (host->result == TAG_STRING && context_artifact_adapter(host)) nvm2c_puts(b, "    static void (*release)(const char *);\n");
+        if (owned_text) nvm2c_puts(b, "    static void (*release)(const char *);\n");
         nvm2c_puts(b, "    if (!library) {\n        library = dlopen(");
         const NvmImportEntry *imp = &mod->imports[i];
         emit_c_string_lit(b, mod->strings[imp->module_name_idx], mod->string_lengths[imp->module_name_idx]);
         nvm2c_puts(b, ", RTLD_NOW | RTLD_LOCAL);\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n        if (!function) NVM2C_ABORT();\n",
             result, host->argc ? types : "void", host->name);
-        if (host->result == TAG_STRING && context_artifact_adapter(host)) {
+        if (owned_text) {
             nvm2c_printf(b, "        release = (void (*)(const char *))dlsym(library, \"%s__nano_string_release_v1\");\n", host->name);
             nvm2c_puts(b, "        Dl_info producer, companion;\n"
                 "        if (!release || !dladdr((void *)function, &producer) || !dladdr((void *)release, &companion) ||\n"
@@ -8239,7 +8250,7 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         else {
             nvm2c_printf(b, "    %s value = function(%s);\n", result, arguments);
             if (host->result == TAG_OPAQUE) nvm2c_puts(b, "    return (nmap_value){14, 0, (char *)value};\n");
-            else if (host->result == TAG_STRING) nvm2c_puts(b, context_artifact_adapter(host) ?
+            else if (host->result == TAG_STRING) nvm2c_puts(b, owned_text ?
                 "    return nstr_copy_release(value, release);\n" : "    return nstr_copy(value);\n");
             else nvm2c_puts(b, "    return value;\n");
         }

@@ -199,3 +199,34 @@ replacing an output containing a NUL byte. LeakSanitizer reports the same
 allocation counts in both whole OPL fixtures from NanoVirt and my seed.
 I track those lifetimes under [#1848](https://github.com/jordanhubbard/nanolang/issues/1848)
 and retain full fresh-stage qualification under #1081.
+
+## My StringBuilder native route
+
+At `d2d7eb14a` my verified NanoVirt module for the unchanged
+`tests/test_import_aliasing.nano` fails C AOT translation at import 0,
+`nl_sb_new`. The fixture has Git blob `879b2833f88fb55ef232ed461d0d099a58295eac`
+in both my checkout and the original 869 corpus. I add the nine exact
+StringBuilder signatures to my typed artifact adapters. I copy the result of
+`nl_sb_to_string` and release the original snapshot through a companion in the
+same loaded image. My checked provider retains handle identity and liveness.
+
+My six Builder methods pass through NanoVirt and my verified NanoLang seed
+on Linux x86-64. The unchanged aliasing fixture and the checked Builder
+fixture verify and execute through NanoVM and Clang C AOT with ASan, UBSan
+and leak detection. I also pass the three C-producer methods with GCC for the
+generated C and Clang for retained module compilation. Malformed signatures
+leave prior C output containing a NUL byte intact. My source controls retain
+the copied-provider and wrong-handle-kind refusals. My seed also publishes and
+runs the original aliasing executable and both original OPL executables by
+the normal native route.
+
+| Linux NanoISA module | SHA-256 |
+| --- | --- |
+| NanoVirt input to the original `nl_sb_new` translation refusal | `7d4b4ad0a896aad11681950747559581241f4c42903ac1d7f8f0fbce28ae3957` |
+| Verified NanoLang seed | `d4d11018055cb43c215abc218633f48b0fbbd0cf70bcd01eb9f1cb6e050db1fc` |
+| Original aliasing fixture from that seed | `fd009f721c83ea60bd35f310d6fef5e88ba1e7aaccebc4596bcbb0ab2dbad522` |
+
+My earlier hosted OPL replay at `d2d7eb14a` was cancelled during bootstrap
+on Linux and before execution on Darwin. It produced no complete JUnit
+report. I keep the full archived selection, original deadlines and platform
+qualification open. [Cancelled paired run](https://github.com/jordanhubbard/nanolang/actions/runs/51897686511)

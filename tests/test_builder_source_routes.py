@@ -5,6 +5,7 @@ from pathlib import Path
 import shlex
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -29,9 +30,9 @@ class BuilderRouteCase(unittest.TestCase):
     def setUp(self):
         self.work = Path(self.enterContext(tempfile.TemporaryDirectory(prefix="nano-builder-routes-")))
 
-    def run_command(self, *argv, check=True):
+    def run_command(self, *argv, check=True, timeout=120):
         result = subprocess.run(
-            argv, cwd=ROOT, capture_output=True, text=True, timeout=90
+            argv, cwd=ROOT, capture_output=True, text=True, timeout=timeout
         )
         if check:
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -53,7 +54,27 @@ class BuilderRouteCase(unittest.TestCase):
         for index, entry in enumerate(imports):
             if entry in builder_imports:
                 self.assertIn(f".import_kind {index} artifact", dump)
-        self.run_command(ROOT / "bin/nano_vm", module)
+        self.run_command(ROOT / "bin/nano_vm", "--verify-only", module)
+        self.run_command(ROOT / "bin/nano_vm", module, timeout=60)
+        self.exercise_native(module)
+
+        aliasing = self.work / "aliasing.nvm"
+        self.run_command(*producer, ROOT / "tests/test_import_aliasing.nano", "--emit-nvm", "-o", aliasing)
+        self.run_command(ROOT / "bin/nano_vm", "--verify-only", aliasing)
+        self.run_command(ROOT / "bin/nano_vm", aliasing, timeout=60)
+        self.exercise_native(aliasing)
+
+    def exercise_native(self, module):
+        source = module.with_suffix(".c")
+        executable = module.with_suffix(".native")
+        self.run_command(ROOT / "bin/nvm2c", module, "-o", source)
+        cc = shlex.split(os.environ.get("NANO_NATIVE_TEST_CC", os.environ.get("CC", "cc")))
+        export = ["-Wl,--export-dynamic"] if sys.platform.startswith("linux") else []
+        self.run_command(*cc, "-std=c11", "-Wall", "-Wextra", "-Werror",
+                         "-fsanitize=address,undefined", "-fno-sanitize-recover=all",
+                         source, ROOT / "bin/nano_aot_runtime.o", *export,
+                         "-ldl", "-lm", "-o", executable)
+        self.run_command(executable, timeout=60)
 
 
 class BuilderSourceRoutes(BuilderRouteCase):
@@ -66,6 +87,24 @@ class BuilderSourceRoutes(BuilderRouteCase):
 
     def test_c_produced_bytecode(self):
         self.exercise_bytecode([ROOT / "bin/nano_virt"])
+
+    def test_native_wrong_builder_signatures_preserve_output(self):
+        assembly = self.work / "wrong-import.nasm"
+        module = assembly.with_suffix(".nvm")
+        output = assembly.with_suffix(".c")
+        prior = b"I retain my prior native output.\0\n"
+        for signature in ('"nl_sb_new" int', '"nl_sb_append_char" void opaque string',
+                          '"nl_sb_to_string" string int', '"nl_sb_free" void opaque int'):
+            with self.subTest(signature=signature):
+                assembly.write_text(f'.import "/missing/builder.so" {signature}\n'
+                                    '.import_kind 0 artifact\n.entry 0\n.function main 0 0 0 int 1\n'
+                                    'PUSH_I64 0\nRET\n.end\n')
+                self.run_command(ROOT / "bin/nanoisa", "asm", assembly, "-o", module)
+                output.write_bytes(prior)
+                result = self.run_command(ROOT / "bin/nvm2c", module, "-o", output, check=False)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("requires an exact library binding and typed value adapter", result.stderr)
+                self.assertEqual(output.read_bytes(), prior)
 
 
 class PureBuilderSourceRoutes(BuilderRouteCase):

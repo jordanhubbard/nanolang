@@ -1047,8 +1047,8 @@ test-builder-handles:
 test-units: test-builder-handles
 
 .PHONY: test-builder-source-routes
-test-builder-source-routes: $(COMPILER_C) nano_virt nano_vm nanoisa_dump
-	python3 -m unittest tests.test_builder_source_routes.BuilderSourceRoutes
+test-builder-source-routes: $(COMPILER_C) nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
+	NANO_NATIVE_TEST_CC="$(or $(NANO_NATIVE_TEST_CC),$(CC))" python3 -m unittest tests.test_builder_source_routes.BuilderSourceRoutes
 
 test-units: test-builder-source-routes
 .PHONY: test-filesystem-array-exports
