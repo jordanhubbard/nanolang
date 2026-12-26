@@ -188,7 +188,7 @@ records the download, checksum, package metadata and Debian quickstart.
   - [x] In `test-array-arithmetic-contracts` I check unshadowed, shadowed, and shadow-only refusal in both producers. I preserve a verified prior module byte for byte and execute its scalar integer and float negation controls.
 - [x] Under [#1836](https://github.com/jordanhubbard/nanolang/issues/1836) I check unary negation using the operand's own type and keep the exact matching rules for binary subtraction.
   - [x] In `test-array-arithmetic-contracts` I diagnose unary array negation during NanoISA lowering for integer and float bindings and literals, and preserve the verified prior module when I refuse publication.
-- [ ] Under [#1838](https://github.com/jordanhubbard/nanolang/issues/1838) I select the float accessor in my C seed for `at` on an inline `array<float>` negation. My native executable currently aborts in `dyn_array_get_int`. The same negation through a typed intermediate binding passes.
+- [x] Under [#1838](https://github.com/jordanhubbard/nanolang/issues/1838) I select the float accessor in my C seed for `at` on an inline `array<float>` negation. In `test-array-arithmetic-cseed` I check the generated accessor and run the inline float, named float, and inline integer executables.
 
 ## My exact character builtin source routes (#1103)
 
