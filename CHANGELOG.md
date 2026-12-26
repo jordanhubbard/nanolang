@@ -5305,3 +5305,6 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T16:15:56Z] I record my pinned-wheel reproduction and the Literate AI release-line backport for #1056. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T16:29:50Z] I record the native APFS receipt and clear the framework backport dependency audit for #1056. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:34:00Z] I verified that the published Literate AI 1.5.4 wheel still refuses both Darwin root device changes and recorded the maintenance scope preflight blocker for #1056. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T14:12:53Z] I verify my retained suite Git and distribution boundaries and record the remaining Darwin receipt gates (#1054). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T10:57:51Z] I preserve ordered ordinary scalar formals in self-hosted NanoISA for reconstruction (#1849). (task:01a2b0da, by:Software Engineer/software_engineer)
+- [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
