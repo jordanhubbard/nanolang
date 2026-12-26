@@ -3089,9 +3089,13 @@ test-verify-all-programs: nano_virt nano_vm test-verify-only
 	@bash tests/test_verify_all_programs.sh
 
 .PHONY: test-vm-examples
-test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks
+test-vm-examples: nano_virt nano_vm nano_forth $(COMPILER) test-dispatch-callbacks test-mixer-callbacks test-forth-interpreter-terminal
 	@python3 tests/test_vm_example_reporting.py
 	@bash tests/test_vm_examples_coverage.sh
+
+.PHONY: test-forth-interpreter-terminal
+test-forth-interpreter-terminal: nano_virt nano_vm
+	python3 -m unittest -v tests.test_forth_interpreter_terminal
 
 # Ring-buffer unit tests (no compiler or VM required)
 .PHONY: test-ringbuf
