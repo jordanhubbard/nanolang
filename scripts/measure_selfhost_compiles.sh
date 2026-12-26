@@ -43,12 +43,18 @@ case "$phase" in
         if [[ "$(uname -s)" == Linux ]]; then export NANO_AS_CAPTURE_HELPER="$PWD/bin/nano_as_capture.so"; fi
         python3 "$timing" one-ir-nanoc_v06-c-seed "$out/seed.log" \
             "${limit[@]}" "$PWD/bin/nanoc_c" "$PWD/src_nano/nanoc_v06.nano" -o "$out/seed"
+        if [[ -n "${ASAN_OPTIONS:-}" ]]; then
+            ldd "$out/seed" | grep libasan
+        fi
         python3 "$timing" one-ir-nanoc_v06-selfhost "$out/selfhost.log" \
             "${limit[@]}" "$out/seed" "$PWD/src_nano/nanoc_v06.nano" --emit-nvm -o "$out/compiler.nvm"
         bin/nano_vm --verify-only "$out/compiler.nvm"
         ;;
     stage2)
         make -f Makefile.gnu "${flags[@]}" bootstrap3
+        if [[ -n "${ASAN_OPTIONS:-}" ]]; then
+            ldd bin/nanoc | grep libasan
+        fi
         if [[ "$PWD" == */baseline ]]; then
             # I run the tag's first two Stage 2 invocations in recipe order.
             for component in parser typecheck; do

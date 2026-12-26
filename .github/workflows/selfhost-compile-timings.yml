@@ -104,6 +104,10 @@ jobs:
         if: "!cancelled() && steps.prepare.outcome == 'success' && (!matrix.asan || matrix.one_ir_only)"
         timeout-minutes: 245
         shell: bash
+        env:
+          # I instrument both the C compiler that builds the seed and the seed
+          # that re-emits nanoc_v06. Make's CFLAGS only build the first compiler.
+          NANO_CFLAGS: ${{ matrix.asan && '-g -fsanitize=address,undefined -fno-omit-frame-pointer' || '' }}
         run: bash scripts/measure_selfhost_compiles.sh one-ir 2>&1 | tee .test_output/selfhost-timings/one-ir-timings.log
 
       - name: Retain timings and compile logs
