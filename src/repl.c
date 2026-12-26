@@ -305,6 +305,19 @@ static void *repl_take_tail(void *array, int *count, int keep, size_t size, int 
     return tail;
 }
 
+/* Array parameter placeholders are owned by the live environment's
+ * checker_allocations list; detach them before free_environment(scratch)
+ * runs static-array reclamation so they are freed once at session exit. */
+static void repl_detach_checker_owned_arrays(const Environment *owner,
+                                             Symbol *symbols, int count) {
+    for (int i = 0; i < count; i++) {
+        if (symbols[i].value.type == VAL_ARRAY &&
+            env_is_checker_allocation(owner, symbols[i].value.as.array_val)) {
+            symbols[i].value = create_void();
+        }
+    }
+}
+
 static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
                                     ReplPrograms *programs) {
     /* Everything withdrawn from growing registries is disposed of by the
@@ -319,6 +332,7 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
         env_symbol_index_invalidate(env);
         scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, cp->symbols,
                                           sizeof(Symbol), &scratch->symbol_count);
+        repl_detach_checker_owned_arrays(env, scratch->symbols, scratch->symbol_count);
     }
 
     /* Function names and bodies borrow the tracked ASTs; the name index
@@ -485,6 +499,7 @@ static void drop_checker_placeholders(Environment *env, int before) {
     }
     scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, before,
                                       sizeof(Symbol), &scratch->symbol_count);
+    repl_detach_checker_owned_arrays(env, scratch->symbols, scratch->symbol_count);
     free_environment(scratch);
 }
 
