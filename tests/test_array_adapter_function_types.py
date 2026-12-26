@@ -24,7 +24,27 @@ else:
     from native_test_tools import BIN
 
 ROOT = Path(__file__).resolve().parents[1]
-CLANG = shlex.split(os.environ.get("NANO_FUNCTION_TYPE_CC") or (shutil.which("clang") or ""))
+
+
+def resolve_function_type_clang():
+    override = os.environ.get("NANO_FUNCTION_TYPE_CC")
+    if override:
+        return shlex.split(override)
+    cc = os.environ.get("CC")
+    if cc:
+        candidate = shlex.split(cc)
+        if candidate:
+            try:
+                version = subprocess.run([candidate[0], "--version"], capture_output=True,
+                                         text=True, timeout=15)
+            except OSError:
+                version = None
+            if version and version.returncode == 0 and "clang" in (version.stdout + version.stderr).lower():
+                return candidate
+    return shlex.split(shutil.which("clang") or "")
+
+
+CLANG = resolve_function_type_clang()
 SANITIZE = ["-fsanitize=address,undefined,function", "-fno-sanitize-recover=all",
             "-fno-omit-frame-pointer", "-g"]
 LINK = ["-lm", *(["-ldl"] if sys.platform.startswith("linux") else [])]

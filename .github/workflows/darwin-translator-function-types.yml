@@ -1,0 +1,118 @@
+name: Darwin translator function-type qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work, vteam/nanolang-work-01a2b0c1-999]
+    paths:
+      - .github/workflows/darwin-translator-function-types.yml
+      - tests/test_array_adapter_function_types.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  translator:
+    name: translator (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux providers
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/ci-apt-install.sh clang build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libutf8proc-dev
+          echo 'CC=clang' >> "$GITHUB_ENV"
+
+      - name: Install Darwin providers
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite utf8proc readline
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          python3 scripts/ci_select_capture_clang.py
+
+      - name: Diagnose Darwin compiler and shared-library function-type boundary
+        if: runner.os == 'macOS'
+        run: |
+          python3 - <<'PY'
+          import os, shutil, subprocess, tempfile
+          from pathlib import Path
+
+          path_clang = shutil.which("clang")
+          brew_clang = os.environ["CC"]
+          print("PATH clang:", path_clang)
+          print("CC (Homebrew):", brew_clang)
+
+          probe_lib = """
+          typedef struct { int a; } Real;
+          Real *producer(const char *s) { (void)s; return 0; }
+          """
+          probe_caller = """
+          #include <dlfcn.h>
+          #include <stdint.h>
+          #include <stdio.h>
+          typedef struct { int a; } Fake;
+          int main(int argc, char **argv) {
+              void *h = dlopen(argv[1], RTLD_NOW);
+              void *p = dlsym(h, "producer");
+              uint32_t *w = (uint32_t *)((uintptr_t)p - 8);
+              printf("sym=%p w[-2]=0x%08x w[-1]=0x%08x\\n", p, w[0], w[1]);
+              fflush(stdout);
+              Fake *(*fn)(const char *) = (Fake *(*)(const char *))p;
+              return fn("hi") != 0;
+          }
+          """
+          with tempfile.TemporaryDirectory() as td:
+              td = Path(td)
+              (td / "lib.c").write_text(probe_lib)
+              (td / "caller.c").write_text(probe_caller)
+              for label, cc in [("apple_path_clang", path_clang), ("homebrew_cc", brew_clang)]:
+                  print(f"\n=== {label}: {cc} ===")
+                  ver = subprocess.run([cc, "--version"], capture_output=True, text=True)
+                  print(ver.stdout.strip())
+                  asm = subprocess.run([cc, "-std=c11", "-O1", "-fPIC", "-fsanitize=function",
+                                        "-S", str(td / "lib.c"), "-o", "-"],
+                                       capture_output=True, text=True)
+                  has_magic = "3238382334" in asm.stdout or "c105cafe" in asm.stdout.lower()
+                  print(f"lib.c asm has 0xc105cafe: {has_magic} (rc={asm.returncode})")
+                  if asm.stderr:
+                      print("asm stderr:", asm.stderr.strip())
+                  dylib = td / f"lib_{label}.dylib"
+                  exe = td / f"caller_{label}"
+                  san = ["-fsanitize=address,undefined,function", "-fno-sanitize-recover=all",
+                         "-fno-omit-frame-pointer", "-g"]
+                  r1 = subprocess.run([cc, "-std=c11", "-O1", "-shared", "-fPIC", *san,
+                                       str(td / "lib.c"), "-o", str(dylib)],
+                                      capture_output=True, text=True)
+                  r2 = subprocess.run([cc, "-std=c11", "-O0", *san,
+                                       str(td / "caller.c"), "-o", str(exe)],
+                                      capture_output=True, text=True)
+                  print(f"build rc: dylib={r1.returncode} exe={r2.returncode}")
+                  if r1.stderr:
+                      print("dylib stderr:", r1.stderr.strip())
+                  if r2.stderr:
+                      print("exe stderr:", r2.stderr.strip())
+                  if r1.returncode == 0 and r2.returncode == 0:
+                      env = {**os.environ, "ASAN_OPTIONS": "detect_leaks=0",
+                             "UBSAN_OPTIONS": "print_stacktrace=1:halt_on_error=1"}
+                      run = subprocess.run([str(exe), str(dylib)], capture_output=True, text=True, env=env)
+                      print(f"run rc={run.returncode}")
+                      print("run stdout:", run.stdout.strip())
+                      print("run stderr:", run.stderr.strip())
+          PY
+
+      - name: Execute the complete original translator regression gate
+        run: |
+          set -o pipefail
+          export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_FUNCTION_TYPE_CC="$CC"
+          make -f Makefile.gnu -j2 -k CC="$CC" test-nvm2c

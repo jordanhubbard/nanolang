@@ -720,6 +720,7 @@ jobs:
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
+          export NANO_FUNCTION_TYPE_CC="$CC"
           make -f Makefile.gnu -j2 -k CC="$CC" test-nvm2c \
             2>&1 | tee .test_output/collection-qualification/bang-translator.log
 
