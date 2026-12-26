@@ -16,6 +16,10 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.qualify_collection_corpus import verify_bootstrap
+
+
 TARGET = re.compile(
     r"Makefile\.gnu:\d+: (?:update )?target '([^']+)'(?: due to:(.*)| does not exist| is \.PHONY)?"
 )
@@ -161,13 +165,47 @@ def inventory(root: Path, make: str) -> dict:
     }
 
 
+def bootstrap_observation(root: Path) -> dict:
+    """I read my completed local bootstrap commands and check their recorded inputs and logs."""
+    receipt = root / "bin/nanoc_bootstrap.json"
+    data = receipt.read_bytes()
+    record = json.loads(data)
+    if not isinstance(record, dict) or record.get("root") != str(root):
+        raise ValueError("I require a bootstrap receipt for this checkout.")
+    if record.get("phase") != "stage2":
+        raise ValueError("I require both bootstrap generations before I inventory executed steps.")
+    deadlines = {name: record[name] for name in ("stage_timeout_seconds", "shadow_timeout_seconds")}
+    verify_bootstrap(receipt.parent, deadlines)
+
+    work = Path(record["work"]).resolve(strict=True)
+    if not work.is_relative_to(root / "obj/bootstrap-nanoisa"):
+        raise ValueError("I require bootstrap logs under my local bootstrap work directory.")
+    steps = record["steps"]
+    for step in steps:
+        path = Path(step["log"]).resolve(strict=True)
+        if step["exit_code"] != 0 or not path.is_relative_to(work):
+            raise ValueError(f"I require a successful local bootstrap log for {step['label']}.")
+        with path.open("rb") as handle:
+            digest = hashlib.file_digest(handle, "sha256").hexdigest()
+        if digest != step["log_sha256"]:
+            raise ValueError(f"I require the recorded bootstrap log bytes for {step['label']}.")
+    if receipt.read_bytes() != data:
+        raise ValueError("I require the bootstrap receipt to remain unchanged during observation.")
+    return {"receipt_sha256": hashlib.sha256(data).hexdigest(), "deadlines": deadlines,
+            "recorded_artifacts": record["artifacts"], "steps": steps}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--make", default="make", help="I require GNU Make with --trace.")
+    parser.add_argument("--bootstrap-steps", action="store_true",
+                        help="I include the executed steps from a completed local make bootstrap.")
     args = parser.parse_args()
     try:
         report = inventory(ROOT, args.make)
-    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        if args.bootstrap_steps:
+            report["local_bootstrap"] = bootstrap_observation(ROOT)
+    except (KeyError, OSError, subprocess.TimeoutExpired, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 1
     print(json.dumps(report, indent=2, sort_keys=True))

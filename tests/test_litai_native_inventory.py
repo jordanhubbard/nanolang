@@ -1,5 +1,7 @@
 """I check the inputs and publication owners in my native planning inventory."""
 
+import hashlib
+import json
 from pathlib import Path
 import shutil
 import tempfile
@@ -67,6 +69,33 @@ class NativeInventoryTests(unittest.TestCase):
               patch.object(inventory, "header_inputs", return_value={}),
               self.assertRaisesRegex(ValueError, r"missing\.o")):
             inventory.inventory(Path.cwd(), "make")
+
+    def test_bootstrap_observation_checks_recorded_log_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            (root / "bin").mkdir()
+            work = root / "obj/bootstrap-nanoisa/run-test"
+            work.mkdir(parents=True)
+            log = work / "final.log"
+            log.write_bytes(b"verified\n")
+            step = {"label": "stage2-final-verify", "exit_code": 0, "log": str(log),
+                    "log_sha256": hashlib.sha256(log.read_bytes()).hexdigest()}
+            receipt = root / "bin/nanoc_bootstrap.json"
+            record = {"root": str(root), "phase": "stage2", "work": str(work), "artifacts": {},
+                      "stage_timeout_seconds": 1800, "shadow_timeout_seconds": 30,
+                      "steps": [step]}
+            receipt.write_text(json.dumps(record))
+            with patch.object(inventory, "verify_bootstrap") as verify:
+                report = inventory.bootstrap_observation(root)
+                verify.assert_called_once_with(root / "bin", {"stage_timeout_seconds": 1800,
+                                                              "shadow_timeout_seconds": 30})
+                self.assertEqual(report["steps"], [step])
+                log.write_bytes(b"changed\n")
+                with self.assertRaisesRegex(ValueError, "recorded bootstrap log bytes"):
+                    inventory.bootstrap_observation(root)
+            receipt.write_text(json.dumps({**record, "phase": "stage1"}))
+            with self.assertRaisesRegex(ValueError, "both bootstrap generations"):
+                inventory.bootstrap_observation(root)
 
     @unittest.skipUnless(shutil.which("cc"), "I require a host C compiler for the header scan.")
     def test_header_scan_uses_include_flags_and_keeps_prior_depfile(self):
