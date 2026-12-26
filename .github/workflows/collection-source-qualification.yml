@@ -236,7 +236,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p .test_output/collection-qualification
-          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-transpiler \
+          make -f Makefile.gnu -j2 -k CC="$CC" test-parser-c test-typechecker-c test-transpiler \
             2>&1 | tee .test_output/collection-qualification/opaque-c-units.log
 
       - name: Retain opaque parser and original C unit evidence
@@ -659,7 +659,7 @@ jobs:
         if: always() && steps.bootstrap.outcome != 'skipped'
         run: |
           set -o pipefail
-          make -f Makefile.gnu -j2 -k CC="$CC" test-parser test-typechecker test-env-symbol-index \
+          make -f Makefile.gnu -j2 -k CC="$CC" test-parser-c test-typechecker-c test-env-symbol-index \
             2>&1 | tee .test_output/collection-qualification/string-c-units.log
 
       - name: Verify the complete string fixture and production contracts through the seeds
@@ -781,7 +781,7 @@ jobs:
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-native-byte-arrays \
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-seeds test-native-byte-arrays \
             2>&1 | tee .test_output/collection-qualification/byte-conversion-seeds.log
 
       - name: Verify byte conversion through both fresh stages
