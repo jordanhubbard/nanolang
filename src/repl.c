@@ -235,6 +235,7 @@ typedef struct {
     EnumImport *enum_imports;
     EffectImport *effect_imports;
     char *current_module;        /* owned copy of the name */
+    bool current_module_is_unsafe;
     bool builtins_registered;
 } ReplCheckpoint;
 
@@ -276,6 +277,7 @@ static void repl_checkpoint_take(Environment *env, ReplCheckpoint *cp) {
             exit(1);
         }
     }
+    cp->current_module_is_unsafe = env->current_module_is_unsafe;
     cp->builtins_registered = env->builtins_registered;
 }
 
@@ -305,17 +307,18 @@ static void *repl_take_tail(void *array, int *count, int keep, size_t size, int 
 
 static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
                                     ReplPrograms *programs) {
-    /* Checker placeholders and header constants: names and nominal names are
-     * owned; an unevaluated input never stored a runtime value in them. */
+    /* Everything withdrawn from growing registries is disposed of by the
+     * environment's own teardown, including checker placeholder values such
+     * as struct parameter copies (#1227). */
+    Environment *scratch = calloc(1, sizeof *scratch);
+    if (!scratch) {
+        fprintf(stderr, "error: out of memory withdrawing a rejected REPL input\n");
+        exit(1);
+    }
     if (env->symbol_count > cp->symbols) {
         env_symbol_index_invalidate(env);
-        for (int s = cp->symbols; s < env->symbol_count; s++) {
-            free(env->symbols[s].name);
-            free(env->symbols[s].struct_type_name);
-            env->symbols[s].name = NULL;
-            env->symbols[s].struct_type_name = NULL;
-        }
-        env->symbol_count = cp->symbols;
+        scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, cp->symbols,
+                                          sizeof(Symbol), &scratch->symbol_count);
     }
 
     /* Function names and bodies borrow the tracked ASTs; the name index
@@ -340,12 +343,6 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
             mod->struct_count = cp->module_struct_counts[i];
     }
 
-    /* Everything else is disposed of by the environment's own teardown. */
-    Environment *scratch = calloc(1, sizeof *scratch);
-    if (!scratch) {
-        fprintf(stderr, "error: out of memory withdrawing a rejected REPL input\n");
-        exit(1);
-    }
     scratch->structs = repl_take_tail(env->structs, &env->struct_count, cp->structs,
                                       sizeof(StructDef), &scratch->struct_count);
     scratch->enums = repl_take_tail(env->enums, &env->enum_count, cp->enums,
@@ -403,6 +400,7 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
         env->current_module = env_own_checker_allocation(env, cp->current_module);
         cp->current_module = NULL;
     }
+    env->current_module_is_unsafe = cp->current_module_is_unsafe;
     env->builtins_registered = cp->builtins_registered;
 
     while (module_cache_count() > cp->module_cache) {
@@ -480,13 +478,14 @@ static int collect_checked_lets(Environment *env, int before, ASTNode *program,
 static void drop_checker_placeholders(Environment *env, int before) {
     if (env->symbol_count <= before) return;
     env_symbol_index_invalidate(env);
-    for (int s = before; s < env->symbol_count; s++) {
-        free(env->symbols[s].name);
-        free(env->symbols[s].struct_type_name);
-        env->symbols[s].name = NULL;
-        env->symbols[s].struct_type_name = NULL;
+    Environment *scratch = calloc(1, sizeof *scratch);
+    if (!scratch) {
+        fprintf(stderr, "error: out of memory dropping REPL checker placeholders\n");
+        exit(1);
     }
-    env->symbol_count = before;
+    scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, before,
+                                      sizeof(Symbol), &scratch->symbol_count);
+    free_environment(scratch);
 }
 
 static void attach_checked_let(Environment *env, int before_eval, ReplCheckedLet *let) {
