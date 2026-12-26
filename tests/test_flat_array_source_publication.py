@@ -63,8 +63,22 @@ class FlatArraySourcePublication(unittest.TestCase):
     def producers(self):
         return self.compilers
 
-    def exercise(self, source, elements, run=True, modules=None, layout_count=1, array_layout=0, expected_opcode=None):
-        for compiler in self.producers():
+    def assert_unresolved(self, work, query, assembly, diagnostic=None):
+        bad = work/'forged.nasm'
+        bad.write_text(assembly)
+        prior = work/'preserved.nvm'
+        prior.write_bytes(b'prior-output')
+        result = self.run_command(ROOT/'bin/nanoisa', 'asm', bad, '-o', prior, ok=False)
+        self.assertNotEqual(result.returncode, 0)
+        if diagnostic is not None:
+            self.assertIn(diagnostic, result.stderr)
+        self.assertEqual(prior.read_bytes(), b'prior-output')
+        self.assertEqual(query(bad.read_bytes()), 0)
+
+    def exercise(self, source, elements, run=True, modules=None, layout_count=1,
+                 array_layout=0, expected_opcode=None, *, compilers=None,
+                 expected_layouts=None, swapped_layouts=None):
+        for compiler in compilers if compilers is not None else self.producers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-flat-source-') as directory:
                 work=Path(directory); program=work/'source.nano'; module=work/'source.nvm'
                 for name,text in (modules or {}).items():
@@ -77,6 +91,8 @@ class FlatArraySourcePublication(unittest.TestCase):
                     self.assertIn('\n  '+expected_opcode+' ',dump)
                 raw=lambda key: bytes.fromhex(''.join(re.findall(r'^\.'+key+r' "([0-9a-f]*)"$',dump,re.M)))
                 layouts, facts=raw('layouts'),raw('ownership')
+                if expected_layouts is not None:
+                    self.assertEqual(layouts, expected_layouts)
                 if elements is None:
                     self.assertEqual((layouts,facts),(b'',b''))
                 else:
@@ -144,12 +160,12 @@ class FlatArraySourcePublication(unittest.TestCase):
                     first_type=payload+24
                     forged[first_type]=5 if forged[first_type]!=5 else 1
                     stripped=re.sub(r'^\.ownership "[0-9a-f]*"\n','',dump,flags=re.M)
-                    bad=work/'forged.nasm';bad.write_text(stripped+'\n.ownership "'+forged.hex()+'"\n')
-                    prior=work/'preserved.nvm';prior.write_bytes(b'prior-output')
-                    rejected=self.run_command(ROOT/'bin/nanoisa','asm',bad,'-o',prior,ok=False)
-                    self.assertNotEqual(rejected.returncode,0);self.assertEqual(prior.read_bytes(),b'prior-output')
                     # Well-formed but unproved element flow is UNRESOLVED: no optional publication.
-                    self.assertEqual(query(bad.read_bytes()),0)
+                    self.assert_unresolved(work, query, stripped+'\n.ownership "'+forged.hex()+'"\n')
+                    if swapped_layouts is not None:
+                        original = re.sub(r'^\.layouts "[0-9a-f]*"\n', '', dump, flags=re.M)
+                        self.assert_unresolved(work, query, original+'\n.layouts "'+swapped_layouts.hex()+'"\n',
+                                               'exact nested nominal identity')
                     malformed=bytearray(facts);struct.pack_into('<I',malformed,first_type+4,0)
                     malformed_text=stripped+'\n.ownership "'+malformed.hex()+'"\n'
                     self.assertEqual(query(malformed_text.encode()),-1)
@@ -463,6 +479,46 @@ shadow main {assert (== (main) 0)}
             self.exercise('module "types.nano" as types\nfn main() -> int { let row: types.Entry = types.Entry { values: [7, 11] }\n assert (== (at row.values 1) 11) return 0 }\nshadow main { assert (== (main) 0) }\n',[1],modules={'types.nano':'pub struct Entry { values: array<int> }\n'})
         finally:
             self.compilers=previous
+
+    def test_generic_forwarder_over_distinct_imported_array_records(self):
+        compilers = os.environ.get('NANO_FLAT_ARRAY_BOUND_COMPILERS',
+                                   str(ROOT/'bin/nano_virt')).split(',')
+        modules = {
+            'left.nano': 'module Left\npub struct Entry { values: array<int> }\n',
+            'right.nano': 'module Right\npub struct Entry { values: array<array<string>> }\n',
+        }
+        # I require dependency ordinals 0 and 1, then the forward edge from
+        # Envelope (2) to Pair (3) and the two distinct edges from Pair.
+        through_envelope = bytes.fromhex(
+            '04000000 00000100 ffffffff 07000000 ffffffff ffffffff '
+            '00000100 ffffffff 07000000 ffffffff ffffffff '
+            '00000100 ffffffff 08000000 03000000 ffffffff '
+        )
+        pair_layout = '<BBHIB3xIIB3xII'
+        layouts = through_envelope + struct.pack(pair_layout, 0, 0, 2, 0xffffffff,
+                                                 8, 0, 0xffffffff, 8, 1, 0xffffffff)
+        swapped = through_envelope + struct.pack(pair_layout, 0, 0, 2, 0xffffffff,
+                                                 8, 1, 0xffffffff, 8, 0, 0xffffffff)
+        self.exercise('''module "left.nano" as left
+module "right.nano" as right
+
+struct Envelope { pair: Pair }
+struct Pair { left: left.Entry, right: right.Entry }
+
+fn forward(value: T) -> T { return value }
+shadow forward { assert (== (forward 7) 7) }
+
+fn main() -> int {
+    let left_entry: left.Entry = (forward left.Entry { values: [7, 11] })
+    let right_entry: right.Entry = (forward right.Entry { values: [["first", "second"]] })
+    let envelope: Envelope = Envelope { pair: Pair { left: left_entry, right: right_entry } }
+    assert (== (at envelope.pair.left.values 1) 11)
+    assert (== (at (at envelope.pair.right.values 0) 1) "second")
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', [1, 8], modules=modules, layout_count=4, array_layout=[(0, 0), (1, 0)],
+            compilers=compilers, expected_layouts=layouts, swapped_layouts=swapped)
 
     def test_large_closed_module_omits_optional_envelope(self):
         functions='\n'.join(f'fn chain_{i}() -> int {{ return '+(f'(chain_{i+1})' if i<259 else '0')+' }' for i in range(260))
