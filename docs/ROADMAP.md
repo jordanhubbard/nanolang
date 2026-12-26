@@ -56,6 +56,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I reproduce the prior global map test's failure at C AOT shape analysis. I require that exact refusal with prior C output intact and require the original `HM_SET` refusal in NanoVM. I retain the dynamic receiver tests and the native runtime's wrong-value guard.
 - [x] I retain both original declared-value mismatch inputs and verify refusal before native publication. I separately exercise the dynamic write guard with an absent array value of the declared element type under ASan and UBSan.
 - [ ] I requalify the original matrix and raw optional lookup controls on Linux and Darwin at the integrated revision. I retain exact provider binaries, module bytes, source hashes and reports. I retain source authority under #1001, corpus classification under #1081 and native lifecycle admission in the release gate.
+  My [first integrated run](https://github.com/jordanhubbard/nanolang/actions/runs/51806098439) at `0e64a4ea797e` was cancelled before either job ran a step and retained zero artifacts. I run the same two-platform gate on my #1083 task branch so its next receipts identify the submitted revision.
 
 ## My hosted CI evidence (#1048)
 

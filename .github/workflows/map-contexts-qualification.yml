@@ -2,7 +2,7 @@ name: Exact builtin HashMap joins
 
 on:
   push:
-    branches: [vteam/nanolang-work]
+    branches: [vteam/nanolang-work, vteam/nanolang-work-01a274ef-cfe]
     paths:
       - .github/workflows/map-contexts-qualification.yml
       - src_nano/typecheck.nano
@@ -13,6 +13,9 @@ on:
       - tests/test_map_declared_tags.py
       - tests/test_native_map_globals.py
       - tests/test_native_map_key_storage.py
+      - tests/test_native_map_lifetimes.py
+      - tests/test_native_map_byte_debt.py
+      - tests/nanovm/test_map_declared_tags.c
       - tests/nanoisa/test_nvm2c.c
   workflow_dispatch:
 
@@ -54,6 +57,8 @@ jobs:
           set -o pipefail
           mkdir -p .test_output/map-qualification
           git rev-parse HEAD | tee .test_output/map-qualification/revision.txt
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object tests/unit/test_map_constructor_contexts.nano)" = 693fc7185c40d4023ff8d803b3c439807b56bee4
           git diff --exit-code HEAD
           uname -a > .test_output/map-qualification/host.txt
           "${CC:-cc}" --version > .test_output/map-qualification/compiler.txt
@@ -67,6 +72,7 @@ jobs:
           assert receipt['stage_timeout_seconds'] == 1800 and receipt['shadow_timeout_seconds'] == 30
           assert len(receipt['steps']) == 17 and all(step['exit_code'] == 0 for step in receipt['steps'])
           PY
+          cmp bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm
 
       - name: Verify the original and expanded constructor matrix
         env:
@@ -81,14 +87,17 @@ jobs:
             tests.test_map_constructor_diagnostics tests.test_nominal_record_array_contracts \
             tests.test_nanovirt_source_aliases 2>&1 | tee .test_output/map-qualification/matrix.log
 
-      - name: Verify raw map lookups and declaration guards
+      - name: Verify raw map lookups, declaration guards and native lifetimes
         env:
-          ASAN_OPTIONS: detect_leaks=1
+          ASAN_OPTIONS: ${{ runner.os == 'Linux' && 'detect_leaks=1' || 'detect_leaks=0' }}
         run: |
           set -o pipefail
           python3 -m unittest -v tests.test_native_map_key_storage \
             tests.test_map_declared_tags tests.test_native_map_globals \
+            tests.test_native_map_lifetimes tests.test_native_map_byte_debt \
             2>&1 | tee .test_output/map-qualification/raw-map-keys.log
+          make -f Makefile.gnu CC="${CC:-cc}" test-map-declared-tags-sanitizers \
+            2>&1 | tee .test_output/map-qualification/vm-map-declared-tags.log
 
       - name: Check source and product identity
         if: always()

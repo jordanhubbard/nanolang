@@ -5293,3 +5293,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T00:52:56Z] I make SQLite and example foreign calls explicit, restore typed list operations, and retain distinct playlist paths (#1842). (task:01a2afcc, by:Software Engineer/software_engineer)
 - [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
+- [2026-12-26T04:19:49Z] I run the #1083 Linux and Darwin map qualification on my task branch and retain the native lifetime and VM ownership results. (task:01a274ef, by:Software Engineer/software_engineer)
