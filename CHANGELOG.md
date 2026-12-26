@@ -5282,3 +5282,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
 - [2026-12-26T03:29:38Z] I bind my legacy Forth terminal probe in NanoVM and test the no-argument demo and PTY REPL (#1843). (task:01a2afe8, by:Software Engineer/software_engineer)
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
+- [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
