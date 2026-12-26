@@ -5308,3 +5308,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 
 - [2026-12-26T16:53:19Z] I bind my reviewed integration Components and verify a current retained source manifest against Git (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:04:07Z] I bind retained Git inputs to current Component locks and check my original 483 case IDs against the native Make graph. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T20:07:42Z] I bind my retained source checks to original Git commits, trees and blobs despite local replacement refs. (task:01a274ef, by:Software Engineer/software_engineer)

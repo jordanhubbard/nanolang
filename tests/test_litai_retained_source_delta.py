@@ -81,6 +81,19 @@ class SourceDeltaTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate retained manifest paths"):
             source_delta(self.root, "HEAD", "HEAD", details=False)
 
+    def test_report_reads_original_commit_despite_git_replacement(self):
+        self.write_manifest(("source.c",))
+        source = self.root / "source.c"
+        source.write_bytes(b"original")
+        draft = self.commit("draft")
+        source.write_bytes(b"modified")
+        target = self.commit("target")
+        expected = source_delta(self.root, draft, target, details=True)
+        self.assertEqual(expected["paths"]["changed_git_object"], ["source.c"])
+
+        self.git("replace", draft, target)
+        self.assertEqual(source_delta(self.root, draft, target, details=True), expected)
+
 
 if __name__ == "__main__":
     unittest.main()

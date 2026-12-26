@@ -57,6 +57,18 @@ class ManifestCustodyTest(unittest.TestCase):
             with self.subTest(problem=problem), self.assertRaisesRegex(ValueError, problem):
                 self.check((changed,), self.directories)
 
+    def test_blob_custody_reads_original_bytes_despite_git_replacement(self):
+        replacement = self.root / "replacement"
+        replacement.write_bytes(b"modified\n")
+        original_oid = self.entries[self.member.path][1]
+        replacement_oid = self.git("hash-object", "-w", "--", str(replacement)).strip()
+        self.git("replace", original_oid, replacement_oid)
+
+        self.check((self.member,), self.directories)
+        modified = replace(self.member, sha256=hashlib.sha256(replacement.read_bytes()).hexdigest())
+        with self.assertRaisesRegex(ValueError, "bytes different from Git"):
+            self.check((modified,), self.directories)
+
     def test_missing_or_ambient_paths_refuse(self):
         extra = replace(self.member, path="tests/fixtures/untracked")
         for members in ((), (self.member, extra)):

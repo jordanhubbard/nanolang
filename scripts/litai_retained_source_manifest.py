@@ -55,7 +55,7 @@ def check_git_members(root, entries, manifest):
     # Read the raw committed blobs. Git's working-tree diff can normalize text
     # or trust index flags and therefore cannot substitute for byte comparison.
     with subprocess.Popen(
-        ["git", "-C", str(root), "cat-file", "--batch"],
+        ["git", "--no-replace-objects", "-C", str(root), "cat-file", "--batch"],
         stdin=subprocess.PIPE, stdout=subprocess.PIPE,
     ) as blobs:
         for path, (mode, oid) in sorted(entries.items()):
