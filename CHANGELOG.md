@@ -5285,3 +5285,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
 - [2026-12-26T03:58:57Z] Restore length-aware TAG_BSTRING runtime, owner-heap VM intrinsics, nvm2c native lowering, C checker operand validation, and self-hosted NanoISA bstring codegen (#1114) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:18:39Z] I check contextual U8 opcodes and exact tags in each called return and preserve prior output for literal and type refusals (#1004). (task:01a274ef, by:Software Engineer/software_engineer)

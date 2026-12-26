@@ -1,6 +1,7 @@
 """I narrow checked computed integers once and retain exact byte tags."""
 import os
 from pathlib import Path
+import re
 import shlex
 import subprocess
 import tempfile
@@ -75,19 +76,39 @@ class ComputedU8Context(unittest.TestCase):
         return result.stdout
 
     def test_contextual_conversion_execution_and_exact_tags(self):
+        self.assertTrue(DRIVERS, 'I require at least one source producer.')
+        return_opcodes = {
+            'narrow': 'LOAD_LOCAL',
+            'direct': 'CALL',
+            'indirect': 'CALL_INDIRECT',
+            'specialized': 'CALL',
+            'negative': 'I64_SUB',
+            'addition': 'I64_ADD',
+        }
         with tempfile.TemporaryDirectory(prefix='nano-computed-u8-') as tmp:
-            work = Path(tmp); source = work / 'conversion.nano'
+            source = Path(tmp) / 'conversion.nano'
             source.write_text(SOURCE)
-            for driver in DRIVERS:
+            for index, driver in enumerate(DRIVERS):
                 with self.subTest(driver=driver):
+                    work = Path(tmp) / str(index)
+                    work.mkdir()
                     module = work / 'program.nvm'
                     self.checked([driver, source, '--emit-nvm', '-o', module])
                     assembly = self.checked([TOOLS / 'nanoisa', 'dump', module])
-                    self.assertIn('CAST_U8', assembly)
-                    for function in ('narrow', 'direct', 'indirect', 'specialized', 'negative', 'addition'):
-                        self.assertRegex(assembly, rf'(?m)^\.function {function} \d+ \d+ \d+ u8 1$')
-                    self.assertRegex(assembly, r'(?m)^\.parameters \d+ u8$')
-                    self.assertNotIn('TAIL_CALL tick', assembly)
+                    functions = re.findall(r'^\.function (\S+) ([^\n]+)\n(.*?)^\.end$',
+                                           assembly, re.MULTILINE | re.DOTALL)
+                    by_name = {name: (signature, body) for name, signature, body in functions}
+                    for name, opcode in return_opcodes.items():
+                        self.assertIn(name, by_name)
+                        signature, body = by_name[name]
+                        self.assertEqual(signature.split()[-2:], ['u8', '1'], name)
+                        opcodes = [line.split()[0] for line in body.splitlines() if line.strip()]
+                        self.assertEqual(opcodes[-3:], [opcode, 'CAST_U8', 'RET'], name)
+                        self.assertEqual(opcodes.count('CAST_U8'), 1, name)
+                        self.assertFalse(any(op.startswith('TAIL_CALL') for op in opcodes), name)
+                    names = [name for name, _, _ in functions]
+                    self.assertIn('take', names)
+                    self.assertRegex(assembly, rf'(?m)^\.parameters {names.index("take")} u8$')
                     self.checked([TOOLS / 'nano_vm', '--verify-only', module])
                     self.checked([TOOLS / 'nano_vm', module])
                     native_source = work / 'program.c'; native = work / 'program'
@@ -99,6 +120,7 @@ class ComputedU8Context(unittest.TestCase):
                     self.checked([native])
 
     def test_literal_and_definite_wrong_type_refusals_preserve_output(self):
+        self.assertTrue(DRIVERS, 'I require at least one source producer.')
         with tempfile.TemporaryDirectory(prefix='nano-computed-u8-refusal-') as tmp:
             work = Path(tmp); source = work / 'wrong.nano'; output = work / 'prior.nvm'
             for expression in ('256', '-1', 'true', '1.5', '"wrong"'):
@@ -111,7 +133,12 @@ class ComputedU8Context(unittest.TestCase):
                         output.write_bytes(b'previous')
                         result = subprocess.run([str(driver), str(source), '--emit-nvm', '-o', str(output)],
                                                 cwd=ROOT, capture_output=True, text=True, timeout=180)
-                        self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                        diagnostics = result.stdout + result.stderr
+                        self.assertGreater(result.returncode, 0, diagnostics)
+                        self.assertRegex(
+                            diagnostics,
+                            r'\b(?:expected (?:a value of type )?`?u8|byte literal from 0 through 255)\b',
+                        )
                         self.assertEqual(output.read_bytes(), b'previous')
 
 
