@@ -28,6 +28,10 @@ on:
         description: Run only affine identity qualification on Ubuntu and Darwin (takes precedence over ubuntu_contracts)
         type: boolean
         default: false
+      headers_only:
+        description: Run only C-header integer qualification on Ubuntu and Darwin (takes precedence over the other selections)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,11 +55,11 @@ jobs:
         os: [ubuntu-latest, xcode-27]
         corpus: [retirement, compiler-contracts, contract-effects, record-maps]
         exclude:
-          - os: ${{ inputs.ubuntu_contracts && !inputs.affine_only && 'xcode-27' || 'unused' }}
-          - corpus: ${{ inputs.ubuntu_contracts && !inputs.affine_only && 'retirement' || 'unused' }}
-          - corpus: ${{ (inputs.ubuntu_contracts || inputs.affine_only) && 'record-maps' || 'unused' }}
-          - corpus: ${{ inputs.affine_only && 'compiler-contracts' || 'unused' }}
-          - corpus: ${{ inputs.affine_only && 'contract-effects' || 'unused' }}
+          - os: ${{ inputs.ubuntu_contracts && !inputs.affine_only && !inputs.headers_only && 'xcode-27' || 'unused' }}
+          - corpus: ${{ inputs.ubuntu_contracts && !inputs.affine_only && !inputs.headers_only && 'retirement' || 'unused' }}
+          - corpus: ${{ (inputs.ubuntu_contracts || inputs.affine_only || inputs.headers_only) && 'record-maps' || 'unused' }}
+          - corpus: ${{ (inputs.affine_only || inputs.headers_only) && 'compiler-contracts' || 'unused' }}
+          - corpus: ${{ (inputs.affine_only || inputs.headers_only) && 'contract-effects' || 'unused' }}
     env:
       NANO_CI_MEASURE_RESOURCES: ${{ matrix.os == 'ubuntu-latest' && (matrix.corpus == 'compiler-contracts' || matrix.corpus == 'contract-effects') }}
       CMD_TIMEOUT: '1800'
@@ -143,13 +147,14 @@ jobs:
         timeout-minutes: 150
         env:
           QUALIFICATION_CORPUS: ${{ matrix.corpus }}
+          QUALIFICATION_HEADERS_ONLY: ${{ inputs.headers_only }}
         run: |
           set -o pipefail
           targets=(bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime obj/test_module_generation_probe)
           providers=(obj/test_module_generation_probe bin/nano_virt bin/nano_vm bin/nvm2c
                      bin/nano_aot_runtime.o bin/nanoc_c bin/nanoc_stage1 bin/nanoc_stage2
                      bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm)
-          if [[ "$QUALIFICATION_CORPUS" == retirement ]]; then
+          if [[ "$QUALIFICATION_CORPUS" == retirement && "$QUALIFICATION_HEADERS_ONLY" != true ]]; then
             targets+=(obj/test_affine_c_frontend)
             providers+=(obj/test_affine_c_frontend)
           fi
@@ -169,8 +174,19 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Qualify C-header integers through all three compilers
+        if: matrix.corpus == 'retirement' && (!inputs.affine_only || inputs.headers_only)
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          {
+            cmp bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm &&
+              shasum -a 256 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm &&
+              make -f Makefile.gnu CC="${CC:-cc}" test-header-constant-functions test-selfhost-header-constants
+          } 2>&1 | tee .test_output/retirement/header-constants.log
+
       - name: Qualify complete File parser retirement
-        if: matrix.corpus == 'retirement' && !inputs.affine_only
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
         # I allow the explicit compiler budgets plus retained schema/shadow controls.
         timeout-minutes: 90
         env:
@@ -181,24 +197,24 @@ jobs:
             2>&1 | tee .test_output/retirement/file-parser.log
 
       - name: Qualify array slicing and checked identity
-        if: matrix.corpus == 'retirement' && !inputs.affine_only
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
         timeout-minutes: 40
         run: |
           set -o pipefail
           make -f Makefile.gnu CC="${CC:-cc}" test-selfhost-native-array-slice test-selfhost-array-literal-context \
             test-native-array-identity 2>&1 | tee .test_output/retirement/array-slice.log
 
-      - name: Qualify installed header constants and imported globals
-        if: matrix.corpus == 'retirement' && !inputs.affine_only
+      - name: Qualify imported globals
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
         timeout-minutes: 40
         run: |
           set -o pipefail
-          make -f Makefile.gnu CC="${CC:-cc}" test-selfhost-header-constants test-public-global-declarations \
+          make -f Makefile.gnu CC="${CC:-cc}" test-public-global-declarations \
             test-cseed-global-identity test-cseed-imported-globals test-selfhost-imported-globals \
-            2>&1 | tee .test_output/retirement/headers-globals.log
+            2>&1 | tee .test_output/retirement/imported-globals.log
 
       - name: Qualify affine identity with sanitized native products
-        if: matrix.corpus == 'retirement'
+        if: matrix.corpus == 'retirement' && !inputs.headers_only
         timeout-minutes: 30
         env:
           AFFINE_PROFILE_EVIDENCE_DIR: ${{ github.workspace }}/.test_output/retirement/affine-boundaries
@@ -218,7 +234,7 @@ jobs:
           } 2>&1 | tee .test_output/retirement/affine-identity.log
 
       - name: Qualify complete source snapshots
-        if: matrix.corpus == 'retirement' && !inputs.affine_only
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
         # I retain every applicable case; the previous Darwin corpus took 89 minutes.
         timeout-minutes: 150
         run: |
