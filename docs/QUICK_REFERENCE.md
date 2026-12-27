@@ -587,8 +587,12 @@ make lsp          # Build language server (nanolang-lsp)
 make dap          # Build debug adapter (nanolang-dap)
 make test         # Run tests with C backend
 make test-vm      # Run tests with VM backend
-make install      # Install all binaries
+make bootstrap3   # Build and verify my self-hosted compiler
+make install      # Install my compiler, tools, and public runtimes
 ```
+
+I require `make bootstrap3` to succeed in a separate invocation before
+`make install` writes to `PREFIX`.
 
 ## Common Mistakes
 
