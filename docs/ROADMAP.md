@@ -75,6 +75,13 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under [#1844](https://github.com/jordanhubbard/nanolang/issues/1844), I reproduce all four C-seed E037 diagnostics and put my argument reads inside narrow unsafe blocks. On Ubuntu 24.04 x86-64, I compile and run all 40 marked snippets and export the same 40 source files.
 - [ ] Under #1844 I verify the required hosted Ubuntu Build and Test rerun for PR #1597 after peer review and integration.
 
+## My retirement qualification fixtures ([#1860](https://github.com/jordanhubbard/nanolang/issues/1860))
+
+- [x] I restore a single bootstrap upload per corpus, runner, and attempt after the duplicate upload in [PR #1858 qualification](https://github.com/jordanhubbard/nanolang/actions/runs/51972623869). My workflow test rejects the original duplicate and passes with one upload.
+- [x] I link my record-map heap fixtures with the UTF-8 provider. The private, string, and ordinary heap fixtures pass their original assertions with GCC and Clang on Linux.
+- [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
+- [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
+
 ## My repository storage cleanup (#1678)
 
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.
