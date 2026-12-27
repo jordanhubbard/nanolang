@@ -4556,7 +4556,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                             
                             /* Check if this type name exists as a struct or enum */
                             StructDef *sdef = env_get_struct(env, type_name);
-                            EnumDef *edef = env_get_enum(env, type_name);
+                            EnumDef *edef = env_get_annotation_enum(env, type_name);
                             
                             if (sdef || edef) {
                                 /* Type check based on the operation */
@@ -4575,7 +4575,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                 for (int i = 0; i < expr->as.call.arg_count; i++) {
                                     Type actual = check_expression(expr->as.call.args[i], env);
                                     char *element = receiver ? compound_list_receiver_element(expr->as.call.args[i], env) : NULL;
-                                    bool foreign = element && strcmp(element, type_name) != 0;
+                                    bool foreign = element && (edef
+                                        ? env_get_annotation_enum(env, element) != edef
+                                        : strcmp(element, type_name) != 0);
                                     free(element);
                                     if ((constructor && actual != TYPE_INT) ||
                                         (receiver && (actual != TYPE_LIST_GENERIC || foreign))) {
@@ -4587,20 +4589,36 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                     }
                                 }
                                 
+                                /* I use the same bound enum name for list declarations,
+                                 * generated helpers and the operations that call them. */
+                                if (edef && strcmp(type_name, edef->name)) {
+                                    size_t size = 5 + strlen(edef->name) + strlen(func_suffix) + 1;
+                                    char *bound = malloc(size);
+                                    if (!bound) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
+                                    snprintf(bound, size, "list_%s%s", edef->name, func_suffix);
+                                    free(expr->as.call.name);
+                                    expr->as.call.name = bound;
+                                    operation = bound + 6 + strlen(edef->name);
+                                }
+
                                 /* Return appropriate type based on operation */
                                 if (strcmp(operation, "new") == 0 || strcmp(operation, "with_capacity") == 0) {
                                     /* Register this instantiation for code generation */
-                                    env_register_list_instantiation(env, type_name);
+                                    env_register_list_instantiation(env, edef ? edef->name : type_name);
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
-                                } else if (strcmp(operation, "get") == 0) {
+                                } else if (strcmp(operation, "get") == 0 || strcmp(operation, "pop") == 0) {
                                     char **result_name = &expr->as.call.return_struct_type_name;
-                                    if (!edef && sdef && (!*result_name || strcmp(*result_name, type_name))) {
+                                    if (edef && (!*result_name || strcmp(*result_name, edef->name))) {
+                                        free(*result_name);
+                                        *result_name = strdup(edef->name);
+                                    } else if (!edef && strcmp(operation, "get") == 0 &&
+                                               (!*result_name || strcmp(*result_name, type_name))) {
                                         free(*result_name);
                                         *result_name = type_name;
-                                    } else {
-                                        free(type_name);
+                                        type_name = NULL;
                                     }
+                                    free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
                                 } else if (strcmp(operation, "length") == 0 || strcmp(operation, "capacity") == 0) {
                                     free(type_name);
@@ -4608,9 +4626,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                 } else if (strcmp(operation, "is_empty") == 0) {
                                     free(type_name);
                                     return TYPE_BOOL;
-                                } else if (strcmp(operation, "pop") == 0) {
-                                    free(type_name);
-                                    return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
                                 } else {
                                     /* push, set, insert, remove, clear, free return void */
                                     free(type_name);
@@ -6740,8 +6755,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     stmt->as.let.element_type = default_empty_array_element(stmt->as.let.value,
                         infer_array_element_type(stmt->as.let.value, tc->env));
                 }
-                /* Infer struct/union type_name from expression where possible */
-                if ((inferred == TYPE_STRUCT || inferred == TYPE_UNION) && !stmt->as.let.type_name) {
+                /* I keep the nominal name of an inferred value. */
+                if ((inferred == TYPE_STRUCT || inferred == TYPE_UNION || inferred == TYPE_ENUM) && !stmt->as.let.type_name) {
                     const char *name = get_struct_type_name(stmt->as.let.value, tc->env);
                     if (name) stmt->as.let.type_name = strdup(name);
                 }

@@ -4791,7 +4791,7 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
 
     /* Generic list functions: list_TypeName_operation for user-defined types */
     /* Pattern: list_ASTNumber_new, list_Point_push, etc. */
-    /* For interpreter/shadow tests, we use a simple generic list that stores pointers */
+    /* I store record pointers and enum discriminants in integer slots. */
     /* A declared function keeps its own identity even when it uses a list spelling. */
     if ((!named_func || !named_func->body) && strncmp(name, "list_", 5) == 0) {
         /* Extract the operation: list_TypeName_op -> op */
@@ -4799,9 +4799,9 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         if (last_underscore) {
             const char *operation = last_underscore + 1;
             
-            /* Use list_int as the underlying implementation (stores pointers as int64) */
+            /* I use list_int for both representations. */
             if (strcmp(operation, "new") == 0) {
-                List_int *list = list_int_new();  /* Generic list stores pointers */
+                List_int *list = list_int_new();
                 return create_int((long long)list);
             }
             if (strcmp(operation, "with_capacity") == 0) {
@@ -4819,69 +4819,19 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
                 }
                 return create_void();
             }
-            if (strcmp(operation, "pop") == 0) {
+            bool pop = strcmp(operation, "pop") == 0;
+            if (pop || strcmp(operation, "get") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;
-                int64_t stored_val = list_int_pop(list);
-                
-                /* Extract type name to determine if this is a struct list */
-                const char *type_start = name + 5;  /* Skip "list_" */
-                int type_name_len = (int)(last_underscore - type_start);
-                char *type_name = malloc(type_name_len + 1);
-                strncpy(type_name, type_start, type_name_len);
-                type_name[type_name_len] = '\0';
-                
-                /* Check if this is a struct type */
-                if (strcmp(type_name, "int") != 0 && 
-                    strcmp(type_name, "string") != 0 && 
-                    strcmp(type_name, "token") != 0 &&
-                    strcmp(type_name, "Token") != 0) {
-                    /* Struct type */
-                    StructValue *sv = (StructValue*)stored_val;
-                    Value result;
-                    result.type = VAL_STRUCT;
-                    result.is_return = false;
-                    result.is_break = false;
-                    result.is_continue = false;
-                    result.as.struct_val = sv;
-                    free(type_name);
-                    return result;
-                } else {
-                    free(type_name);
-                    return create_int(stored_val);
-                }
-            }
-            if (strcmp(operation, "get") == 0) {
-                List_int *list = (List_int*)args[0].as.int_val;
-                int64_t stored_val = list_int_get(list, args[1].as.int_val);
-                
-                /* Determine if this list stores structs by checking the type name in the function */
-                /* Extract type name: list_TypeName_get -> TypeName */
-                const char *type_start = name + 5;  /* Skip "list_" */
-                int type_name_len = (int)(last_underscore - type_start);
-                char *type_name = malloc(type_name_len + 1);
-                strncpy(type_name, type_start, type_name_len);
-                type_name[type_name_len] = '\0';
-                
-                /* Check if this type name is a struct (not int/string/token) */
-                if (strcmp(type_name, "int") != 0 && 
-                    strcmp(type_name, "string") != 0 && 
-                    strcmp(type_name, "token") != 0 &&
-                    strcmp(type_name, "Token") != 0) {
-                    /* This is a struct type - stored value is a pointer to StructValue */
-                    StructValue *sv = (StructValue*)stored_val;
-                    Value result;
-                    result.type = VAL_STRUCT;
-                    result.is_return = false;
-                    result.is_break = false;
-                    result.is_continue = false;
-                    result.as.struct_val = sv;
-                    free(type_name);
-                    return result;
-                } else {
-                    /* This is a primitive type */
-                    free(type_name);
-                    return create_int(stored_val);
-                }
+                int64_t slot = pop ? list_int_pop(list) : list_int_get(list, args[1].as.int_val);
+                char *element = strndup(name + 5, (size_t)(last_underscore - name - 5));
+                if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
+                /* I store enum discriminants directly in my integer slots. */
+                bool scalar = env_get_annotation_enum(env, element) ||
+                    !strcmp(element, "int") || !strcmp(element, "string") ||
+                    !strcmp(element, "token") || !strcmp(element, "Token");
+                free(element);
+                if (scalar) return create_int(slot);
+                return (Value){.type = VAL_STRUCT, .as.struct_val = (StructValue*)slot};
             }
             if (strcmp(operation, "set") == 0) {
                 List_int *list = (List_int*)args[0].as.int_val;

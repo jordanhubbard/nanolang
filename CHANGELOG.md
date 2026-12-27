@@ -5315,3 +5315,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T06:18:40Z] I record both fresh-stage STRING passes and three verified release bundles, and retain the source 869 collection failures under #1081 (#1084, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:17:59Z] I verify three release bundles on main and retain the twelve remaining source 869 failures per installed stage on the separate #1081 candidate (#1084). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
+- [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
