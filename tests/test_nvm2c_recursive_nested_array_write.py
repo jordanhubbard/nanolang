@@ -40,7 +40,7 @@ shadow main { assert (== (main) 7) }
 RECURSIVE = PUT + GROW + MAIN % '(grow [[0, 0], [1, 1]] 2)'
 # The same helper with only a direct caller always translated.
 DIRECT = PUT + MAIN % '[[0, 0], [1, 1]]'
-# A callerless write never gains receiver facts; the final refusal remains.
+# I can lower this callerless writer through tagged array storage.
 UNCALLED = '''fn put(rows: array<array<int>>, i: int, row: array<int>) -> void {
     let mut out: array<array<int>> = rows
     (array_set out i row)
@@ -48,6 +48,18 @@ UNCALLED = '''fn put(rows: array<array<int>>, i: int, row: array<int>) -> void {
 shadow put { (put [[1, 2]] 0 [3, 4]) }
 fn main() -> int { return 7 }
 shadow main { assert (== (main) 7) }
+'''
+# I check a row write into scalar storage and a row with conflicting leaf kinds.
+BAD_WRITE = '''.entry main
+.function main 0 0 0 int 1
+%s
+PUSH_I64 0
+%s
+ARR_SET
+POP
+PUSH_I64 7
+RET
+.end
 '''
 BOXED_INTEGER_JOIN = '''fn select(values: HashMap<string,int>, direct: bool) -> int {
     return (cond
@@ -120,15 +132,30 @@ class RecursiveNestedArrayWrite(unittest.TestCase):
     def test_boxed_integer_join_translates_and_matches_vm(self):
         self.translate_and_run(self.module('boxed-integer', BOXED_INTEGER_JOIN), status=7)
 
-    def test_callerless_write_keeps_final_refusal(self):
-        module = self.module('uncalled', UNCALLED)
-        output = module.with_suffix('.c')
-        prior = b'/* I retain prior C output. */\n'
-        output.write_bytes(prior)
-        result = self.run_tool([BIN / 'nvm2c', module, '-o', output])
-        self.assertNotEqual(result.returncode, 0)
-        self.assertEqual(output.read_bytes(), prior)
-        self.assertIn(b'ARR_SET element representation mismatch', result.stderr)
+    def test_callerless_write_translates_and_matches_vm(self):
+        self.translate_and_run(self.module('uncalled', UNCALLED), status=7)
+
+    def test_incompatible_reachable_writes_preserve_prior_output(self):
+        cases = (
+            ('scalar-receiver', 'PUSH_BOOL 1\nARR_LITERAL 4 1', 'PUSH_I64 7\nARR_LITERAL 1 1',
+             b'ARR_SET element representation mismatch'),
+            ('nested-receiver', 'PUSH_I64 1\nARR_LITERAL 1 1\nARR_LITERAL 7 1',
+             'PUSH_BOOL 1\nARR_LITERAL 4 1', b'invalid aggregate shape constraints during ARR_SET'),
+        )
+        for name, receiver, row, diagnostic in cases:
+            with self.subTest(name=name):
+                source = self.work / (name + '.nasm')
+                source.write_text(BAD_WRITE % (receiver, row))
+                module = source.with_suffix('.nvm')
+                assembled = self.run_tool([BIN / 'nanoisa', 'asm', source, '-o', module])
+                self.assertEqual(assembled.returncode, 0, assembled.stderr)
+                output = module.with_suffix('.c')
+                prior = b'/* I retain prior C output. */\n'
+                output.write_bytes(prior)
+                result = self.run_tool([BIN / 'nvm2c', module, '-o', output])
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(diagnostic, result.stderr)
+                self.assertEqual(output.read_bytes(), prior)
 
 
 if __name__ == '__main__':
