@@ -169,6 +169,17 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Qualify scalar and wildcard match guards
+        if: matrix.corpus == 'retirement' && !inputs.affine_only
+        timeout-minutes: 60
+        env:
+          TMPDIR: ${{ github.workspace }}/.test_output/retirement
+          NANO_SHADOW_TIMEOUT_SECONDS: '10'
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu CC="${CC:-cc}" test-canonical-match-guards test-nanoisa-match-guards \
+            2>&1 | tee .test_output/retirement/match-guards.log
+
       - name: Qualify complete File parser retirement
         if: matrix.corpus == 'retirement' && !inputs.affine_only
         # I allow the explicit compiler budgets plus retained schema/shadow controls.
