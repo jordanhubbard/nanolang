@@ -87,6 +87,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I restore a single bootstrap upload per corpus, runner, and attempt after the duplicate upload in [PR #1858 qualification](https://github.com/jordanhubbard/nanolang/actions/runs/51972623869). My workflow test rejects the original duplicate and passes with one upload.
 - [x] I link my record-map heap fixtures with the UTF-8 provider. The private, string, and ordinary heap fixtures pass their original assertions with GCC and Clang on Linux.
 - [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
+- [ ] Under #1860 and #1051 I diagnose the empty diagnostic in my Linux record-map compiler allocation sweep. `test_compiler_allocation_prefixes` fails its `error[0]` assertion at `ae417b17905a` and again at `bfe94c1850eb` after #1870 lands. I require the original transient and persistent allocation sweeps, prior-state checks, and successful retries. [Earlier job](https://github.com/jordanhubbard/nanolang/actions/runs/52063939812/job/160983116007) · [Integrated job](https://github.com/jordanhubbard/nanolang/actions/runs/52123758681/job/161174381246)
 - [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
 
 ## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
