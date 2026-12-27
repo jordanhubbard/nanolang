@@ -1400,6 +1400,13 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
+            /* I use the checked import's declaration for its nominal type. */
+            Symbol *global = env_get_declared_global(env, expr->checked_global);
+            if (global) {
+                if (global->type == TYPE_STRUCT || global->type == TYPE_UNION || global->type == TYPE_ENUM)
+                    return global->struct_type_name;
+                return NULL;
+            }
             ASTNode *receiver=expr->as.field_access.object;
             if (receiver && receiver->type==AST_IDENTIFIER &&
                 !env_get_var_visible_at(env,receiver->as.identifier,receiver->line,receiver->column)) {
