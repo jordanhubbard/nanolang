@@ -135,6 +135,34 @@ static void quoted_string_boundaries(void) {
     }
 }
 
+static void long_import_names(void) {
+    char path[401], symbol[385];
+    memset(path, 'p', sizeof(path) - 1);
+    path[0] = '/';
+    path[sizeof(path) - 1] = '\0';
+    memset(symbol, 's', sizeof(symbol) - 1);
+    symbol[sizeof(symbol) - 1] = '\0';
+
+    char text[sizeof(path) + sizeof(symbol) + 128];
+    snprintf(text, sizeof(text), ".import \"%s\" \"%s\" void\n"
+             ".function main 0 0 0 int 1\n CALL_EXTERN 0\n PUSH_I64 0\n RET\n.end\n",
+             path, symbol);
+    AsmResult result;
+    NvmModule *module = asm_assemble(text, &result);
+    CHECK(module && module->import_count == 1, "I assemble a single import with long names");
+    if (module && module->import_count == 1) {
+        const NvmImportEntry *entry = &module->imports[0];
+        CHECK(module->string_lengths[entry->module_name_idx] == sizeof(path) - 1 &&
+              memcmp(module->strings[entry->module_name_idx], path, sizeof(path) - 1) == 0,
+              "I retain the full import path");
+        CHECK(module->string_lengths[entry->function_name_idx] == sizeof(symbol) - 1 &&
+              memcmp(module->strings[entry->function_name_idx], symbol, sizeof(symbol) - 1) == 0,
+              "I retain the full import symbol");
+    }
+    nvm_module_free(module);
+    round_trips("long import names", text);
+}
+
 /* A fixture refusal must not continue with a truncated or absent buffer. */
 static bool fixture_append(char *text, size_t capacity, size_t *used,
                            const char *format, ...) {
@@ -214,6 +242,7 @@ int main(void) {
     printf("\n[disasm_roundtrip] canonical disassembly is lossless...\n\n");
     fixture_bounds();
     quoted_string_boundaries();
+    long_import_names();
     large_symbol_and_branch_tables();
 
     round_trips("simple",

@@ -1817,7 +1817,7 @@ test-runtime-lists: stage1
 	@rm -f tests/test_runtime_lists
 
 .PHONY: test-typechecker
-test-typechecker: stage1
+test-typechecker: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running typechecker unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_typechecker tests/test_typechecker.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_typechecker
@@ -1861,7 +1861,7 @@ test-transpiler: $(COMPILER_C) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@rm -f tests/test_transpiler
 
 .PHONY: test-parser
-test-parser: stage1
+test-parser: $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	@echo "Running parser unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_parser tests/test_parser.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_parser
@@ -4375,6 +4375,11 @@ BOOTSTRAP_TOOL_BINARIES = $(addprefix $(BIN_DIR)/,nano_virt nano_vm nanoisa nvm2
 
 bootstrap1: $(SENTINEL_BOOTSTRAP1)
 
+.PHONY: test-long-path-bootstrap
+LONG_PATH_BOOTSTRAP_JOBS ?= 4
+test-long-path-bootstrap:
+	python3 scripts/qualify_long_path_bootstrap.py --make "$(MAKE_COMMAND)" --jobs "$(LONG_PATH_BOOTSTRAP_JOBS)"
+
 $(SENTINEL_BOOTSTRAP1): $(SENTINEL_BOOTSTRAP0) $(MODULE_INDEX) $(SELFHOST_SOURCES) Makefile.gnu $(BOOTSTRAP_NANOISA_INPUTS) $(BOOTSTRAP_TOOL_BINARIES) | nano_virt nano_vm nanoisa_dump nvm2c nvm2c-runtime
 	@rm -f $(SENTINEL_BOOTSTRAP1) $(SENTINEL_BOOTSTRAP2) $(SENTINEL_BOOTSTRAP3)
 	@$(BOOTSTRAP_ENV) $(BOOTSTRAP_NANOISA) stage1 --timeout $(BOOTSTRAP_NANOISA_TIMEOUT)
@@ -4655,10 +4660,25 @@ coverage-check: coverage.info
 		echo "⚠️  bc not found — skipping numeric threshold check"; \
 	fi
 
-# Install binaries
-install: $(COMPILER) vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+# My Linux archive packager adds the C seed's tracked runtime closure after staging.
+.PHONY: stage-release-archive
+stage-release-archive: $(COMPILER_C)
+prefix_install_targets := stage-release-archive
+
+# I require the self-hosted compiler before any prerequisite writes to the prefix.
+ifeq ($(wildcard $(SENTINEL_BOOTSTRAP3)),)
+install:
+	@printf '%s\n' 'I require `make bootstrap3` before `make install`.' >&2
+	@exit 1
+else
+install: $(COMPILER)
+prefix_install_targets += install
+endif
+
+$(prefix_install_targets): vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+$(prefix_install_targets):
 	install -d $(PREFIX)/bin
-	install -m 755 $(COMPILER) $(PREFIX)/bin/nanoc
+	install -m 755 $< $(PREFIX)/bin/nanoc
 	install -m 755 bin/nano_virt $(PREFIX)/bin/nano_virt
 	install -m 755 bin/nano_vm $(PREFIX)/bin/nano_vm
 	install -m 755 bin/nano_cop $(PREFIX)/bin/nano_cop
@@ -4737,6 +4757,7 @@ help:
 	@echo "  make build              - Build compiler (3-stage bootstrap)"
 	@echo "  make vm                 - Build NanoISA VM backend (nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c)"
 	@echo "  make bootstrap          - TRUE 3-stage bootstrap (GCC-style)"
+	@echo "  make test-long-path-bootstrap - I build Stage 1 from a fresh long-path checkout of HEAD"
 	@echo "  make test               - Build + run all tests (auto-detect best compiler)"
 	@echo "  make test-github        - Run tests; on failures, auto-create/update GitHub issues"
 	@echo ""
@@ -4880,7 +4901,7 @@ help:
 	@echo "  make coverage-report - Generate HTML coverage report + threshold check (requires lcov)"
 	@echo "  make coverage-check  - Check coverage.info meets threshold (COVERAGE_THRESHOLD=$(COVERAGE_THRESHOLD))"
 	@echo "  make valgrind        - Run memory checks with valgrind"
-	@echo "  make install         - Install to $(PREFIX)/bin"
+	@echo "  make install         - Install to $(PREFIX)/bin after make bootstrap3"
 	@echo "  make uninstall       - Uninstall from $(PREFIX)/bin (for example, PREFIX=/usr/local make uninstall)"
 	@echo "  make vscode-ext      - Build VS Code extension (npm install + compile + vsce package)"
 	@echo ""
@@ -5081,11 +5102,13 @@ $(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
 test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_match_or_source_contracts
 
-.PHONY: test-byte-conversion-cseed test-byte-conversion-stages
-test-byte-conversion-cseed: stage1 nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+.PHONY: test-byte-conversion-cseed test-byte-conversion-seeds test-byte-conversion-stages test-byte-conversion-installed
+test-byte-conversion-cseed: stage1
+test-byte-conversion-cseed test-byte-conversion-seeds: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_byte_conversion_contracts.CSeedByteConversion tests.test_byte_conversion_contracts.NativeByteConversionRefusals
 
 test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
+test-byte-conversion-stages test-byte-conversion-installed:
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE1) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 	NANO_BYTE_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_byte_conversion_contracts.SourceByteConversion
 
@@ -5179,7 +5202,7 @@ test-array-arithmetic-fresh: bootstrap3 nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	NANO_ARRAY_ARITHMETIC_COMPILER=$(CURDIR)/$(NANOC_STAGE2) python3 -m unittest -v tests.test_array_arithmetic_contracts.NanoSourceArrayArithmetic
 
 # I exercise my original sorting fixture through both seeds and my Nano source compiler.
-.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-checker
+.PHONY: test-array-sort-cseed test-array-sort-contracts test-array-sort-fresh test-array-sort-installed test-array-sort-checker
 test-array-sort-cseed: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_array_sort_contracts.CSeedSortContracts
 
@@ -5187,6 +5210,7 @@ test-array-sort-contracts: test-array-sort-cseed $(BIN_DIR)/nanoc_match_or_sourc
 	@python3 -m unittest -v tests.test_array_sort_contracts.NanoSourceSortContracts tests.test_array_sort_contracts.RawSortContracts
 
 test-array-sort-fresh: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
+test-array-sort-fresh test-array-sort-installed:
 	@python3 -m unittest -v tests.test_array_sort_contracts.Stage1SortContracts \
 		tests.test_array_sort_contracts.Stage2SortContracts
 

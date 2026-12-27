@@ -94,7 +94,7 @@ printf 'I package %s at %s for %s.\n' "$name" "$head" "$platform"
 git archive --format=tar.gz --prefix="$name/" -o "$output_stage/$src_archive" "$head"
 
 prefix="$work/install/$name"
-make -j"${PACKAGE_JOBS:-4}" install PREFIX="$prefix"
+make -j"${PACKAGE_JOBS:-4}" stage-release-archive PREFIX="$prefix"
 # My C-backed compiler locates these files relative to its own bin/ path.
 git archive "$head" -- src modules std stdlib include | tar -x -C "$prefix"
 cp LICENSE README.md CHANGELOG.md "$prefix/"

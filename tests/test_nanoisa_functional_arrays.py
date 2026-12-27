@@ -5,6 +5,9 @@ import os
 import subprocess
 import tempfile
 import unittest
+
+from tests.native_process import native_compile_timeout
+
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE_COMPILER=Path(os.environ.get('NANO_FUNCTIONAL_SOURCE_COMPILER', ROOT/'bin/nanoisa_emit'))
 
@@ -15,12 +18,13 @@ class FunctionalArrays(unittest.TestCase):
         cls.driver=Path(cls.scratch.name)/'shadows'
         source=Path(cls.scratch.name)/'driver.nano'
         source.write_text((ROOT/'tests/nanoisa/fixtures/shadow_module_driver.nano.txt').read_text())
-        cls.run_checked([ROOT/'bin/nanoc_c',source,'-o',cls.driver])
+        cls.run_checked([ROOT/'bin/nanoc_c',source,'-o',cls.driver],
+                        timeout=native_compile_timeout(default=180))
     @classmethod
     def tearDownClass(cls): cls.scratch.cleanup()
     @staticmethod
-    def run_checked(args):
-        r=subprocess.run(list(map(str,args)),cwd=ROOT,capture_output=True,text=True,timeout=180,
+    def run_checked(args, *, timeout=180):
+        r=subprocess.run(list(map(str,args)),cwd=ROOT,capture_output=True,text=True,timeout=timeout,
             env={**os.environ,'ASAN_OPTIONS':'halt_on_error=1','UBSAN_OPTIONS':'halt_on_error=1'})
         if r.returncode: raise AssertionError(f'{args}: {r.returncode}\n{r.stdout}\n{r.stderr}')
         return r

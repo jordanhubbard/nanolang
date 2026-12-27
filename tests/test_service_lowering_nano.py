@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import re
+import shlex
 import sys
 
 from tests import test_service_lowering as corpus
@@ -155,6 +156,8 @@ fn main()->int {
     def test_mixed_source_bytes_and_execution(self):
         import socket
         from tests.test_socket_dispatch import SocketDispatch
+
+        crypto_link_flags = shlex.split(self.command(['pkg-config', '--libs', 'libcrypto']))
         (self.work/'nanolang/services').symlink_to(ROOT/'src', target_is_directory=True)
         (self.work/'tcp.nsi.json').write_bytes((ROOT/'tests/fixtures/nsi_socket_plan.json').read_bytes())
         file_body = corpus.DECL + """
@@ -225,7 +228,8 @@ shadow main {assert (== (main) 90)}
                 self.assertEqual(wire,Path(str(generated)+'.nvm').read_bytes())
                 native=path.with_suffix('.native')
                 self.command([*self.compiler,'-std=c99','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all',
-                    '-I'+str(self.work),'-Isrc',generated,wrapper,ROOT/'lib/libnano_services_runtime.a','-o',native,'-lm','-lcrypto'], build=True)
+                    '-I'+str(self.work),'-Isrc',generated,wrapper,ROOT/'lib/libnano_services_runtime.a',
+                    *crypto_link_flags,'-lm','-o',native], build=True)
                 expected=0 if selection=='shadow' else 90
                 self.assertIn(f'EXEC 0 VALUE {expected}',report)
                 self.assertIn(f'EXEC 0 VALUE {expected}',self.command([native]))

@@ -534,9 +534,9 @@ size_t env_static_array_reclaim_count(void) {
 
 /* The type checker owns a few placeholder arrays through the explicit checker
  * allocation list; those are freed there and must not be reclaimed twice. */
-static bool env_is_checker_allocation(Environment *env, const void *ptr) {
-    if (!ptr) return false;
-    for (struct EnvCheckerAllocation *entry = env->checker_allocations;
+bool env_is_checker_allocation(const Environment *env, const void *ptr) {
+    if (!env || !ptr) return false;
+    for (const struct EnvCheckerAllocation *entry = env->checker_allocations;
          entry; entry = entry->next) {
         if (entry->allocation == ptr) return true;
     }

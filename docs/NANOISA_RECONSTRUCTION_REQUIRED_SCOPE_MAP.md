@@ -70,3 +70,21 @@ Current borrowed-empty checkpoint (`b160fde5a`): the previously accepted indepen
 
 
 Current wrapper evidence completion: `evidence/owned-wrapper-complete-20261020/` closes the preceding seed-original-only qualification limit. All three unchanged temporary-argument/transitive-wrapper/nested-result methods pass60.842s, with all three current original producers plus separately pinned C-hosted original-shadow inputs, both reconstructed outputs, exact observable byte order and all-three regenerated VM/native paths. No admission change is needed. Together with consuming FLOAT exits, borrowed FLOAT locals, double-call/loop-first pretests and borrowed empty locals, the finite mapped accepted anchors now have local qualification. Explicit arity/depth/local/work/literal-output bounds remain contracts, not claims of unrestricted source coverage; exact final-candidate hosted gates and issue acceptance remain open.
+
+## I map the reconstruction and transport checks to v5.2.0
+
+I use [my delivery plan](RELEASE_DELIVERY_PLAN.md) for rows 10409 and 9538.
+My #1756 receipts qualify the seven reconstruction targets on fresh Ubuntu and
+Darwin generations at the repaired shared pin `71f0b215b24f` and separately
+at the PR #1720 merge checkout `4d2b34469989`. Each leg passes 334 methods
+and nine provider checks. These are historical checkout pins.
+[Shared Ubuntu](https://github.com/jordanhubbard/nanolang/actions/runs/51446030746/artifacts/17719587825) ·
+[Shared Darwin](https://github.com/jordanhubbard/nanolang/actions/runs/51446030746/artifacts/17721371090) ·
+[Integrated Ubuntu](https://github.com/jordanhubbard/nanolang/actions/runs/51028468169/artifacts/17546127156) ·
+[Integrated Darwin](https://github.com/jordanhubbard/nanolang/actions/runs/51028468169/artifacts/17547890788)
+
+| Required path | My reconstruction and transport checks | My open gate |
+| --- | --- | --- |
+| 10409 closed scalar source with a nested return inside a pretest loop | My `test_pretest_return_from_actual_source_producers` checks byte-identical canonical dump and assembly, a retained backedge and an in-loop return. It compares the original VM run with sanitized reconstructed C and reconstructed NanoLang on the C seed and both self-hosted stages. My assembled terminal-body and graph-refusal controls remain in the same suite. | I require paired qualification of this test on the exact candidate under M3.2. [#1849](https://github.com/jordanhubbard/nanolang/issues/1849) tracks my distinct accepted-source gap for ordinary scalar formals, which my self-hosted producer can serialize as unknown tags. |
+| 10409 and 9538 bounded owning, borrowed and composed source | My owned suites retain the families and bounds above. `test_actual_producers_preserve_nominal_moves_fields_and_snapshots` checks exact layout identities, resource authority bytes and moves in the rebuilt module. `test_corrupt_ownership_and_regions_preserve_prior_output` exercises both source publishers on corrupt authority, nominal and lifetime inputs. The #1756 paired receipts include the module-derived owned matrix. | I require the exact candidate with the original owned selections and paired platforms under M3.2. |
+| 9538 ownership and verifier profiles through linked and translated consumers | My `test_ownership_contracts` and `test_verifier_profiles` cover bounded transport, execution and refusal. My original verifier authorizes resource and region facts before source emission. Advisory names and frontend metadata carry no ownership authority. | I require linked-consumer and shipped-translator transport under M3.3 with #998, #1001 and #1142, including the downstream File and pure-translator dispositions named in the plan. |

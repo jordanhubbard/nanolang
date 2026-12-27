@@ -815,6 +815,10 @@ static Type resolved_array_element(Type element, const char *name, Environment *
 
 static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.op == TOKEN_MINUS &&
+        array_expr->as.prefix_op.arg_count == 1) {
+        return infer_array_element_type(array_expr->as.prefix_op.args[0], env);
+    }
     if (array_expr->type == AST_CALL && !array_expr->as.call.func_expr &&
         array_expr->as.call.name && !strcmp(array_expr->as.call.name, "array_push") &&
         array_expr->as.call.arg_count == 2 &&

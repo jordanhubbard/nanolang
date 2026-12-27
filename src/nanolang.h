@@ -1077,6 +1077,7 @@ bool env_release_map(Environment *env, void *map);
 /* Transfer one newly allocated checker-only block; NULL is a no-op.
  * Borrowed AST/signature blocks and runtime values must never enter this registry. */
 void *env_own_checker_allocation(Environment *env, void *allocation);
+bool env_is_checker_allocation(const Environment *env, const void *ptr);
 TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info);
 bool env_import_global(Environment *env, const char *owner_file, const char *name, ASTNode *declaration);
 const GlobalImport *env_lookup_global_import(Environment *env, const char *name);

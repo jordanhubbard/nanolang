@@ -135,18 +135,19 @@ bool nl_string_byte_at_safe(const nl_string_t *str, size_t index, char *out) {
 
 nl_string_t* nl_string_concat(const nl_string_t *a, const nl_string_t *b) {
     if (!a || !b) return NULL;
-    
+    if (a->length > SIZE_MAX - 1 - b->length) return NULL;
+
     size_t new_len = a->length + b->length;
     nl_string_t *result = nl_string_with_capacity(new_len + 1);
     if (!result) return NULL;
-    
+
     memcpy(result->data, a->data, a->length);
     memcpy(result->data + a->length, b->data, b->length);
     result->data[new_len] = '\0';
     result->length = new_len;
     result->null_terminated = true;
     result->is_utf8 = a->is_utf8 && b->is_utf8;
-    
+
     return result;
 }
 
@@ -154,8 +155,8 @@ nl_string_t* nl_string_substring(const nl_string_t *str, size_t start, size_t le
     if (!str || start >= str->length) {
         return nl_string_with_capacity(0);
     }
-    
-    if (start + length > str->length) {
+
+    if (length > str->length - start) {
         length = str->length - start;
     }
     
@@ -223,13 +224,14 @@ int32_t nl_string_utf8_char_at(const nl_string_t *str, size_t char_index) {
             // Decode UTF-8 codepoint
             unsigned char byte = str->data[i];
             int seq_len = utf8_sequence_length(byte);
-            
+            if (seq_len <= 0 || (size_t)seq_len > str->length - i) return -1;
+
             if (seq_len == 1) {
                 return byte;
             } else if (seq_len == 2) {
                 return ((byte & 0x1F) << 6) | (str->data[i+1] & 0x3F);
             } else if (seq_len == 3) {
-                return ((byte & 0x0F) << 12) | 
+                return ((byte & 0x0F) << 12) |
                        ((str->data[i+1] & 0x3F) << 6) |
                        (str->data[i+2] & 0x3F);
             } else if (seq_len == 4) {
@@ -239,8 +241,9 @@ int32_t nl_string_utf8_char_at(const nl_string_t *str, size_t char_index) {
                        (str->data[i+3] & 0x3F);
             }
         }
-        
+
         int seq_len = utf8_sequence_length(str->data[i]);
+        if (seq_len <= 0 || (size_t)seq_len > str->length - i) return -1;
         i += seq_len;
         current_char++;
     }

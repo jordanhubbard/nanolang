@@ -67,6 +67,43 @@ class NativeProcess(unittest.TestCase):
             os.environ['NANO_LDFLAGS'] = ''
             self.assertEqual(native_link_flags(), [])
 
+    def test_fixture_setup_compilers_use_the_build_budget(self):
+        from tests import test_checked_owner_selection
+        from tests.test_affine_scalar_union_source import AffineScalarUnionSource
+        from tests.test_explicit_generic_constructors import ExplicitGenericConstructors
+        from tests.test_nanoisa_functional_arrays import FunctionalArrays
+        from tests.test_nanoisa_shadow_emitter import ShadowEmitter
+        from tests.test_ordinary_record_producers import OrdinaryProducers
+
+        def publish_driver(args, **kwargs):
+            Path(args[-1]).touch()
+            return subprocess.CompletedProcess(args, 0, '', '')
+
+        fixtures = (
+            (ShadowEmitter, [180]),
+            (OrdinaryProducers, [900] * 6),
+            (AffineScalarUnionSource, [900]),
+            (FunctionalArrays, [180]),
+            (ExplicitGenericConstructors, [900, 180]),
+            (test_checked_owner_selection.CheckedOwnerSelection, [900] * 3),
+        )
+        for fixture, defaults in fixtures:
+            for override in (None, 1800):
+                environment = {} if override is None else {'CMD_TIMEOUT': str(override)}
+                expected = defaults if override is None else [override] * len(defaults)
+                with self.subTest(fixture=fixture.__name__, override=override), \
+                     patch.dict(os.environ, environment, clear=True), \
+                     patch('subprocess.run', side_effect=publish_driver) as compile_driver, \
+                     patch.object(test_checked_owner_selection, 'run_captured', compile_driver), \
+                     patch.object(sys, 'stderr'):
+                    try:
+                        fixture.setUpClass()
+                        fixture.tearDownClass()
+                    finally:
+                        fixture.doClassCleanups()
+                    self.assertEqual([call.kwargs['timeout'] for call in compile_driver.call_args_list],
+                                     expected)
+
     def test_build_budget_is_explicit_and_guest_deadline_stays_short(self):
         command = [sys.executable, '-c', 'import time; time.sleep(.15); print("done")']
         with patch.dict(os.environ, {'CMD_TIMEOUT': '2'}):

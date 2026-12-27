@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_compile_timeout
+
 ROOT = Path(__file__).resolve().parents[1]
 NVM2C = Path(os.environ.get('NVM2C', str(ROOT/'bin/nvm2c')))
 
@@ -26,11 +28,12 @@ class ScalarUnionEmission(unittest.TestCase):
         # I build a compiler here; canonical qualification measured 440.639s.
         # Ordinary program checks retain their separate 180-second deadline.
         cls.command(ROOT/'bin/nanoc_stage2', ROOT/'src_nano/nanoisa_emit.nano', '-o', cls.raw[1],
-                    timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
+                    timeout=native_compile_timeout(default=900))
         shadow_source = cls.work/'shadows.nano'
         shadow_source.write_text((ROOT/'tests/nanoisa/fixtures/shadow_module_driver.nano.txt').read_text())
         cls.shadows = cls.work/'shadows'
-        cls.command(ROOT/'bin/nanoc_c', shadow_source, '-o', cls.shadows)
+        cls.command(ROOT/'bin/nanoc_c', shadow_source, '-o', cls.shadows,
+                    timeout=native_compile_timeout(default=180))
 
     @classmethod
     def tearDownClass(cls):

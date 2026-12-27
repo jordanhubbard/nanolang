@@ -1,10 +1,9 @@
 """I reclaim temporary native strings without losing reachable aliases."""
 import os
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from tests.native_process import run_captured
 
@@ -103,22 +102,25 @@ class NativeStringRetention(unittest.TestCase):
 
 class NativeStringHarnessControls(unittest.TestCase):
     def test_only_sanitized_compilation_selects_build_budget(self):
-        calls = []
-        def capture(args, **kwargs):
-            args = list(map(str, args))
-            calls.append((args, kwargs))
+        processes = []
+
+        def start_process(args, **kwargs):
             if args[0].endswith('nvm2c'):
                 Path(args[-1]).write_text('    nstr_release_owned();\n')
-            return subprocess.CompletedProcess(args, 0, '', '')
-        case = NativeStringRetention()
-        with patch.dict(os.environ, {}, clear=True), patch(
-                'tests.test_native_string_retention.run_captured', side_effect=capture):
-            case.check_program(HEADER)
-        self.assertEqual(len(calls), 5)
-        self.assertEqual([kwargs['build'] for _, kwargs in calls],
-                         [False, False, False, True, False])
-        self.assertTrue(all(kwargs['timeout'] == 90 for _, kwargs in calls))
-        compile_args = calls[3][0]
+            process = Mock(returncode=0)
+            process.communicate.return_value = ('', '')
+            processes.append(process)
+            return process
+
+        with patch.dict(os.environ, {'CMD_TIMEOUT': '1234'}, clear=True), patch(
+                'tests.native_process.subprocess.Popen', side_effect=start_process) as popen:
+            NativeStringRetention().check_program(HEADER)
+
+        self.assertEqual([process.communicate.call_args.kwargs['timeout'] for process in processes],
+                         [90, 90, 90, 1234, 90])
+        self.assertTrue(all(call.kwargs['start_new_session'] for call in popen.call_args_list))
+        compile_args = popen.call_args_list[3].args[0]
+        self.assertEqual(compile_args[0], 'cc')
         self.assertIn('-fsanitize=address,undefined', compile_args)
         self.assertIn('-fno-sanitize-recover=all', compile_args)
         self.assertIn('-Werror', compile_args)

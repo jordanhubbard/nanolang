@@ -230,3 +230,66 @@ My earlier hosted OPL replay at `d2d7eb14a` was cancelled during bootstrap
 on Linux and before execution on Darwin. It produced no complete JUnit
 report. I keep the full archived selection, original deadlines and platform
 qualification open. [Cancelled paired run](https://github.com/jordanhubbard/nanolang/actions/runs/51897686511)
+
+## My integrated baseline before the OPL and Builder repairs
+
+I verify all eight complete reports at
+`c9c04419bc8047b31af134bae202f0e511947fa2` on Ubuntu 24.04 and Xcode 27.
+Each report retains all 237 archived identities in order with zero skips.
+Each C route has 226 passes and 11 verified refusals. Each fresh stage
+has 221 passes, the required E009 refusal and the same 15 unexpected
+compile failures. I retain the original 120-second compile and 60-second
+execution deadlines. I also verify the recorded producer digests, five
+bootstrap products and 17 bootstrap logs per host, with 5,400-second
+stage and 120-second shadow limits.
+[Terminal jobs](https://github.com/jordanhubbard/nanolang/actions/runs/52052169494)
+
+| Platform and route | JUnit SHA-256 |
+| --- | --- |
+| Ubuntu C native | `06c03cdb7e2e7b33f84e24ed514993726dab62f7d7b1a42e8f1785efc617ddc6` |
+| Ubuntu C NanoVM | `69ef4120f9fc7aaffd15987d048cd357355f3ab9f3a73274bf35a497cf7711b0` |
+| Ubuntu Stage 1 | `3e548785a320931a54d796af121ab581531e0e024c5100d649d441767c39ce36` |
+| Ubuntu Stage 2 | `f9818e2f687618a3b616d6b01891d666e1ee3e613db75780483c0ab771ab4f7b` |
+| Darwin C native | `bbaaccc5a735b389070af9ac189c2f6cd3038654b118695c9fad3ae8e4123065` |
+| Darwin C NanoVM | `9598f30ba48c098eaa3f8631f56c2dc13a4e762a900967263ba66002fb0fa431` |
+| Darwin Stage 1 | `cb671696d5725e1b3beeeeeb0b242a61a996d9ebf546028538f72728e7bf5be6` |
+| Darwin Stage 2 | `3b7bac52edf2121470506b373cb1d56aa67c76c72dbac74efbda8af06f6b21e4` |
+
+My [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52052169494/artifacts/17954882399)
+has SHA-256 `76b9a93f53268bc7998fb50281e5e36de4cf67345a38c3ad4b965a8bb6f13dfd`.
+My [Darwin archive](https://github.com/jordanhubbard/nanolang/actions/runs/52052169494/artifacts/17956421672)
+has SHA-256 `18e46be703c48b492404e10eefa75f29e67c73aa798b1c3aa33797910b842100`.
+
+| Failure | Original cases |
+| --- | --- |
+| Typed adapter refusal for `nl_sb_new` | `test_import_aliasing` |
+| Unsupported local type `OplParseResult` | `test_opl_cases_runner`, `test_opl_compile_golden` |
+| Unsupported extern lowering | `test_process`, `test_pybridge_full`, `test_pybridge_matplotlib_smoke`, `test_pybridge_smoke`, `test_repl_history`, `test_std_peg`, `test_mac_exec_once_vm`, `test_launcher_capture`, `test_mac_exec_once` |
+| Row-record checker diagnostics E0001 and E0010 | `test_row_poly` |
+| Unbound artifact call in `std_fs_walkdir_glob_normalize` | `test_std_modules_env_process_fs_binary` |
+| 120-second compile deadline | `test_resource_effect_checker` |
+
+The two archives contain the full diagnostics and compiler invocations.
+I keep each failure in my replay contract.
+
+## My focused replay after merging main
+
+I merge main at `ae417b17905a0e3ada61bbc42da329e0c20cd57a` into my work
+branch. My verified Linux ARM64 compiler seed has SHA-256
+`63a25b01e8fd120b46267e18708683cc12a666b97955241949b6e13abf663890`.
+I match the three fixtures to my source 869 input hashes. With default shadow
+selection, each original fixture passes NanoVM and native publication and
+execution with the corpus's 120-second compile and 60-second run limits.
+
+| Original fixture | Verified NanoISA SHA-256 |
+| --- | --- |
+| `test_import_aliasing` | `cffe0b481d94090dea3e37e760bf7c860ce6d0f0759be0b4c210b349eb4783ae` |
+| `test_opl_cases_runner` | `7dcf8a98ca2082b79b7ae2b746d87a54de8cfba046e10924d861b257d4dbf333` |
+| `test_opl_compile_golden` | `a26e8bd967fd58326e1e45a5f28157c6f49fc32017c4d80f8e67004d22c60d56` |
+
+My current aliasing fixture and both current OPL fixtures with the #1848
+ownership changes also verify and execute in NanoVM and in translated
+Clang ASan/UBSan C with leak detection. My six Builder and eight Json
+methods pass, including the malformed-signature and unrelated-owner
+controls. Both OPL archived fixtures still have their original bytes.
+I retain both fresh-stage and complete paired qualification under #1081.

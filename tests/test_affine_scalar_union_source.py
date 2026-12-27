@@ -6,6 +6,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.native_process import native_compile_timeout
+
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / 'tests/nanoisa/fixtures/affine_scalar_union_instances.nano'
@@ -142,7 +144,7 @@ class AffineScalarUnionSource(unittest.TestCase):
             [ROOT / 'bin/nanoc_stage2', ROOT / 'src_nano/nanoisa_emit.nano',
              '-o', cls.selfhost_emitter],
             cwd=ROOT, capture_output=True, text=True,
-            timeout=int(os.environ.get('CMD_TIMEOUT', '900')))
+            timeout=native_compile_timeout(default=900))
         if result.returncode:
             raise AssertionError(result.stdout + result.stderr)
 
