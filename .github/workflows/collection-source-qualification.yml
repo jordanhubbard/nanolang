@@ -15,6 +15,9 @@ on:
       - tests/fixtures/resource-checker/**
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_empty_record_array_contexts.py
+      - tests/unit/test_native_generic_contexts.nano
+      - tests/unit/test_selfhost_generic_contexts.nano
       - tests/test_opaque_basic.nano
       - tests/test_selfhost_opaque_imports.py
       - tests/test_cast_float_contracts.py
@@ -312,6 +315,19 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
+      - name: Verify empty record-array storage in the original generic-union fixtures
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          status=0
+          NANO_NATIVE_TEST_CC="$CC" python3 -m unittest -v tests.test_empty_record_array_contexts \
+            2>&1 | tee .test_output/collection-qualification/empty-record-clang.log || status=1
+          if [ "$RUNNER_OS" = Linux ]; then
+            NANO_NATIVE_TEST_CC=gcc python3 -m unittest -v tests.test_empty_record_array_contexts \
+              2>&1 | tee .test_output/collection-qualification/empty-record-gcc.log || status=1
+          fi
+          exit "$status"
+
       # I retain my source 869 evidence before I run supplemental qualification.
       - name: Verify the original advanced case and collection boundary controls
         if: always() && steps.bootstrap.outcome == 'success'
@@ -337,6 +353,7 @@ jobs:
           path: |
             .test_output/collection-qualification/
             .test_output/collection-source-routes/
+            .test_output/empty-record-array-contexts/
             .test_output/collection-original-corpus/
             bin/nanoc_c
             bin/nano_virt
