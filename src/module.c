@@ -1535,6 +1535,7 @@ static bool compile_module_object(const char *module_path,
     }
     module_env->emit_module_metadata = false;
     module_env->emit_c_main = false;
+    module_env->defer_native_module_init = dependencies != NULL;
 
     /* Use a fresh module cache per module compilation to avoid cross-env AST reuse */
 
@@ -1955,45 +1956,20 @@ bool compile_module_to_object(const char *module_path, const char *output_obj,
                                  extra_compile_flags, extra_compile_flags_count, NULL, 0);
 }
 
-/* Check if a module is FFI-only (only extern declarations, no implementation) */
-static bool is_ffi_only_module(const char *module_path) {
-    FILE *file = fopen(module_path, "r");
-    if (!file) return false;
-    
-    char line[1024];
+/* I use the same source facts for native objects and initializer calls. */
+bool module_is_ffi_only(const char *module_path) {
+    ASTNode *program = get_cached_module_ast(module_path);
+    if (!program || program->type != AST_PROGRAM) return false;
     bool has_extern = false;
-    bool has_implementation = false;
-    
-    while (fgets(line, sizeof(line), file)) {
-        /* Skip comments and empty lines */
-        char *trimmed = line;
-        while (*trimmed == ' ' || *trimmed == '\t') trimmed++;
-        if (*trimmed == '#' || *trimmed == '\n' || *trimmed == '\0') continue;
-        
-        /* Check for extern declarations */
-        if (strstr(trimmed, "extern fn") != NULL) {
+    for (int i = 0; i < program->as.program.count; ++i) {
+        ASTNode *item = program->as.program.items[i];
+        if (item->type == AST_FUNCTION && item->as.function.is_extern) {
             has_extern = true;
-        }
-        
-        /* Check for function implementations (non-extern functions) */
-        if (strstr(trimmed, "fn ") != NULL && strstr(trimmed, "extern") == NULL) {
-            has_implementation = true;
-            break;
-        }
-        
-        /* Check for struct/enum/union definitions */
-        if (strstr(trimmed, "struct ") != NULL || 
-            strstr(trimmed, "enum ") != NULL || 
-            strstr(trimmed, "union ") != NULL) {
-            has_implementation = true;
-            break;
+        } else if (item->type != AST_MODULE_DECL && item->type != AST_OPAQUE_TYPE) {
+            return false;
         }
     }
-    
-    fclose(file);
-    
-    /* FFI-only if it has extern declarations but no implementations */
-    return has_extern && !has_implementation;
+    return has_extern;
 }
 
 /* Helper: Extract module directory from module path */
@@ -2154,7 +2130,7 @@ bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects 
              * IMPORTANT: If the module ALSO has a .nano file with implementations 
              * (not just externs), we must compile it too!
              */
-            if (!is_ffi_only_module(module_path)) {
+            if (!module_is_ffi_only(module_path)) {
                 if (verbose) {
                     printf("[Modules] Also compiling nanolang parts of C module '%s'\n", meta->name);
                 }
@@ -2198,7 +2174,7 @@ bool compile_modules(ModuleList *modules, Environment *env, NativeModuleObjects 
             }
         } else {
             /* No module.json - check if it's FFI-only (just extern declarations) */
-            if (is_ffi_only_module(module_path)) {
+            if (module_is_ffi_only(module_path)) {
                 if (verbose) {
                     printf("[Modules] Skipping FFI-only module '%s'\n", module_path);
                 }

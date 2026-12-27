@@ -940,6 +940,7 @@ typedef struct {
     int module_capacity;
     bool emit_module_metadata;  /* Emit ___module_* metadata functions in transpiled C (disable for module objects) */
     bool emit_c_main;  /* Emit C main()/g_argc/g_argv wrapper in transpiled C (disable for module objects) */
+    bool defer_native_module_init; /* A linked module is initialized by its importing source. */
     bool current_module_is_unsafe;  /* Is the current module context unsafe? */
     /* Phase 3: Module safety warning flags */
     bool warn_unsafe_imports;  /* Warn when importing unsafe modules */
@@ -1254,6 +1255,7 @@ bool process_imports_for_service(ASTNode *program, Environment *env, ModuleList 
 void clear_module_cache(void);
 int module_cache_count(void);
 ASTNode *module_cache_pop(void);
+bool module_is_ffi_only(const char *module_path);
 bool compile_module_to_object(const char *module_path,
                               const char *output_obj,
                               Environment *env,

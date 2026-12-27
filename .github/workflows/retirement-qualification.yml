@@ -194,7 +194,8 @@ jobs:
         run: |
           set -o pipefail
           make -f Makefile.gnu CC="${CC:-cc}" test-selfhost-header-constants test-public-global-declarations \
-            test-cseed-global-identity test-cseed-imported-globals test-selfhost-imported-globals \
+            test-cseed-global-identity test-cseed-imported-globals test-cseed-native-imported-globals \
+            test-eval-global-bindings test-selfhost-imported-globals \
             2>&1 | tee .test_output/retirement/headers-globals.log
 
       - name: Qualify affine identity with sanitized native products

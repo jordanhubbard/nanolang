@@ -5311,3 +5311,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
 - [2026-12-27T06:31:05Z] I preserve the declaring record type of a qualified public global during C-seed field checking (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T07:30:38Z] I preserve typed imported-global storage and dependency-first initialization in my legacy C-seed native product (#986). (task:01a274ef, by:Software Engineer/software_engineer)
