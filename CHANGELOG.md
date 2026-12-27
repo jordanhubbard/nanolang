@@ -5328,3 +5328,6 @@ See "git help gc" for manual housekeeping.
 - [2026-12-26T11:42:56Z] I resolve libcrypto through pkg-config when I link my paired mixed File/TCP native fixture (#990). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:42:42Z] I record my repeated hosted compiler timings and set my sanitizer command budget from completed builds (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T15:30:46Z] I restore my bootstrap dependency fixture for Stage 2 timing and record my repeated sanitizer self-emission (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T20:26:13Z] Issue #1184: Consolidate check_expr_node shadow parses and rebase PR #1800 onto feat/5.1-service-module-integration to preserve Darwin 10s shadow budget (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
+- [2026-12-27T21:20:07Z] I record the hosted bootstrap dependency repair and sanitizer checkpoint results for #1050. (task:01a274ef, by:Software Engineer/software_engineer)

@@ -5568,6 +5568,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         init_fn.result_tag = TAG_VOID;
         init_fn.result_count = 0;
         uint32_t init_idx = nvm_add_function(cg.module, &init_fn);
+        cg.current_fn_idx = init_idx;
 
         cg.code_size = 0;
         cg.local_count = 0;
@@ -5623,7 +5624,6 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
             entry->code_length = cg.code_size;
             entry->local_count = cg.local_count;
         }
-        (void)init_idx;
     }
 
     /* ── Pass 2: Compile function bodies ────────────────────────── */
