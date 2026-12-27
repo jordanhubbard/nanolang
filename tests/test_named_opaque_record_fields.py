@@ -18,6 +18,7 @@ opaque type HandleB
 struct Aw { raw: HandleA }
 struct Bw { raw: HandleB }
 union Box { Wrapped { raw: HandleB }, Empty {} }
+union GenericBox<T> { Wrapped { raw: HandleB, value: T } }
 """
 
 # Each body is checked with the distinct handle `a` (refused) and the
@@ -80,6 +81,43 @@ class NamedOpaqueRecordFields(unittest.TestCase):
                     self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                     self.assertNotIn("Unused variable 'b'", run.stdout + run.stderr)
                     self.assertNotEqual(output, PRIOR)
+
+    def test_nested_values_and_inferred_aliases(self):
+        deep = "(cond ((> n 0) b.raw) (else " * 70 + "{v}.raw" + "))" * 70
+        bodies = {
+            "deep_cond": "return Bw {{ raw: " + deep + " }}",
+            "inferred_alias_chain": (
+                "let raw = (cond ((> n 0) b.raw) (else {v}.raw))\n"
+                "        let copied = raw\n"
+                "        return Bw {{ raw: if (> n 1) {{ b.raw }} else {{ copied }} }}"
+            ),
+            "generic_variant_match": (
+                "let _wrapped: GenericBox<int> = GenericBox<int>.Wrapped {{ "
+                "raw: match n {{ 0 => b.raw, _ => {v}.raw }}, value: 1 }}\n"
+                "        return b"
+            ),
+            "variant_alias": (
+                "let raw = (cond ((> n 0) b.raw) (else {v}.raw))\n"
+                "        let _wrapped: Box = Box.Wrapped {{ raw: raw }}\n"
+                "        return b"
+            ),
+        }
+        with tempfile.TemporaryDirectory(prefix="nano-1197-") as tmp:
+            for form, body in bodies.items():
+                for compiler in ("nanoc_c", "nano_virt"):
+                    for receiver in ("a", "b"):
+                        with self.subTest(form=form, compiler=compiler, receiver=receiver):
+                            source = program(body.format(v=receiver))
+                            run, output = self.compile(tmp, form, source, compiler)
+                            diagnostics = run.stdout + run.stderr
+                            if receiver == "a":
+                                self.assertNotEqual(run.returncode, 0, diagnostics)
+                                self.assertIn("expects named type `HandleB`, got distinct `HandleA`",
+                                              diagnostics)
+                                self.assertEqual(output, PRIOR)
+                            else:
+                                self.assertEqual(run.returncode, 0, diagnostics)
+                                self.assertNotEqual(output, PRIOR)
 
     def test_if_and_match_field_values_run(self):
         source = """opaque type HandleB
