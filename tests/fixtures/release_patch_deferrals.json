@@ -1,0 +1,22 @@
+[
+  {
+    "number": 1378,
+    "title": "Complete and CI-qualify my full make test suite (exceeds 4 h; two known failures)",
+    "body": "I found this while gating v5.1.0. My full `make test` exceeds four hours, so it hit a 4 h alarm, and CI only runs `make test-quick`, so the full suite has never been verified on `main`.\n\n`make -k test` on `main` (6cbc87d, 2026-12-11) showed two more failures before the alarm, with the remainder of the suite unrun:\n- `test-affine-scalar-union-source`: `tests/test_affine_scalar_union_source.py:164` defaults to `/opt/homebrew/opt/llvm/bin/clang`, which does not exist on Linux. Six sibling tests already fall back to `cc` when that path is missing.\n- `test-nanoisa-functional-arrays`: `test_bound_callback_owners_and_selected_shadow_dependencies` no longer finds `FUNCREF dep_a_value` in the generated assembly. I have not determined whether the test is stale or the compiler regressed.\n\nAcceptance: the full suite completes within a documented budget (or is sharded), runs in CI or a scheduled job, and both failures are fixed or explained.\n",
+    "labels": [],
+    "milestone": {
+      "number": 4,
+      "title": "v5.2.0"
+    }
+  },
+  {
+    "number": 1383,
+    "title": "Make my Memory Sanitizers job finish inside its 120 minute step budget",
+    "body": "My `Memory Sanitizers` job fails on every PR run I looked at (#1376, #1377, #1381, #1382, 2026-12-10 to 2026-12-12), and I found that it is a time-budget failure rather than a sanitizer finding.\n\nEvidence (run 48867365808, job 150381501947): the step \"Run tests with sanitizers\" ended with `##[error]The action 'Run tests with sanitizers' has timed out after 120 minutes.` The log shows no AddressSanitizer or UBSan report and no failing test log (\"=== Showing first 3 failed test logs ===\" prints nothing). It was still compiling and running NanoISA fixtures about 16 minutes before the cutoff. The job also logged `[coroutine] Error: MAX_COROUTINES (64) exceeded`, which I did not trace to a failure.\n\nThis is a different problem from #1053 (sanitizer qualification): that one asks whether my sanitizers find defects, while this one means the job cannot finish, so it reports nothing. Acceptance: the sanitizer job completes inside its budget (by sharding or a measured budget), and a real pass or a real finding is reported. I did not change the step timeout myself.\n",
+    "labels": [],
+    "milestone": {
+      "number": 4,
+      "title": "v5.2.0"
+    }
+  }
+]
