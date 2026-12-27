@@ -41,6 +41,12 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+## My append-only changelog after integration PR #1862
+
+- [x] Under [#1863](https://github.com/jordanhubbard/nanolang/issues/1863), I reproduce the 13 entries lost when #1862 merged at `278e66f563b1`. I append those entries in their original order and keep my current main changelog byte-for-byte at the start of the file.
+- [x] I simulate the corrected merge into `278e66f563b1` and verify that every pre-merge main entry and every incoming entry survives. My `test-release-version` target passes.
+- [ ] I verify the corrected shared head on [PR #1864](https://github.com/jordanhubbard/nanolang/pull/1864) or its successor and confirm auto-merge on that head. PR #1862 has already merged.
+
 ## My original JUnit corpus ([#1081](https://github.com/jordanhubbard/nanolang/issues/1081))
 
 - [x] I recover the exact Linux x64 job metadata and raw log for job `128477711690` at requested head `435dae34cc2c`. The blocking language selection passes 19 of 19. My later JUnit selection reports 173 passes, 64 compile failures and zero skips. Its command exits 2 under `continue-on-error` and GitHub records a successful step conclusion. Both suite commands invoke the installed Stage 2 driver through `./bin/nanoc` with runner backend `c`. [Original diagnostics and checkout identity](https://github.com/jordanhubbard/nanolang/tree/2f31bb7c9/docs/evidence/junit-failures-20261107)
