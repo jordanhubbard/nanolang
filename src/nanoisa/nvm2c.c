@@ -8342,7 +8342,24 @@ static void emit_host_file_read(Nvm2cBuf *b) {
         "    return nstr_take(text);\n}\n");
 }
 
-/* My prefix installer binds the verified closure to one loader-relative directory. */
+static void emit_artifact_loader(Nvm2cBuf *b) {
+    nvm2c_puts(b,
+        "#if defined(__linux__) && defined(NVM2C_ARTIFACT_DIRECTORY)\n"
+        "#include <dlfcn.h>\n"
+        "#include \"self_exe.h\"\n"
+        "/* I resolve my installed path before dlopen so I need no loader token expansion. */\n"
+        "static inline void *nvm2c_open_artifact(const char *relative) {\n"
+        "    char prefix[PATH_MAX], path[PATH_MAX];\n"
+        "    if (!nl_self_project_root(NULL, prefix, sizeof prefix)) return NULL;\n"
+        "    int length = snprintf(path, sizeof path, \"%s/%s\", prefix, relative);\n"
+        "    if (length < 0 || (size_t)length >= sizeof path) return NULL;\n"
+        "    return dlopen(path, RTLD_NOW | RTLD_LOCAL);\n}\n"
+        "#else\n"
+        "#define nvm2c_open_artifact(path) dlopen((path), RTLD_NOW | RTLD_LOCAL)\n"
+        "#endif\n");
+}
+
+/* My prefix installer binds the verified closure to one installed directory. */
 static void emit_artifact_path(Nvm2cBuf *b, const NvmModule *mod, uint32_t import_index) {
     uint32_t index = mod->imports[import_index].module_name_idx;
     const char *path = mod->strings[index];
@@ -8371,9 +8388,9 @@ static void emit_scalar_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         nvm2c_printf(b, "    static void *library;\n    static %s (*function)(%s);\n", result, types);
         if (host->result == TAG_STRING)
             nvm2c_puts(b, "    static void (*release)(const char *);\n");
-        nvm2c_puts(b, "    if (!library) {\n        library = dlopen(");
+        nvm2c_puts(b, "    if (!library) {\n        library = nvm2c_open_artifact(");
         emit_artifact_path(b, mod, i);
-        nvm2c_puts(b, ", RTLD_NOW | RTLD_LOCAL);\n        if (!library) NVM2C_ABORT();\n");
+        nvm2c_puts(b, ");\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n", result, types, host->name);
         nvm2c_puts(b, "        if (!function) NVM2C_ABORT();\n");
         if (host->result == TAG_STRING) {
@@ -8430,9 +8447,9 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         nvm2c_printf(b, "    static void *library;\n    static %s (*function)(%s);\n",
             result, host->argc ? types : "void");
         if (host->result == TAG_STRING && context_artifact_adapter(host)) nvm2c_puts(b, "    static void (*release)(const char *);\n");
-        nvm2c_puts(b, "    if (!library) {\n        library = dlopen(");
+        nvm2c_puts(b, "    if (!library) {\n        library = nvm2c_open_artifact(");
         emit_artifact_path(b, mod, i);
-        nvm2c_puts(b, ", RTLD_NOW | RTLD_LOCAL);\n        if (!library) NVM2C_ABORT();\n");
+        nvm2c_puts(b, ");\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n        if (!function) NVM2C_ABORT();\n",
             result, host->argc ? types : "void", host->name);
         if (host->result == TAG_STRING && context_artifact_adapter(host)) {
@@ -8634,10 +8651,10 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         nvm2c_puts(b,
             "    static bool (*release)(DynArray *);\n"
             "    if (!library) {\n"
-            "        library = dlopen(");
+            "        library = nvm2c_open_artifact(");
         emit_artifact_path(b, mod, i);
         nvm2c_puts(b,
-            ", RTLD_NOW | RTLD_LOCAL);\n"
+            ");\n"
             "        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b,
             "        const uint32_t *abi = (const uint32_t *)dlsym(library, \"%s__nano_array_abi\");\n"
@@ -9910,6 +9927,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
         emit_bstr_adapters(&b, mod);
         emit_regex_adapters(&b, mod);
         if (need_sort) emit_array_sort(&b);
+        if (mod->import_count) emit_artifact_loader(&b);
         emit_walk_adapters(&b, mod);
         emit_scalar_artifact_adapters(&b, mod);
         emit_typed_artifact_adapters(&b, mod);

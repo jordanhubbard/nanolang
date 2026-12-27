@@ -3,12 +3,14 @@ from pathlib import Path
 import json
 import os
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from scripts.bootstrap_nanoisa import Bootstrap, HOST_MODULES, digest, source_inputs
+from tests.native_test_tools import BIN
 
 
 class BootstrapBoundaries(unittest.TestCase):
@@ -111,6 +113,49 @@ class BootstrapBoundaries(unittest.TestCase):
                     with self.assertRaisesRegex(InterruptedError, 'native boundary'):
                         self.bootstrap.native('probe', self.root / 'bin/stage.nvm')
                 subprocess.run([str(self.bootstrap.work / 'probe')], check=True, timeout=30)
+
+    @unittest.skipUnless(os.environ.get('NANO_MUSL_TEST_CC'), 'I require a musl C compiler')
+    def test_installed_adapter_loads_from_relocated_prefix_on_musl(self):
+        cc = shlex.split(os.environ['NANO_MUSL_TEST_CC'])
+        runtime = self.root / 'bin/nano_aot_runtime.o'
+        subprocess.run([*cc, '-x', 'c', '-c', os.devnull, '-o', runtime],
+                       check=True, timeout=30)
+        source = self.root / 'src/host.c'
+        source.write_text('#include <stdint.h>\n'
+                          'int64_t nl_fs_file_size(const char *path) { return path[0]; }\n')
+        cache = self.root / 'obj/module_cache'
+        host = cache / '.nano-gen-probe/libstd.so'
+        host.parent.mkdir(parents=True)
+        subprocess.run([*cc, '-shared', '-fPIC', source, '-o', host], check=True, timeout=30)
+        tools = self.root / 'bin'
+        (tools / 'nvm2c').unlink()
+        (tools / 'nvm2c').symlink_to((BIN / 'nvm2c').resolve())
+        shutil.copyfile(Path(__file__).resolve().parents[1] / 'src/self_exe.h',
+                        self.root / 'src/self_exe.h')
+        assembly = self.root / 'probe.nasm'
+        assembly.write_text(
+            f'.import {json.dumps(str(host))} "nl_fs_file_size" int string\n'
+            '.import_kind 0 artifact\n.string argument "Z"\n'
+            '.entry main\n.function main 0 0 0 int 1\n'
+            'PUSH_STR argument\nCALL_EXTERN 0\nPUSH_I64 90\nEQ\nASSERT\nPUSH_I64 0\nRET\n.end\n')
+        module = tools / 'nanoc_stage2.nvm'
+        subprocess.run([BIN / 'nanoisa', 'asm', assembly, '-o', module], check=True, timeout=30)
+        (self.root / '.bootstrap3.built').touch()
+        # I use a small receipt to exercise my actual install translation and link.
+        self.bootstrap.manifest.update(
+            version=1, phase='stage2', root=str(self.root), work=str(self.bootstrap.work),
+            compiler=cc, cflags=[], ldflags=[], sources=source_inputs(self.root),
+            tools=self.bootstrap.tool_inputs(), hosts={str(host): digest(host)},
+            artifacts={module.name: digest(module)})
+        self.bootstrap.publish_receipt()
+        prefix = self.root / 'prefix'
+        self.bootstrap.install(prefix)
+        relocated = prefix.rename(self.root / 'relocated prefix')
+        cache.rename(self.root / 'hidden cache')
+        neutral = self.root / 'neutral'
+        neutral.mkdir()
+        subprocess.run([relocated / 'bin/nanoc'], cwd=neutral, env={'PATH': os.defpath},
+                       check=True, timeout=30)
 
     def test_file_product_host_closure_is_pinned_and_generated_c_is_refused(self):
         cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or 'cc')

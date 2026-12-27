@@ -8,8 +8,10 @@ on:
       - Makefile.gnu
       - scripts/bootstrap_nanoisa.py
       - src/nanoisa/nvm2c.c
+      - src/self_exe.h
       - src_nano/nanoc_v06.nano
       - tests/qualify_stage2_install.py
+      - tests/test_bootstrap_nanoisa.py
   workflow_dispatch:
 
 permissions:
@@ -38,7 +40,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
-            libsqlite3-dev libutf8proc-dev python3-yaml strace
+            libsqlite3-dev libutf8proc-dev python3-yaml strace musl-tools
 
       - name: Install Darwin dependencies and select capture tools
         if: runner.os == 'macOS'
@@ -61,6 +63,15 @@ jobs:
           make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap3 2>&1 | tee "$evidence/bootstrap.log"
           python3 tests/qualify_stage2_install.py --cc "${CC:-cc}" --evidence "$evidence" \
             2>&1 | tee "$evidence/qualification.log"
+
+      - name: Qualify the installed artifact adapter under musl
+        if: runner.os == 'Linux'
+        env:
+          NANO_MUSL_TEST_CC: musl-gcc
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_bootstrap_nanoisa.BootstrapBoundaries.test_installed_adapter_loads_from_relocated_prefix_on_musl \
+            2>&1 | tee "$RUNNER_TEMP/stage2-prefix-install/musl-adapter.log"
 
       - name: Retain the bootstrap and installed loader evidence
         if: always()

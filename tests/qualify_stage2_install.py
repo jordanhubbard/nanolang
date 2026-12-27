@@ -26,7 +26,7 @@ def loaded_hosts(trace, names):
     for line in trace.splitlines():
         if sys.platform == 'darwin':
             paths = re.findall(r'^dyld\[\d+\]:.*?(/.*)$', line)
-        elif 'openat(' in line and not re.search(r'\s= -1\b', line):
+        elif re.search(r'\bopen(?:at2?)?\(', line) and not re.search(r'\s= -1\b', line):
             paths = re.findall(r'"(/[^"]+)"', line)
         else:
             continue
