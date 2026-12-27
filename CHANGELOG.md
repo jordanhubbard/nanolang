@@ -5338,3 +5338,5 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T17:41:05Z] I verify my follow-on casting replay and retain the 15 paired fresh-stage corpus failures under #1081 (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
+
+- [2026-12-27T07:31:15Z] I reject empty GNU Make targets as coverage for my original retained cases (#1039, #1044). (task:01a274ef, by:Software Engineer/software_engineer)

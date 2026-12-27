@@ -28,13 +28,33 @@ def original_cases(root):
     return tuple(payload.decode("ascii").splitlines())
 
 
+def make_recipe_targets(database_text):
+    """I read targets with nonempty recipes from GNU Make's file database."""
+    _, _, files = database_text.partition("\n# Files\n")
+    files, end, _ = files.partition("\n# files hash-table stats:")
+    if not end:
+        raise ValueError("I could not find my GNU Make file database")
+    targets = set()
+    for entry in files.strip("\n").split("\n\n"):
+        target, _, rest = entry.removeprefix("# Not a target:\n").partition(":")
+        if "\n#  recipe to execute (" in rest and any(
+            line.startswith("\t") and line.strip() for line in rest.splitlines()
+        ):
+            targets.add(target)
+    return targets
+
+
 def compare_cases(cases, database_text):
     dependencies, phony = parse_rules(database_text)
     if missing_goals := sorted(set(GOALS) - dependencies.keys()):
         raise ValueError(f"I could not find my Make goals {', '.join(missing_goals)}")
     reachable = set().union(*(closure(dependencies, goal) for goal in GOALS))
-    # GNU Make also prints referenced, undefined names in its rule database.
-    current = {case for case in reachable & phony if CASE_ID.fullmatch(case)}
+    recipes = make_recipe_targets(database_text)
+    # A .PHONY declaration alone succeeds without executing a test.
+    current = {
+        case for case in reachable & phony
+        if CASE_ID.fullmatch(case) and (case in recipes or not recipes.isdisjoint(closure(dependencies, case)))
+    }
     historical = set(cases)
     return {
         "schema": "nanolang/retained-case-comparison@1",

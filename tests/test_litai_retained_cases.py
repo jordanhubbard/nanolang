@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from scripts.ci_test_shard import database
 from scripts.litai_retained_cases import CASE_ID, ORIGINAL_CASES, ROOT, compare_cases, original_cases
 
 
@@ -24,16 +25,31 @@ class RetainedCasesTest(unittest.TestCase):
                 original_cases(root)
 
     def test_comparison_keeps_order_and_exposes_missing_and_current_only_cases(self):
-        result = compare_cases(("test-b", "test-detached", "test-a", "test-undefined"), """\
-.PHONY: test-a test-b test-detached test-new
-test: test-a test-undefined
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "Makefile.gnu").write_text("""\
+.PHONY: test test-impl test-impl-tail test-a test-b test-detached test-new
+.PHONY: test-release-gates test-empty-alias test-empty-recipe test-empty-new
+test: test-a test-undefined test-release-gates test-empty-alias test-empty-recipe
 test-impl: | test-b
-test-impl-tail: test-new
+test-impl-tail: test-new test-empty-new
+test-a test-detached test-new:
+	@echo retained case
+test-b: | test-a
+test-empty-alias: test-release-gates
+test-empty-recipe: ;
 test-undefined:
-test-detached:
 """)
+            result = compare_cases(
+                ("test-b", "test-detached", "test-a", "test-undefined",
+                 "test-release-gates", "test-empty-alias", "test-empty-recipe"),
+                database("Makefile.gnu", "test-impl", root=root),
+            )
         self.assertEqual(result["original_present"], ["test-b", "test-a"])
-        self.assertEqual(result["original_missing"], ["test-detached", "test-undefined"])
+        self.assertEqual(result["original_missing"], [
+            "test-detached", "test-undefined", "test-release-gates", "test-empty-alias",
+            "test-empty-recipe",
+        ])
         self.assertEqual(result["current_additions"], ["test-new"])
 
     def test_missing_entry_point_cannot_look_like_case_removal(self):
