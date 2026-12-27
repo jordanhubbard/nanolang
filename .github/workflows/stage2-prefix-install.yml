@@ -1,0 +1,83 @@
+name: Stage 2 prefix install qualification
+
+on:
+  push:
+    branches: [vteam/nanolang-work, 'vteam/nanolang-work-*']
+    paths:
+      - .github/workflows/stage2-prefix-install.yml
+      - Makefile.gnu
+      - scripts/bootstrap_nanoisa.py
+      - src/nanoisa/nvm2c.c
+      - src_nano/nanoc_v06.nano
+      - tests/qualify_stage2_install.py
+      - tests/test_bootstrap_nanoisa.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage2-prefix-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, xcode-27]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 180
+    env:
+      BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+      CMD_TIMEOUT: '1800'
+      NANO_SHADOW_TIMEOUT_SECONDS: '120'
+      NANO_SHADOW_TRACE: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
+            libsqlite3-dev libutf8proc-dev python3-yaml strace musl-tools
+
+      - name: Install Darwin dependencies and select capture tools
+        if: runner.os == 'macOS'
+        run: |
+          ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite libffi utf8proc
+          printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
+          python3 scripts/ci_select_capture_clang.py
+          python3 -c 'import yaml' || python3 -m pip install --break-system-packages --user pyyaml
+
+      - name: Bootstrap and qualify the installed compiler
+        run: |
+          set -o pipefail
+          evidence="$RUNNER_TEMP/stage2-prefix-install"
+          mkdir -p "$evidence"
+          {
+            git rev-parse HEAD
+            uname -a
+            "${CC:-cc}" --version
+          } > "$evidence/inputs.log"
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap3 2>&1 | tee "$evidence/bootstrap.log"
+          python3 tests/qualify_stage2_install.py --cc "${CC:-cc}" --evidence "$evidence" \
+            2>&1 | tee "$evidence/qualification.log"
+
+      - name: Qualify the installed artifact adapter under musl
+        if: runner.os == 'Linux'
+        env:
+          NANO_MUSL_TEST_CC: musl-gcc
+        run: |
+          set -o pipefail
+          python3 -m unittest -v tests.test_bootstrap_nanoisa.BootstrapBoundaries.test_installed_adapter_loads_from_relocated_prefix_on_musl \
+            2>&1 | tee "$RUNNER_TEMP/stage2-prefix-install/musl-adapter.log"
+
+      - name: Retain the bootstrap and installed loader evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage2-prefix-install-${{ matrix.os }}
+          path: |
+            ${{ runner.temp }}/stage2-prefix-install
+            obj/bootstrap-nanoisa/**/*.log
+            obj/bootstrap-nanoisa/**/manifest.json
