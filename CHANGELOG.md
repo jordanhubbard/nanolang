@@ -5163,3 +5163,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T15:23:52Z] I record the repeated hosted Linux record-map allocation diagnostic failure that blocks the proposed merge gates. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T21:14:21Z] I record my paired One IR passes and the downstream qualification failures that still block the merge ruleset proposal. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T22:09:33Z] I record the paired compiler-contracts and retirement failures and the hosted fixture-repair replay for #1051. (task:01a274ef, by:Software Engineer/software_engineer)
