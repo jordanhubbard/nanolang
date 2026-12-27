@@ -293,3 +293,43 @@ Clang ASan/UBSan C with leak detection. My six Builder and eight Json
 methods pass, including the malformed-signature and unrelated-owner
 controls. Both OPL archived fixtures still have their original bytes.
 I retain both fresh-stage and complete paired qualification under #1081.
+
+## My hosted replay after the OPL and Builder repairs
+
+I verify my [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52068149021/artifacts/17961147866)
+for `7f9da31168a63215829389132a5f89c41d957ab5` at SHA-256
+`1443f0db5f98df4873182935591b581f1be9356274fd56a9f31d18b88a94018e`.
+I rehash all five bootstrap products, all 17 bootstrap logs and the route
+providers. I verify my original 5,400-second bootstrap and 120-second
+shadow budgets and my 120-second compile and 60-second run deadlines.
+Each report retains all 237 archived identities in order with zero skips.
+
+| Ubuntu route | Passed | Verified refusals | Unexpected failures | JUnit SHA-256 |
+| --- | ---: | ---: | ---: | --- |
+| C native | 226 | 11 | 0 | `3837e8d83527b4fc7d2e1bd37dd66168315b50c1188a0bcfdadefe2c3c6dda42` |
+| C NanoVM | 226 | 11 | 0 | `1fea044c8fec0e5c1aa404d610ca06ec7378c4825786e0689440495ce2ff5727` |
+| Stage 1 | 224 | 1 | 12 | `92f92167edfb2444e096e7aca108123abe0b52b121f614cd068c5d48d2849852` |
+| Stage 2 | 224 | 1 | 12 | `3e2d8ec9520ab85bca49a8e179e244f717161cb6521b6389404e5997a43f6028` |
+
+Both fresh stages pass my original `test_import_aliasing`,
+`test_opl_cases_runner` and `test_opl_compile_golden`. Both match the E009
+private-record refusal and retain the nine extern lowering failures, the
+row-record checker failure, the unbound filesystem shadow call and the
+resource checker compile timeout from my paired baseline. My
+[paired run](https://github.com/jordanhubbard/nanolang/actions/runs/52068149021)
+still needs a Darwin corpus receipt for this revision.
+
+## My resource checker compile trace
+
+My native import scanner used `str_substring` at each byte offset to find
+line breaks. My native substring helper scans the source length on each
+call. I use `str_split` with a newline delimiter and check that I retain
+empty input, empty fields, UTF-8 text, carriage returns and the field after
+a final newline.
+
+I compile two local NanoVirt-produced, verified drivers with Clang 21 at
+`-O0` for diagnosis. They process the same archived resource checker source
+and produce the same 1,302,174-byte merged input. In one measured pair,
+import resolution falls from 47.6 to 40.2 seconds. My hosted stages use
+`-O1`. I retain the original deadline and require a fresh paired replay
+before accepting the resource-checker row.

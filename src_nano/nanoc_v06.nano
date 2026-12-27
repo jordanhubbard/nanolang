@@ -614,29 +614,23 @@ shadow compiler_tool_root {
 }
 
 fn split_lines(s: string) -> array<string> {
-    let len: int = (str_length s)
-    let mut out: array<string> = []
-    let mut start: int = 0
-    let mut i: int = 0
-
-    while (< i len) {
-        if (== (str_substring s i 1) "\n") {
-            set out (array_push out (str_substring s start (- i start)))
-            set start (+ i 1)
-        } else { (print "") }
-        set i (+ i 1)
-    }
-
-    if (<= start len) {
-        set out (array_push out (str_substring s start (- len start)))
-    } else { (print "") }
-    return out
+    return (str_split s "\n")
 }
 
 shadow split_lines {
-    let lines: array<string> = (split_lines "hello")
-    assert (== (array_length lines) 1)
-    assert (== (at lines 0) "hello")
+    let single: array<string> = (split_lines "hello")
+    assert (== (array_length single) 1)
+    assert (== (at single 0) "hello")
+    let empty: array<string> = (split_lines "")
+    assert (== (array_length empty) 1)
+    assert (== (at empty 0) "")
+    let lines: array<string> = (split_lines "\nπ\r\n\ntail\n")
+    assert (== (array_length lines) 5)
+    assert (== (at lines 0) "")
+    assert (== (at lines 1) "π\r")
+    assert (== (at lines 2) "")
+    assert (== (at lines 3) "tail")
+    assert (== (at lines 4) "")
 }
 
 fn parse_import_path_from_line(line: string) -> string {
