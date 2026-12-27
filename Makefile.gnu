@@ -5102,8 +5102,9 @@ $(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
 test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_match_or_source_contracts
 
-.PHONY: test-byte-conversion-cseed test-byte-conversion-stages test-byte-conversion-installed
-test-byte-conversion-cseed: stage1 nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+.PHONY: test-byte-conversion-cseed test-byte-conversion-seeds test-byte-conversion-stages test-byte-conversion-installed
+test-byte-conversion-cseed: stage1
+test-byte-conversion-cseed test-byte-conversion-seeds: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_byte_conversion_contracts.CSeedByteConversion tests.test_byte_conversion_contracts.NativeByteConversionRefusals
 
 test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
