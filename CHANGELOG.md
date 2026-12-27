@@ -5284,3 +5284,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
 - [2026-12-26T04:35:57Z] I exercise array-valued generic matches and nested union payloads through NanoVM and C AOT, and check both tags at an admitted integer-array/scalar join (#1061). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T08:22:13Z] I record my passing hosted union emission targets and the local setup deadline under #1061 and #1298. (task:01a274ef, by:Software Engineer/software_engineer)
