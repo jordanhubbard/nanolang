@@ -781,11 +781,19 @@ jobs:
 
       - name: Verify byte conversion through both seeds and native storage
         if: always() && steps.bootstrap.outcome != 'skipped'
+        env:
+          BOOTSTRAP_OUTCOME: ${{ steps.bootstrap.outcome }}
         run: |
           set -o pipefail
           export NANO_NATIVE_TEST_CC="$CC"
-          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-cseed test-native-byte-arrays \
-            2>&1 | tee .test_output/collection-qualification/byte-conversion-seeds.log
+          evidence=.test_output/collection-qualification
+          status=0
+          make -f Makefile.gnu -j2 CC="$CC" test-byte-conversion-seeds test-native-byte-arrays \
+            2>&1 | tee "$evidence/byte-conversion-seeds.log" || status=$?
+          if [[ "$BOOTSTRAP_OUTCOME" == success ]]; then
+            shasum -c "$evidence/products.sha256" | tee "$evidence/byte-conversion-seeds-exit-products.log"
+          fi
+          exit "$status"
 
       - name: Verify byte conversion through both fresh stages
         if: always() && steps.bootstrap.outcome == 'success'

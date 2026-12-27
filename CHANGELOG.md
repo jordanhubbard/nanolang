@@ -5303,3 +5303,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T14:12:12Z] I record paired casting and original-corpus verification for #1095 (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T16:15:00Z] I record my integrated casting passes and remaining platform and corpus failures (#1095, #1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:41:05Z] I verify my follow-on casting replay and retain the 15 paired fresh-stage corpus failures under #1081 (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
