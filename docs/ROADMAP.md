@@ -89,6 +89,13 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
 - [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
 
+## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
+
+- [x] I restore the artifact-string lifetime assertions with an explicit unsafe `file_write` boundary. My shadow, VM and native runs pass on Ubuntu x64.
+- [x] I keep the exact import ABI refusals, require the STRING-array storage diagnostic and preserve prior C output for the malformed join. I link my ASan/UBSan string-join parity fixture with my UTF-8 validator and match VM output with GCC and Clang on Ubuntu x64. These are C AOT controls. I track my VM import declaration under #1780 and my record-map heap link profile under #1860.
+- [x] I initialize the borrowed integer-array handle with ordinary word storage and pass the escaped copied-string assertions under ASan/UBSan on Ubuntu x64.
+- [ ] I rerun the original `make test-one-ir-compiler` step in both compiler-contracts jobs at the integrated revision. I retain the Ubuntu x64 and Darwin arm64 results under [#1051](https://github.com/jordanhubbard/nanolang/issues/1051). Both original jobs failed the same four methods at `ae417b17905a0e3ada61bbc42da329e0c20cd57a`. [Ubuntu job](https://github.com/jordanhubbard/nanolang/actions/runs/52063939812/job/160983115775) · [Darwin job](https://github.com/jordanhubbard/nanolang/actions/runs/52063939812/job/160983115888)
+
 ## My repository storage cleanup (#1678)
 
 - [x] I move the small fixture collections consumed by active tests into `tests/fixtures/legacy-evidence`, remove generated `docs/evidence` artifacts, ignore future evidence output, and verify all 1,547 fixture hashes, parse all 28 updated test modules, and pass 17 CI/checkpoint tests. Compiler execution was not repeated for this path-only migration.

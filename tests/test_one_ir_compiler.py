@@ -536,6 +536,7 @@ fn main() -> int {
     (println "facade-ok")
     return 0
 }
+shadow main { assert (== (main) 0) }
 '''.replace('__FACADE_ROOT__', str(work)))
             self.run_checked([ROOT / "bin/nano_virt", source, "--emit-nvm", "-o", module])
             self.assertEqual(self.run_checked([ROOT / "bin/nano_vm", module, "--", work]), b"facade-ok\n")
