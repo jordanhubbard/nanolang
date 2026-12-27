@@ -5162,3 +5162,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T00:13:53Z] I record paired fresh-stage par-let passes and the remaining corpus failures (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T15:29:11Z] I retain the exact and shared Linux and Apple par-let qualification receipts and record the open corpus failures (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
