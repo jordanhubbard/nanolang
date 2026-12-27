@@ -230,5 +230,75 @@ shadow main { assert true }
                 self.assertEqual(output.read_bytes(),b'prior-output')
 
 
+    def test_imported_and_forward_enum_fields_publish_checked_authority(self):
+        modules = {
+            'left.nano': 'module Left\npub enum Mode { Low = 1, High = 2 }\npub fn high() -> Mode { return Mode.High }\nshadow high { assert (== (high) Mode.High) }\n',
+            'right.nano': 'module Right\npub enum Mode { Off = 10, On = 20 }\npub fn on() -> Mode { return Mode.On }\nshadow on { assert (== (on) Mode.On) }\n',
+        }
+        source = '''module "left.nano" as left
+module "right.nano" as right
+enum LocalMode { Idle = 3, Busy = 4 }
+struct Config { left_mode: left.Mode, right_mode: right.Mode, local_mode: LocalMode, value: int }
+fn forward(value: T) -> T { return value }
+shadow forward { assert (== (forward 7) 7) }
+fn main() -> int {
+    let cfg: Config = (forward Config { left_mode: (left.high), right_mode: (right.on), local_mode: LocalMode.Busy, value: 42 })
+    assert (== cfg.left_mode (left.high))
+    assert (== cfg.right_mode (right.on))
+    assert (== cfg.local_mode LocalMode.Busy)
+    assert (== cfg.value 42)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        for compiler in os.environ.get('NANO_ORDINARY_COMPILERS', 'nano_virt').split(','):
+            with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-enum-authority-') as directory:
+                work = Path(directory)
+                for name, text in modules.items():
+                    (work / name).write_text(text)
+                program, module = work / 'main.nano', work / 'main.nvm'
+                program.write_text(source)
+                compiler_path = Path(compiler) if '/' in compiler else ROOT / 'bin' / compiler
+                self.command(compiler_path, program, '--emit-nvm', '-o', module)
+                self.command(ROOT / 'bin/nano_vm', '--verify-only', module)
+                self.command(ROOT / 'bin/nano_vm', module)
+                dump = self.command(ROOT / 'bin/nanoisa', 'dump', module)
+                assembly, roundtrip = work / 'roundtrip.nasm', work / 'roundtrip.nvm'
+                assembly.write_text(dump)
+                self.command(ROOT / 'bin/nanoisa', 'asm', assembly, '-o', roundtrip)
+                self.assertEqual(self.command(ROOT / 'bin/nanoisa', 'dump', roundtrip), dump)
+                raw = lambda key: bytes.fromhex(''.join(re.findall(
+                    r'^\.' + key + r' "([0-9a-f]*)"$', dump, re.M)))
+                layouts, authority = raw('layouts'), raw('ownership')
+                # Layout 0 = Config struct, layouts 1..3 = left.Mode, right.Mode, LocalMode enums.
+                self.assertEqual(struct.unpack_from('<I', layouts)[0], 4)
+                self.assertEqual(struct.unpack_from('<II', authority), (1, 4))
+                self.assertEqual(authority[8:12], b'\x01\x01\x01\x01')
+                kind0, _, count0, name0 = struct.unpack_from('<BBHI', layouts, 4)
+                self.assertEqual((kind0, count0, name0), (0, 4, 0xffffffff))
+                fields = [struct.unpack_from('<B3xII', layouts, 12 + i * 12) for i in range(4)]
+                self.assertEqual([(t, c) for t, c, _ in fields], [(9, 1), (9, 2), (9, 3), (1, 0xffffffff)])
+                for idx in range(3):
+                    ekind, _, ecount, ename = struct.unpack_from('<BBHI', layouts, 12 + 4 * 12 + idx * 8)
+                    self.assertEqual((ekind, ecount, ename), (3, 0, 0xffffffff))
+                # Forged enum field referent pointing to struct layout 0 must fail and preserve prior output.
+                forged = bytearray(layouts)
+                struct.pack_into('<I', forged, 16, 0)
+                stripped = re.sub(r'^\.layouts "[0-9a-f]*"\n', '', dump, flags=re.M)
+                bad_asm = work / 'forged.nasm'
+                bad_asm.write_text(stripped + '\n.layouts "' + forged.hex() + '"\n')
+                prior = work / 'preserved.nvm'
+                prior.write_bytes(b'prior-output')
+                res = subprocess.run([str(ROOT / 'bin/nanoisa'), 'asm', str(bad_asm), '-o', str(prior)],
+                                     cwd=ROOT, capture_output=True, text=True, timeout=120)
+                self.assertNotEqual(res.returncode, 0)
+                self.assertEqual(prior.read_bytes(), b'prior-output')
+                native, binary = work / 'main.c', work / 'native'
+                self.command(ROOT / 'bin/nvm2c', roundtrip, '-o', native)
+                self.command(*shlex.split(os.environ.get('CC', 'cc')), '-std=c11', '-O1',
+                             '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
+                             '-fno-sanitize-recover=all', native, '-lm', '-o', binary)
+                self.command(binary)
+
 if __name__ == '__main__':
     unittest.main()

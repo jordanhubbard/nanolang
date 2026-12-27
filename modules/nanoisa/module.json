@@ -51,5 +51,8 @@
   ],
   "include_dirs": [
     "modules/nanoisa"
+  ],
+  "shared_c_sources": [
+    "../../src/utf8.c"
   ]
 }
