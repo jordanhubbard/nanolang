@@ -698,8 +698,23 @@ static bool repl_definitions_match(const ASTNode *live, const ASTNode *next) {
     return true;
 }
 
+static Function *repl_reload_target(Environment *env, const char *name,
+                                    const ASTNode *loaded_module) {
+    /* I keep name-based patches for files supplied as standalone patches.
+     * For an imported file I use its cached source, including alternate paths. */
+    if (!loaded_module) return env_get_function(env, name);
+    for (int i = 0; i < env->function_count; i++) {
+        Function *live = &env->functions[i];
+        if (live->name && !live->alias_of && !live->lexical_scope &&
+            strcmp(live->name, name) == 0 &&
+            get_cached_module_ast(live->source_file) == loaded_module) return live;
+    }
+    return NULL;
+}
+
 typedef struct {
     ASTNode *item;
+    int live_slot;
     Type return_type;
     bool unchanged;
 } ReplPatch;
@@ -785,13 +800,15 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
     /* Function records in tmp own checker allocations (names, type info) that
      * die with tmp, so I only borrow AST-owned fields from the tracked program.
      * I decide every patch before touching the live environment. */
+    const char *module_source = get_cached_module_source_path(path);
+    const ASTNode *loaded_module = get_cached_module_ast(module_source);
     int new_count = 0, patch_count = 0, unchanged_count = 0;
     for (int i = 0; i < n_items; i++) {
         ASTNode *item = program->as.program.items[i];
         if (item->type != AST_FUNCTION || !item->as.function.name) continue;
         Function *checked = env_get_function(tmp, item->as.function.name);
         if (!checked || !checked->body) continue;
-        Function *live = env_get_function(env, item->as.function.name);
+        Function *live = repl_reload_target(env, item->as.function.name, loaded_module);
         if (live && live->body) {
             /* Callers already admitted were checked against the live
              * signature; a changed signature would make them unsound. */
@@ -806,6 +823,7 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
             bool unchanged = repl_definitions_match(live->body, item->as.function.body);
             patches[patch_count++] = (ReplPatch){
                 .item = item,
+                .live_slot = (int)(live - env->functions),
                 .return_type = checked->return_type,
                 .unchanged = unchanged
             };
@@ -843,9 +861,13 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         ReplCheckpoint checkpoint;
         repl_checkpoint_take(env, &checkpoint);
         wrapper.as.program.count = new_count;
+        /* I retain the cache-owned source after this command's input is freed. */
+        const char *saved_source_file = env_current_file(env);
+        if (module_source) env_set_current_file(env, module_source);
         typecheck_set_current_file(path);
         int symbols_before = env->symbol_count;
         bool added_ok = type_check_module(&wrapper, env);
+        env_set_current_file(env, saved_source_file);
         typecheck_set_current_file("<repl>");
         /* Parameters and locals the checker bound are placeholders, not
          * session variables; ordinary admission drops them the same way. */
@@ -868,8 +890,8 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
                 printf("; %s [unchanged]\n", item->as.function.name);
             continue;
         }
-        Function *live = env_get_function(env, item->as.function.name);
-        if (!live || !live->body) continue;
+        /* I keep the selected slot across new declarations that grow the array. */
+        Function *live = &env->functions[patch->live_slot];
         live->body = item->as.function.body;
         live->params = item->as.function.params;
         live->param_count = item->as.function.param_count;

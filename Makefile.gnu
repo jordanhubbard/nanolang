@@ -4661,7 +4661,7 @@ coverage-check: coverage.info
 	fi
 
 # My Linux archive packager adds the C seed's tracked runtime closure after staging.
-.PHONY: stage-release-archive
+.PHONY: install stage-release-archive
 stage-release-archive: $(COMPILER_C)
 prefix_install_targets := stage-release-archive
 
@@ -4677,28 +4677,29 @@ endif
 
 $(prefix_install_targets): vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
 $(prefix_install_targets):
-	install -d $(PREFIX)/bin
-	install -m 755 $< $(PREFIX)/bin/nanoc
-	install -m 755 bin/nano_virt $(PREFIX)/bin/nano_virt
-	install -m 755 bin/nano_vm $(PREFIX)/bin/nano_vm
-	install -m 755 bin/nano_cop $(PREFIX)/bin/nano_cop
-	install -m 755 bin/nano_vmd $(PREFIX)/bin/nano_vmd
-	install -m 755 bin/nanoisa $(PREFIX)/bin/nanoisa
-	install -m 755 bin/nvm2c $(PREFIX)/bin/nvm2c
-	install -m 644 bin/nano_aot_runtime.o $(PREFIX)/bin/nano_aot_runtime.o
+	install -d "$(PREFIX)/bin"
+	install -m 755 bin/nano_virt "$(PREFIX)/bin/nano_virt"
+	install -m 755 bin/nano_vm "$(PREFIX)/bin/nano_vm"
+	install -m 755 bin/nano_cop "$(PREFIX)/bin/nano_cop"
+	install -m 755 bin/nano_vmd "$(PREFIX)/bin/nano_vmd"
+	install -m 755 bin/nanoisa "$(PREFIX)/bin/nanoisa"
+	install -m 755 bin/nvm2c "$(PREFIX)/bin/nvm2c"
+	install -m 644 bin/nano_aot_runtime.o "$(PREFIX)/bin/nano_aot_runtime.o"
 ifeq ($(UNAME_S),Linux)
-	install -m 755 bin/nano_as_capture.so $(PREFIX)/bin/nano_as_capture.so
+	install -m 755 bin/nano_as_capture.so "$(PREFIX)/bin/nano_as_capture.so"
 endif
-	@echo "Installed to $(PREFIX)/bin (nanoc, nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c, nano_aot_runtime.o; explicit File runtime package)"
+	$(if $(filter install,$@),$(BOOTSTRAP_NANOISA) install --prefix "$(PREFIX)" --timeout $(BOOTSTRAP_NANOISA_TIMEOUT),install -m 755 "$<" "$(PREFIX)/bin/nanoc")
+	@echo "I installed nanoc, my tools, and my explicit public runtimes to $(PREFIX)."
 
 uninstall:
+	rm -rf "$(PREFIX)/lib/nanolang/compiler-hosts"
 	rm -f "$(PREFIX)/bin/nano-resolver"
 	rm -f "$(PREFIX)/lib/libnano_file_runtime.a" "$(PREFIX)/bin/nvm2c" "$(PREFIX)/bin/nano_aot_runtime.o"
 	@for header in $(FILE_PUBLIC_HEADERS); do rm -f "$(PREFIX)/include/nanolang/file/$$header"; done
 ifeq ($(UNAME_S),Linux)
-	rm -f $(PREFIX)/bin/nano_as_capture.so
+	rm -f "$(PREFIX)/bin/nano_as_capture.so"
 endif
-	rm -f $(PREFIX)/bin/nanoc $(PREFIX)/bin/nano_virt $(PREFIX)/bin/nano_vm $(PREFIX)/bin/nano_cop $(PREFIX)/bin/nano_vmd $(PREFIX)/bin/nanoisa
+	rm -f "$(PREFIX)/bin/nanoc" "$(PREFIX)/bin/nano_virt" "$(PREFIX)/bin/nano_vm" "$(PREFIX)/bin/nano_cop" "$(PREFIX)/bin/nano_vmd" "$(PREFIX)/bin/nanoisa"
 	@echo "Uninstalled from $(PREFIX)/bin"
 
 # Valgrind checks
@@ -7600,8 +7601,9 @@ test-computed-u8-context: bootstrap nano_virt nanoisa_dump nano_vm nvm2c
 
 .PHONY: test-match-coverage-metadata
 test-units: test-match-coverage-metadata
-test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c
-	python3 -m unittest -v tests.test_match_coverage_metadata
+test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c $(if $(NANOLANG_MATCH_COMPILERS),,$(BIN_DIR)/nanoc_match_or_source)
+	NANOLANG_MATCH_COMPILERS="$${NANOLANG_MATCH_COMPILERS:-$(CURDIR)/$(BIN_DIR)/nano_virt:$(CURDIR)/$(BIN_DIR)/nanoc_match_or_source}" \
+		python3 -m unittest -v tests.test_match_coverage_metadata
 
 .PHONY: test-shadow-trace-names
 test-shadow-trace-names:

@@ -47,6 +47,8 @@ typedef struct {
     size_t field_write_count, field_write_capacity;
     struct BorrowAffineUse { ASTNode *node; uint32_t function; const char *path; } *affine_uses;
     size_t affine_use_count, affine_use_capacity;
+    struct BorrowMatchSite { ASTNode *node; uint32_t function; const char *path; } *matches;
+    size_t match_count, match_capacity;
     ASTNode *current_program;
     ASTNode *records[MAX_STRUCT_DEFS], *functions[NVM_OWNED_MAX_FUNCTIONS];
     BorrowUnion unions[256];
@@ -85,6 +87,17 @@ typedef struct {
 static void borrow_error(BorrowCG *b, ASTNode *n, const char *message) {
     cg_error(b->cg,n?n->line:0,"I require %s in my source borrow profile",message);
 }
+static const char *borrow_source_path(const BorrowCG *b) {
+    if (b->source_modules) {
+        for (unsigned i = 0; i + 1 < b->program_count; i++) {
+            if (b->programs[i] == b->current_program) {
+                const char *path = b->source_modules->module_paths[i];
+                return path ? path : "";
+            }
+        }
+    }
+    return b->root_file ? b->root_file : "";
+}
 /* I retain only exact identifier nodes encountered while lowering a checked body.
  * Advisory strings are appended after executable constants, preserving code indexes. */
 static void borrow_affine_use(BorrowCG *b, ASTNode *node) {
@@ -99,9 +112,6 @@ static void borrow_affine_use(BorrowCG *b, ASTNode *node) {
        node->checked_affine_use<1 || node->checked_affine_use>2)return;
     for(size_t i=0;i<b->affine_use_count;i++)
         if(b->affine_uses[i].node==node && b->affine_uses[i].function==b->current_function)return;
-    const char *path=b->root_file?b->root_file:"";
-    for(unsigned i=0;i+1<b->program_count;i++)
-        if(b->programs[i]==b->current_program && b->source_modules)path=b->source_modules->module_paths[i];
     if(b->affine_use_count==b->affine_use_capacity) {
         size_t capacity=b->affine_use_capacity?b->affine_use_capacity*2:32;
         if(capacity<b->affine_use_capacity || capacity>SIZE_MAX/sizeof(*b->affine_uses)) {
@@ -111,7 +121,7 @@ static void borrow_affine_use(BorrowCG *b, ASTNode *node) {
         if(!next){borrow_error(b,node,"available affine source fact storage");return;}
         b->affine_uses=next;b->affine_use_capacity=capacity;
     }
-    b->affine_uses[b->affine_use_count++]=(struct BorrowAffineUse){node,b->current_function,path};
+    b->affine_uses[b->affine_use_count++]=(struct BorrowAffineUse){node,b->current_function,borrow_source_path(b)};
 }
 static void borrow_checked_place(BorrowCG *b, ASTNode *call, ASTNode *argument, unsigned ordinal) {
     if(!b->checked_borrows || b->affine_synthetic || b->cg->had_error || b->cg->generic_active ||
@@ -508,10 +518,10 @@ static bool borrow_same_owners(BorrowCG *b,unsigned count,const bool *live,const
     }
     return !b->cg->had_error;
 }
-static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *function) {
+static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *declaration) {
     for(unsigned p=0;p<b->program_count;p++)
         for(int i=0;i<b->programs[p]->as.program.count;i++)
-            if(b->programs[p]->as.program.items[i]==function)return b->programs[p];
+            if(b->programs[p]->as.program.items[i]==declaration)return b->programs[p];
     return NULL;
 }
 static int borrow_function_index(BorrowCG *b,const char *name) {
@@ -1130,6 +1140,27 @@ static bool borrow_match_coverage(BorrowCG *b,ASTNode *n,unsigned instance) {
     for(int i=0;i<definition->variant_count;i++)if(!covered[i])return false;
     return true;
 }
+/* I append advisory strings after lowering has interned the executable strings. */
+static bool borrow_retain_match(BorrowCG *b, ASTNode *node) {
+    if (b->match_count == b->match_capacity) {
+        size_t capacity = b->match_capacity ? b->match_capacity * 2 : 16;
+        if (capacity < b->match_capacity || capacity > SIZE_MAX / sizeof(*b->matches)) {
+            borrow_error(b, node, "bounded match coverage storage");
+            return false;
+        }
+        struct BorrowMatchSite *next = realloc(b->matches, capacity * sizeof(*next));
+        if (!next) {
+            borrow_error(b, node, "available match coverage storage");
+            return false;
+        }
+        b->matches = next;
+        b->match_capacity = capacity;
+    }
+    b->matches[b->match_count++] = (struct BorrowMatchSite){
+        node, b->current_function, borrow_source_path(b)
+    };
+    return true;
+}
 static int borrow_match_source(BorrowCG *b,ASTNode *n) {
     if(borrow_expr(b,n->as.match_expr.expr)!=TAG_UNION || b->expression_layout>=b->union_count) {
         borrow_error(b,n,"an exact concrete scalar union match source");return -1;
@@ -1142,6 +1173,7 @@ static int borrow_match_source(BorrowCG *b,ASTNode *n) {
     if(!borrow_match_coverage(b,n,(unsigned)instance)) {
         borrow_error(b,n,"complete named scalar union match coverage");return -1;
     }
+    if (!borrow_retain_match(b, n)) return -1;
     return instance;
 }
 static int borrow_match_binding(BorrowCG *b,unsigned instance,int variant,const char *name) {
@@ -1598,12 +1630,17 @@ static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned 
             borrow_name_begin(b,(unsigned)i,p->name);
         }
     }
-    if(!index) for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
-        ASTNode *declaration=b->globals[g];uint8_t tag=b->global_tags[g];uint32_t layout=b->global_layouts[g];
-        uint8_t actual=tag==TAG_UNION?borrow_union_expr(b,declaration->as.let.value,(int)layout):borrow_expr(b,declaration->as.let.value);
-        if(actual!=tag || (tag==TAG_UNION && b->expression_layout!=layout))
-            borrow_error(b,declaration,"the exact declared global initializer type");
-        emit_op(cg,OP_STORE_GLOBAL,(uint32_t)g);
+    if(!index) {
+        ASTNode *entry_program=b->current_program;
+        for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
+            ASTNode *declaration=b->globals[g];uint8_t tag=b->global_tags[g];uint32_t layout=b->global_layouts[g];
+            b->current_program=borrow_defining_program(b,declaration);
+            uint8_t actual=tag==TAG_UNION?borrow_union_expr(b,declaration->as.let.value,(int)layout):borrow_expr(b,declaration->as.let.value);
+            if(actual!=tag || (tag==TAG_UNION && b->expression_layout!=layout))
+                borrow_error(b,declaration,"the exact declared global initializer type");
+            emit_op(cg,OP_STORE_GLOBAL,(uint32_t)g);
+        }
+        b->current_program=entry_program;
     }
     if(shadows && !index) {
         for(unsigned p=0;p<b->program_count && !cg->had_error;p++) {
@@ -2086,6 +2123,13 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
                 (uint32_t)node->column,node->checked_affine_use,1,fact->path,node->as.identifier))
                 borrow_error(b,node,"unambiguous affine source fact storage");
         }
+        for (size_t i = 0; i < b->match_count && !cg->had_error; i++) {
+            const struct BorrowMatchSite *site = &b->matches[i];
+            const ASTNode *node = site->node;
+            if (!nvm_add_match_coverage(cg->module, site->function, (uint32_t)node->line,
+                    (uint32_t)node->column, 2, 1, site->path))
+                borrow_error(b, site->node, "unambiguous match coverage storage");
+        }
         for(size_t i=0;i<b->borrow_place_count && !cg->had_error;i++) {
             const CheckedBorrowEvent *e=b->borrow_places[i].event;
             if(checked_borrow_lookup(b->env,e->function,e->call,e->argument,e->ordinal)!=e)continue;
@@ -2138,5 +2182,5 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
     out.ok=!cg->had_error;out.error_line=cg->error_line;snprintf(out.error_msg,sizeof(out.error_msg),"%s",cg->error_msg);
     if(out.ok)out.module=cg->module;else if(cg->module)nvm_module_free(cg->module);
     nvm_v2_layouts_free(&layouts);for(unsigned i=0;i<b->union_count;i++){free(b->unions[i].name);free_payload_type_info(b->unions[i].arguments);}
-    free(b->field_writes);free(b->field_reads);free(b->borrow_places);free(b->affine_uses);free(b->contracts);free(b->programs);free(cg->code);free(cg);free(b);return out;
+    free(b->matches);free(b->field_writes);free(b->field_reads);free(b->borrow_places);free(b->affine_uses);free(b->contracts);free(b->programs);free(cg->code);free(cg);free(b);return out;
 }
