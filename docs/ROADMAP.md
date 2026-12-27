@@ -12552,8 +12552,8 @@ I retain my [full scalar-match terminal](evidence/match-scalar-installed-2026100
 
 - [x] Under #979 I validate slice arity, the array receiver and both integer bounds in my C and NanoLang checkers. I keep the receiver's element type through nested mutation. I reproduce four invalid publications through NanoVirt before the fix, and I verify type diagnostics and prior-output preservation afterward.
 - [x] Under #979 I retain the complete nested byte type when an inferred local receives a typed array mutation result. My pre-fix NanoVirt reduction stores and prints 255, then compares its U8 value with an I64 literal without widening and fails the shadow. With the same inferred binding and comparison, the corrected NanoVirt module passes NanoVM and ASan/UBSan native execution.
-- [ ] Under #979 I qualify the original source and shadow controls, once-only left-to-right evaluation, all storage kinds and exact binary64 bits, and the native null invariant using fresh C-seed, Stage 1 and Stage 2 products on Linux.
-- [ ] Under #979 I verify the same slice qualification on the current hosted Darwin compiler products before closing the issue.
+- [x] Under #979 I qualify fresh C-seed, Stage 1 and Stage 2 products on Linux x86-64 at `54c8d87`. My bootstrap compares byte-identical raw Stage 1 and Stage 2 NanoISA modules with the same six host libraries. All six installed slice methods pass, including the original source and shadows, once-only left-to-right evaluation, exact binary64 bits, nested and record identity, and the native null invariant. I preserve previous output on twenty semantic refusals and verify unchanged provider hashes after GCC and Clang ASan/UBSan runs with leak checking.
+- [ ] Under #979 I verify the same slice qualification on the current hosted Darwin compiler products before closing the issue. I queue [the hosted run at the tested compiler revision](https://github.com/jordanhubbard/nanolang/actions/runs/52071401677).
 
 - [ ] I freeze `transpiler.nano` as bootstrap-only once the emitter compiles
       the compiler, then I delete it from the product compiler. Git history
