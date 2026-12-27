@@ -5163,3 +5163,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T00:13:53Z] I record paired fresh-stage par-let passes and the remaining corpus failures (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T15:29:11Z] I retain the exact and shared Linux and Apple par-let qualification receipts and record the open corpus failures (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T21:20:52Z] I verify my unchanged legacy par-let fixture on the integrated Linux and Apple routes and retain the open 237-case gate (#1099). (task:01a274ef, by:Software Engineer/software_engineer)
