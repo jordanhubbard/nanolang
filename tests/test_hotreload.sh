@@ -73,15 +73,35 @@ pub fn inc(x: int) -> int { return (+ x 1) }
 shadow inc { assert (== (inc 1) 2) }
 NANO
 
+LEFT="$WORK/left.nano"
+RIGHT="$WORK/right.nano"
+RIGHT_RELOAD="$WORK/./right.nano"
+cat > "$LEFT" <<'NANO'
+pub fn shared(x: int) -> int { return (+ x 10) }
+shadow shared { assert (== (shared 1) 11) }
+NANO
+cat > "$RIGHT" <<'NANO'
+module right_owner
+pub fn shared(x: int) -> int { return (+ x 20) }
+shadow shared { assert (== (shared 1) 21) }
+NANO
+
 unchanged_report() {
     local actual
     actual=$(cat)
     [[ $(grep -cFx '; inc [unchanged]' <<< "$actual") == 1 ]] &&
         grep -qxF "; reload '$MOD3': 0 function(s) hot-patched, 1 new" <<< "$actual" &&
-        grep -qxF "; reload '$MOD3': 0 function(s) hot-patched, 0 new" <<< "$actual"
+        grep -qxF "; reload '$MOD3': 0 function(s) hot-patched, 0 new" <<< "$actual" &&
+        [[ $(grep -cFx '; shared [unchanged]' <<< "$actual") == 2 ]] &&
+        grep -qxF "; reload '$RIGHT_RELOAD': 0 function(s) hot-patched, 0 new" <<< "$actual" &&
+        grep -qxF "; reload '$LEFT': 0 function(s) hot-patched, 0 new" <<< "$actual" &&
+        [[ $(grep '^=> ' <<< "$actual") == $'=> 11\n=> 21\n=> 11\n=> 21' ]]
 }
-check "second :reload with no changes reports [unchanged]" \
-    "$(printf ':reload %s\n:reload %s' "$MOD3" "$MOD3")" \
+check ":reload reports [unchanged] for repeated files and same-named exports" \
+    "$(printf '%s\n' ":reload $MOD3" ":reload $MOD3" \
+        "module \"$LEFT\" as left" "module \"$RIGHT\" as right" \
+        ":reload $RIGHT_RELOAD" '(left.shared 1)' '(right.shared 1)' \
+        ":reload $LEFT" '(left.shared 1)' '(right.shared 1)')" \
     unchanged_report
 
 MOD4="$WORK/mod4.nano"
@@ -108,9 +128,20 @@ cat > "$MOD5" <<'NANO'
 pub fn square(x: int) -> int { return (* x x) }
 shadow square { assert (== (square 7) 49) }
 NANO
-check ":reload adds a callable function" \
-    "$(printf ':reload %s\n(square 7)' "$MOD5")" \
-    grep -qxF '=> 49'
+MOD1_RELOAD="$WORK/./mod1.nano"
+added_functions() {
+    local actual
+    actual=$(cat)
+    [[ $(grep -cFx "; reload '$MOD1_RELOAD': 0 function(s) hot-patched, 1 new" <<< "$actual") == 1 ]] &&
+        grep -qxF '; triple [unchanged]' <<< "$actual" &&
+        grep -qxF "; reload '$MOD1': 0 function(s) hot-patched, 0 new" <<< "$actual" &&
+        [[ $(grep '^=> ' <<< "$actual") == $'=> 49\n=> 0\n=> 21\n=> 21' ]]
+}
+check ":reload adds callable functions and recognizes them on the next reload" \
+    "$(printf '%s\n' ":reload $MOD5" '(square 7)' "module \"$MOD1\" as mod1" \
+        "(file_append \"$MOD1\" \"fn triple(x: int) -> int { return (* x 3) }\nshadow triple { assert (== (triple 7) 21) }\n\")" \
+        ":reload $MOD1_RELOAD" '(triple 7)' ":reload $MOD1" '(triple 7)')" \
+    added_functions
 
 printf '\nResults: %d passed, %d failed\n' "$PASS" "$FAIL"
 [ "$FAIL" -eq 0 ]
