@@ -45,7 +45,7 @@ records the download, checksum, package metadata and Debian quickstart.
 ## My inline union scrutinee in ownership-aware initializers ([#1867](https://github.com/jordanhubbard/nanolang/issues/1867))
 
 - [x] I reproduce my C-hosted producer's refusal and register the concrete layout for an inline union scrutinee before publishing my ownership layouts.
-- [ ] I retain the checker's match coverage in both ownership-aware producers and verify matching classifications, NanoVM execution, and C AOT execution through my seed, C-hosted producer, and fresh installed stages.
+- [x] I retain the checker's match coverage in both ownership-aware producers. My Linux x86-64 seed, C-hosted producer, fresh Stage 1, fresh Stage 2, and installed `bin/nanoc` report total union coverage at the same source site and pass NanoVM and ASan/UBSan C AOT execution. My raw stages are byte-identical and all 26 installed ownership-aware global tests pass.
 
 ## My append-only changelog after integration PR #1862
 
