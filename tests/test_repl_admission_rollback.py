@@ -221,6 +221,50 @@ class ReplAdmissionRollbackTests(unittest.TestCase):
         self.assertEqual(rc, 0, err)
         self.assertEqual(results(out), ["3"])
 
+    def test_array_param_placeholders_survive_accept_reject_load_and_reload(self):
+        loaded = self.write(
+            "arr_lib.nano",
+            "fn head_or(xs: array<int>) -> int {\n"
+            "    return (array_length xs)\n"
+            "}\n")
+        bad_load = self.write(
+            "arr_bad.nano",
+            "fn bad_arr(xs: array<int>) -> int {\n"
+            "    return missing_value\n"
+            "}\n")
+        reloaded = self.write(
+            "arr_reload.nano",
+            "fn head_or(xs: array<int>) -> int {\n"
+            "    return (+ (array_length xs) 10)\n"
+            "}\n"
+            "fn extra_arr(ys: array<int>) -> int {\n"
+            "    return (array_length ys)\n"
+            "}\n")
+        bad_reload = self.write(
+            "arr_reload_bad.nano",
+            "struct OnlyInTmp { v: int }\n"
+            "fn head_or(xs: array<int>) -> int {\n"
+            "    return (+ (array_length xs) 20)\n"
+            "}\n"
+            "fn broken_new(zs: array<int>) -> OnlyInTmp {\n"
+            "    return OnlyInTmp { v: (array_length zs) }\n"
+            "}\n")
+        rc, out, err = run_repl(
+            "fn ok_arr(xs: array<int>) -> int { return (array_length xs) }",
+            "fn rej_arr(xs: array<int>) -> int { return missing_value }",
+            f":load {loaded}",
+            f":load {bad_load}",
+            f":reload {reloaded}",
+            f":reload {bad_reload}",
+            "let a: array<int> = [1, 2, 3]",
+            "(ok_arr a)",
+            "(head_or a)",
+            "(extra_arr a)")
+        self.assertEqual(rc, 0, err)
+        self.assertEqual(rejections(err), 2, err)
+        self.assertIn("new functions failed type checking", err)
+        self.assertEqual(results(out), ["3", "13", "3"])
+
 
 if __name__ == "__main__":
     unittest.main()

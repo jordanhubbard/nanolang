@@ -1,4 +1,4 @@
-# Note: Opaque types (regex, hashmap, JSON) are automatically GC-managed
+# I release the owned Json values after serialization.
 import "examples/opl/opl_compile.nano"
 
 module "modules/std/fs.nano"
@@ -13,10 +13,12 @@ fn main() -> int {
     } else {}
 
     let got = (stringify plan)
+    (free plan)
 
     let exp_src = (read "examples/opl/bundle/EXAMPLES.expected_plan.json")
     let exp_json: Json = (parse exp_src)
     let exp = (stringify exp_json)
+    (free exp_json)
 
     if got == exp {
         return 0

@@ -11,12 +11,21 @@ extern fn get_argv(index: int) -> string
 extern fn file_read(path: string) -> string
 extern fn file_write(path: string, content: string) -> int
 fn main() -> int {
-    if (!= (get_argc) 5) { return 0 }
-    let path: string = (get_argv 1)
-    let mode: string = (get_argv 2)
-    let first: int = (string_to_int (get_argv 3))
+    let mut argc: int = 0
+    unsafe { set argc (get_argc) }
+    if (!= argc 5) { return 0 }
+    let mut path: string = ""
+    let mut mode: string = ""
+    let mut source: string = ""
+    let mut first: int = 0
+    unsafe {
+        set path (get_argv 1)
+        set mode (get_argv 2)
+        set first (string_to_int (get_argv 3))
+        set source (file_read path)
+    }
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
-    let tokens: List<LexerToken> = (tokenize_string (file_read path) path diagnostics)
+    let tokens: List<LexerToken> = (tokenize_string source path diagnostics)
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) path)
     if (parser_has_error parser) { (println "PARSE") return 1 }
     (mb_reset [])
@@ -36,7 +45,7 @@ fn main() -> int {
         else { set assembly (nanoisa_emit_program_nasm parser) }
     }
     if (== assembly "") { (println "LOWERING") return 1 }
-    let result: int = (file_write (get_argv 4) assembly)
+    unsafe { let result: int = (file_write (get_argv 4) assembly) }
     return 0
 }
 shadow main { assert (== (main) 0) }

@@ -1,4 +1,4 @@
-"""I exercise the real installation recipe with synthetic bootstrap artifacts."""
+"""I exercise the bootstrap and installation rules in isolated fixtures."""
 import json
 import os
 from pathlib import Path
@@ -18,6 +18,19 @@ out.chmod(0o755)
 
 
 class BootstrapMessages(unittest.TestCase):
+    def test_install_without_bootstrap_leaves_prefix_absent(self):
+        with tempfile.TemporaryDirectory(prefix='nanolang-install-') as directory:
+            root = Path(directory)
+            prefix = root / 'prefix'
+            shutil.copyfile(ROOT / 'Makefile.gnu', root / 'Makefile.gnu')
+            result = subprocess.run(
+                [os.environ.get('MAKE_BIN', 'make'), '-f', 'Makefile.gnu', '-j4',
+                 'install', f'PREFIX={prefix}'],
+                cwd=root, capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn('I require `make bootstrap3` before `make install`.', result.stderr)
+            self.assertFalse(prefix.exists())
+
     def run_branch(self, identical, deterministic=False, dependency_verifier='/usr/bin/true'):
         with tempfile.TemporaryDirectory(prefix='nanolang-bootstrap-messages-') as directory:
             root = Path(directory)
