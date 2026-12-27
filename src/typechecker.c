@@ -471,6 +471,9 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
         }
     }
     if (expr->type == AST_CALL && expr->as.call.name) {
+        if (expr->as.call.arg_count == 3 &&
+            !strcmp(env_array_operation(env, expr), "array_slice"))
+            return try_get_expr_type_info(expr->as.call.args[0], env);
         if (!expr->as.call.func_expr && expr->as.call.arg_count == 2 &&
             (strcmp(expr->as.call.name, "at") == 0 ||
              strcmp(expr->as.call.name, "array_get") == 0)) {
@@ -479,6 +482,13 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
         }
         const char *name = expr->as.call.name;
         Function *func = env_get_function_at(env, name, expr->line, expr->column);
+        if (!expr->as.call.func_expr && expr->as.call.arg_count == 2 &&
+            !strcmp(name, "array_push") && (!func || !func->is_extern) &&
+            env_array_push_is_builtin(env, expr->line, expr->column)) {
+            TypeInfo *receiver = try_get_expr_type_info(expr->as.call.args[0], env);
+            if (receiver && receiver->base_type == TYPE_ARRAY && receiver->element_type)
+                return receiver;
+        }
         if (!expr->as.call.func_expr && unbound_array_removal(func, name) &&
             !env_get_var_visible_at(env, name, expr->line, expr->column)) {
             bool pop = !strcmp(name, "array_pop");
@@ -1000,7 +1010,8 @@ static bool expression_checks_result_context(ASTNode *value, Environment *env) {
     return value->type == AST_IF || value->type == AST_COND ||
            value->type == AST_MATCH || value->type == AST_BLOCK ||
            value->type == AST_RETURN ||
-           !strcmp(env_array_operation(env, value), "array_concat");
+           !strcmp(env_array_operation(env, value), "array_concat") ||
+           !strcmp(env_array_operation(env, value), "array_slice");
 }
 
 static void check_concrete_union_arrays(Environment *env, const TypeInfo *expected,
@@ -3183,6 +3194,40 @@ static Type check_perform(ASTNode *expr, Environment *env) {
     return op->return_type;
 }
 
+static Type check_array_slice_call(ASTNode *call, Environment *env, const TypeInfo *expected) {
+    if (call->as.call.arg_count != 3) {
+        emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
+            "I require an array, start and length for array_slice.", "Pass exactly three arguments.");
+        return TYPE_UNKNOWN;
+    }
+
+    ASTNode *receiver = call->as.call.args[0];
+    Type array_type = check_expression(receiver, env);
+    Type start_type = check_expression(call->as.call.args[1], env);
+    Type length_type = check_expression(call->as.call.args[2], env);
+    if (array_type != TYPE_ARRAY || start_type != TYPE_INT || length_type != TYPE_INT) {
+        emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+            "I require an array and two integer bounds for array_slice.",
+            "Pass an array, an int start and an int length.");
+        return TYPE_UNKNOWN;
+    }
+
+    if (expected && expected->base_type == TYPE_ARRAY && expected->element_type &&
+        !generic_contains(env, expected, 0)) {
+        TypeInfo *actual = copy_generic_argument_info(receiver, env, 0);
+        bool matches = !actual || !actual->element_type ||
+                       reduce_types_exact(expected, actual, env, 0);
+        free_payload_type_info(actual);
+        if (!matches) {
+            emit_context_error("E001 TYPE MISMATCH", call->line, call->column, 1,
+                "I require the array_slice result to preserve the receiver's element type.",
+                "Use the receiver's exact element type.");
+            return TYPE_UNKNOWN;
+        }
+    }
+    return TYPE_ARRAY;
+}
+
 static bool check_array_access_arguments(ASTNode *call, Environment *env) {
     if (call->as.call.arg_count != 2) {
         emit_context_error("E003 ARITY MISMATCH", call->line, call->column, 1,
@@ -3876,6 +3921,9 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             if (!strcmp(env_array_operation(env, expr), "array_concat"))
                 return check_array_concat_call(expr, env, value_context);
 
+            if (!strcmp(env_array_operation(env, expr), "array_slice"))
+                return check_array_slice_call(expr, env, value_context);
+
             if ((!func || (!func->body && !func->is_extern)) &&
                 (!strcmp(expr->as.call.name, "bytes_from_string") ||
                  !strcmp(expr->as.call.name, "string_from_bytes"))) {
@@ -4207,20 +4255,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                     return TYPE_ARRAY;
                 }
 
-                /* Special handling for array_slice */
-                if (strcmp(expr->as.call.name, "array_slice") == 0) {
-                    if (expr->as.call.arg_count >= 1) {
-                        check_expression(expr->as.call.args[0], env);
-                    }
-                    if (expr->as.call.arg_count >= 2) {
-                        check_expression(expr->as.call.args[1], env);
-                    }
-                    if (expr->as.call.arg_count >= 3) {
-                        check_expression(expr->as.call.args[2], env);
-                    }
-                    return TYPE_ARRAY;
-                }
-                
                 /* Special handling for bstring operations */
                 if (strncmp(expr->as.call.name, "bstr_", 5) == 0) {
                     const char *bn = expr->as.call.name;
@@ -5108,19 +5142,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_ARRAY;  /* Returns array<u8> of bytes */
             }
 
-            if (strcmp(expr->as.call.name, "array_slice") == 0) {
-                if (expr->as.call.arg_count >= 1) {
-                    check_expression(expr->as.call.args[0], env);
-                }
-                if (expr->as.call.arg_count >= 2) {
-                    check_expression(expr->as.call.args[1], env);
-                }
-                if (expr->as.call.arg_count >= 3) {
-                    check_expression(expr->as.call.args[2], env);
-                }
-                return TYPE_ARRAY;
-            }
-            
             /* Check if function returns a function type */
             if (func->return_type == TYPE_FUNCTION) {
                 return TYPE_FUNCTION;
