@@ -5311,3 +5311,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
 - [2026-12-27T06:11:22Z] I record my instrumented call argument replay and pin the remaining bootstrap and platform receipts (#1085). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T06:33:00Z] Issue #1085: Commit independently verifiable fresh pre-fix ASan failure and corrected instrumented replay evidence archive under docs/evidence/shadow-call-arguments-20261227/ (task:01a274ef, by:Software Engineer/software_engineer)
