@@ -75,6 +75,30 @@ discoveries, retired checks and counting assumptions.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
+## My native version binding (#1043)
+
+I store the version for source generation in `package.json#/version`, a
+JSON pointer the framework supports. My release command sets that version and
+generates `src/version.h` and the pinned metadata from the same value. To
+regenerate the header from the checked-in version, I run:
+
+```sh
+python3 scripts/generate_root_package_json.py --version-header src/version.h --litai-pin tools/litai/pin.json
+```
+
+My native authority stage and pre-tag check read `NANOLANG_VERSION` from the
+header and require both `package.json#/version` and
+`litai/literate.project.json#/version` to agree.
+
+I accept the historical `feat/litai-full-conversion` policy's documentation-only
+gate (`make release-docs-check`) under the
+[approved delivery split](../../docs/RELEASE_DELIVERY_PLAN.md) (#1277). My active
+native profile leaves framework publication disabled. For 5.1, I still require
+exact-candidate builds, supported-path correctness, ownership and lifetime,
+refusal and prior-output behavior, the original tests, corpora and deadlines,
+sanitizers, target platforms, integration, reviews and publication authorization
+through my [explicit final publication handoff](#my-explicit-final-publication-handoff-1280).
+
 ## My merge ruleset (#1051)
 
 My active `sanity` ruleset (21250292) requires `Build and Test (ubuntu-latest, x64)`

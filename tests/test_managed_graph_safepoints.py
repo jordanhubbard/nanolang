@@ -30,9 +30,10 @@ class GraphSafepoints(unittest.TestCase):
             fixture=ROOT/'tests/nanoisa/test_managed_graph_linkage.c'
             native_flags=shlex.split(os.environ.get('NMS_NATIVE_CLANG_FLAGS',''))
             sanitizer=['-fsanitize=address,undefined','-fno-sanitize-recover=all']
-            ir=work/'runtime.ll';exe=work/'native'
+            ir=work/'runtime.ll';runtime=work/'runtime.o';exe=work/'native'
             self.run_command(['clang',*native_flags,'-O1',*sanitizer,'-S','-emit-llvm',module,'-o',ir])
-            self.run_command(['clang',*native_flags,'-O1',*sanitizer,ir,fixture,'-o',exe])
+            self.run_command(['clang',*native_flags,'-O1','-c',ir,'-o',runtime])
+            self.run_command(['clang',*native_flags,'-O1',*sanitizer,runtime,fixture,'-o',exe])
             self.run_command([exe])
             wasm_ir=work/'runtime-wasm.ll';wasm=work/'runtime.wasm'
             flags=['--target=wasm32-unknown-unknown','-O2','-ffreestanding','-fno-builtin','-nostdlib']

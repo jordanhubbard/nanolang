@@ -21,6 +21,7 @@
     "path": "src/version.h",
     "macro": "NANOLANG_VERSION",
     "mirrors": [
+      {"path": "package.json", "json_pointer": "/version"},
       {"path": "litai/literate.project.json", "json_pointer": "/version"}
     ]
   }

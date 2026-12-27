@@ -27,12 +27,18 @@ class ManagedRecords(unittest.TestCase):
     def test_separate_target_ir_linkage(self):
         with tempfile.TemporaryDirectory(prefix='nano-record-link-') as temp:
             work=Path(temp);fixture=ROOT/'tests/nanoisa/test_managed_records.c'
+            native_flags=shlex.split(os.environ.get('NMS_NATIVE_CLANG_FLAGS',''))
             for wasm in (False,True):
-                flags=['--target=wasm32-unknown-unknown','-ffreestanding','-fno-builtin','-nostdlib'] if wasm else [*shlex.split(os.environ.get('NMS_NATIVE_CLANG_FLAGS','')),'-fsanitize=address,undefined','-fno-sanitize-recover=all']
+                flags=['--target=wasm32-unknown-unknown','-ffreestanding','-fno-builtin','-nostdlib'] if wasm else [*native_flags,'-fsanitize=address,undefined','-fno-sanitize-recover=all']
                 ir=work/'runtime.ll';output=work/('linked.wasm' if wasm else 'native')
                 self.run_command(['clang',*flags,'-O1','-S','-emit-llvm',ROOT/'src/nanoisa/managed_module.c','-o',ir])
                 link=['-Wl,--no-entry','-Wl,--max-memory=4194304','-Wl,--export=record_values','-Wl,--export=record_graphs'] if wasm else []
-                self.run_command(['clang',*flags,'-O1','-DNMS_RECORD_LINKED',fixture,ir,*link,'-o',output])
+                runtime=ir
+                if not wasm:
+                    # My native IR already contains the sanitizer checks.
+                    runtime=work/'runtime.o'
+                    self.run_command(['clang',*native_flags,'-O1','-c',ir,'-o',runtime])
+                self.run_command(['clang',*flags,'-O1','-DNMS_RECORD_LINKED',fixture,runtime,*link,'-o',output])
                 if wasm:
                     for name in ('record_values','record_graphs'):self.assertEqual(self.run_command(['wasmtime','run','--invoke',name,output]),'0\n')
                 else:self.run_command([output])

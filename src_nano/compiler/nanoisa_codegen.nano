@@ -9407,17 +9407,35 @@ fn nisa_emit_function_effects(parser: Parser, func: ASTFunction, advisory: int) 
         set nisa_ordinary_functions (+ nisa_ordinary_functions (nisa_ordinary_contract parser func.return_type func.param_count nisa_types))
         set nisa_ordinary_count (+ nisa_ordinary_count 1)
         if (and (not exact_parameters) (> func.param_count 0)) {
-            set nisa_ordinary_parameters (+ nisa_ordinary_parameters (+ ".parameters " func.name))
+            let mut declaration: string = (+ ".parameters " func.name)
+            let mut closed_scalar: bool = true
             let mut param: int = 0
             while (< param func.param_count) {
                 let t: string = (nisa_generic_type (parser_get_let parser (+ func.param_start param)).var_type)
-                set nisa_ordinary_parameters (+ nisa_ordinary_parameters (+ " " (nisa_result_tag parser t)))
+                set declaration (+ declaration (+ " " (nisa_result_tag parser t)))
+                if (not (or (== t "int") (or (== t "float") (== t "bool")))) {
+                    set closed_scalar false
+                }
                 set param (+ param 1)
             }
-            set nisa_ordinary_parameters (+ nisa_ordinary_parameters "\n")
+            set declaration (+ declaration "\n")
+            # I retain closed-scalar formals without requiring callable or ownership facts.
+            if closed_scalar { set parameters declaration }
+            else { set nisa_ordinary_parameters (+ nisa_ordinary_parameters declaration) }
         }
         return (+ (+ (+ header parameters) (+ parameter_names body)) ".end\n")
     }
+}
+
+shadow nisa_emit_function_effects {
+    let text: string = (nanoisa_emit_nasm "fn select(start:int,limit:int,stop:bool)->int{if stop{return limit} return start} fn main()->int{return (select 41 42 true)}")
+    assert nisa_ok
+    assert (str_contains text ".parameters select int int bool\n")
+    assert (not (str_contains text "TYPE_CHECK"))
+    let mixed: string = (nanoisa_emit_nasm "fn length(flag:bool,values:array<int>)->int{if flag{return (array_length values)} return 0} fn main()->int{let values:array<int> = [42] return (length true values)}")
+    assert nisa_ok
+    assert (not (str_contains mixed ".parameters length"))
+    let _: int = (nisa_reset)
 }
 
 shadow nisa_emit_function {
