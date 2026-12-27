@@ -5314,3 +5314,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
 - [2026-12-27T07:46:05Z] I record my v5.1.1 patch-base conflict and paired compiler-contracts failures (#1610, #1870). (task:01a278d7, by:Software Engineer/software_engineer)
 - [2026-12-27T15:36:57Z] I record a conflict-free v5.1.1 maintenance base and its pending merge and publication gates (#1610). (task:01a278d7, by:Software Engineer/software_engineer)
+- [2026-12-27T15:55:31Z] I verify both v5.1.1 archives and the extracted compiler's quickstart at the release PR head (#1610). (task:01a278d7, by:Software Engineer/software_engineer)
