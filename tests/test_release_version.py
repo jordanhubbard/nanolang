@@ -38,20 +38,21 @@ int main(void) {
                 mirror = directory / "litai" / "literate.project.json"
                 mirror.parent.mkdir(parents=True)
                 mirror.write_text(json.dumps({"project_id": "nanolang", "version": "0.0.0"}, indent=2) + "\n")
-                subprocess.run(["python3", str(ROOT / "scripts/generate_root_package_json.py"),
-                                version, "--output", str(package),
-                                "--version-header", str(header),
-                                "--litai-pin", str(ROOT / "tools/litai/pin.json"),
-                                "--root", str(directory)], check=True)
+                generate = ["python3", str(ROOT / "scripts/generate_root_package_json.py"),
+                            "--output", str(package),
+                            "--version-header", str(header),
+                            "--litai-pin", str(ROOT / "tools/litai/pin.json"),
+                            "--root", str(directory)]
+                subprocess.run(generate + [version], check=True)
+                generated_header = header.read_bytes()
+                header.unlink()
+                subprocess.run(generate, check=True)
+                self.assertEqual(header.read_bytes(), generated_header)
                 self.assertEqual(json.loads(package.read_text())["version"], version)
                 self.assertEqual(self.compile_header_version(header, directory), [version, version])
                 self.assertEqual(json.loads(mirror.read_text())["version"], version)
                 before = (package.read_bytes(), header.read_bytes(), mirror.read_bytes())
-                result = subprocess.run(["python3", str(ROOT / "scripts/generate_root_package_json.py"),
-                                         "invalid", "--output", str(package),
-                                         "--version-header", str(header),
-                                         "--litai-pin", str(ROOT / "tools/litai/pin.json"),
-                                         "--root", str(directory)], capture_output=True)
+                result = subprocess.run(generate + ["invalid"], capture_output=True)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual((package.read_bytes(), header.read_bytes(), mirror.read_bytes()), before)
 
@@ -74,7 +75,6 @@ int main(void) {
             pin["version_authority"]["mirrors"].extend([
                 {"path": mirror_path, "json_pointer": "/version"},
                 {"path": mirror_path, "json_pointer": "/nested/release~1version"},
-                {"path": "package.json", "json_pointer": "/version"},
             ])
             pin_path.write_text(json.dumps(pin))
             subprocess.run(["git", "init", "--quiet"], cwd=directory, check=True)
