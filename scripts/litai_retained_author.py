@@ -43,6 +43,7 @@ MACHO = {b'\xce\xfa\xed\xfe', b'\xfe\xed\xfa\xce', b'\xcf\xfa\xed\xfe', b'\xfe\x
          b'\xca\xfe\xba\xbe', b'\xbe\xba\xfe\xca', b'\xca\xfe\xba\xbf', b'\xbf\xba\xfe\xca'}
 # The verifier-owned acceptance policy must sit outside every manifest root (the framework withholds it).
 ACCEPTANCE = 'verification/retained-project-acceptance.json'
+ACCEPTANCE_TARGET = 'release-docs-check'
 # Built executables whose exact exit, stdout and stderr I record. I only pick output that carries no build
 # time, absolute path or argv[0]: `nanoc_c --version` embeds a build timestamp, so it cannot be a case.
 ACCEPTANCE_CASES = (
@@ -112,6 +113,19 @@ def require_original_cases(cases):
         sys.exit(f'I require the {ORIGINAL_CASE_COUNT} original retained case IDs in order. '
                  f'My Make inventory has {len(cases)} IDs and SHA-256 {identity}. '
                  'See #1044 for retained inventory dispositions.')
+
+
+def require_acceptance_target():
+    # In question mode, forcing a rebuild returns 1 when Make has a recipe to
+    # run, 0 for an empty target, and 2 for a missing target or prerequisite.
+    probe = subprocess.run(
+        ('make', '-qB', '--', ACCEPTANCE_TARGET), cwd=ROOT, capture_output=True, text=True,
+    )
+    if probe.returncode != 1:
+        detail = probe.stderr.strip()
+        sys.exit(f'I require a runnable Make target {ACCEPTANCE_TARGET} for my retained acceptance action '
+                 f'(Make query exit {probe.returncode}). See #1044 for its disposition.'
+                 + (f'\n{detail}' if detail else ''))
 
 
 def require_clean(roles):
@@ -235,6 +249,7 @@ def main():
     require_clean(base)
     cases = test_cases()
     require_original_cases(cases)
+    require_acceptance_target()
     excluded = tracked_native()
     roles = expand_roles(base, excluded)
     (ROOT / INPUT_ROOTS).write_text(json.dumps({'schema': 'nanolang/retained-input-roots@1', 'added_roles': added,
@@ -257,7 +272,7 @@ def main():
         RetainedProjectAction('build', 'build', 'build-native', ('{input_root}', '{output_root}'), (), ('native-build',), ('bin',), 21600),
         *tests,
         RetainedProjectAction('docs', 'docs', 'host-make', ('userguide-export',), ('build',), ('userguide-export',), (), 7200),
-        RetainedProjectAction('accept', 'accept', 'host-make', ('release-docs-check',), (tests[-1].action_id, 'docs'),
+        RetainedProjectAction('accept', 'accept', 'host-make', (ACCEPTANCE_TARGET,), (tests[-1].action_id, 'docs'),
                               accept_ids, (), 7200),
     )
     limits = RetainedProjectLimits(1_000_000, 512 * 1024 * 1024, 16 * 1024 * 1024 * 1024)

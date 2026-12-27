@@ -5308,3 +5308,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T16:41:44Z] I split my retained Make cases into bounded actions and record recipe alarms and case deadlines in command diagnostics (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T16:55:46Z] I preserve Bash recipe alarms in my retained test diagnostics. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T15:35:47Z] I refuse changed retained Make inventories before writing authoring outputs and record the retired release-gate dependencies (#1044). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T21:23:04Z] I refuse retained authoring when my acceptance Make goal has no runnable recipe (task:01a274ef, by:Software Engineer/software_engineer)
