@@ -130,8 +130,6 @@ class BootstrapBoundaries(unittest.TestCase):
         tools = self.root / 'bin'
         (tools / 'nvm2c').unlink()
         (tools / 'nvm2c').symlink_to((BIN / 'nvm2c').resolve())
-        shutil.copyfile(Path(__file__).resolve().parents[1] / 'src/self_exe.h',
-                        self.root / 'src/self_exe.h')
         assembly = self.root / 'probe.nasm'
         assembly.write_text(
             f'.import {json.dumps(str(host))} "nl_fs_file_size" int string\n'
@@ -154,8 +152,19 @@ class BootstrapBoundaries(unittest.TestCase):
         cache.rename(self.root / 'hidden cache')
         neutral = self.root / 'neutral'
         neutral.mkdir()
-        subprocess.run([relocated / 'bin/nanoc'], cwd=neutral, env={'PATH': os.defpath},
-                       check=True, timeout=30)
+        compiler = relocated / 'bin/nanoc'
+        env = {'PATH': os.defpath}
+        subprocess.run([compiler], cwd=neutral, env=env, check=True, timeout=30)
+        replacement = compiler.with_name('replacement')
+        shutil.copy2(compiler, replacement)
+        # I retain the previous executable inode across the installer's atomic replacement.
+        with compiler.open('rb') as previous:
+            replacement.replace(compiler)
+            fd = previous.fileno()
+            subprocess.run([sys.executable, '-c',
+                            'import os, sys; os.execve(int(sys.argv[1]), sys.argv[2:], os.environ)',
+                            str(fd), compiler], cwd=neutral, env=env, pass_fds=(fd,),
+                           check=True, timeout=30)
 
     def test_file_product_host_closure_is_pinned_and_generated_c_is_refused(self):
         cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC') or 'cc')

@@ -8,7 +8,6 @@ on:
       - Makefile.gnu
       - scripts/bootstrap_nanoisa.py
       - src/nanoisa/nvm2c.c
-      - src/self_exe.h
       - src_nano/nanoc_v06.nano
       - tests/qualify_stage2_install.py
       - tests/test_bootstrap_nanoisa.py

@@ -303,11 +303,11 @@ class Bootstrap:
         bindir = prefix / 'bin'
         bindir.mkdir(parents=True, exist_ok=True)
         if sys.platform.startswith('linux'):
-            artifact_flags = ['-iquote', str(self.root / 'src'),
-                              f'-DNVM2C_ARTIFACT_DIRECTORY="{relative_closure}"']
+            artifact_directory = relative_closure
         else:
             loader_dir = '@loader_path' if sys.platform == 'darwin' else '$ORIGIN'
-            artifact_flags = [f'-DNVM2C_ARTIFACT_DIRECTORY="{loader_dir}/../{relative_closure}"']
+            artifact_directory = f'{loader_dir}/../{relative_closure}'
+        define = f'-DNVM2C_ARTIFACT_DIRECTORY="{artifact_directory}"'
 
         with tempfile.TemporaryDirectory(prefix='.nanoc-', dir=bindir) as directory, \
                 tempfile.TemporaryDirectory(prefix='.hosts-', dir=closure.parent) as host_directory:
@@ -324,7 +324,7 @@ class Bootstrap:
 
             subprocess.run([self.root / 'bin/nvm2c', self.root / 'bin/nanoc_stage2.nvm', '-o', source],
                            cwd=self.root, check=True, timeout=self.timeout)
-            subprocess.run([*self.native_command(source, binary), *artifact_flags],
+            subprocess.run([*self.native_command(source, binary), define],
                            cwd=self.root, check=True, timeout=self.timeout)
             binary.chmod(0o755)
             try:
