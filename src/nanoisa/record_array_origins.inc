@@ -18,7 +18,11 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
     if(!p->layouts.items || !p->record_to_layout || !p->layout_to_record)
         return stop(a,NVM_ARRAY_MEMORY,0,0,"I could not allocate copied layout maps.");
     p->layouts.count=counts.layouts;p->authority=NVM_RECORD_AUTHORITY_ORDINARY;
-    uint32_t fields=0;
+    uint32_t fields=0,unions=0;
+    if(counts.unions) {
+        a->union_to_layout=analysis_alloc(a,counts.unions,sizeof *a->union_to_layout);
+        if(!a->union_to_layout)return stop(a,NVM_ARRAY_MEMORY,0,0,"I could not allocate union layout maps.");
+    }
     for(uint32_t i=0;i<counts.layouts;i++) {
         NvmDeclarationLayout row;
         if(!nvm_ownership_declarations_layout(a->structure->declarations,i,&row))
@@ -30,8 +34,18 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
         if(row.kind==NVM_V2_LAYOUT_STRUCT) {
             p->layout_to_record[i]=p->record_count;p->record_to_layout[p->record_count++]=i;
             if(row.flags!=NVM_LAYOUT_COMPLETE)return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require complete ordinary records.");
-        } else if(row.kind!=NVM_V2_LAYOUT_UNION || row.flags)
-            return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require validated ordinary records and scalar union declarations.");
+        } else if(row.kind==NVM_V2_LAYOUT_ENUM) {
+            if(row.fields || row.flags!=NVM_LAYOUT_COMPLETE)
+                return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require complete empty ordinary enum declarations.");
+        } else if(row.kind==NVM_V2_LAYOUT_UNION) {
+            if(unions>=counts.unions)return stop(a,NVM_ARRAY_INVALID,0,0,"I require exact union declaration counts.");
+            a->union_to_layout[unions++]=i;
+            if(row.flags) {
+                if(maps || row.flags!=NVM_LAYOUT_COMPLETE)
+                    return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require validated ordinary records and scalar union declarations.");
+                a->union_fields=true;
+            }
+        } else return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require validated ordinary records and scalar union declarations.");
         NvmV2Layout *layout=&p->layouts.items[i];layout->kind=row.kind;layout->name_idx=row.name;
         if(row.fields) {
             layout->fields=analysis_alloc(a,row.fields,sizeof *layout->fields);
@@ -57,13 +71,8 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
             if(element.referent>=p->layouts.count ||
                p->layouts.items[element.referent].kind!=NVM_V2_LAYOUT_STRUCT)
                 return stop(a,NVM_ARRAY_INVALID,0,0,"I require a checked record array referent.");
-            const NvmV2Layout *target=&p->layouts.items[element.referent];
-            if(!analysis_work(a,target->field_count))return 0;
-            for(uint16_t j=0;j<target->field_count;j++)
-                if(target->fields[j].type_tag<TAG_INT || target->fields[j].type_tag>TAG_STRING)
-                    return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require scalar or string fields in each nominal array element.");
-            /* I attach the element edge only to my analysis copy. A scalar or
-             * string record has no outgoing aggregate edge that can close a cycle. */
+            /* I attach the element edge only to my analysis copy and verify
+             * acyclicity across all record and nominal-array edges below. */
             p->layouts.items[binding.layout].fields[binding.field].nested_idx=element.referent;
             a->field_elements[a->layout_fields[binding.layout]+binding.field]=FIELD_NOMINAL_UNCHECKED;
             a->nominal_arrays=true;
@@ -114,6 +123,25 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
             return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require exact bounded field element tags.");
         a->field_elements[a->layout_fields[binding.layout]+binding.field]=BIT(element.tag);
     }
+    if(a->nominal_arrays) {
+        uint8_t colors[256]={0};uint32_t stack[256];uint16_t next[256]={0};
+        for(uint32_t root=0;root<p->layouts.count;root++) {
+            if(colors[root])continue;
+            unsigned depth=1;stack[0]=root;colors[root]=1;
+            while(depth) {
+                uint32_t current=stack[depth-1];
+                const NvmV2Layout *record=&p->layouts.items[current];
+                if(!analysis_work(a,1))return 0;
+                if(next[current]==record->field_count){colors[current]=2;depth--;continue;}
+                uint32_t child=record->fields[next[current]++].nested_idx;
+                if(child==NVM_V2_NO_INDEX)continue;
+                if(child>=p->layouts.count || colors[child]==1)
+                    return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require an acyclic nominal record and array layout graph.");
+                if(colors[child]==2)continue;
+                colors[child]=1;stack[depth++]=child;
+            }
+        }
+    }
     for(uint32_t i=0;i<p->layouts.count;i++) {
         NvmV2Layout *layout=&p->layouts.items[i];
         if(layout->kind!=NVM_V2_LAYOUT_STRUCT)continue;
@@ -122,6 +150,15 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
             if(tag==TAG_ARRAY) {
                 if(layout->fields[j].nested_idx==NVM_V2_NO_INDEX && !record_field_element(a,a->layout_fields[i]+j))
                     return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require every array field binding.");
+            } else if(tag==TAG_ENUM) {
+                uint32_t ref=layout->fields[j].nested_idx;
+                if(ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_ENUM)
+                    return stop(a,NVM_ARRAY_INVALID,0,0,"I require a checked nominal enum field referent.");
+            } else if(tag==TAG_UNION && a->union_fields && !maps) {
+                uint32_t ref=layout->fields[j].nested_idx;
+                if(ref>=i || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_UNION)
+                    return stop(a,NVM_ARRAY_INVALID,0,0,"I require a checked prior nominal union field referent.");
+                a->field_elements[a->layout_fields[i]+j]=FIELD_UNION_UNCHECKED;
             } else if(!(tag==TAG_INT || tag==TAG_U8 || tag==TAG_FLOAT || tag==TAG_BOOL || tag==TAG_STRING || tag==TAG_STRUCT || (maps && tag==TAG_HASHMAP)))
                 return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require the bounded ordinary record field schema.");
         }
@@ -248,8 +285,20 @@ static int ra_check_nominal_constraints(Analysis *a) {
     }
     return 1;
 }
+static int ra_check_union_constraints(Analysis *a) {
+    for(uint32_t layout=0;layout<a->plan->layouts.count;layout++) {
+        if(a->plan->layouts.items[layout].kind!=NVM_V2_LAYOUT_STRUCT)continue;
+        uint16_t fields=a->plan->layouts.items[layout].field_count;
+        if(!analysis_work(a,fields+1u))return 0;
+        for(uint16_t field=0;field<fields;field++)
+            if(a->field_elements[a->layout_fields[layout]+field]==FIELD_UNION_UNCHECKED)
+                return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require a checked write to every union-valued record field.");
+    }
+    return 1;
+}
 /* I impose nested child obligations over the final monotone flow summaries. */
 static int ra_check_constraints(Analysis *a) {
+    if(a->union_fields && !ra_check_union_constraints(a))return 0;
     if(a->nominal_arrays && !ra_check_nominal_constraints(a))return 0;
     if(a->nested_arrays&NESTED_DEPTH3)return ra_check_depth_three(a);
     uint64_t converted_children=0;

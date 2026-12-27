@@ -5324,3 +5324,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
 - [2026-12-27T06:25:09Z] I publish checked flat arrays of scalar and string records through both ordinary-authority producers and verify their exact nominal identities across alias writes (#1001). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T07:11:12Z] Issue #1001: Publish checked ordinary-record authority for enum fields, union fields, and composite nominal array elements across both C and Nano producers (task:01a274ef, by:Software Engineer/software_engineer)

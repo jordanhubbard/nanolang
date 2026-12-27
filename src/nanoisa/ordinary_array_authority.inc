@@ -81,6 +81,11 @@ static NvmOrdinaryArrayResult oaa_prepare_map(
         const NvmV2Layout *row=&p->layouts.items[i];
         if(row->name_idx!=NVM_V2_NO_INDEX && row->name_idx>=m->string_count){status=NVM_OAA_INVALID;goto fail;}
         records+=row->kind==NVM_V2_LAYOUT_STRUCT;enums+=row->kind==NVM_V2_LAYOUT_ENUM;unions+=row->kind==NVM_V2_LAYOUT_UNION;
+        if(row->kind==NVM_V2_LAYOUT_ENUM) {
+            if(row->field_count){status=NVM_OAA_INVALID;goto fail;}
+            if(!projection)p->unknown=true;
+            continue;
+        }
         if(row->kind!=NVM_V2_LAYOUT_STRUCT && (!projection || row->kind!=NVM_V2_LAYOUT_UNION))p->unknown=true;
         for(uint16_t f=0;f<row->field_count;f++) {
             const NvmV2LayoutField *field=&row->fields[f];uint32_t ref=field->nested_idx;
@@ -94,8 +99,11 @@ static NvmOrdinaryArrayResult oaa_prepare_map(
                 union_targets[ref]=true;
                 projection->ordinary_union_fields=true;
                 continue;
-            } else if(field->type_tag==TAG_ENUM && ref!=NVM_V2_NO_INDEX) {
-                if(ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_ENUM){status=NVM_OAA_INVALID;goto fail;}
+            } else if(field->type_tag==TAG_ENUM) {
+                if(ref==NVM_V2_NO_INDEX || ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_ENUM){status=NVM_OAA_INVALID;goto fail;}
+                if(projection && !map && row->kind==NVM_V2_LAYOUT_STRUCT)continue;
+                p->unknown=true;
+                continue;
             } else if(ref!=NVM_V2_NO_INDEX){status=NVM_OAA_INVALID;goto fail;}
             if(!scalar(field->type_tag) && field->type_tag!=TAG_STRING &&
                field->type_tag!=TAG_STRUCT && field->type_tag!=TAG_ARRAY &&

@@ -310,7 +310,7 @@ static void refusals(void){
     c.ownership[type]=TAG_STRUCT;
     size_t referent=type+4;
     b32(c.ownership,&referent,1);
-    declaration_without_flow(&c,"scalar or string fields in each nominal array element");
+    declaration_without_flow(&c,"acyclic nominal record and array layout graph");
     basic(&c,TAG_INT,true);
     size_t union_field=4+2*(8+12)+8;
     c.layouts[union_field]=TAG_UNION;
@@ -323,7 +323,7 @@ static void refusals(void){
     b32(c.ownership,&bindings,1);
     c.o-=12;
     c.m.ownership_size=(uint32_t)c.o;
-    declaration_without_flow(&c,"validated ordinary records and scalar union declarations");
+    declaration_without_flow(&c,"checked write to every union-valued record field");
     NvmRecordArrayOrigins *p=(void *)(uintptr_t)1;CHECK(nvm_analyze_record_array_origins(NULL,&p).status==NVM_ARRAY_INVALID&&p==(void *)(uintptr_t)1);
     CHECK(nvm_analyze_record_array_origins(&c.m,NULL).status==NVM_ARRAY_INVALID);nvm_record_array_origins_free(NULL);
 }

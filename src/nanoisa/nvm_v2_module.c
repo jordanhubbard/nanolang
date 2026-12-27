@@ -382,7 +382,7 @@ static NvmV2Result nvm_deserialize_core(const uint8_t *data, size_t size,
         case NVM_V2_SECTION_METADATA:   r = nvm_v2_metadata_decode(p, z, &out->metadata); break;
         case NVM_V2_SECTION_CONSTANTS:  r = nvm_v2_constants_decode(p, z, &out->constants); break;
         case NVM_V2_SECTION_SIGNATURES: r = nvm_v2_signatures_decode(p, z, &out->signatures); break;
-        case NVM_V2_SECTION_LAYOUTS:    r = record_maps ? nvm_ownership_map_layouts_private_decode_detailed(p,z,&out->layouts,NULL) : record_arrays ? nvm_ownership_layouts_private_decode(p,z,&out->layouts) : nvm_v2_layouts_decode(p,z,&out->layouts); break;
+        case NVM_V2_SECTION_LAYOUTS:    r = record_maps ? nvm_ownership_map_layouts_private_decode_detailed(p,z,&out->layouts,NULL) : record_arrays ? nvm_ownership_mixed_layouts_private_decode_detailed(p,z,&out->layouts,NULL) : nvm_v2_layouts_decode(p,z,&out->layouts); break;
         case NVM_V2_SECTION_FUNCTIONS:  r = nvm_v2_functions_decode(p, z, &out->functions); break;
         case NVM_V2_SECTION_CODE:       out->code = z ? p : NULL; out->code_size = e.size; break;
         case NVM_V2_SECTION_GLOBALS:    r = nvm_v2_globals_decode(p, z, &out->globals); break;
