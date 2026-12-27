@@ -4660,15 +4660,25 @@ coverage-check: coverage.info
 		echo "⚠️  bc not found — skipping numeric threshold check"; \
 	fi
 
+# My Linux archive packager adds the C seed's tracked runtime closure after staging.
+.PHONY: stage-release-archive
+stage-release-archive: $(COMPILER_C)
+prefix_install_targets := stage-release-archive
+
 # I require the self-hosted compiler before any prerequisite writes to the prefix.
 ifeq ($(wildcard $(SENTINEL_BOOTSTRAP3)),)
 install:
 	@printf '%s\n' 'I require `make bootstrap3` before `make install`.' >&2
 	@exit 1
 else
-install: $(COMPILER) vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+install: $(COMPILER)
+prefix_install_targets += install
+endif
+
+$(prefix_install_targets): vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+$(prefix_install_targets):
 	install -d $(PREFIX)/bin
-	install -m 755 $(COMPILER) $(PREFIX)/bin/nanoc
+	install -m 755 $< $(PREFIX)/bin/nanoc
 	install -m 755 bin/nano_virt $(PREFIX)/bin/nano_virt
 	install -m 755 bin/nano_vm $(PREFIX)/bin/nano_vm
 	install -m 755 bin/nano_cop $(PREFIX)/bin/nano_cop
@@ -4680,7 +4690,6 @@ ifeq ($(UNAME_S),Linux)
 	install -m 755 bin/nano_as_capture.so $(PREFIX)/bin/nano_as_capture.so
 endif
 	@echo "Installed to $(PREFIX)/bin (nanoc, nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c, nano_aot_runtime.o; explicit File runtime package)"
-endif
 
 uninstall:
 	rm -f "$(PREFIX)/bin/nano-resolver"
