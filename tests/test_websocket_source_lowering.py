@@ -57,7 +57,8 @@ class WebSocketSourceLowering(unittest.TestCase):
         module=cls.work/'lowerer.nvm'
         cls.command([ROOT/'bin/nano_virt',ROOT/'tests/service_lowering.nano','--emit-nvm','-o',module])
         generated=module.with_suffix('.c');native=module.with_suffix('.native')
-        cls.command([ROOT/'bin/nvm2c',module,'-o',generated])
+        # I translate the lowerer module within the compile deadline.
+        cls.command([ROOT/'bin/nvm2c',module,'-o',generated], build=True)
         cls.command([*cls.compiler,'-std=c11','-O1','-g','-fsanitize=address,undefined','-fno-sanitize-recover=all',
             generated,'-o',native,'-lm',*(['-ldl'] if sys.platform.startswith('linux') else [])], build=True)
         cls.probes=[[ROOT/'bin/nano_vm',module,'--'],[native]]
