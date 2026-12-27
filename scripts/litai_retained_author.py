@@ -7,6 +7,7 @@ make's own prerequisite graph for `test`, never from a hand-kept list. I refuse 
 walks the file system, so ignored or untracked files under a retained root would enter the manifest.
 My output is review input. It is not a receipt, and it grants no execution authority."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -28,6 +29,9 @@ RETAINED = 'literate/retained'
 POLICY = f'{RETAINED}/test-policy.json'
 PROFILE = f'{RETAINED}/profile.json'
 RUNNER_SOURCE = f'{RETAINED}/tools/run-cases.py'
+# I pin the ordered, newline-delimited IDs from draft #1052 at c23f90213a9a5.
+ORIGINAL_CASE_COUNT = 483
+ORIGINAL_CASES_SHA256 = '9a9a73735e46a0c0c6f58a6e62533193f90e505c20f561d8b31edd4fd88f3b86'
 CASE_TIMEOUT_SECONDS = 1800
 CASES_PER_ACTION = 40
 ACTION_OVERHEAD_SECONDS = 3600
@@ -99,6 +103,15 @@ def test_cases():
     if not cases:
         sys.exit('no test cases found in make test prerequisites')
     return cases
+
+
+def require_original_cases(cases):
+    payload = ('\n'.join(cases) + '\n').encode('ascii')
+    identity = hashlib.sha256(payload).hexdigest()
+    if identity != ORIGINAL_CASES_SHA256:
+        sys.exit(f'I require the {ORIGINAL_CASE_COUNT} original retained case IDs in order. '
+                 f'My Make inventory has {len(cases)} IDs and SHA-256 {identity}. '
+                 'See #1044 for retained inventory dispositions.')
 
 
 def require_clean(roles):
@@ -190,7 +203,6 @@ def expand_roles(roles, excluded):
 
 
 def digest(path):
-    import hashlib
     return ContentIdentity.parse_uri('sha256:' + hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
 
 
@@ -221,13 +233,14 @@ def main():
         sys.exit(f'I require the reviewed runner identity for {RUNNER_SOURCE} in literate.project.json.')
     base, added = complete_roles()
     require_clean(base)
+    cases = test_cases()
+    require_original_cases(cases)
     excluded = tracked_native()
     roles = expand_roles(base, excluded)
     (ROOT / INPUT_ROOTS).write_text(json.dumps({'schema': 'nanolang/retained-input-roots@1', 'added_roles': added,
                                                 'framework_owned_left_out': sorted(FRAMEWORK_OWNED)}, indent=2, sort_keys=True) + '\n')
     (ROOT / EXCLUDED).write_text(json.dumps({'schema': 'nanolang/excluded-native-artifacts@1', 'reason': 'tracked native binaries are '
                                               'stale build outputs; the Makefile regenerates them', 'paths': excluded}, indent=2) + '\n')
-    cases = test_cases()
     tests = tuple(test_actions(cases))
     policy = RetainedProjectTestPolicy(
         configured.identity,
