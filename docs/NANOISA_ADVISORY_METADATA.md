@@ -205,6 +205,11 @@ verifier checks still decide whether I publish the module.
 I exercise local and imported resource matches and two concrete generic
 union layouts in `test-match-coverage-metadata`.
 
+For global initializers I retain the declaring file and the emitting
+function. Ordinary lowering emits their matches in `__init__`. Ownership-aware
+lowering emits them in the entry function. I exercise matches at the same
+original position in two dependencies and the root.
+
 Coordinate provenance 1 means original C-frontend source coordinates.
 Provenance 2 means positions in my self-hosted flattened parser input; the
 path identifies the owning source when available, but the line is **not** an

@@ -518,10 +518,10 @@ static bool borrow_same_owners(BorrowCG *b,unsigned count,const bool *live,const
     }
     return !b->cg->had_error;
 }
-static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *function) {
+static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *declaration) {
     for(unsigned p=0;p<b->program_count;p++)
         for(int i=0;i<b->programs[p]->as.program.count;i++)
-            if(b->programs[p]->as.program.items[i]==function)return b->programs[p];
+            if(b->programs[p]->as.program.items[i]==declaration)return b->programs[p];
     return NULL;
 }
 static int borrow_function_index(BorrowCG *b,const char *name) {
@@ -1630,12 +1630,17 @@ static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned 
             borrow_name_begin(b,(unsigned)i,p->name);
         }
     }
-    if(!index) for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
-        ASTNode *declaration=b->globals[g];uint8_t tag=b->global_tags[g];uint32_t layout=b->global_layouts[g];
-        uint8_t actual=tag==TAG_UNION?borrow_union_expr(b,declaration->as.let.value,(int)layout):borrow_expr(b,declaration->as.let.value);
-        if(actual!=tag || (tag==TAG_UNION && b->expression_layout!=layout))
-            borrow_error(b,declaration,"the exact declared global initializer type");
-        emit_op(cg,OP_STORE_GLOBAL,(uint32_t)g);
+    if(!index) {
+        ASTNode *entry_program=b->current_program;
+        for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
+            ASTNode *declaration=b->globals[g];uint8_t tag=b->global_tags[g];uint32_t layout=b->global_layouts[g];
+            b->current_program=borrow_defining_program(b,declaration);
+            uint8_t actual=tag==TAG_UNION?borrow_union_expr(b,declaration->as.let.value,(int)layout):borrow_expr(b,declaration->as.let.value);
+            if(actual!=tag || (tag==TAG_UNION && b->expression_layout!=layout))
+                borrow_error(b,declaration,"the exact declared global initializer type");
+            emit_op(cg,OP_STORE_GLOBAL,(uint32_t)g);
+        }
+        b->current_program=entry_program;
     }
     if(shadows && !index) {
         for(unsigned p=0;p<b->program_count && !cg->had_error;p++) {

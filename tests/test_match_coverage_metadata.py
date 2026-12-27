@@ -114,7 +114,51 @@ shadow main { assert (== (main) 0) }
                 ('expression', 2, dep.name),
             ])
 
-    def check_transport(self, work, src, expected):
+    def test_initializer_matches_retain_their_declaring_files(self):
+        for owned_profile in (False, True):
+            with self.subTest(owned_profile=owned_profile), tempfile.TemporaryDirectory(
+                    prefix='nano-initializer-match-facts-') as directory:
+                work = Path(directory)
+                initializer = 'let value{suffix}: int = match {scrutinee} {{ {arms} }}\n'
+                expected = []
+                for suffix, result in (('A', 3), ('B', 4), ('C', 5)):
+                    path = work/f'unit{suffix}.nano'
+                    if owned_profile:
+                        declaration = f'union Choice{suffix} {{ Yes {{}}, No {{}} }}\n'
+                        declaration += f'let selected{suffix}: Choice{suffix} = Choice{suffix}.Yes {{}}\n'
+                        scrutinee = f'selected{suffix}'
+                        arms = f'Yes(p) => {result} No(p) => 0'
+                    else:
+                        declaration = '\n\n'
+                        scrutinee = '1'
+                        arms = f'_ => {result}'
+                    source = declaration + initializer.format(suffix=suffix, scrutinee=scrutinee, arms=arms)
+                    if suffix == 'C':
+                        source += 'module "unitA.nano" as a\nmodule "unitB.nano" as b\n'
+                        if owned_profile:
+                            source += 'resource struct Handle { fd: int }\n'
+                        source += 'fn main() -> int {\n'
+                        if owned_profile:
+                            source += '''    let owned: Handle = Handle { fd: 6 }
+    let Handle { fd } = owned
+    assert (== fd 6)
+'''
+                        source += '''    assert (== (a.readA) 3)
+    assert (== (b.readB) 4)
+    assert (== valueC 5)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+                    else:
+                        source += f'pub fn read{suffix}() -> int {{ return value{suffix} }}\n'
+                        source += f'shadow read{suffix} {{ assert (== (read{suffix}) {result}) }}\n'
+                    path.write_text(source)
+                    expected.append(('main' if owned_profile else '__init__',
+                                     2 if owned_profile else 1, path.name))
+                self.check_transport(work, work/'unitC.nano', expected, original_position=(3, 19))
+
+    def check_transport(self, work, src, expected, original_position=None):
         for driver in DRIVERS:
             with self.subTest(driver=driver):
                 module = work/'case.nvm'
@@ -128,6 +172,7 @@ shadow main { assert (== (main) 0) }
                            and strings[int(line.split()[1])] == b'nano.match.v1']
                 self.assertEqual(len(entries), len(expected), canonical)
                 facts = []
+                original_positions = set()
                 for entry in entries:
                     data = strings[int(entry.split()[2])]
                     function, line, column, coverage, coordinates, reserved, length = struct.unpack('<IIIBBHI', data[:20])
@@ -137,10 +182,14 @@ shadow main { assert (== (main) 0) }
                     self.assertEqual(reserved, 0)
                     self.assertEqual(length, len(data)-20)
                     self.assertIn(coordinates, (1, 2))
+                    if coordinates == 1:
+                        original_positions.add((line, column))
                     name = functions[function].removeprefix('__nano_module_0_')
                     path = Path(os.fsdecode(data[20:])).name
                     facts.append((name, coverage, path))
                 self.assertCountEqual(facts, expected)
+                if original_position is not None and original_positions:
+                    self.assertEqual(original_positions, {original_position})
                 assembly = work/'cycle.nasm'
                 rebuilt = work/'cycle.nvm'
                 assembly.write_text(canonical)
@@ -153,7 +202,7 @@ shadow main { assert (== (main) 0) }
                 original_c = native.read_bytes()
                 self.run_checked(shlex.split(os.environ.get('CC', 'cc')) + [
                     '-std=c11', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
-                    native, '-lm', '-o', binary,
+                    '-fno-sanitize-recover=all', native, '-lm', '-o', binary,
                 ])
                 self.run_checked([binary])
                 # I reuse pooled values safely while forging a different positive claim.
