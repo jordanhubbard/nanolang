@@ -226,6 +226,25 @@ shadow main { assert (== (main) 0) }
                     self.run_checked([ROOT/'bin/nvm2c', rebuilt, '-o', native])
                     self.assertEqual(original_c, native.read_bytes())
 
+    def test_owned_global_inline_union_scrutinee(self):
+        source = '''union Choice { Yes {}, No {} }
+let selected: int = match Choice.Yes {} { Yes(p) => 3 No(p) => 0 }
+resource struct Handle { fd: int }
+fn main() -> int {
+    let owned: Handle = Handle { fd: 6 }
+    let Handle { fd } = owned
+    assert (== fd 6)
+    assert (== selected 3)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        with tempfile.TemporaryDirectory(prefix='nano-owned-global-match-') as directory:
+            work = Path(directory)
+            src = work / 'inline.nano'
+            src.write_text(source)
+            self.check_transport(work, src, [('main', 2, src.name)], original_position=(2, 21))
+
     def test_generic_templates_remain_unknown(self):
         with tempfile.TemporaryDirectory(prefix='nano-match-generic-') as directory:
             work = Path(directory); src = work/'generic.nano'; output = work/'generic.nvm'
@@ -254,6 +273,17 @@ shadow main { assert (== (main) 0) }
             'union Choice { Yes {}, No {} } fn main()->int { return match Choice.Yes {} { Yes(y) => 2 } }',
             RESOURCE_MATCH.replace('        None(payload) => { return 0 }\n', ''),
             RESOURCE_MATCH.replace('        None(payload) => 0\n', ''),
+            '''union Choice { Yes {}, No {} }
+let selected: int = match Choice.Yes {} { Yes(p) => 3 }
+resource struct Handle { fd: int }
+fn main() -> int {
+    let owned: Handle = Handle { fd: 6 }
+    let Handle { fd } = owned
+    assert (== fd 6)
+    return selected
+}
+shadow main { assert (== (main) 3) }
+''',
         ]
         with tempfile.TemporaryDirectory(prefix='nano-match-refuse-') as directory:
             work = Path(directory); src = work/'bad.nano'; output = work/'keep.nvm'

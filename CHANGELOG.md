@@ -5325,3 +5325,5 @@ See "git help gc" for manual housekeeping.
 - [2026-12-26T11:42:56Z] I resolve libcrypto through pkg-config when I link my paired mixed File/TCP native fixture (#990). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T18:00:56Z] I retain checked resource match coverage in both NanoISA frontend producers (#998). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T06:18:12Z] I retain the declaring file and emitting function of my global initializer matches in NanoVirt (#998). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T07:17:25Z] I lower inline union scrutinees in ownership-aware global initializers and retain checked match coverage in both producers (#1867). (task:01a2b64a, by:Software Engineer/software_engineer)
+- [2026-12-27T15:32:43Z] I combine inline union lowering with checked exhaustiveness and imported initializer source identity in my metadata gate (#998). (task:01a274ef, by:Software Engineer/software_engineer)

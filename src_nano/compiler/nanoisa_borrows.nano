@@ -1127,6 +1127,12 @@ shadow nb_match_binding {
 }
 
 fn nb_match_instance(parser: Parser, matched: ASTMatch) -> int {
+    if (== matched.scrutinee_type ParseNodeType.PNODE_UNION_CONSTRUCT) {
+        let spelling: string = (parser_get_union_construct parser matched.scrutinee).union_name
+        if (not (nb_register_union parser spelling)) {
+            let _: int = (nb_fail "an exact concrete union constructor in a match") return -1
+        }
+    }
     if (!= (nb_expr parser matched.scrutinee matched.scrutinee_type) 10) {
         let _: int = (nb_fail "an exact concrete scalar union match source") return -1
     }
@@ -2883,9 +2889,9 @@ shadow nb_register_union {
     assert (== (at nb_union_spellings 0) "Choice<int,string>")
     set nb_union_owned [] set nb_union_complete [] set nb_union_identities [] set nb_union_spellings [] set nb_union_sources []
 }
-fn nb_union_layout_bytes(parser: Parser) -> string {
+fn nb_union_layout_bytes(parser: Parser, first: int) -> string {
     let mut out: string = ""
-    let mut instance: int = 0
+    let mut instance: int = first
     while (< instance (array_length nb_union_identities)) {
         let identity: string = (at nb_union_spellings instance)
         let definition: ASTUnion = (parser_get_union parser (at nb_union_sources instance))
@@ -2927,7 +2933,7 @@ shadow nb_union_fact_bytes {
     set nb_strings [] set nb_union_owned [] set nb_union_complete [] set nb_union_identities [] set nb_union_spellings [] set nb_union_sources [] set nb_union_layout_base 2 set nb_error ""
     assert (nb_register_union parser "Choice<int,string>")
     assert (nb_register_union parser "Choice<float,bool>")
-    let layouts: string = (nb_union_layout_bytes parser)
+    let layouts: string = (nb_union_layout_bytes parser 0)
     let facts: string = (nb_union_fact_bytes parser)
     assert (str_starts_with layouts "02000200")
     assert (str_contains layouts "01000000ffffffff")
@@ -3255,8 +3261,8 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
         set i (+ i 1)
     }
     let mut mixed_arrays: bool = false
-    let mut layouts: string = (nb_hex (+ records (array_length nb_union_identities)) 4)
-    let mut ownership: string = (+ "01000000" (nb_hex (+ records (array_length nb_union_identities)) 4))
+    let mut layouts: string = ""
+    let mut ownership: string = ""
     set i 0
     while (and (== nb_error "") (< i records)) {
         let record: ASTStruct = (parser_get_struct_def parser i)
@@ -3304,27 +3310,14 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
         if owned { set ownership (+ ownership "03") } else { set ownership (+ ownership "01") }
         set i (+ i 1)
     }
-    set layouts (+ layouts (nb_union_layout_bytes parser))
-    set i 0
-    while (< i (array_length nb_union_identities)) {
-        let mut complete: bool = (at nb_union_complete i)
-        let mut global: int = 0
-        while (< global (array_length nb_globals)) {
-            if (and (== (at nb_global_tags global) 10) (== (at nb_global_layouts global) i)) { set complete true }
-            set global (+ global 1)
-        }
-        if (at nb_union_owned i) { set ownership (+ ownership "03") }
-        else { if complete { set ownership (+ ownership "01") } else { set ownership (+ ownership "00") } }
-        set i (+ i 1)
-    }
+    let declared_unions: int = (array_length nb_union_identities)
+    set layouts (+ layouts (nb_union_layout_bytes parser 0))
     if (and (> (array_length nb_globals) 0) (or (not nb_value_graph) (or mixed_arrays nb_owner_arrays))) {
         let _: int = (nb_fail "copyable globals only in a standalone value graph") return ""
     }
     if (!= nb_error "") { return "" }
     if (and (or nb_owner_arrays mixed_arrays) (not nb_value_graph)) { let _: int = (nb_fail "managed arrays in a value graph") return "" }
     if (and nb_owner_arrays nb_mixed) { let _: int = (nb_fail "a separate mode-zero owner ARRAY profile") return "" }
-    while (!= (% (str_length ownership) 8) 0) { set ownership (+ ownership "00") }
-    set ownership (+ ownership (nb_hex (array_length nb_functions) 4))
     let mut entry_name: string = "main"
     if shadows {
         set entry_name "__nanoisa_shadow_entry"
@@ -3334,6 +3327,7 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
     set i 1
     while (< i (array_length nb_functions)) { let _: int = (nb_string (parser_get_function parser (at nb_functions i)).name) set i (+ i 1) }
     let mut functions: string = ""
+    let mut function_contracts: string = ""
     let mut parameters: string = ""
     let mut affine_uses: string = ""
     set i 0
@@ -3343,7 +3337,7 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
         let function: ASTFunction = (parser_get_function parser source)
         set nb_current_function i
         set functions (+ functions (nb_function parser source (and shadows (== i 0)) first_shadow (> i 0)))
-        set ownership (+ ownership (nb_function_contract (> i 0)))
+        set function_contracts (+ function_contracts (nb_function_contract (> i 0)))
         set affine_uses (+ affine_uses (nb_affine_records parser source i (and shadows (== i 0))))
         (nb_borrow_sites source i (and shadows (== i 0)))
         let mut affine: int = function.checked_affine
@@ -3365,6 +3359,26 @@ fn nanoisa_borrow_emit_impl(parser: Parser, shadows: bool, first_shadow: int) ->
         }
         set i (+ i 1)
     }
+    if (!= nb_error "") { return "" }
+    # I finalize layouts after lowering has registered inline scrutinees.
+    let layout_count: string = (nb_hex (+ records (array_length nb_union_identities)) 4)
+    set layouts (+ layout_count (+ layouts (nb_union_layout_bytes parser declared_unions)))
+    set ownership (+ "01000000" (+ layout_count ownership))
+    set i 0
+    while (< i (array_length nb_union_identities)) {
+        let mut complete: bool = (at nb_union_complete i)
+        let mut global: int = 0
+        while (< global (array_length nb_globals)) {
+            if (and (== (at nb_global_tags global) 10) (== (at nb_global_layouts global) i)) { set complete true }
+            set global (+ global 1)
+        }
+        if (at nb_union_owned i) { set ownership (+ ownership "03") }
+        else { if complete { set ownership (+ ownership "01") } else { set ownership (+ ownership "00") } }
+        set i (+ i 1)
+    }
+    while (!= (% (str_length ownership) 8) 0) { set ownership (+ ownership "00") }
+    set ownership (+ ownership (nb_hex (array_length nb_functions) 4))
+    set ownership (+ ownership function_contracts)
     if (!= nb_error "") { return "" }
     let mut k: int = 0
     while (< k (array_length nb_functions)) {
@@ -3668,7 +3682,7 @@ shadow nb_union_layout_bytes {
     assert (nb_register_union parser "Box<Result<R,string>>")
     assert (== (array_length nb_union_identities) 2)
     assert (nb_owned_type 10 0) assert (nb_owned_type 10 1)
-    let bytes: string = (nb_union_layout_bytes parser)
+    let bytes: string = (nb_union_layout_bytes parser 0)
     assert (str_contains bytes "0800000000000000")
     assert (str_contains bytes "0a00000001000000")
     set nb_union_owned [] set nb_union_complete [] set nb_union_identities [] set nb_union_spellings [] set nb_union_sources []
