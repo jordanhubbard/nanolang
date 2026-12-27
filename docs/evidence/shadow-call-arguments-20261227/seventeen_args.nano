@@ -1,0 +1,45 @@
+let mut calls: int = 0
+let mut choices: int = 0
+fn tick(value: int) -> int {
+ assert (== calls value)
+ set calls (+ calls 1)
+ return value
+}
+shadow tick { set calls 0 assert (== (tick 0) 0) assert (== calls 1) }
+fn take(arg_0: int, arg_1: int, arg_2: int, arg_3: int, arg_4: int, arg_5: int, arg_6: int, arg_7: int, arg_8: int, arg_9: int, arg_10: int, arg_11: int, arg_12: int, arg_13: int, arg_14: int, arg_15: int, arg_16: int) -> string {
+ assert (== arg_0 0)
+assert (== arg_1 1)
+assert (== arg_2 2)
+assert (== arg_3 3)
+assert (== arg_4 4)
+assert (== arg_5 5)
+assert (== arg_6 6)
+assert (== arg_7 7)
+assert (== arg_8 8)
+assert (== arg_9 9)
+assert (== arg_10 10)
+assert (== arg_11 11)
+assert (== arg_12 12)
+assert (== arg_13 13)
+assert (== arg_14 14)
+assert (== arg_15 15)
+assert (== arg_16 16)
+ let retained: string = (str_concat "retained" "!")
+ return retained
+}
+shadow take { assert (str_equals (take 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16) "retained!") }
+fn choose() -> fn(int,int,int,int,int,int,int,int,int,int,int,int,int,int,int,int,int)->string { set choices (+ choices 1) return take }
+shadow choose { assert (str_equals ((choose) 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16) "retained!") }
+fn main() -> int {
+ let selected: fn(int,int,int,int,int,int,int,int,int,int,int,int,int,int,int,int,int)->string = take
+ set calls 0
+ set choices 0
+ let answer: string = (take (tick 0) (tick 1) (tick 2) (tick 3) (tick 4) (tick 5) (tick 6) (tick 7) (tick 8) (tick 9) (tick 10) (tick 11) (tick 12) (tick 13) (tick 14) (tick 15) (tick 16))
+ assert (== calls 17)
+ assert (== choices 0)
+ assert (str_equals answer "retained!")
+ assert (str_equals (take 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16) "retained!")
+ assert (str_equals answer "retained!")
+ return 0
+}
+shadow main { assert (== (main) 0) }

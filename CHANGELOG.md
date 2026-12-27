@@ -5310,6 +5310,13 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T17:41:05Z] I verify my follow-on casting replay and retain the 15 paired fresh-stage corpus failures under #1081 (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
+- [2026-12-27T06:31:34Z] I run my C-header integer contract through all three compilers in paired Linux and Darwin CI (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
+- [2026-12-27T08:05:23Z] I bind my reviewed v5.1.1 deferrals for #1378 and #1383 to both publication scope gates (#1871). (task:01a2b684, by:Software Engineer/software_engineer)
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
+- [2026-12-27T07:38:12Z] I record seven scheduled Full Suite passes, commit the measured shard weights, and test the admitted union-prefix record layout (#1599). (task:01a27776, by:Software Engineer/software_engineer)
+- [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-25T13:33:32Z] I bind nominal annotations in the declared module namespace and restore the borrowed owner after binding (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T14:41:05Z] I preserve the bound identity of imported record annotations beside same-named local records (#1145). (task:01a2ad95, by:Software Engineer/software_engineer)
 - [2026-12-25T14:57:19Z] I preserve imported record annotations beside same-named local enums in both C producers (task:01a2ad95, by:Software Engineer/software_engineer)

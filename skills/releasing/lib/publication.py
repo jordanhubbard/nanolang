@@ -131,7 +131,8 @@ def open_release_work(command, repo):
 
 def release_blockers(rows, tag, plan, repo, supplement):
     baseline = plan["current_product_release"]
-    found = blockers(*rows, baseline, plan, repo, supplement, PLAN_SHA256)
+    found = blockers(*rows, baseline, plan, repo, supplement, PLAN_SHA256,
+                     patch_tag=tag if tag == PATCH_TAG else None)
     if tag == PATCH_TAG:
         # The baseline already classifies generic 5.1 references.
         exact_patch = re.compile(r"(?<![\w.])v?" + re.escape(tag[1:]) + r"(?![\w.])")

@@ -1,0 +1,6 @@
+test_actual_carrier_inline_heap_cleanup_and_denial (tests.test_eval_call_arguments.EvalCallArguments.test_actual_carrier_inline_heap_cleanup_and_denial) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.077s
+
+OK

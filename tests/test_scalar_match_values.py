@@ -142,19 +142,17 @@ shadow main { assert (== (main) 0) }
                     output.write_bytes(b'prior output')
                     result = subprocess.run([str(ROOT/'bin'/compiler), str(path), '--emit-nvm', '-o', str(output)], cwd=ROOT, text=True, capture_output=True, timeout=180)
                     self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
-                    self.assertRegex(result.stdout+result.stderr, r'(?i)(shadow|assert|match|scalar)')
+                    self.assertRegex(result.stdout+result.stderr, r'(?i)assertion failed')
                     self.assertNotRegex(result.stdout+result.stderr, r'(?i)(parse error|parsing failed|unexpected token)')
                     self.assertEqual(output.read_bytes(), b'prior output')
 
     def test_array_match_results_in_program_and_shadows(self):
         self.paired(PREFIX + '''
-fn singleton(number: int) -> array<int> { return [number] }
-shadow singleton { assert (== (at (singleton 3) 0) 3) }
 fn values(value: Choice) -> array<int> {
-    return match value { Some(p) => (singleton p.number) None(p) => [0] }
+    return match value { Some(p) => [p.number] None(p) => [0] }
 }
 shadow values {
-    let result: array<int> = match Choice.None {} { Some(p) => (singleton p.number) None(p) => [0] }
+    let result: array<int> = match Choice.None {} { Some(p) => [p.number] None(p) => [0] }
     assert (== (at result 0) 0)
     assert (== (at (values Choice.Some { number: 7 }) 0) 7)
 }

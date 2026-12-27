@@ -1,0 +1,7 @@
+date_utc=2026-12-27T06:30:18Z
+git_head=902752c257757649e80ab983e0ec629ce0dbbd9d
+git_base=ae417b17905a0e3ada61bbc42da329e0c20cd57a
+uname=Linux madmax 7.0.0-48-generic #48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026 x86_64 GNU/Linux
+clang=clang version 23.0.0git (https://github.com/llvm/llvm-project.git f6e4e71fcdbff98cb060f87695c75f00b43bf918)
+gcc=gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+python3=Python 3.14.7

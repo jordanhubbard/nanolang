@@ -184,6 +184,14 @@ live scope against the pinned `docs/RELEASE_DELIVERY_PLAN.json` (SHA-256
 when the ordinary scope check finds zero open items. My patch keeps the
 approved 5.1 commitments and gate set and also checks explicit patch scope.
 
+I record the owner-reviewed v5.1.1 deferrals for #1378 and #1383 in
+`docs/RELEASE_SCOPE_SUPPLEMENT.json` under #1280. My ordinary gate reads
+the committed supplement. My handoff binds the supplement's candidate bytes
+through `supplement_sha256`. I defer each issue only while its number, title,
+body digest, labels, and v5.2.0 milestone match the review. I count changed
+issues and explicit v5.1.1 scope as blockers. I still require exact-candidate
+`make test-quick` and `Memory Sanitizers` evidence.
+
 ```sh
 ./scripts/release.sh --verify-handoff /external/handoff.json
 ./scripts/release.sh --publish-handoff /external/handoff.json
