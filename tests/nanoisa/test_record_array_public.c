@@ -64,6 +64,30 @@ static void aggregate(Input *c, uint32_t ordinal) {
     op(c,OP_AGG_PACK);b8(c->code,&c->n,AGG_RECORD);b32(c->code,&c->n,ordinal);
     b16(c->code,&c->n,0);b16(c->code,&c->n,1);
 }
+static void interrupt_record_layout_order(Input *c) {
+    /* I move the union after the first record and update both ownership rows. */
+    uint8_t union_row[20];
+    uint8_t *layouts=c->layouts+4;
+    memcpy(union_row,layouts,sizeof union_row);
+    memcpy(layouts,layouts+sizeof union_row,sizeof union_row);
+    memcpy(layouts+sizeof union_row,union_row,sizeof union_row);
+    c->ownership[8]=NVM_LAYOUT_COMPLETE;
+    c->ownership[9]=0;
+    /* The 16-byte variant row precedes the 48-byte array section. */
+    size_t union_layout=c->o-48-16;
+    size_t first_array_layout=c->o-24;
+    b32(c->ownership,&union_layout,1);
+    b32(c->ownership,&first_array_layout,0);
+}
+static void emit_array_source(const NvmModule *module,const char *directory,
+                              const char *stem,uint8_t tag) {
+    char error[256];char *source=nvm2c_emit(module,error,sizeof error);
+    if(!source)fprintf(stderr,"I failed native translation: %s\n",error);
+    CHECK(source);
+    char path[1024];snprintf(path,sizeof path,"%s/%s-%u.c",directory,stem,tag);
+    FILE *file=fopen(path,"w");CHECK(file);CHECK(fputs(source,file)>=0);
+    CHECK(fclose(file)==0);free(source);
+}
 static void fail_assertion(Input *c) {
     op(c,OP_PUSH_BOOL);b8(c->code,&c->n,0);op(c,OP_ASSERT);
 }
@@ -347,10 +371,7 @@ int main(int argc,char **argv) {
         CHECK(nvm_v2_to_nvm_module(&decoded,&copy)==NVM_V2_OK);execute(copy);
         nvm_module_free(copy);nvm_v2_module_free(&decoded);nvm_v2_module_free(&v2);free(encoded);
         uint32_t legacy_size=77;CHECK(!nvm_serialize(&c.m,&legacy_size) && legacy_size==0);
-        char error[256];char *source=nvm2c_emit(&c.m,error,sizeof error);
-        if(!source)fprintf(stderr,"I failed native translation: %s\n",error);
-        CHECK(source);char path[1024];snprintf(path,sizeof path,"%s/array-%u.c",argv[1],tag);
-        FILE *file=fopen(path,"w");CHECK(file);CHECK(fputs(source,file)>=0);CHECK(fclose(file)==0);free(source);
+        emit_array_source(&c.m,argv[1],"array",tag);
         /* I retain first failure and drain frame/stack owners at a failed assertion. */
         NvmRecordArrayExecutionPlan *failure_plan=NULL;
         CHECK(nvm_record_array_admit(&c.m,&failure_plan).status==NVM_ARRAY_ELIGIBLE);
@@ -385,9 +406,19 @@ int main(int argc,char **argv) {
         CHECK(existing.stack_size==0 && existing.frame_count==0 && existing.global_count==0);
         CHECK(existing.heap.stats.num_objects==retained_constants);
         vm_destroy(&existing);CHECK(existing.heap.stats.num_objects==0);
+        char error[256];
         CHECK(!nvm_verify(&c.m).ok);CHECK(!nvm2c_emit(&c.m,error,sizeof error));
         VmState refused;vm_init(&refused,&c.m);CHECK(vm_execute(&refused)!=VM_OK);vm_destroy(&refused);
-        public_basic(&c,tag,true);CHECK(!nvm_verify(&c.m).ok);
+        /* I share the array alias when the union precedes both record layouts. */
+        public_basic(&c,tag,true);CHECK(nvm_verify(&c.m).ok);execute(&c.m);
+        emit_array_source(&c.m,argv[1],"union-prefix",tag);
+        interrupt_record_layout_order(&c);
+        NvmVerifyResult interrupted=nvm_verify(&c.m);
+        CHECK(!interrupted.ok);
+        const char *reason=strstr(interrupted.error_msg,"identity record-layout projection");
+        if(!reason)
+            fprintf(stderr,"I refused the interrupted record layout order: %s\n",interrupted.error_msg);
+        CHECK(reason);
         /* I still refuse the separate legacy STRUCT_LITERAL opcode. */
         basic(&c,tag,false);CHECK(!nvm_verify(&c.m).ok);
     }

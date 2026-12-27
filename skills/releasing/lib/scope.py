@@ -104,7 +104,37 @@ def _mentions(text: str, version: str) -> bool:
                for name in {full, family})
 
 
-def blocks_release(kind: str, item: dict, version: str, plan: dict, assignments: dict) -> tuple[bool, str]:
+def approved_patch_deferrals(review: dict, tag: str, plan: dict, assignments: dict) -> dict:
+    """I bind patch-only deferrals to the reviewed issue and destination."""
+    if (not isinstance(review, dict) or review.get('release') != tag
+            or review.get('approved') is not True
+            or not isinstance(review.get('sources'), list) or not review['sources']
+            or any(not isinstance(source, str) or not source.strip() for source in review['sources'])
+            or not isinstance(review.get('assignments'), list) or not review['assignments']):
+        raise ScopeError('I require an explicit approved patch scope review.')
+    destinations = {row['title']: row['number'] for row in plan['milestones']
+                    if row['title'] != plan['current_product_release']}
+    result = {}
+    for row in review['assignments']:
+        if not isinstance(row, dict) or type(row.get('number')) is not int:
+            raise ScopeError('I require structured patch issue dispositions.')
+        key = ('issue', row['number'])
+        if (row['number'] <= 0 or key in assignments or key in result
+                or not isinstance(row.get('delivery'), str)
+                or type(row.get('milestone_number')) is not int
+                or destinations.get(row['delivery']) != row['milestone_number']
+                or not isinstance(row.get('original_title'), str) or not row['original_title']
+                or not isinstance(row.get('reviewed_body_sha256'), str)
+                or not re.fullmatch('[0-9a-f]{64}', row['reviewed_body_sha256'])
+                or not isinstance(row.get('reviewed_labels'), list)
+                or any(not isinstance(label, str) or not label for label in row['reviewed_labels'])):
+            raise ScopeError('I refuse duplicate, overriding or unbound patch issue dispositions.')
+        result[key] = row
+    return result
+
+
+def blocks_release(kind: str, item: dict, version: str, plan: dict, assignments: dict,
+                   patch_deferrals: dict) -> tuple[bool, str]:
     number = item.get('number')
     title, body = item.get('title'), item.get('body') or ''
     labels, milestone = item.get('labels'), item.get('milestone') or {}
@@ -122,7 +152,16 @@ def blocks_release(kind: str, item: dict, version: str, plan: dict, assignments:
         return scoped, 'I use ordinary scope matching outside the approved delivery map.'
     row = assignments.get((kind, number))
     if row is None:
-        return True, 'I require review of unregistered work before excluding it.'
+        deferred = patch_deferrals.get((kind, number))
+        if deferred is None:
+            return True, 'I require review of unregistered work before excluding it.'
+        if (title != deferred['original_title']
+                or hashlib.sha256(body.encode()).hexdigest() != deferred['reviewed_body_sha256']
+                or sorted(names) != sorted(deferred['reviewed_labels'])
+                or (milestone.get('number'), milestone.get('title'))
+                != (deferred['milestone_number'], deferred['delivery'])):
+            return True, 'I require fresh review of a changed patch deferral.'
+        return False, 'I retain the exact reviewed patch deferral at its approved destination.'
     destination = row.get('delivery')
     if destination == plan['current_product_release']:
         return True, 'I retain current and mixed shipped-product work until it closes.'
@@ -139,11 +178,16 @@ def blocks_release(kind: str, item: dict, version: str, plan: dict, assignments:
 
 
 def blockers(issues: list, prs: list, version: str, plan: dict, repository: str,
-             supplement: dict | None = None, plan_sha256: str | None = None) -> list[dict]:
+             supplement: dict | None = None, plan_sha256: str | None = None,
+             *, patch_tag: str | None = None) -> list[dict]:
     assignments = approved_assignments(plan, repository)
+    patch_deferrals = {}
     if supplement is not None:
         assignments.update(approved_supplement_assignments(
             supplement, repository, plan_sha256, assignments))
+        if patch_tag is not None and 'patch_deferrals' in supplement:
+            patch_deferrals = approved_patch_deferrals(
+                supplement['patch_deferrals'], patch_tag, plan, assignments)
     result = []
     for kind, rows in (('issue', issues), ('pr', prs)):
         if not isinstance(rows, list) or len(rows) >= 1000:
@@ -153,7 +197,7 @@ def blockers(issues: list, prs: list, version: str, plan: dict, repository: str,
             if not isinstance(item, dict) or item.get('number') in seen:
                 raise ScopeError('I require unique GitHub items.')
             seen.add(item.get('number'))
-            blocked, reason = blocks_release(kind, item, version, plan, assignments)
+            blocked, reason = blocks_release(kind, item, version, plan, assignments, patch_deferrals)
             if blocked:
                 result.append(dict(kind=kind, number=item['number'], title=item['title'], url=item.get('url', ''), reason=reason))
     return result
