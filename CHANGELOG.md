@@ -5312,3 +5312,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
 - [2026-12-27T06:31:34Z] I run my C-header integer contract through all three compilers in paired Linux and Darwin CI (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
+- [2026-12-27T07:52:15Z] I reclaim legacy interpreter static-array temporaries at scope and call boundaries and verify record projection cleanup with leak detection (#1625). (task:01a27a97, by:Software Engineer/software_engineer)
