@@ -65,6 +65,8 @@ typedef struct {
     uint8_t *field_elements;
     uint8_t *nested_string_fields;
     uint8_t nested_arrays; /* Presence flags; I preserve the prior bool storage. */
+    bool nominal_arrays;
+    uint16_t required_record_layout[ORIGINS]; /* Zero, or the exact layout plus one. */
     uint16_t required_elements[ORIGINS];
     Value all_writes[ORIGINS];
 } Analysis;
@@ -83,7 +85,8 @@ typedef char NvmUnionOriginDistinct[NVM_UNION_FIELD_ORIGIN!=NVM_RECORD_MAP_ORIGI
     NVM_UNION_FIELD_ORIGIN!=NVM_HEAP_ORIGIN_RECORD && NVM_UNION_FIELD_ORIGIN!=NVM_HEAP_ORIGIN_ARRAY?1:-1];
 typedef char NvmNestedPresenceSizeUnchanged[sizeof(bool)==sizeof(uint8_t)?1:-1];
 /* These private byte codes are never tag masks; only the accessor decodes them. */
-enum { FIELD_NESTED_U8=0xf1, FIELD_NESTED_FLOAT=0xf2, FIELD_NESTED_BOOL=0xf3, FIELD_DEPTH3_FIRST=0xf4 };
+enum { FIELD_NESTED_U8=0xf1, FIELD_NESTED_FLOAT=0xf2, FIELD_NESTED_BOOL=0xf3,
+       FIELD_DEPTH3_FIRST=0xf4, FIELD_NOMINAL_UNCHECKED=0xf9, FIELD_NOMINAL_CHECKED=0xfa };
 enum { NESTED_PRESENT=1, NESTED_U8=2, NESTED_FLOAT=4, NESTED_BOOL=8, NESTED_DEPTH3=16, NESTED_DEPTH3_STRING=32 };
 
 #ifdef NMA_TESTING
@@ -375,6 +378,10 @@ bool nvm_record_array_opcode_supported(uint8_t op) {
 static uint16_t record_field_element(const Analysis *,uint32_t);
 #include "record_map_analysis.inc"
 #include "record_array_origins.inc"
+static uint16_t record_array_tags(const Analysis *a) {
+    return RECORD_ARRAY_LEAVES | (a->nested_arrays ? BIT(TAG_ARRAY) : 0) |
+        (a->nominal_arrays ? BIT(TAG_STRUCT) : 0);
+}
 static int packed(uint8_t t) { return t==TAG_INT || t==TAG_U8 || t==TAG_FLOAT || t==TAG_BOOL; }
 static uint16_t writes(uint8_t t) {
     return BIT(t) | (t==TAG_INT?BIT(TAG_U8):t==TAG_U8 || t==TAG_FLOAT?BIT(TAG_INT):0);
@@ -437,12 +444,12 @@ static int slice_origins(Analysis *a,uint32_t fi,uint32_t pc,Value receiver,Valu
 static int check_write(Analysis *a,uint32_t fi,uint32_t pc,Value receiver,Value value) {
     if(!analysis_work(a,ORIGINS*4u))return 0;
     a->report.checked_writes++;
-    uint16_t allowed=a->structure?(RECORD_ARRAY_LEAVES|(a->nested_arrays?BIT(TAG_ARRAY):0)):LEAVES|(a->graph?BIT(TAG_ARRAY):0);
+    uint16_t allowed=a->structure?record_array_tags(a):LEAVES|(a->graph?BIT(TAG_ARRAY):0);
     if(value.unknown || !value.tags || (value.tags&~allowed))
         return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,a->graph && !a->structure?
             "I require proved scalar/string/array graph writes.":"I require proved scalar/string leaf writes.");
-    if(a->graph && (value.tags&BIT(TAG_ARRAY)) && !value.origins)
-        return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require authoritative child array origins.");
+    if(a->graph && (value.tags&(BIT(TAG_ARRAY)|BIT(TAG_STRUCT))) && !value.origins)
+        return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require authoritative heap element origins.");
     for(uint32_t i=0;i<a->report.origin_count;i++)if((receiver.origins&(UINT64_C(1)<<i)) && a->origin_kind[i]==NVM_HEAP_ORIGIN_ARRAY) {
         NvmArrayOrigin *o=&a->report.origins[i];
         if(o->packed && (value.tags&~writes(o->declared_tag)))
@@ -534,23 +541,34 @@ static uint16_t record_field_element(const Analysis *a,uint32_t field) {
     }
 }
 static int record_value_matches(Analysis *a,uint32_t fi,uint32_t pc,
-                                const NvmV2LayoutField *field,Value value,uint16_t element,NvmRecordMapAnalysisContext *maps) {
+                                const NvmV2LayoutField *field,Value value,uint32_t field_index,NvmRecordMapAnalysisContext *maps) {
     if(!analysis_work(a,ORIGINS*4u))return 0;
     a->checked_field_writes++;
     if(value.unknown || value.tags!=BIT(field->type_tag))
         return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require exact known field-write tags.");
     if(a->structure && field->type_tag==TAG_ARRAY) {
         uint64_t origins=origins_of_kind(a,value,NVM_HEAP_ORIGIN_ARRAY);
-        if(!nvm_record_array_requirement_depth(element) || !origins || origins!=value.origins)
+        bool nominal=field->nested_idx!=NVM_V2_NO_INDEX;
+        uint16_t element=nominal?0:record_field_element(a,field_index);
+        if((!nominal && !nvm_record_array_requirement_depth(element)) || !origins || origins!=value.origins)
             return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require complete field array origins and element identity.");
         for(uint32_t i=0;i<a->report.origin_count;i++)if(origins&(UINT64_C(1)<<i)) {
             NvmArrayOrigin *origin=&a->report.origins[i];
+            if(nominal) {
+                uint16_t layout=(uint16_t)(field->nested_idx+1);
+                if(origin->declared_tag!=TAG_STRUCT ||
+                   (a->required_record_layout[i] && a->required_record_layout[i]!=layout))
+                    return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require one nominal array element layout per allocation origin.");
+                a->required_record_layout[i]=layout;
+                continue;
+            }
             if((nvm_record_array_requirement_leaf(element)!=TAG_VOID ? BIT(TAG_ARRAY) : element)!=BIT(origin->declared_tag))
                 return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require the exact field element contract.");
             a->required_elements[i]|=element;
             if(a->required_elements[i]!=element)
                 return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I refuse conflicting field element constraints.");
         }
+        if(nominal)a->field_elements[field_index]=FIELD_NOMINAL_CHECKED;
     }
     if(field->type_tag==TAG_HASHMAP && !map_receiver(a,maps,fi,pc,value))return 0;
     if(field->type_tag==TAG_STRUCT) {
@@ -575,7 +593,7 @@ static int check_record_access(Analysis *a,uint32_t fi,uint32_t pc,
             return stop(a,NVM_ARRAY_UNRESOLVED,fi,pc,"I require a valid field in every possible record receiver.");
         const NvmV2Layout *layout=&a->plan->layouts.items[a->plan->record_to_layout[a->record_ordinal[i]]];
         if(write && !record_value_matches(a,fi,pc,&layout->fields[field],*write,
-            a->structure?record_field_element(a,a->layout_fields[a->plan->record_to_layout[a->record_ordinal[i]]]+field):0,maps))return 0;
+            a->structure?a->layout_fields[a->plan->record_to_layout[a->record_ordinal[i]]]+field:0,maps))return 0;
     }
     return 1;
 }
@@ -859,7 +877,7 @@ static int final_check_context(Analysis *a,NvmRecordMapAnalysisContext *maps,uin
                     const NvmV2Layout *layout=&a->plan->layouts.items[a->plan->record_to_layout[a->record_ordinal[origin]]];
                     for(uint16_t i=0;i<count;i++)
                         if(!record_value_matches(a,fi,d->byte_offset,&layout->fields[i],stack[depth-count+i],
-                            a->structure?record_field_element(a,a->layout_fields[a->plan->record_to_layout[a->record_ordinal[origin]]]+i):0,maps))return 0;
+                            a->structure?a->layout_fields[a->plan->record_to_layout[a->record_ordinal[origin]]]+i:0,maps))return 0;
                 } else {
                     int writes=op==OP_STRUCT_SET || op==OP_AGG_SET;
                     Value receiver=stack[depth-(writes?2:1)];
@@ -1035,7 +1053,7 @@ static NvmArrayEligibilityResult analyze_context_sites(const NvmModule *m,NvmArr
                 nvm_portable_file_read_import(m,d->instruction.operands[0].u32)==2;
             if(op!=OP_ARR_NEW && op!=OP_STR_SPLIT && op!=OP_ARR_LITERAL && !bytes)continue;
             uint8_t declared=bytes?TAG_U8:op==OP_STR_SPLIT?TAG_STRING:d->instruction.operands[0].u8;
-            uint16_t allowed=a->structure?(RECORD_ARRAY_LEAVES|(a->nested_arrays?BIT(TAG_ARRAY):0)):LEAVES|(a->graph?BIT(TAG_ARRAY):0);
+            uint16_t allowed=a->structure?record_array_tags(a):LEAVES|(a->graph?BIT(TAG_ARRAY):0);
             if(!(allowed&BIT(declared))){stop(a,NVM_ARRAY_UNRESOLVED,fi,d->byte_offset,"I have not qualified this declared array shape.");goto done;}
             if(a->report.origin_count==ORIGINS){stop(a,NVM_ARRAY_LIMIT,fi,d->byte_offset,"I reached my allocation-site origin limit.");goto done;}
             uint32_t origin=a->report.origin_count++;f->origins[i]=(int16_t)origin;

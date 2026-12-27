@@ -53,7 +53,22 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
            !nvm_ownership_declarations_type(a->structure->declarations,binding.element_type,&element) ||
            binding.layout>=p->layouts.count || binding.field>=p->layouts.items[binding.layout].field_count)
             return stop(a,NVM_ARRAY_INVALID,0,0,"I require exact copied array bindings.");
-        if(element.tag==TAG_ARRAY) {
+        if(element.tag==TAG_STRUCT && !maps) {
+            if(element.referent>=p->layouts.count ||
+               p->layouts.items[element.referent].kind!=NVM_V2_LAYOUT_STRUCT)
+                return stop(a,NVM_ARRAY_INVALID,0,0,"I require a checked record array referent.");
+            const NvmV2Layout *target=&p->layouts.items[element.referent];
+            if(!analysis_work(a,target->field_count))return 0;
+            for(uint16_t j=0;j<target->field_count;j++)
+                if(target->fields[j].type_tag<TAG_INT || target->fields[j].type_tag>TAG_STRING)
+                    return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require scalar or string fields in each nominal array element.");
+            /* I attach the element edge only to my analysis copy. A scalar or
+             * string record has no outgoing aggregate edge that can close a cycle. */
+            p->layouts.items[binding.layout].fields[binding.field].nested_idx=element.referent;
+            a->field_elements[a->layout_fields[binding.layout]+binding.field]=FIELD_NOMINAL_UNCHECKED;
+            a->nominal_arrays=true;
+            continue;
+        } else if(element.tag==TAG_ARRAY) {
             NvmOrdinaryArrayType child;
             if(!nvm_ownership_declarations_type(a->structure->declarations,element.referent,&child))
                 return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require exact nested primitive element authority.");
@@ -105,7 +120,7 @@ static int ra_prepare_records(Analysis *a,NvmRecordMapAnalysisContext *maps) {
         for(uint16_t j=0;j<layout->field_count;j++) {
             uint8_t tag=layout->fields[j].type_tag;
             if(tag==TAG_ARRAY) {
-                if(!record_field_element(a,a->layout_fields[i]+j))
+                if(layout->fields[j].nested_idx==NVM_V2_NO_INDEX && !record_field_element(a,a->layout_fields[i]+j))
                     return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require every array field binding.");
             } else if(!(tag==TAG_INT || tag==TAG_U8 || tag==TAG_FLOAT || tag==TAG_BOOL || tag==TAG_STRING || tag==TAG_STRUCT || (maps && tag==TAG_HASHMAP)))
                 return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require the bounded ordinary record field schema.");
@@ -135,6 +150,7 @@ static int ra_check_depth_three(Analysis *a) {
     if(!analysis_work(a,ORIGINS*16u))goto done;
     for(uint32_t i=0;i<a->report.origin_count;i++)if(a->origin_kind[i]==NVM_HEAP_ORIGIN_ARRAY) {
         uint8_t declared=a->report.origins[i].declared_tag;
+        if(declared==TAG_STRUCT)continue;
         Value content=a->children[i];merge(&content,a->all_writes[i]);
         if(content.unknown)goto invalid;
         if(declared==TAG_ARRAY) {
@@ -186,6 +202,7 @@ static int ra_check_depth_three(Analysis *a) {
     for(uint32_t i=0;i<a->report.origin_count;i++)if(a->origin_kind[i]==NVM_HEAP_ORIGIN_ARRAY) {
         if(!analysis_work(a,16))goto done;
         uint8_t declared=a->report.origins[i].declared_tag;
+        if(declared==TAG_STRUCT)continue;
         Value writes=a->all_writes[i],children=a->children[i];
         uint16_t allowed=declared==TAG_ARRAY?BIT(TAG_ARRAY):RECORD_ARRAY_LEAVES;
         if(writes.unknown || children.unknown || (writes.tags&~allowed) ||
@@ -206,9 +223,34 @@ done:
     free(domains);return result;
 }
 
-/* I impose nested child obligations over the final monotone flow summaries.
- * Every past write remains in all_writes, including removed/replaced aliases. */
+/* I check the final monotone summaries, including writes later replaced or removed. */
+static int ra_check_nominal_constraints(Analysis *a) {
+    for(uint32_t layout=0;layout<a->plan->layouts.count;layout++) {
+        uint16_t fields=a->plan->layouts.items[layout].field_count;
+        if(!analysis_work(a,fields+1u))return 0;
+        for(uint16_t field=0;field<fields;field++)
+            if(a->field_elements[a->layout_fields[layout]+field]==FIELD_NOMINAL_UNCHECKED)
+                return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require a checked write to every nominal array field.");
+    }
+    for(uint32_t i=0;i<a->report.origin_count;i++) {
+        if(!analysis_work(a,1))return 0;
+        if(a->origin_kind[i]!=NVM_HEAP_ORIGIN_ARRAY || a->report.origins[i].declared_tag!=TAG_STRUCT)continue;
+        if(!analysis_work(a,ORIGINS))return 0;
+        Value content=a->children[i];merge(&content,a->all_writes[i]);
+        uint16_t layout=a->required_record_layout[i];
+        if(!layout || content.unknown || content.tags!=BIT(TAG_STRUCT) || !content.origins)
+            return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require independent record origins for nominal array contents.");
+        for(uint32_t j=0;j<a->report.origin_count;j++)if(content.origins&(UINT64_C(1)<<j)) {
+            if(a->origin_kind[j]!=NVM_HEAP_ORIGIN_RECORD ||
+               a->plan->record_to_layout[a->record_ordinal[j]]!=(uint32_t)(layout-1))
+                return stop(a,NVM_ARRAY_UNRESOLVED,0,0,"I require the exact nominal element identity for every historical array write.");
+        }
+    }
+    return 1;
+}
+/* I impose nested child obligations over the final monotone flow summaries. */
 static int ra_check_constraints(Analysis *a) {
+    if(a->nominal_arrays && !ra_check_nominal_constraints(a))return 0;
     if(a->nested_arrays&NESTED_DEPTH3)return ra_check_depth_three(a);
     uint64_t converted_children=0;
     if(!analysis_work(a,ORIGINS*16u))return 0;
@@ -238,6 +280,7 @@ static int ra_check_constraints(Analysis *a) {
     for(uint32_t i=0;i<a->report.origin_count;i++)if(a->origin_kind[i]==NVM_HEAP_ORIGIN_ARRAY) {
         Value writes=a->all_writes[i],children=a->children[i];
         uint8_t declared=a->report.origins[i].declared_tag;
+        if(declared==TAG_STRUCT)continue;
         uint16_t allowed=declared==TAG_ARRAY?BIT(TAG_ARRAY):RECORD_ARRAY_LEAVES;
         if(!(allowed&BIT(declared)) || writes.unknown || children.unknown ||
            (declared!=TAG_ARRAY && (writes.origins || children.origins)) ||

@@ -310,7 +310,7 @@ static void refusals(void){
     c.ownership[type]=TAG_STRUCT;
     size_t referent=type+4;
     b32(c.ownership,&referent,1);
-    declaration_without_flow(&c,"exact bounded field element tags");
+    declaration_without_flow(&c,"scalar or string fields in each nominal array element");
     basic(&c,TAG_INT,true);
     size_t union_field=4+2*(8+12)+8;
     c.layouts[union_field]=TAG_UNION;

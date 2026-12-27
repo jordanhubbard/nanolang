@@ -85,6 +85,12 @@ static bool ordinary_map_pair(const TypeInfo *t,uint8_t *value_out) {
     return true;
 }
 
+static uint32_t ordinary_record_index(ASTNode *const *records,unsigned count,const char *name) {
+    if(name)for(unsigned i=0;i<count;i++)
+        if(!strcmp(name,records[i]->as.struct_def.name))return i;
+    return NVM_V2_NO_INDEX;
+}
+
 static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modules) {
     NvmModule *module=cg->module;
     if(!cg->struct_count || cg->enum_count || cg->union_count || cg->extern_count || cg->passive ||
@@ -116,7 +122,9 @@ static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modul
     if(!data || !items){free(data);free(items);cg_error(cg,0,"I cannot allocate ordinary declaration facts");return;}
     NvmV2Layouts layouts={items,count};
     bool supported=true;
-    uint32_t arrays=0,maps=0;uint8_t elements[16]={0},map_value=TAG_VOID;
+    uint32_t arrays=0,maps=0;
+    uint8_t elements[16]={0},map_value=TAG_VOID;
+    bool nominal_elements[MAX_STRUCT_DEFS]={0};
     for(unsigned i=0;i<count && supported;i++) {
         ASTNode *node=records[i];int fields=node->as.struct_def.field_count;
         if(fields<0 || fields>UINT16_MAX){supported=false;break;}
@@ -138,8 +146,16 @@ static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modul
             if(tag==TAG_ARRAY) {
                 TypeInfo *element=info?info->element_type:NULL;
                 uint8_t elem=element?ordinary_slot_tag(element->base_type):TAG_COUNT;
-                if(!element || element->type_param_count || element->service_declaration || element->generic_name ||
+                if(!element || element->type_param_count || element->service_declaration ||
+                   (element->generic_name && elem!=TAG_STRUCT) ||
                    (node->as.struct_def.field_element_types && node->as.struct_def.field_element_types[j]!=element->base_type)) {supported=false;break;}
+                if(elem==TAG_STRUCT) {
+                    uint32_t record=ordinary_record_index(records,count,element->generic_name);
+                    if(record==NVM_V2_NO_INDEX || element->element_type){supported=false;break;}
+                    nominal_elements[record]=true;arrays++;
+                    items[i].fields[j]=(NvmV2LayoutField){tag,child,NVM_V2_NO_INDEX};
+                    continue;
+                }
                 if(elem==TAG_ARRAY) {
                     TypeInfo *inner=element->element_type;
                     bool depth_three=inner && inner->base_type==TYPE_ARRAY;
@@ -158,7 +174,7 @@ static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modul
             }
             if(tag==TAG_STRUCT) {
                 const char *name=node->as.struct_def.field_type_names?node->as.struct_def.field_type_names[j]:NULL;
-                if(name)for(unsigned k=0;k<count;k++)if(!strcmp(name,records[k]->as.struct_def.name))child=k;
+                child=ordinary_record_index(records,count,name);
                 if(child==NVM_V2_NO_INDEX){supported=false;break;}
             }
             if(tag==TAG_COUNT){supported=false;break;}
@@ -193,6 +209,8 @@ static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modul
     if(supported && (arrays || maps)) {
         uint32_t types=0,index[16]={0};
         for(unsigned i=0;i<16;i++)if(elements[i])index[i]=types++;
+        uint32_t record_index[MAX_STRUCT_DEFS]={0};
+        for(unsigned i=0;i<count;i++)if(nominal_elements[i])record_index[i]=types++;
         size_t extra=12u+(arrays?16u+(size_t)types*8u+(size_t)arrays*12u:0u)+
             (maps?(map_value==TAG_INT?44u:36u)+(size_t)maps*12u:0u);
         if(extra>UINT32_MAX-size){supported=false;}
@@ -214,18 +232,26 @@ static void publish_ordinary_authority(CG *cg,ASTNode *program,ModuleList *modul
                         i>=8?index[i-7]:NVM_V2_NO_INDEX;
                     ordinary_word(data+at+4,reference,4);at+=8;
                 }
+                for(unsigned i=0;i<count;i++)if(nominal_elements[i]) {
+                    data[at]=TAG_STRUCT;
+                    ordinary_word(data+at+4,i,4);at+=8;
+                }
                 ordinary_word(data+at,arrays,4);at+=4;
                 for(unsigned i=0;i<count;i++)for(unsigned j=0;j<items[i].field_count;j++)
                     if(items[i].fields[j].type_tag==TAG_ARRAY) {
-                        uint8_t elem=ordinary_slot_tag(records[i]->as.struct_def.field_type_info[j]->element_type->base_type);
+                        TypeInfo *element=records[i]->as.struct_def.field_type_info[j]->element_type;
+                        uint8_t elem=ordinary_slot_tag(element->base_type);
                         if(elem==TAG_ARRAY) {
                             TypeInfo *inner=records[i]->as.struct_def.field_type_info[j]->element_type->element_type;
                             if(inner->base_type==TYPE_ARRAY)elem=(uint8_t)(11+ordinary_slot_tag(inner->element_type->base_type));
                             else {uint8_t leaf=ordinary_slot_tag(inner->base_type);
                                 if(leaf==TAG_STRING)elem=8;else if(leaf!=TAG_INT)elem=(uint8_t)(7+leaf);}
                         }
+                        uint32_t type=element->base_type==TYPE_STRUCT
+                            ?record_index[ordinary_record_index(records,count,element->generic_name)]
+                            :index[elem-1];
                         ordinary_word(data+at,i,4);ordinary_word(data+at+4,j,2);
-                        ordinary_word(data+at+8,index[elem-1],4);at+=12;
+                        ordinary_word(data+at+8,type,4);at+=12;
                     }
                 }
                 if(maps) {

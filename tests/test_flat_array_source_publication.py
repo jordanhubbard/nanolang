@@ -77,7 +77,7 @@ class FlatArraySourcePublication(unittest.TestCase):
 
     def exercise(self, source, elements, run=True, modules=None, layout_count=1,
                  array_layout=0, expected_opcode=None, *, compilers=None,
-                 expected_layouts=None, swapped_layouts=None):
+                 expected_layouts=None, swapped_layouts=None, forged_write=None):
         for compiler in compilers if compilers is not None else self.producers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-flat-source-') as directory:
                 work=Path(directory); program=work/'source.nano'; module=work/'source.nvm'
@@ -114,6 +114,9 @@ class FlatArraySourcePublication(unittest.TestCase):
                             self.assertLess(ref,len(rows))
                             self.assertIn(rows[ref],(1,2,3,4,5,7,8,9,10,11))
                             rows.append({1:7,5:8,2:9,3:10,4:11,7:12,9:13,10:14,11:15,8:16}[rows[ref]])
+                        elif tag==8:
+                            self.assertLess(ref,layout_count)
+                            rows.append((tag,ref))
                         else:
                             self.assertEqual(ref,0xffffffff);rows.append(tag)
                     required=set(elements)
@@ -123,12 +126,14 @@ class FlatArraySourcePublication(unittest.TestCase):
                     if 8 in required: required.add(5)
                     for code in (9,10,11):
                         if code in required: required.add(code-7)
-                    ordered=sorted(required)
+                    primitive=sorted(element for element in required if isinstance(element,int))
+                    nominal=sorted(element for element in required if isinstance(element,tuple))
+                    ordered=primitive+nominal
                     expected_rows=[(7,ordered.index(1)) if element==7 else
                                    (7,ordered.index(5)) if element==8 else
                                    (7,ordered.index({12:7,13:9,14:10,15:11,16:8}[element])) if element>=12 else
                                    (7,ordered.index(element-7)) if element>=9 else
-                                   (element,0xffffffff) for element in ordered]
+                                   (element,0xffffffff) for element in primitive]+nominal
                     self.assertEqual(wire_rows,expected_rows)
                     bindings=struct.unpack_from('<I',facts,at)[0];at+=4
                     actual=[]
@@ -153,20 +158,32 @@ class FlatArraySourcePublication(unittest.TestCase):
                     assembly=work/'roundtrip.nasm';roundtrip=work/'roundtrip.nvm';assembly.write_text(dump)
                     self.run_command(ROOT/'bin/nanoisa','asm',assembly,'-o',roundtrip)
                     self.assertEqual(self.run_command(ROOT/'bin/nanoisa','dump',roundtrip).stdout,dump)
-                    # Wrong scalar element remains a structurally valid envelope but must fail actual flow.
                     forged=bytearray(facts); payload=prefix+4
                     for _ in range(count):
                         locals_,_=struct.unpack_from('<HH',forged,payload);payload+=4+8*(locals_+1)
                     first_type=payload+24
-                    forged[first_type]=5 if forged[first_type]!=5 else 1
                     stripped=re.sub(r'^\.ownership "[0-9a-f]*"\n','',dump,flags=re.M)
-                    # Well-formed but unproved element flow is UNRESOLVED: no optional publication.
-                    self.assert_unresolved(work, query, stripped+'\n.ownership "'+forged.hex()+'"\n')
+                    if primitive:
+                        # I keep the envelope well formed while changing the first leaf.
+                        forged[first_type]=5 if forged[first_type]!=5 else 1
+                        self.assert_unresolved(work, query, stripped+'\n.ownership "'+forged.hex()+'"\n')
+                    if len(nominal)==2:
+                        forged=bytearray(facts)
+                        first=first_type+len(primitive)*8
+                        struct.pack_into('<I',forged,first+4,nominal[1][1])
+                        struct.pack_into('<I',forged,first+12,nominal[0][1])
+                        self.assert_unresolved(work, query, stripped+'\n.ownership "'+forged.hex()+'"\n',
+                                               'exact nominal element identity')
+                    if forged_write is not None:
+                        old,new=forged_write
+                        self.assertIn(old,dump)
+                        self.assert_unresolved(work, query, dump.replace(old,new,1),
+                                               'exact nominal element identity')
                     if swapped_layouts is not None:
                         original = re.sub(r'^\.layouts "[0-9a-f]*"\n', '', dump, flags=re.M)
                         self.assert_unresolved(work, query, original+'\n.layouts "'+swapped_layouts.hex()+'"\n',
                                                'exact nested nominal identity')
-                    malformed=bytearray(facts);struct.pack_into('<I',malformed,first_type+4,0)
+                    malformed=bytearray(facts);struct.pack_into('<I',malformed,first_type+4,layout_count if not primitive else 0)
                     malformed_text=stripped+'\n.ownership "'+malformed.hex()+'"\n'
                     self.assertEqual(query(malformed_text.encode()),-1)
                     binding_count_at=first_type+types*8
@@ -181,6 +198,8 @@ class FlatArraySourcePublication(unittest.TestCase):
                         self.assertEqual(query(invalid_text.encode()),-1)
                     self.assertEqual(query(dump.encode()),1)
                 if run:
+                    if elements is not None and nominal:
+                        module=roundtrip
                     self.run_command(ROOT/'bin/nano_vm',module)
                     native=work/'native.c';binary=work/'native'
                     self.run_command(ROOT/'bin/nvm2c',module,'-o',native)
@@ -519,6 +538,66 @@ fn main() -> int {
 shadow main { assert (== (main) 0) }
 ''', [1, 8], modules=modules, layout_count=4, array_layout=[(0, 0), (1, 0)],
             compilers=compilers, expected_layouts=layouts, swapped_layouts=swapped)
+
+    def test_nominal_record_arrays_preserve_imported_identity_through_aliases(self):
+        compilers = os.environ.get('NANO_FLAT_ARRAY_BOUND_COMPILERS',
+                                   str(ROOT/'bin/nano_virt')).split(',')
+        modules = {
+            name+'.nano': f'module {name.title()}\npub struct Entry {{ value: int, label: string }}\n'
+            for name in ('left','right')
+        }
+        layouts = bytes.fromhex(
+            '04000000 '
+            '00000200 ffffffff 01000000 ffffffff ffffffff 05000000 ffffffff ffffffff '
+            '00000200 ffffffff 01000000 ffffffff ffffffff 05000000 ffffffff ffffffff '
+            '00000100 ffffffff 08000000 03000000 ffffffff '
+            '00000300 ffffffff 07000000 ffffffff ffffffff 07000000 ffffffff ffffffff '
+            '07000000 ffffffff ffffffff '
+        )
+        self.exercise('''module "left.nano" as left
+module "right.nano" as right
+struct Envelope { pair: Pair }
+struct Pair { left_rows: array<left.Entry>, right_rows: array<right.Entry>, counts: array<array<array<int>>> }
+
+fn forward(value: T) -> T { return value }
+shadow forward { assert (== (forward 7) 7) }
+
+fn main() -> int {
+    let left_rows: array<left.Entry> = [left.Entry { value: 7, label: "first" }]
+    let right_rows: array<right.Entry> = [right.Entry { value: 11, label: "right" }]
+    let pair: Pair = (forward Pair { left_rows: left_rows, right_rows: right_rows, counts: [[[23]]] })
+    let envelope: Envelope = Envelope { pair: pair }
+    (array_set left_rows 0 left.Entry { value: 13, label: "replaced" })
+    (array_set left_rows 0 left.Entry { value: 17, label: (+ "up" "dated") })
+    let left_entry: left.Entry = (at envelope.pair.left_rows 0)
+    let right_entry: right.Entry = (at envelope.pair.right_rows 0)
+    assert (== left_entry.value 17)
+    assert (== left_entry.label "updated")
+    assert (== right_entry.value 11)
+    assert (== right_entry.label "right")
+    assert (== (at (at (at envelope.pair.counts 0) 0) 0) 23)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', [(8,0),(8,1),12], modules=modules, layout_count=4, array_layout=[(3,0),(3,1),(3,2)],
+            compilers=compilers, expected_layouts=layouts,
+            forged_write=('AGG_PACK 0 0 0 2\n  ARR_SET', 'AGG_PACK 0 1 0 2\n  ARR_SET'))
+
+    def test_nominal_array_without_independent_element_evidence_stays_optional(self):
+        self.exercise('''struct Box { rows: array<Row> }
+struct Row { value: int }
+fn main() -> int {
+    let box: Box = Box { rows: [] }
+    assert (== (array_length box.rows) 0)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', None)
+        self.exercise('''struct Unused { rows: array<Row> }
+struct Row { value: int }
+fn main() -> int { return 0 }
+shadow main { assert (== (main) 0) }
+''', None)
 
     def test_large_closed_module_omits_optional_envelope(self):
         functions='\n'.join(f'fn chain_{i}() -> int {{ return '+(f'(chain_{i+1})' if i<259 else '0')+' }' for i in range(260))
