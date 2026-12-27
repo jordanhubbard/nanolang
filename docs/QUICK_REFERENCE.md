@@ -587,8 +587,15 @@ make lsp          # Build language server (nanolang-lsp)
 make dap          # Build debug adapter (nanolang-dap)
 make test         # Run tests with C backend
 make test-vm      # Run tests with VM backend
-make install      # Install all binaries
+make bootstrap3   # Build and verify my self-hosted compiler
+make install      # Install my compiler, tools, and public runtimes
 ```
+
+I require `make bootstrap3` to succeed in a separate invocation before
+`make install` writes to `PREFIX`.
+On Linux and Darwin I install my verified Stage 2 host libraries under
+`PREFIX/lib/nanolang/compiler-hosts`. I find my installed tools from the
+location of `PREFIX/bin/nanoc`. You can also set `NANOLANG_ROOT` to `PREFIX`.
 
 ## Common Mistakes
 

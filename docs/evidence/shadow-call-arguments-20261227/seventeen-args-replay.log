@@ -1,0 +1,24 @@
+=== Source SHA-256 ===
+396402e48156cf503c5832fc6b341adb073c672c3d5e43d106c11b401e1a8474  docs/evidence/shadow-call-arguments-20261227/seventeen_args.nano
+=== Instrumented interpreter (bin/nano) ===
+Warning at line 34, column 2: Unused variable 'selected'
+exit_code=0
+=== Instrumented C compiler + shadow + native (bin/nanoc_c) ===
+Warning at line 34, column 2: Unused variable 'selected'
+compile_exit_code=0
+native_exit_code=0
+=== NanoVirt module emission (bin/nano_virt --emit-nvm) ===
+Warning at line 34, column 2: Unused variable 'selected'
+emit_exit_code=0
+846f592792702e8c5f33f5656892eb17e6ccc0898338d1955bd5115153f69e9a  docs/evidence/shadow-call-arguments-20261227/seventeen_args.nvm
+=== NanoVM verification and execution (bin/nano_vm) ===
+vm_exit_code=0
+=== Deliberate shadow failure preserves prior output byte-for-byte ===
+33af515b506f87acfb35dc4b000083e8ac5f6eab04f2c2a346f91143b37ac4e8  /tmp/issue-1085-run-s1YIVE/prior_out
+Warning at line 34, column 2: Unused variable 'selected'
+  Shadow test 'main' FAILED: 1 failure(s)
+  First failure at line 45, column 15
+I will not publish output after failed shadow execution.
+Shadow tests failed
+shadow_fail_exit_code=1
+33af515b506f87acfb35dc4b000083e8ac5f6eab04f2c2a346f91143b37ac4e8  /tmp/issue-1085-run-s1YIVE/prior_out

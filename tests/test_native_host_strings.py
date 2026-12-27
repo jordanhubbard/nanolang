@@ -66,7 +66,7 @@ shadow main { assert (== (main) 0) }
             cc = shlex.split(os.environ.get('CC', 'cc'))
             self.command([*cc, '-std=c11', '-O1', '-g', '-Wall', '-Wextra', '-Werror',
                           '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
-                          generated, '-o', binary, '-lm'])
+                          generated, ROOT / 'src/utf8.c', '-o', binary, '-lm'])
             native = self.command([binary])
             self.assertEqual(vm.stdout, 'aa,bb\n\nonly\nλ::::z\n')
             self.assertEqual(native.stdout, vm.stdout)
@@ -83,7 +83,7 @@ shadow main { assert (== (main) 0) }
             ('"" "vm_str_join" string array string\n.import_kind 0 coprocess', '',
              'exact builtin host ABI'),
             ('"" "vm_str_join" string array string',
-             'ARR_NEW 1\nPUSH_STR separator\nCALL_EXTERN 0\nPOP\n', 'argument kind mismatch'),
+             'ARR_NEW 1\nPUSH_STR separator\nCALL_EXTERN 0\nPOP\n', 'I require STRING-array join storage'),
         )
         with tempfile.TemporaryDirectory(prefix='nano-host-join-refusal-') as tmp:
             asm, module, output = (Path(tmp) / name for name in ('join.nasm', 'join.nvm', 'join.c'))

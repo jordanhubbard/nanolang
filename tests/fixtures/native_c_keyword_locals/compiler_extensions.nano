@@ -1,0 +1,41 @@
+fn total(__typeof_unqual: int) -> int {
+    let __typeof_unqual__: int = (+ __typeof_unqual 1)
+    let _ExtInt: int = (+ __typeof_unqual__ 1)
+    let _Float16: int = (+ _ExtInt 1)
+    let _Float32: int = (+ _Float16 1)
+    let _Float32x: int = (+ _Float32 1)
+    let _Float64: int = (+ _Float32x 1)
+    let _Float64x: int = (+ _Float64 1)
+    let _Float128: int = (+ _Float64x 1)
+    let _Float128x: int = (+ _Float128 1)
+    let __bf16: int = (+ _Float128x 1)
+    let __float128: int = (+ __bf16 1)
+    let __ibm128: int = (+ __float128 1)
+    let __int128: int = (+ __ibm128 1)
+    let __regcall: int = (+ __int128 1)
+    let __builtin_bit_cast: int = (+ __regcall 1)
+    let __builtin_choose_expr: int = (+ __builtin_bit_cast 1)
+    let __builtin_convertvector: int = (+ __builtin_choose_expr 1)
+    let __builtin_shufflevector: int = (+ __builtin_convertvector 1)
+    let __builtin_types_compatible_p: int = (+ __builtin_shufflevector 1)
+    let __builtin_vectorelements: int = (+ __builtin_types_compatible_p 1)
+    let __null: int = (+ __builtin_vectorelements 1)
+    let _Pragma: int = (+ __null 1)
+    if (> _Pragma 0) {
+        let __typeof_unqual: int = (+ __typeof_unqual 1)
+        assert (== _Pragma (+ __typeof_unqual 21))
+    }
+    return (+ 1 _Pragma)
+}
+
+shadow total {
+    assert (== (total 19) 42)
+    assert (== (total 0) 23)
+}
+
+fn main() -> int {
+    (println (total 19))
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

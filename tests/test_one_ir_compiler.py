@@ -514,7 +514,9 @@ fn main() -> int {
     let nasm: string = (str_concat root "/first.nasm")
     let first_path: string = (str_concat root "/first.nvm")
     let second_path: string = (str_concat root "/second.nvm")
-    assert (== (file_write nasm assembly) 0)
+    unsafe {
+        assert (== (file_write nasm assembly) 0)
+    }
     assert (== (isa.assemble_save nasm first_path) 0)
     assert (== (isa.assemble_text_save assembly second_path) 0)
     let first: string = (isa.load_print first_path)
@@ -534,6 +536,7 @@ fn main() -> int {
     (println "facade-ok")
     return 0
 }
+shadow main { assert (== (main) 0) }
 '''.replace('__FACADE_ROOT__', str(work)))
             self.run_checked([ROOT / "bin/nano_virt", source, "--emit-nvm", "-o", module])
             self.assertEqual(self.run_checked([ROOT / "bin/nano_vm", module, "--", work]), b"facade-ok\n")

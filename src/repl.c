@@ -235,6 +235,7 @@ typedef struct {
     EnumImport *enum_imports;
     EffectImport *effect_imports;
     char *current_module;        /* owned copy of the name */
+    bool current_module_is_unsafe;
     bool builtins_registered;
 } ReplCheckpoint;
 
@@ -276,6 +277,7 @@ static void repl_checkpoint_take(Environment *env, ReplCheckpoint *cp) {
             exit(1);
         }
     }
+    cp->current_module_is_unsafe = env->current_module_is_unsafe;
     cp->builtins_registered = env->builtins_registered;
 }
 
@@ -303,19 +305,34 @@ static void *repl_take_tail(void *array, int *count, int keep, size_t size, int 
     return tail;
 }
 
+/* Array parameter placeholders are owned by the live environment's
+ * checker_allocations list; detach them before free_environment(scratch)
+ * runs static-array reclamation so they are freed once at session exit. */
+static void repl_detach_checker_owned_arrays(const Environment *owner,
+                                             Symbol *symbols, int count) {
+    for (int i = 0; i < count; i++) {
+        if (symbols[i].value.type == VAL_ARRAY &&
+            env_is_checker_allocation(owner, symbols[i].value.as.array_val)) {
+            symbols[i].value = create_void();
+        }
+    }
+}
+
 static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
                                     ReplPrograms *programs) {
-    /* Checker placeholders and header constants: names and nominal names are
-     * owned; an unevaluated input never stored a runtime value in them. */
+    /* Everything withdrawn from growing registries is disposed of by the
+     * environment's own teardown, including checker placeholder values such
+     * as struct parameter copies (#1227). */
+    Environment *scratch = calloc(1, sizeof *scratch);
+    if (!scratch) {
+        fprintf(stderr, "error: out of memory withdrawing a rejected REPL input\n");
+        exit(1);
+    }
     if (env->symbol_count > cp->symbols) {
         env_symbol_index_invalidate(env);
-        for (int s = cp->symbols; s < env->symbol_count; s++) {
-            free(env->symbols[s].name);
-            free(env->symbols[s].struct_type_name);
-            env->symbols[s].name = NULL;
-            env->symbols[s].struct_type_name = NULL;
-        }
-        env->symbol_count = cp->symbols;
+        scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, cp->symbols,
+                                          sizeof(Symbol), &scratch->symbol_count);
+        repl_detach_checker_owned_arrays(env, scratch->symbols, scratch->symbol_count);
     }
 
     /* Function names and bodies borrow the tracked ASTs; the name index
@@ -340,12 +357,6 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
             mod->struct_count = cp->module_struct_counts[i];
     }
 
-    /* Everything else is disposed of by the environment's own teardown. */
-    Environment *scratch = calloc(1, sizeof *scratch);
-    if (!scratch) {
-        fprintf(stderr, "error: out of memory withdrawing a rejected REPL input\n");
-        exit(1);
-    }
     scratch->structs = repl_take_tail(env->structs, &env->struct_count, cp->structs,
                                       sizeof(StructDef), &scratch->struct_count);
     scratch->enums = repl_take_tail(env->enums, &env->enum_count, cp->enums,
@@ -403,6 +414,7 @@ static void repl_checkpoint_restore(Environment *env, ReplCheckpoint *cp,
         env->current_module = env_own_checker_allocation(env, cp->current_module);
         cp->current_module = NULL;
     }
+    env->current_module_is_unsafe = cp->current_module_is_unsafe;
     env->builtins_registered = cp->builtins_registered;
 
     while (module_cache_count() > cp->module_cache) {
@@ -480,13 +492,15 @@ static int collect_checked_lets(Environment *env, int before, ASTNode *program,
 static void drop_checker_placeholders(Environment *env, int before) {
     if (env->symbol_count <= before) return;
     env_symbol_index_invalidate(env);
-    for (int s = before; s < env->symbol_count; s++) {
-        free(env->symbols[s].name);
-        free(env->symbols[s].struct_type_name);
-        env->symbols[s].name = NULL;
-        env->symbols[s].struct_type_name = NULL;
+    Environment *scratch = calloc(1, sizeof *scratch);
+    if (!scratch) {
+        fprintf(stderr, "error: out of memory dropping REPL checker placeholders\n");
+        exit(1);
     }
-    env->symbol_count = before;
+    scratch->symbols = repl_take_tail(env->symbols, &env->symbol_count, before,
+                                      sizeof(Symbol), &scratch->symbol_count);
+    repl_detach_checker_owned_arrays(env, scratch->symbols, scratch->symbol_count);
+    free_environment(scratch);
 }
 
 static void attach_checked_let(Environment *env, int before_eval, ReplCheckedLet *let) {
@@ -684,8 +698,23 @@ static bool repl_definitions_match(const ASTNode *live, const ASTNode *next) {
     return true;
 }
 
+static Function *repl_reload_target(Environment *env, const char *name,
+                                    const ASTNode *loaded_module) {
+    /* I keep name-based patches for files supplied as standalone patches.
+     * For an imported file I use its cached source, including alternate paths. */
+    if (!loaded_module) return env_get_function(env, name);
+    for (int i = 0; i < env->function_count; i++) {
+        Function *live = &env->functions[i];
+        if (live->name && !live->alias_of && !live->lexical_scope &&
+            strcmp(live->name, name) == 0 &&
+            get_cached_module_ast(live->source_file) == loaded_module) return live;
+    }
+    return NULL;
+}
+
 typedef struct {
     ASTNode *item;
+    int live_slot;
     Type return_type;
     bool unchanged;
 } ReplPatch;
@@ -771,13 +800,15 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
     /* Function records in tmp own checker allocations (names, type info) that
      * die with tmp, so I only borrow AST-owned fields from the tracked program.
      * I decide every patch before touching the live environment. */
+    const char *module_source = get_cached_module_source_path(path);
+    const ASTNode *loaded_module = get_cached_module_ast(module_source);
     int new_count = 0, patch_count = 0, unchanged_count = 0;
     for (int i = 0; i < n_items; i++) {
         ASTNode *item = program->as.program.items[i];
         if (item->type != AST_FUNCTION || !item->as.function.name) continue;
         Function *checked = env_get_function(tmp, item->as.function.name);
         if (!checked || !checked->body) continue;
-        Function *live = env_get_function(env, item->as.function.name);
+        Function *live = repl_reload_target(env, item->as.function.name, loaded_module);
         if (live && live->body) {
             /* Callers already admitted were checked against the live
              * signature; a changed signature would make them unsound. */
@@ -792,6 +823,7 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
             bool unchanged = repl_definitions_match(live->body, item->as.function.body);
             patches[patch_count++] = (ReplPatch){
                 .item = item,
+                .live_slot = (int)(live - env->functions),
                 .return_type = checked->return_type,
                 .unchanged = unchanged
             };
@@ -829,9 +861,13 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         ReplCheckpoint checkpoint;
         repl_checkpoint_take(env, &checkpoint);
         wrapper.as.program.count = new_count;
+        /* I retain the cache-owned source after this command's input is freed. */
+        const char *saved_source_file = env_current_file(env);
+        if (module_source) env_set_current_file(env, module_source);
         typecheck_set_current_file(path);
         int symbols_before = env->symbol_count;
         bool added_ok = type_check_module(&wrapper, env);
+        env_set_current_file(env, saved_source_file);
         typecheck_set_current_file("<repl>");
         /* Parameters and locals the checker bound are placeholders, not
          * session variables; ordinary admission drops them the same way. */
@@ -854,8 +890,8 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
                 printf("; %s [unchanged]\n", item->as.function.name);
             continue;
         }
-        Function *live = env_get_function(env, item->as.function.name);
-        if (!live || !live->body) continue;
+        /* I keep the selected slot across new declarations that grow the array. */
+        Function *live = &env->functions[patch->live_slot];
         live->body = item->as.function.body;
         live->params = item->as.function.params;
         live->param_count = item->as.function.param_count;

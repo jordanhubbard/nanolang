@@ -4660,30 +4660,46 @@ coverage-check: coverage.info
 		echo "⚠️  bc not found — skipping numeric threshold check"; \
 	fi
 
-# Install binaries
-install: $(COMPILER) vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
-	install -d $(PREFIX)/bin
-	install -m 755 $(COMPILER) $(PREFIX)/bin/nanoc
-	install -m 755 bin/nano_virt $(PREFIX)/bin/nano_virt
-	install -m 755 bin/nano_vm $(PREFIX)/bin/nano_vm
-	install -m 755 bin/nano_cop $(PREFIX)/bin/nano_cop
-	install -m 755 bin/nano_vmd $(PREFIX)/bin/nano_vmd
-	install -m 755 bin/nanoisa $(PREFIX)/bin/nanoisa
-	install -m 755 bin/nvm2c $(PREFIX)/bin/nvm2c
-	install -m 644 bin/nano_aot_runtime.o $(PREFIX)/bin/nano_aot_runtime.o
-ifeq ($(UNAME_S),Linux)
-	install -m 755 bin/nano_as_capture.so $(PREFIX)/bin/nano_as_capture.so
+# My Linux archive packager adds the C seed's tracked runtime closure after staging.
+.PHONY: install stage-release-archive
+stage-release-archive: $(COMPILER_C)
+prefix_install_targets := stage-release-archive
+
+# I require the self-hosted compiler before any prerequisite writes to the prefix.
+ifeq ($(wildcard $(SENTINEL_BOOTSTRAP3)),)
+install:
+	@printf '%s\n' 'I require `make bootstrap3` before `make install`.' >&2
+	@exit 1
+else
+install: $(COMPILER)
+prefix_install_targets += install
 endif
-	@echo "Installed to $(PREFIX)/bin (nanoc, nano_virt, nano_vm, nano_cop, nano_vmd, nanoisa, nvm2c, nano_aot_runtime.o; explicit File runtime package)"
+
+$(prefix_install_targets): vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+$(prefix_install_targets):
+	install -d "$(PREFIX)/bin"
+	install -m 755 bin/nano_virt "$(PREFIX)/bin/nano_virt"
+	install -m 755 bin/nano_vm "$(PREFIX)/bin/nano_vm"
+	install -m 755 bin/nano_cop "$(PREFIX)/bin/nano_cop"
+	install -m 755 bin/nano_vmd "$(PREFIX)/bin/nano_vmd"
+	install -m 755 bin/nanoisa "$(PREFIX)/bin/nanoisa"
+	install -m 755 bin/nvm2c "$(PREFIX)/bin/nvm2c"
+	install -m 644 bin/nano_aot_runtime.o "$(PREFIX)/bin/nano_aot_runtime.o"
+ifeq ($(UNAME_S),Linux)
+	install -m 755 bin/nano_as_capture.so "$(PREFIX)/bin/nano_as_capture.so"
+endif
+	$(if $(filter install,$@),$(BOOTSTRAP_NANOISA) install --prefix "$(PREFIX)" --timeout $(BOOTSTRAP_NANOISA_TIMEOUT),install -m 755 "$<" "$(PREFIX)/bin/nanoc")
+	@echo "I installed nanoc, my tools, and my explicit public runtimes to $(PREFIX)."
 
 uninstall:
+	rm -rf "$(PREFIX)/lib/nanolang/compiler-hosts"
 	rm -f "$(PREFIX)/bin/nano-resolver"
 	rm -f "$(PREFIX)/lib/libnano_file_runtime.a" "$(PREFIX)/bin/nvm2c" "$(PREFIX)/bin/nano_aot_runtime.o"
 	@for header in $(FILE_PUBLIC_HEADERS); do rm -f "$(PREFIX)/include/nanolang/file/$$header"; done
 ifeq ($(UNAME_S),Linux)
-	rm -f $(PREFIX)/bin/nano_as_capture.so
+	rm -f "$(PREFIX)/bin/nano_as_capture.so"
 endif
-	rm -f $(PREFIX)/bin/nanoc $(PREFIX)/bin/nano_virt $(PREFIX)/bin/nano_vm $(PREFIX)/bin/nano_cop $(PREFIX)/bin/nano_vmd $(PREFIX)/bin/nanoisa
+	rm -f "$(PREFIX)/bin/nanoc" "$(PREFIX)/bin/nano_virt" "$(PREFIX)/bin/nano_vm" "$(PREFIX)/bin/nano_cop" "$(PREFIX)/bin/nano_vmd" "$(PREFIX)/bin/nanoisa"
 	@echo "Uninstalled from $(PREFIX)/bin"
 
 # Valgrind checks
@@ -4886,7 +4902,7 @@ help:
 	@echo "  make coverage-report - Generate HTML coverage report + threshold check (requires lcov)"
 	@echo "  make coverage-check  - Check coverage.info meets threshold (COVERAGE_THRESHOLD=$(COVERAGE_THRESHOLD))"
 	@echo "  make valgrind        - Run memory checks with valgrind"
-	@echo "  make install         - Install to $(PREFIX)/bin"
+	@echo "  make install         - Install to $(PREFIX)/bin after make bootstrap3"
 	@echo "  make uninstall       - Uninstall from $(PREFIX)/bin (for example, PREFIX=/usr/local make uninstall)"
 	@echo "  make vscode-ext      - Build VS Code extension (npm install + compile + vsce package)"
 	@echo ""
@@ -5087,8 +5103,9 @@ $(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
 test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_match_or_source_contracts
 
-.PHONY: test-byte-conversion-cseed test-byte-conversion-stages test-byte-conversion-installed
-test-byte-conversion-cseed: stage1 nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+.PHONY: test-byte-conversion-cseed test-byte-conversion-seeds test-byte-conversion-stages test-byte-conversion-installed
+test-byte-conversion-cseed: stage1
+test-byte-conversion-cseed test-byte-conversion-seeds: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_byte_conversion_contracts.CSeedByteConversion tests.test_byte_conversion_contracts.NativeByteConversionRefusals
 
 test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime
@@ -7584,8 +7601,9 @@ test-computed-u8-context: bootstrap nano_virt nanoisa_dump nano_vm nvm2c
 
 .PHONY: test-match-coverage-metadata
 test-units: test-match-coverage-metadata
-test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c
-	python3 -m unittest -v tests.test_match_coverage_metadata
+test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c $(if $(NANOLANG_MATCH_COMPILERS),,$(BIN_DIR)/nanoc_match_or_source)
+	NANOLANG_MATCH_COMPILERS="$${NANOLANG_MATCH_COMPILERS:-$(CURDIR)/$(BIN_DIR)/nano_virt:$(CURDIR)/$(BIN_DIR)/nanoc_match_or_source}" \
+		python3 -m unittest -v tests.test_match_coverage_metadata
 
 .PHONY: test-shadow-trace-names
 test-shadow-trace-names:
@@ -8014,7 +8032,7 @@ test-nano-cli-tracing: $(INTERPRETER)
 test-units: test-nano-cli-tracing
 
 .PHONY: test-nvm2c-recursive-nested-array-write
-test-nvm2c-recursive-nested-array-write: nano_virt nano_vm nvm2c nvm2c-runtime
+test-nvm2c-recursive-nested-array-write: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_nvm2c_recursive_nested_array_write
 
 test-units: test-nvm2c-recursive-nested-array-write

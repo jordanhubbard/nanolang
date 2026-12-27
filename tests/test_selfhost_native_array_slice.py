@@ -10,6 +10,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 BIN = Path(os.environ.get("NANOLANG_SLICE_BIN", ROOT / "bin"))
 NVM2C = Path(os.environ.get("NANOLANG_SLICE_NVM2C", BIN / "nvm2c"))
+NATIVE_DRIVERS = ('nanoc_c', 'nanoc_stage1', 'nanoc_stage2')
+NANOISA_PRODUCERS = ('nano_virt', 'nanoc_stage1', 'nanoc_stage2')
 CASES = {
     'original': '''let values: array<int> = [10, 20, 30]
 let part: array<int> = (array_slice values 0 2)
@@ -77,7 +79,7 @@ class NativeArraySlice(unittest.TestCase):
             source.write_text(('struct Item { value: int }\n' if name=='record' else '')+
                               'fn main() -> int {\n'+body+'\nreturn 0\n}\n'
                               'shadow main { assert (== (main) 0) }\n')
-            for compiler in ('nanoc_c','nanoc_stage1','nanoc_stage2'):
+            for compiler in NATIVE_DRIVERS:
                 with self.subTest(case=name,compiler=compiler):
                     binary = self.work/(name+'-'+compiler)
                     self.command(BIN/compiler,source,'-o',binary)
@@ -88,31 +90,47 @@ class NativeArraySlice(unittest.TestCase):
                 self.command(BIN/'nano_vm','--verify-only',module)
                 self.command(BIN/'nano_vm',module)
 
-    def test_arguments_are_evaluated_once(self):
+    def test_arguments_are_evaluated_once_in_order(self):
         source = self.work/'once.nano'
         source.write_text("""let mut arrays: int = 0
 let mut starts: int = 0
 let mut lengths: int = 0
-fn values() -> array<int> { set arrays (+ arrays 1) return [7, 8, 9] }
+let mut order: int = 0
+fn values() -> array<int> {
+    set arrays (+ arrays 1)
+    set order (+ (* order 10) 1)
+    return [7, 8, 9]
+}
 shadow values { set arrays 0 assert (== (array_length (values)) 3) assert (== arrays 1) }
-fn start() -> int { set starts (+ starts 1) return 1 }
+fn start() -> int {
+    set starts (+ starts 1)
+    set order (+ (* order 10) 2)
+    return 1
+}
 shadow start { set starts 0 assert (== (start) 1) assert (== starts 1) }
-fn length() -> int { set lengths (+ lengths 1) return 2 }
+fn length() -> int {
+    set lengths (+ lengths 1)
+    set order (+ (* order 10) 3)
+    return 2
+}
 shadow length { set lengths 0 assert (== (length) 2) assert (== lengths 1) }
 fn main() -> int {
  set arrays 0 set starts 0 set lengths 0
+ set order 0
  let copy: array<int> = (array_slice (values) (start) (length))
  assert (== arrays 1) assert (== starts 1) assert (== lengths 1)
+ assert (== order 123)
  assert (== (array_length copy) 2) assert (== (at copy 0) 8)
  return 0
 }
 shadow main { assert (== (main) 0) }
 """)
-        for compiler in ('nanoc_c','nanoc_stage1','nanoc_stage2'):
+        for compiler in NATIVE_DRIVERS:
             with self.subTest(compiler=compiler):
                 binary = self.work/('once-'+compiler)
                 self.command(BIN/compiler,source,'-o',binary)
                 self.command(binary)
+        self.qualify_generated(source)
 
     def native_compilers(self):
         return [('gcc', shlex.split(os.environ.get('NMS_NATIVE_GCC', 'gcc'))),
@@ -125,26 +143,70 @@ shadow main { assert (== (main) 0) }
             env['ASAN_OPTIONS'] = override
         return env
 
-    def test_generated_helper_all_kinds_and_bits(self):
-        source = ROOT / 'tests/nanoisa/fixtures/array_slice_all_kinds.nano.txt'
-        for compiler in ('nano_virt', 'nanoc_stage1', 'nanoc_stage2'):
+    def qualify_generated(self, source):
+        for compiler in NANOISA_PRODUCERS:
             with self.subTest(producer=compiler):
-                # I retain a .nano suffix for both installed compiler drivers.
-                program = self.work / 'all-kinds.nano'
-                program.write_text(source.read_text())
-                module = self.work / ('all-kinds-' + compiler + '.nvm')
-                self.command(BIN/compiler, program, '--emit-nvm', '-o', module)
+                module = self.work / f'{source.stem}-{compiler}.nvm'
+                self.command(BIN/compiler, source, '--emit-nvm', '-o', module)
                 self.command(BIN/'nano_vm', '--verify-only', module)
                 self.command(BIN/'nano_vm', module)
                 generated = module.with_suffix('.c')
                 self.command(NVM2C, module, '-o', generated)
                 for name, cc in self.native_compilers():
                     with self.subTest(native=name):
-                        binary = self.work / ('all-kinds-' + compiler + '-' + name)
+                        binary = self.work / f'{module.stem}-{name}'
                         self.command(*cc, '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
                                      '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                                      generated, '-lm', '-o', binary)
                         self.command(binary, env=self.native_environment(name))
+
+    def test_generated_all_kinds_and_bits(self):
+        source = ROOT / 'tests/nanoisa/fixtures/array_slice_all_kinds.nano.txt'
+        program = self.work / 'all-kinds.nano'
+        program.write_text(source.read_text())
+        self.qualify_generated(program)
+
+    def test_checked_slice_preserves_nested_byte_storage(self):
+        source = self.work / 'nested-byte-slice.nano'
+        source.write_text("""fn main() -> int {
+    let bytes: array<u8> = [255, 1]
+    let rows: array<array<u8>> = []
+    let result = (array_push rows (array_slice bytes 0 1))
+    assert (== (at (at result 0) 0) 255)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""")
+        self.qualify_generated(source)
+
+    def test_checked_slice_refusals_preserve_output(self):
+        cases = {
+            'missing-length': ('(array_slice values 0)', r'array, start and length'),
+            'wrong-receiver': ('(array_slice 1 0 1)', r'array and two integer bounds'),
+            'wrong-start': ('(array_slice values true 1)', r'array and two integer bounds'),
+            'wrong-length': ('(array_slice values 0 false)', r'array and two integer bounds'),
+            'wrong-child': ('(array_push rows (array_slice values 0 1))',
+                            r"receiver's element type|match its complete element type"),
+        }
+        for case, (expression, diagnostic) in cases.items():
+            source = self.work / f'{case}.nano'
+            source.write_text(f"""fn main() -> int {{
+    let values: array<int> = [1]
+    let rows: array<array<u8>> = []
+    let result = {expression}
+    return 0
+}}
+shadow main {{ assert (== (main) 0) }}
+""")
+            for compiler in ('nanoc_c', *NANOISA_PRODUCERS):
+                with self.subTest(case=case, producer=compiler):
+                    target = self.work / f'{case}-{compiler}'
+                    emit = () if compiler == 'nanoc_c' else ('--emit-nvm',)
+                    prior_output = b'prior output'
+                    target.write_bytes(prior_output)
+                    result = self.command(BIN/compiler, source, *emit, '-o', target, expected=1)
+                    self.assertRegex(result.stdout + result.stderr, diagnostic)
+                    self.assertEqual(target.read_bytes(), prior_output)
 
     def test_generated_native_null_boundary(self):
         source = self.work / 'null-boundary.nano'
@@ -167,7 +229,7 @@ shadow main { assert (== (main) 0) }
                              '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                              generated, '-lm', '-o', binary)
                 result = self.command(binary, expected=-signal.SIGABRT, env=self.native_environment(name))
-                self.assertIn('I stopped at a native invariant', result.stderr)
+                self.assertIn('I stopped at a native invariant in narr_slice', result.stderr)
                 self.assertNotIn('runtime error:', result.stderr)
                 self.assertNotIn('ERROR: AddressSanitizer', result.stderr)
 

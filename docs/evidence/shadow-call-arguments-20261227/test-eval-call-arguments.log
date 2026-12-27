@@ -1,0 +1,9 @@
+test_actual_carrier_inline_heap_cleanup_and_denial (tests.test_eval_call_arguments.EvalCallArguments.test_actual_carrier_inline_heap_cleanup_and_denial) ... ok
+test_failed_large_call_shadow_preserves_prior_output (tests.test_eval_call_arguments.EvalCallArguments.test_failed_large_call_shadow_preserves_prior_output) ... ok
+test_large_call_propagates_handler_return_before_later_arguments (tests.test_eval_call_arguments.EvalCallArguments.test_large_call_propagates_handler_return_before_later_arguments) ... ok
+test_valid_inline_boundary_and_large_direct_lexical_computed_calls (tests.test_eval_call_arguments.EvalCallArguments.test_valid_inline_boundary_and_large_direct_lexical_computed_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 16.427s
+
+OK

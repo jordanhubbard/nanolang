@@ -291,7 +291,21 @@ static int rae_instructions_using(NvmRecordArrayExecutionPlan *p,
 static int rae_old_recipe(uint8_t op,NvmRecordArrayExecutionInstruction *r) {
     return nvm_record_array_opcode_supported(op) && rae_recipe(op,r);
 }
+static int rae_union_recipe(uint8_t op,NvmRecordArrayExecutionInstruction *r) {
+    if(op==OP_AGG_TAG) {
+        r->recipe=NVM_RA_ROOT_SCALAR;
+        r->obligations=NVM_RA_FIRST_ERROR_CLEANUP|NVM_RA_CHECK_TAGS|NVM_RA_CHECK_NOMINAL;
+        return 1;
+    }
+    if(op==OP_HALT) {
+        r->recipe=NVM_RA_ROOT_SCALAR;
+        r->obligations=NVM_RA_FIRST_ERROR_CLEANUP;
+        return 1;
+    }
+    return rae_old_recipe(op,r);
+}
 static int rae_instructions(NvmRecordArrayExecutionPlan *p) {
+    if(p->snapshot.union_count)return rae_instructions_policy(p,rae_union_recipe,1);
     return rae_instructions_using(p,rae_old_recipe);
 }
 NvmArrayEligibilityResult nvm_prepare_record_array_execution(const NvmModule *m,NvmRecordArrayExecutionPlan **out) {

@@ -1,0 +1,11 @@
+test_interpreter_vm_and_native_agree (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_interpreter_vm_and_native_agree) ... ok
+test_native_captures_mutable_callee_before_argument (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_native_captures_mutable_callee_before_argument) ... ok
+test_native_function_variable_shadows_global_function (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_native_function_variable_shadows_global_function) ... ok
+test_native_rejects_nonzero_integer_for_opaque_parameter (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_native_rejects_nonzero_integer_for_opaque_parameter) ... ok
+test_native_snapshot_restores_opaque_null_pointer_type (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_native_snapshot_restores_opaque_null_pointer_type) ... ok
+test_native_temporaries_do_not_shadow_source_variables (tests.test_native_call_argument_order.NativeCallArgumentOrder.test_native_temporaries_do_not_shadow_source_variables) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 6.975s
+
+OK

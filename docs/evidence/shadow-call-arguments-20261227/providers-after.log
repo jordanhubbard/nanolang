@@ -1,0 +1,5 @@
+bin/nano: OK
+bin/nanoc_c: OK
+bin/nano_virt: OK
+bin/nano_vm: OK
+obj/eval.o: OK

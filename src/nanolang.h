@@ -18,12 +18,11 @@
 
 #include "generated/compiler_schema.h"
 
-/* Backtrace support for assertions */
-#ifdef __APPLE__
+/* I use the libc backtrace API where libc provides it. */
+#if defined(__APPLE__) || defined(__GLIBC__)
 #include <execinfo.h>
-#include <unistd.h>
-#elif defined(__linux__)
-#include <execinfo.h>
+#endif
+#if defined(__APPLE__) || defined(__linux__)
 #include <unistd.h>
 #endif
 
@@ -1077,6 +1076,7 @@ bool env_release_map(Environment *env, void *map);
 /* Transfer one newly allocated checker-only block; NULL is a no-op.
  * Borrowed AST/signature blocks and runtime values must never enter this registry. */
 void *env_own_checker_allocation(Environment *env, void *allocation);
+bool env_is_checker_allocation(const Environment *env, const void *ptr);
 TypeInfo *env_own_checker_type_info(Environment *env, TypeInfo *info);
 bool env_import_global(Environment *env, const char *owner_file, const char *name, ASTNode *declaration);
 const GlobalImport *env_lookup_global_import(Environment *env, const char *name);
@@ -1243,6 +1243,7 @@ char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t
 ASTNode *load_module(const char *module_path, Environment *env);
 ASTNode *load_module_from_package(const char *package_path, Environment *env, char *temp_dir_out, size_t temp_dir_size);
 ASTNode *get_cached_module_ast(const char *module_path);
+const char *get_cached_module_source_path(const char *module_path);
 char *module_program_name(ASTNode *program, const char *module_path);
 int64_t module_get_import_count(const char *module_path);
 const char *module_get_import_path(const char *module_path, int64_t index);
@@ -1435,7 +1436,7 @@ static inline int safe_printf(const char *format, ...) {
 
 /* Print backtrace to stderr */
 static inline void print_backtrace(void) {
-#if defined(__APPLE__) || defined(__linux__)
+#if defined(__APPLE__) || defined(__GLIBC__)
     void *array[64];
     int size = backtrace(array, 64);
     char **symbols = backtrace_symbols(array, size);

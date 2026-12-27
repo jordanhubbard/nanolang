@@ -1,0 +1,80 @@
+=== Fresh pre-fix failure reproduction (unbounded Value inline_args[16] on 17-argument call) ===
+source: docs/evidence/shadow-call-arguments-20261227/seventeen_args.nano
+Warning at line 34, column 2: Unused variable 'selected'
+=================================================================
+==3778012==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x6e83fdd237b0 at pc 0x5957e459e18d bp 0x7ffd988b22b0 sp 0x7ffd988b1a70
+WRITE of size 40 at 0x6e83fdd237b0 thread T0
+    #0 0x5957e459e18c in __asan_memcpy /home/jkh/Src/llvm-project/compiler-rt/lib/asan/asan_interceptors_memintrinsics.cpp:65:3
+    #1 0x5957e47e2e1f in eval_call_impl /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3945:19
+    #2 0x5957e47d5e84 in eval_call /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3696:9
+    #3 0x5957e47cb37f in eval_expression_with_ownership /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:5879:20
+    #4 0x5957e47e2e0f in eval_call_impl /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3945:19
+    #5 0x5957e47d5e84 in eval_call /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3696:9
+    #6 0x5957e47cb37f in eval_expression_with_ownership /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:5879:20
+    #7 0x5957e47c0cac in eval_expression /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:5782:12
+    #8 0x5957e47c0cac in eval_statement_with_callable_owner /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:7097:26
+    #9 0x5957e47d418e in eval_statement /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:7331:12
+    #10 0x5957e47d418e in eval_scoped_block /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:478:18
+    #11 0x5957e47c1947 in eval_statement_with_callable_owner /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c
+    #12 0x5957e47bce5a in eval_statement /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:7331:12
+    #13 0x5957e47bce5a in run_shadow_tests_scope /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:7441:17
+    #14 0x5957e4941354 in run_supervised_shadows /home/jkh/.vteam/worker-root/workspaces/01a2b62e-6c4e-722f-8072-866c209ca528/worktrees/01a2b62e-e93b-77ff-a467-67de46dd5b96/src/nano_main.c:86:13
+    #15 0x5957e4941354 in interpret_file /home/jkh/.vteam/worker-root/workspaces/01a2b62e-6c4e-722f-8072-866c209ca528/worktrees/01a2b62e-e93b-77ff-a467-67de46dd5b96/src/nano_main.c:228:10
+    #16 0x5957e4941354 in main /home/jkh/.vteam/worker-root/workspaces/01a2b62e-6c4e-722f-8072-866c209ca528/worktrees/01a2b62e-e93b-77ff-a467-67de46dd5b96/src/nano_main.c:393:14
+    #17 0x7283ff82a600 in __libc_start_call_main csu/../sysdeps/nptl/libc_start_call_main.h:59:16
+    #18 0x7283ff82a717 in __libc_start_main csu/../csu/libc-start.c:360:3
+    #19 0x5957e4499a14 in _start (/tmp/issue-1085-prefixed-tZm8kR/nano_prefixed+0x1d9a14)
+
+Address 0x6e83fdd237b0 is located in stack of thread T0 at offset 1968 in frame
+    #0 0x5957e47e1207 in eval_call_impl /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3708
+
+  This frame has 12 object(s):
+    [32, 33) 'owns_callee' (line 3710)
+    [48, 88) 'callee' (line 3714)
+    [128, 768) 'inline_args' (line 3746)
+    [896, 912) 'inline_fresh' (line 3748)
+    [928, 968) 'tmp' (line 3759)
+    [1008, 1048) 'fn_val' (line 3822)
+    [1088, 1128) 'tmp' (line 3837)
+    [1168, 1208) 'h' (line 3873)
+    [1248, 1288) 'h' (line 3883)
+    [1328, 1968) 'inline_args' (line 3932) <== Memory access at offset 1968 overflows this variable
+    [2096, 2112) 'inline_fresh' (line 3934)
+    [2128, 2168) 'tmp' (line 3945)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+SUMMARY: AddressSanitizer: stack-buffer-overflow /tmp/issue-1085-prefixed-tZm8kR/eval_prefixed.c:3945:19 in eval_call_impl
+Shadow bytes around the buggy address:
+  0x6e83fdd23500: f8 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00
+  0x6e83fdd23580: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6e83fdd23600: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6e83fdd23680: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x6e83fdd23700: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x6e83fdd23780: 00 00 00 00 00 00[f2]f2 f2 f2 f2 f2 f2 f2 f2 f2
+  0x6e83fdd23800: f2 f2 f2 f2 f2 f2 00 00 f2 f2 00 00 00 00 00 f3
+  0x6e83fdd23880: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x6e83fdd23900: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x6e83fdd23980: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+  0x6e83fdd23a00: f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3 f3
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==3778012==ABORTING
+nano: shadow tests failed; I will not run 'docs/evidence/shadow-call-arguments-20261227/seventeen_args.nano'.
+prefixed_exit_code=1

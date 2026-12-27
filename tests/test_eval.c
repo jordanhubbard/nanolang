@@ -3520,6 +3520,9 @@ void test_eval_record_alias_reassignment(void) {
 void test_eval_string_sibling_mutation_lease(void) {
     RunCtx ctx;
     ASSERT(run_ctx_init(&ctx,
+        "struct Pair { a: string, b: string }\n"
+        "union Both { Pair { a: string, b: string } }\n"
+        "effect Joiner { join : string string -> string, keep : string string -> string }\n"
         "let mut shared_text: string = \"left-original\"\n"
         "fn change_text() -> string { set shared_text (+ \"replacement-\" \"value\") return \"-right\" }\n"
         "shadow change_text { assert (== (change_text) \"-right\") }\n"
@@ -3537,9 +3540,14 @@ void test_eval_string_sibling_mutation_lease(void) {
         "shadow pick_first { assert (== (pick_first \"x\" \"y\") \"x\") }\n"
         "fn first_of(a: string, b: string) -> string { return a }\n"
         "shadow first_of { assert (== (first_of \"x\" \"y\") \"x\") }\n"
+        "fn first_of3(a: string, b: string, c: string) -> string { return a }\n"
+        "shadow first_of3 { assert (== (first_of3 \"x\" \"y\" \"z\") \"x\") }\n"
         "fn keep_return() -> string { set shared_text (+ \"ret-\" \"original\") "
         "return (first_of shared_text (change_text)) }\n"
         "shadow keep_return { assert (== (keep_return) \"ret-original\") }\n"
+        "fn keep_dup_return() -> string { set shared_text (+ \"dup-\" \"original\") "
+        "return (first_of3 shared_text shared_text (change_text)) }\n"
+        "shadow keep_dup_return { assert (== (keep_dup_return) \"dup-original\") }\n"
         "fn keep_alias() -> string { set shared_text (+ \"alias-\" \"original\") "
         "let alias: string = shared_text let joined: string = (+ alias (change_text)) "
         "return (+ joined (+ \"|\" alias)) }\n"
@@ -3550,16 +3558,62 @@ void test_eval_string_sibling_mutation_lease(void) {
         "fn keep_local_shadow() -> string { let mut shared_text: string = (+ \"local-\" \"text\") "
         "return (+ shared_text (change_text)) }\n"
         "shadow keep_local_shadow { assert (== (keep_local_shadow) \"local-text-right\") }\n"
+        "fn keep_if_operand() -> string { set shared_text (+ \"if-\" \"original\") "
+        "return (+ (if true { shared_text } else { \"\" }) (change_text)) }\n"
+        "shadow keep_if_operand { assert (== (keep_if_operand) \"if-original-right\") }\n"
+        "fn keep_cond_operand() -> string { set shared_text (+ \"cond-\" \"original\") "
+        "return (+ (cond (true shared_text) (else \"\")) (change_text)) }\n"
+        "shadow keep_cond_operand { assert (== (keep_cond_operand) \"cond-original-right\") }\n"
+        "fn keep_call_if_operand() -> string { set shared_text (+ \"cif-\" \"original\") "
+        "return (join3 (if true { shared_text } else { \"\" }) shared_text (change_text)) }\n"
+        "shadow keep_call_if_operand { assert (== (keep_call_if_operand) \"cif-originalcif-original-right\") }\n"
+        "fn keep_struct_literal() -> string { set shared_text (+ \"rec-\" \"original\") "
+        "let p: Pair = Pair { a: shared_text, b: (change_text) } return (+ p.a p.b) }\n"
+        "shadow keep_struct_literal { assert (== (keep_struct_literal) \"rec-original-right\") }\n"
+        "fn keep_struct_spread() -> string { set shared_text (+ \"spr-\" \"original\") "
+        "let base: Pair = Pair { a: \"x\", b: \"y\" } "
+        "let p: Pair = { ..base, a: shared_text, b: (change_text) } return (+ p.a p.b) }\n"
+        "shadow keep_struct_spread { assert (== (keep_struct_spread) \"spr-original-right\") }\n"
+        "fn keep_tuple_literal() -> string { set shared_text (+ \"tup-\" \"original\") "
+        "let t: (string, string) = (shared_text, (change_text)) return (+ t.0 t.1) }\n"
+        "shadow keep_tuple_literal { assert (== (keep_tuple_literal) \"tup-original-right\") }\n"
+        "fn keep_union_construct() -> string { set shared_text (+ \"uni-\" \"original\") "
+        "let u: Both = Both.Pair { a: shared_text, b: (change_text) } "
+        "return match u { Pair(p) => (+ p.a p.b) } }\n"
+        "shadow keep_union_construct { assert (== (keep_union_construct) \"uni-original-right\") }\n"
+        "fn keep_effect_op() -> string { set shared_text (+ \"eff-\" \"original\") "
+        "return handle { perform Joiner.join(shared_text (change_text)) } with { "
+        "join a b -> { (+ a b) } } }\n"
+        "shadow keep_effect_op { assert (== (keep_effect_op) \"eff-original-right\") }\n"
+        "fn keep_effect_return() -> string { set shared_text (+ \"efr-\" \"original\") "
+        "return handle { perform Joiner.keep(shared_text (change_text)) } with { "
+        "keep a b -> { a } } }\n"
+        "shadow keep_effect_return { assert (== (keep_effect_return) \"efr-original\") }\n"
+        "fn keep_effect_lexical_return() -> string { set shared_text (+ \"efl-\" \"original\") "
+        "let ignored: string = handle { perform Joiner.keep(shared_text (change_text)) } with { "
+        "keep a b -> { return a } } return ignored }\n"
+        "shadow keep_effect_lexical_return { assert (== (keep_effect_lexical_return) \"efl-original\") }\n"
         "fn identity_read() -> string { return (first_of shared_text (quiet_text)) }\n"
         "shadow identity_read { assert (== (identity_read) shared_text) }\n"
         "fn main() -> int { return 0 }\n"));
     ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
 
-    const char *names[] = {"keep_left", "keep_argument", "keep_return",
-                           "keep_alias", "keep_local_shadow"};
-    const char *expected[] = {"left-original-right", "arg-originalarg-original-right",
-                              "ret-original", "alias-original-right|alias-original",
-                              "local-text-right"};
+    const char *names[] = {
+        "keep_left", "keep_argument", "keep_return", "keep_dup_return",
+        "keep_alias", "keep_local_shadow", "keep_if_operand", "keep_cond_operand",
+        "keep_call_if_operand", "keep_struct_literal", "keep_struct_spread",
+        "keep_tuple_literal", "keep_union_construct",
+        "keep_effect_op", "keep_effect_return", "keep_effect_lexical_return"
+    };
+    const char *expected[] = {
+        "left-original-right", "arg-originalarg-original-right",
+        "ret-original", "dup-original",
+        "alias-original-right|alias-original", "local-text-right",
+        "if-original-right", "cond-original-right",
+        "cif-originalcif-original-right", "rec-original-right",
+        "spr-original-right", "tup-original-right", "uni-original-right",
+        "eff-original-right", "efr-original", "efl-original"
+    };
     for (int round = 0; round < 64; ++round) {
         for (size_t i = 0; i < sizeof names / sizeof names[0]; ++i) {
             Value result = call_function(names[i], NULL, 0, ctx.env);

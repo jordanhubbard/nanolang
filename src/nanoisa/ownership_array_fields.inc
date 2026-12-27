@@ -19,7 +19,7 @@ static bool oaa_charge(NvmOrdinaryArrayAuthority *p,uint32_t n) {
     p->steps+=n;return true;
 }
 static NvmV2Result oaa_array_fields(NvmOwnershipExtensionView view,
-                                   NvmOrdinaryArrayAuthority *p) {
+                                   NvmOrdinaryArrayAuthority *p, bool nominal_records) {
     NvmV2Cursor c;nvm_v2_cursor_init(&c,view.data,view.size);
     uint32_t types,bindings;NvmV2Result r;
     if((r=nvm_v2_u32(&c,&types))!=NVM_V2_OK)return r;
@@ -53,7 +53,7 @@ static NvmV2Result oaa_array_fields(NvmOwnershipExtensionView view,
         else if(tag==TAG_STRUCT){
             if(ref>=p->layouts.count || p->layouts.items[ref].kind!=NVM_V2_LAYOUT_STRUCT ||
                p->flags[ref]!=NVM_LAYOUT_COMPLETE)return NVM_V2_ERR_SECTION_TYPE;
-            p->unknown=true;
+            if(!nominal_records)p->unknown=true;
         } else return NVM_V2_ERR_SECTION_TYPE;
         p->types[i]=(NvmOrdinaryArrayType){tag,ref};
     }
