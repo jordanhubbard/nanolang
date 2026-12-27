@@ -45,9 +45,7 @@ shadow mi_unique {
     assert (== (array_length (mi_unique names "b")) 2)
 }
 
-fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrospection {
-    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
-    let tokens: List<LexerToken> = (tokenize_string source path diags)
+fn mi_scan_tokens(tokens: List<LexerToken>, path: string, fallback_name: string, lexically_valid: bool) -> ModuleIntrospection {
     let mut name: string = fallback_name
     let mut functions: array<string> = []
     let mut structs: array<string> = []
@@ -116,8 +114,24 @@ fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrosp
     }
     return ModuleIntrospection { name: name, path: path, functions: functions, structs: structs, unsafe_imports: unsafe_imports,
         is_unsafe: is_unsafe, has_ffi: has_ffi, declared: declared,
-        ok: (and valid (and (== (list_CompilerDiagnostic_length diags) 0)
+        ok: (and valid (and lexically_valid
             (and (mi_identifier name) (and (== braces 0) (== parens 0))))) }
+}
+
+shadow mi_scan_tokens {
+    let diagnostics: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let tokens: List<LexerToken> = (tokenize_string "unsafe module p pub fn f()->int{return 1}" "p.nano" diagnostics)
+    let info: ModuleIntrospection = (mi_scan_tokens tokens "p.nano" "fallback" true)
+    assert info.ok
+    assert info.is_unsafe
+    assert (== (at info.functions 0) "f")
+    assert (not (mi_scan_tokens tokens "p.nano" "fallback" false).ok)
+}
+
+fn mi_scan(source: string, path: string, fallback_name: string) -> ModuleIntrospection {
+    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let tokens: List<LexerToken> = (tokenize_string source path diags)
+    return (mi_scan_tokens tokens path fallback_name (== (list_CompilerDiagnostic_length diags) 0))
 }
 shadow mi_scan {
     let info: ModuleIntrospection = (mi_scan "module p pub fn f() -> int { return 1 } pub pure fn g() -> int { return 2 } pure fn hidden() -> int { return 3 }" "p.nano" "p")
@@ -254,16 +268,47 @@ shadow mi_public_function {
     assert (not (mi_public_function "/one.nano" "shown"))
 }
 
-pub fn mi_capture(source: string, path: string) -> bool {
-    let info: ModuleIntrospection = (mi_scan source path (mi_path_name path))
+fn mi_store(info: ModuleIntrospection, root: bool) -> bool {
+    if (and root (not info.declared)) { return true }
     let mut i: int = 0
     while (< i (array_length mi_facts)) {
         let previous: ModuleIntrospection = (at mi_facts i)
-        if (== previous.path path) { return true }
+        if (== previous.path info.path) { return true }
         set i (+ i 1)
     }
     set mi_facts (array_push mi_facts info)
     return true
+}
+
+shadow mi_store {
+    (mi_reset)
+    assert (mi_store (mi_scan "" "/p.nano" "p") true)
+    assert (== (array_length mi_facts) 0)
+    assert (mi_store (mi_scan "module named" "/p.nano" "p") true)
+    assert (mi_store (mi_scan "module ignored" "/p.nano" "p") false)
+    assert (== (array_length mi_facts) 1)
+    assert (== (at mi_facts 0).name "named")
+    (mi_reset)
+}
+
+pub fn mi_capture_tokens(tokens: List<LexerToken>, path: string, lexically_valid: bool, root: bool) -> bool {
+    return (mi_store (mi_scan_tokens tokens path (mi_path_name path) lexically_valid) root)
+}
+
+shadow mi_capture_tokens {
+    (mi_reset)
+    let diagnostics: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let tokens: List<LexerToken> = (tokenize_string "pub fn f()->int{return 1}" "p.nano" diagnostics)
+    assert (mi_capture_tokens tokens "/p.nano" true true)
+    assert (== (mi_fact "p").path "")
+    assert (mi_capture_tokens tokens "/p.nano" true false)
+    assert (mi_fact "p").ok
+    assert (mi_public_function "/p.nano" "f")
+    (mi_reset)
+}
+
+pub fn mi_capture(source: string, path: string) -> bool {
+    return (mi_store (mi_scan source path (mi_path_name path)) false)
 }
 shadow mi_capture {
     set mi_facts []
@@ -280,9 +325,7 @@ shadow mi_capture {
 # I retain a root only when it explicitly declares its module; an undeclared
 # root gains no introspection identity from its filename.
 pub fn mi_capture_root(source: string, path: string) -> bool {
-    let info: ModuleIntrospection = (mi_scan source path (mi_path_name path))
-    if (not info.declared) { return true }
-    return (mi_capture source path)
+    return (mi_store (mi_scan source path (mi_path_name path)) true)
 }
 shadow mi_capture_root {
     (mi_reset)

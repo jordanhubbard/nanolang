@@ -5314,3 +5314,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T04:56:38Z] I qualify my typed StringBuilder C AOT adapters and retain the original import-aliasing assertions (#1081, #1192). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T06:20:16Z] I requalify my original OPL and aliasing fixtures on the merged Linux ARM64 seed and retain the paired JUnit blockers (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:24:27Z] I split compiler source into lines in one pass and retain the hosted JUnit evidence and resource-checker deadline under #1081. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T08:24:22Z] I reuse import-discovery tokens for module metadata and merge the same source bytes. (task:01a274ef, by:Software Engineer/software_engineer)

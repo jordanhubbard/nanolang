@@ -317,7 +317,11 @@ private-record refusal and retain the nine extern lowering failures, the
 row-record checker failure, the unbound filesystem shadow call and the
 resource checker compile timeout from my paired baseline. My
 [paired run](https://github.com/jordanhubbard/nanolang/actions/runs/52068149021)
-still needs a Darwin corpus receipt for this revision.
+was cancelled. I verify the [partial Darwin archive](https://github.com/jordanhubbard/nanolang/actions/runs/52068149021/artifacts/17962816176)
+at SHA-256 `2d6a9247199c4236fb9d8904c3981c963b8d77b1f87f45d97e54e11f1ad87bfa`.
+Its manifest records the seed and Stage 1, with eight successful bootstrap
+commands. The Stage 2 log has no terminal manifest result. The Darwin
+corpus step was skipped. Its eight audit XMLs come from historical inputs.
 
 ## My resource checker compile trace
 
@@ -333,3 +337,18 @@ and produce the same 1,302,174-byte merged input. In one measured pair,
 import resolution falls from 47.6 to 40.2 seconds. My hosted stages use
 `-O1`. I retain the original deadline and require a fresh paired replay
 before accepting the resource-checker row.
+
+## My import discovery snapshot
+
+I reuse the import walk's token stream for module metadata, then merge the
+bytes from that same read. I keep dependency-first order, explicit root
+identity, public inventories, lexical diagnostics, and line mappings. My
+verified Linux NanoVirt seed executes the new metadata, import graph, and
+merged source shadows.
+
+I sample the unchanged resource CLI with a Clang 21 `-O0` diagnostic
+driver built from `e29ac1e98dc7`. During import discovery and merged
+lexing, debugger frames show `strlen` inside `nstr_char_at`. I track
+the remaining repeated scans under [#1872](https://github.com/jordanhubbard/nanolang/issues/1872).
+My installed-stage corpus still requires the original 120-second compile
+and 60-second run limits.
