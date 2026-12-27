@@ -6710,7 +6710,6 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
                     ? frame->handler_param_groups[arm_idx][i] : legacy_param;
                 env_define_var(henv, param, TYPE_UNKNOWN, false, args[i]);
             }
-            eval_string_lease_close(&lease_frame, create_void());
             free(args);
 
             const void *saved_return_target = g_eval_return_target;
@@ -6720,6 +6719,7 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
 
             /* Restore scope. */
             eval_pop_binding_metadata(henv, saved_sym);
+            handler_result = eval_string_lease_close(&lease_frame, handler_result);
 
             /* I preserve lexical returns; ordinary final values resume perform. */
             handler_result.is_break    = false;

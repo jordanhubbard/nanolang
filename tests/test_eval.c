@@ -3522,6 +3522,7 @@ void test_eval_string_sibling_mutation_lease(void) {
     ASSERT(run_ctx_init(&ctx,
         "struct Pair { a: string, b: string }\n"
         "union Both { Pair { a: string, b: string } }\n"
+        "effect Joiner { join : string string -> string, keep : string string -> string }\n"
         "let mut shared_text: string = \"left-original\"\n"
         "fn change_text() -> string { set shared_text (+ \"replacement-\" \"value\") return \"-right\" }\n"
         "shadow change_text { assert (== (change_text) \"-right\") }\n"
@@ -3580,6 +3581,18 @@ void test_eval_string_sibling_mutation_lease(void) {
         "let u: Both = Both.Pair { a: shared_text, b: (change_text) } "
         "return match u { Pair(p) => (+ p.a p.b) } }\n"
         "shadow keep_union_construct { assert (== (keep_union_construct) \"uni-original-right\") }\n"
+        "fn keep_effect_op() -> string { set shared_text (+ \"eff-\" \"original\") "
+        "return handle { perform Joiner.join(shared_text (change_text)) } with { "
+        "join a b -> { (+ a b) } } }\n"
+        "shadow keep_effect_op { assert (== (keep_effect_op) \"eff-original-right\") }\n"
+        "fn keep_effect_return() -> string { set shared_text (+ \"efr-\" \"original\") "
+        "return handle { perform Joiner.keep(shared_text (change_text)) } with { "
+        "keep a b -> { a } } }\n"
+        "shadow keep_effect_return { assert (== (keep_effect_return) \"efr-original\") }\n"
+        "fn keep_effect_lexical_return() -> string { set shared_text (+ \"efl-\" \"original\") "
+        "let ignored: string = handle { perform Joiner.keep(shared_text (change_text)) } with { "
+        "keep a b -> { return a } } return ignored }\n"
+        "shadow keep_effect_lexical_return { assert (== (keep_effect_lexical_return) \"efl-original\") }\n"
         "fn identity_read() -> string { return (first_of shared_text (quiet_text)) }\n"
         "shadow identity_read { assert (== (identity_read) shared_text) }\n"
         "fn main() -> int { return 0 }\n"));
@@ -3589,7 +3602,8 @@ void test_eval_string_sibling_mutation_lease(void) {
         "keep_left", "keep_argument", "keep_return", "keep_dup_return",
         "keep_alias", "keep_local_shadow", "keep_if_operand", "keep_cond_operand",
         "keep_call_if_operand", "keep_struct_literal", "keep_struct_spread",
-        "keep_tuple_literal", "keep_union_construct"
+        "keep_tuple_literal", "keep_union_construct",
+        "keep_effect_op", "keep_effect_return", "keep_effect_lexical_return"
     };
     const char *expected[] = {
         "left-original-right", "arg-originalarg-original-right",
@@ -3597,7 +3611,8 @@ void test_eval_string_sibling_mutation_lease(void) {
         "alias-original-right|alias-original", "local-text-right",
         "if-original-right", "cond-original-right",
         "cif-originalcif-original-right", "rec-original-right",
-        "spr-original-right", "tup-original-right", "uni-original-right"
+        "spr-original-right", "tup-original-right", "uni-original-right",
+        "eff-original-right", "efr-original", "efl-original"
     };
     for (int round = 0; round < 64; ++round) {
         for (size_t i = 0; i < sizeof names / sizeof names[0]; ++i) {
