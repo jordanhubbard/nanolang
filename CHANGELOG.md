@@ -5314,3 +5314,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
 - [2026-12-27T08:20:22Z] I scope the facade fixture file write to an unsafe block and verify my declared list-owner regression (#1647). (task:01a2833b, by:Software Engineer/software_engineer)
 - [2026-12-27T08:11:43Z] I restore my One IR artifact-string, string-join, and borrowed-handle fixtures (#1870). (task:01a2b684, by:Software Engineer/software_engineer)
+- [2026-12-27T21:27:49Z] I verify my One IR compiler gate on integrated Ubuntu and Darwin and rerun my declared list-owner regression on Ubuntu arm64 (#1647). (task:01a2833b, by:Software Engineer/software_engineer)
