@@ -5136,3 +5136,4 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-25T07:00:48Z] I record my independent #1159 replay archive verification and production report controls at the draft integration revision (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T07:01:48Z] I record the stock GNU as 2.46 cold capture and native provenance results after the bounded query change (#1157) (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:16:13Z] I record the GCC 15 and GNU as 2.42 assembly incompatibility and cold capture controls (#1157) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T08:14:12Z] I verify the fixed-profile Linux and Darwin source receipts and confirm my stock GNU as 2.46 provenance blocker (#1157) (task:01a274ef, by:Software Engineer/software_engineer)
