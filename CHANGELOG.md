@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5282,9 +5284,11 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T03:00:18Z] I restore my user guide snippet gate by putting its direct argument reads inside explicit unsafe blocks (#1844). (task:01a2b047, by:Software Engineer/software_engineer)
 - [2026-12-26T03:29:38Z] I bind my legacy Forth terminal probe in NanoVM and test the no-argument demo and PTY REPL (#1843). (task:01a2afe8, by:Software Engineer/software_engineer)
 - [2026-12-26T03:28:32Z] I keep my embedded managed runtime byte-stable in Git checkouts and rerun SDL extern qualification when checkout attributes change (#1845). (task:01a2af18, by:Software Engineer/software_engineer)
+- [2026-12-26T04:31:00Z] I use my existing CMD_TIMEOUT budget for the six reported fixture compiler setups and test their standalone defaults (#1065). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T04:15:56Z] I record my byte-stable Git checkout and integrated Windows ARM64 SDL verification (#1845). (task:01a2b087, by:Software Engineer/software_engineer)
-- [2026-12-26T04:35:57Z] I exercise array-valued generic matches and nested union payloads through NanoVM and C AOT, and check both tags at an admitted integer-array/scalar join (#1061). (task:01a274ef, by:Software Engineer/software_engineer)
-- [2026-12-27T08:22:13Z] I record my passing hosted union emission targets and the local setup deadline under #1061 and #1298. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T03:58:57Z] Restore length-aware TAG_BSTRING runtime, owner-heap VM intrinsics, nvm2c native lowering, C checker operand validation, and self-hosted NanoISA bstring codegen (#1114) (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T04:39:19Z] I test fresh Stage 1 bootstraps from long checkouts and verify that NanoISA retains long import names (#1055). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T05:18:39Z] I check contextual U8 opcodes and exact tags in each called return and preserve prior output for literal and type refusals (#1004). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-25T18:49:49Z] I retain the operand element type when my C seed lowers an inline unary array negation in `at` (#1838). (task:01a2adfa, by:Software Engineer/software_engineer)
 - [2026-12-26T05:39:15Z] I verify and reuse my qualified stage products during the hosted sort replay (#1847). (task:01a2b0c1, by:Software Engineer/software_engineer)
 - [2026-12-26T05:42:11Z] I release owned Json values in the original OPL golden and cases paths (#1848). (task:01a2b0c1, by:Software Engineer/software_engineer)
@@ -5292,7 +5296,23 @@ GitHub release: [v3.5.0](https://github.com/jordanhubbard/nanolang/releases/tag/
 - [2026-12-26T10:57:51Z] I preserve ordered ordinary scalar formals in self-hosted NanoISA for reconstruction (#1849). (task:01a2b0da, by:Software Engineer/software_engineer)
 - [2026-12-26T14:11:27Z] I restore my freestanding Wasm array-copy link and repair the native managed-core test links on Clang 18 (#1854, #1856, #1857). (task:01a2b2ab, by:Software Engineer/software_engineer)
 - [2026-12-26T19:56:23Z] I restore my single bootstrap receipt, record-map UTF-8 link, and checked-array foreign boundaries (#1860). (task:01a2b38d, by:Software Engineer/software_engineer)
+- [2026-12-25T15:52:37Z] I restore runtime format qualification and checksummed evidence upload before the full corpus replay (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T15:55:23Z] I preserve record annotations beside same-named unions and opaque types in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T16:05:04Z] I verify the #1084 seed refusal and symbol index at c9324fd47 and pin my fresh-stage and release platform runs (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T16:07:59Z] I share my NanoVirt source float formatter and verify both generic casts, exact float transport and unchanged raw formatting (#1082). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T16:13:01Z] I preserve imported extern record annotations and C ABI names beside opaque declarations in either load order (#1835) (task:01a2adcd, by:Software Engineer/software_engineer)
+- [2026-12-25T16:15:39Z] I restore self-hosted enum arithmetic inference and reconcile all 64 historical JUnit cases with their replay contracts (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T16:11:59Z] I retain dependency evidence for long Darwin shared links and exercise exact cache-generation reuse (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-25T18:53:46Z] I retain my pinned declared-owner qualification and refresh the canonical backport evidence (#1145). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T10:56:06Z] Issue #1846: Bind NANO_FUNCTION_TYPE_CC to CC in the translator gate, prefer Clang CC over PATH wrappers in test_array_adapter_function_types.py, and add a focused Darwin/Linux translator function-type qualification workflow (task:01a2b0c1, by:Software Engineer/software_engineer)
+- [2026-12-26T04:10:54Z] I record passing hosted Linux and Apple casting suites and keep complete corpus qualification open (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T11:01:01Z] I restore my qualified bootstrap receipt and product checks before source 869 replay (#1095, #1127). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T14:12:12Z] I record paired casting and original-corpus verification for #1095 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T16:15:00Z] I record my integrated casting passes and remaining platform and corpus failures (#1095, #1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-26T17:41:05Z] I verify my follow-on casting replay and retain the 15 paired fresh-stage corpus failures under #1081 (#1095). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T00:14:02Z] I keep my qualified bootstrap during hosted byte-conversion seed tests and verify its product hashes afterward (#1095, #1847). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T00:06:44Z] I restore the thirteen changelog entries lost in integration PR #1862 (task:01a2b43b, by:Software Engineer/software_engineer)
+- [2026-12-27T06:31:34Z] I run my C-header integer contract through all three compilers in paired Linux and Darwin CI (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:11:47Z] I verify whole-program native HALT and preserve the false-assertion and refusal boundaries (#1868). (task:01a2b64a, by:Software Engineer/software_engineer)
+- [2026-12-27T07:38:12Z] I record seven scheduled Full Suite passes, commit the measured shard weights, and test the admitted union-prefix record layout (#1599). (task:01a27776, by:Software Engineer/software_engineer)
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
