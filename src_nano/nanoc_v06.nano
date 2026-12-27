@@ -596,8 +596,13 @@ fn compiler_tool_root() -> string {
         }
     }
     if (!= executable "") {
-        let installed: string = (find_repo_root (nl_path_dirname executable))
-        if (!= installed "") { return installed }
+        let directory: string = (nl_path_dirname executable)
+        let prefix: string = (nl_path_dirname directory)
+        if (compiler_file_exists (nl_path_join prefix "lib/nanolang/compiler-hosts")) {
+            return prefix
+        }
+        let checkout: string = (find_repo_root directory)
+        if (!= checkout "") { return checkout }
     }
     return (find_repo_root (getcwd))
 }

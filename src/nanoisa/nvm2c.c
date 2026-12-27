@@ -8342,6 +8342,20 @@ static void emit_host_file_read(Nvm2cBuf *b) {
         "    return nstr_take(text);\n}\n");
 }
 
+/* My prefix installer binds the verified closure to one loader-relative directory. */
+static void emit_artifact_path(Nvm2cBuf *b, const NvmModule *mod, uint32_t import_index) {
+    uint32_t index = mod->imports[import_index].module_name_idx;
+    const char *path = mod->strings[index];
+    uint32_t length = mod->string_lengths[index];
+    uint32_t basename = length;
+    while (basename > 0 && path[basename - 1] != '/') --basename;
+    nvm2c_puts(b, "\n#ifdef NVM2C_ARTIFACT_DIRECTORY\n        NVM2C_ARTIFACT_DIRECTORY \"/\" ");
+    emit_c_string_lit(b, path + basename, length - basename);
+    nvm2c_puts(b, "\n#else\n        ");
+    emit_c_string_lit(b, path, length);
+    nvm2c_puts(b, "\n#endif\n        ");
+}
+
 static void emit_scalar_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
@@ -8358,8 +8372,7 @@ static void emit_scalar_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         if (host->result == TAG_STRING)
             nvm2c_puts(b, "    static void (*release)(const char *);\n");
         nvm2c_puts(b, "    if (!library) {\n        library = dlopen(");
-        const NvmImportEntry *imp = &mod->imports[i];
-        emit_c_string_lit(b, mod->strings[imp->module_name_idx], mod->string_lengths[imp->module_name_idx]);
+        emit_artifact_path(b, mod, i);
         nvm2c_puts(b, ", RTLD_NOW | RTLD_LOCAL);\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n", result, types, host->name);
         nvm2c_puts(b, "        if (!function) NVM2C_ABORT();\n");
@@ -8418,8 +8431,7 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             result, host->argc ? types : "void");
         if (host->result == TAG_STRING && context_artifact_adapter(host)) nvm2c_puts(b, "    static void (*release)(const char *);\n");
         nvm2c_puts(b, "    if (!library) {\n        library = dlopen(");
-        const NvmImportEntry *imp = &mod->imports[i];
-        emit_c_string_lit(b, mod->strings[imp->module_name_idx], mod->string_lengths[imp->module_name_idx]);
+        emit_artifact_path(b, mod, i);
         nvm2c_puts(b, ", RTLD_NOW | RTLD_LOCAL);\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n        if (!function) NVM2C_ABORT();\n",
             result, host->argc ? types : "void", host->name);
@@ -8623,9 +8635,7 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "    static bool (*release)(DynArray *);\n"
             "    if (!library) {\n"
             "        library = dlopen(");
-        const NvmImportEntry *imp = &mod->imports[i];
-        emit_c_string_lit(b, mod->strings[imp->module_name_idx],
-                          mod->string_lengths[imp->module_name_idx]);
+        emit_artifact_path(b, mod, i);
         nvm2c_puts(b,
             ", RTLD_NOW | RTLD_LOCAL);\n"
             "        if (!library) NVM2C_ABORT();\n");
