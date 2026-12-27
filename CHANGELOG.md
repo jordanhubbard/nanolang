@@ -5160,3 +5160,4 @@ Auto packing the repository in background for optimum performance.
 See "git help gc" for manual housekeeping.
 - [2026-12-27T07:38:12Z] I record seven scheduled Full Suite passes, commit the measured shard weights, and test the admitted union-prefix record layout (#1599). (task:01a27776, by:Software Engineer/software_engineer)
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
+- [2026-12-27T15:24:20Z] I requalify the callerless nested-array writer and check two incompatible writes for refusal and prior-output preservation (#1262). (task:01a274ef, by:Software Engineer/software_engineer)
