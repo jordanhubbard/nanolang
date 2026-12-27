@@ -4,8 +4,8 @@ OPAQUE_NULL must keep its opaque tag (14) and NULL payload in native code:
 it casts to empty text, type-checks as opaque (never as INT), compares equal
 to itself and to the explicit integer zero, and crosses opaque returns and
 foreign opaque parameters as NULL. An integer zero stays INT under TYPE_CHECK.
-Nonzero integers are still refused at opaque boundaries, and joins that would
-need integer stand-ins stay explicit refusals that preserve prior output.
+I refuse nonzero integers at opaque boundaries and preserve both tags when
+opaque null and integer zero meet at a join.
 """
 from pathlib import Path
 import os
@@ -120,15 +120,15 @@ class Nvm2cOpaqueNull(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn('nvalue_require_opaque', result.stderr)
 
-    def test_integer_join_stays_an_explicit_refusal(self):
-        nvm = self.module(MAIN + 'PUSH_BOOL 1\nJMP_FALSE other\nOPAQUE_NULL\nJMP join\n'
-                          'other:\nPUSH_I64 0\njoin:\nPOP\n' + TAIL)
-        output = self.work / 'prior.c'
-        output.write_text('prior output')
-        result = self.run_cmd([ROOT / 'bin/nvm2c', nvm, '-o', output], ok=False)
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn('incompatible stack kinds at a join', result.stderr)
-        self.assertEqual(output.read_text(), 'prior output')
+    def test_opaque_and_integer_tags_survive_join(self):
+        for condition, expected_tag, other_tag in ((1, 14, 1), (0, 1, 14)):
+            with self.subTest(condition=condition):
+                self.paired(
+                    MAIN + f'PUSH_BOOL {condition}\nJMP_FALSE other\nOPAQUE_NULL\nJMP join\n'
+                    'other:\nPUSH_I64 0\njoin:\n'
+                    f'DUP\nTYPE_CHECK {expected_tag}\nASSERT\n'
+                    f'TYPE_CHECK {other_tag}\nNOT\nASSERT\n' + TAIL
+                )
 
     def test_unsupported_opcode_preserves_prior_output(self):
         nvm = self.module(MAIN + 'PUSH_I64 7\nPUSH_I64 11\nROLL 1\nPRINTLN\nPRINTLN\n' + TAIL)
