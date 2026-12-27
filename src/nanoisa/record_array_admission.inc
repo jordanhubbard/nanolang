@@ -20,7 +20,9 @@ bool nvm_record_array_candidate(const NvmModule *m) {
         total+=fields;
         for(uint16_t j=0;j<fields;j++) {
             if(nvm_v2_take(&c,12,&field)!=NVM_V2_OK)return false;
-            if(field[0]==TAG_ARRAY)return !nvm_service_execution_pending(m);
+            if(field[0]==TAG_ARRAY ||
+               (kind==NVM_V2_LAYOUT_STRUCT && name==NVM_V2_NO_INDEX && field[0]==TAG_UNION))
+                return !nvm_service_execution_pending(m);
         }
     }
     return false;
@@ -50,7 +52,8 @@ NvmArrayEligibilityResult nvm_record_array_admit(const NvmModule *m,NvmRecordArr
     }
     for(uint32_t i=0;i<counts.records;i++) {
         NvmRecordArrayExecutionDescriptor descriptor;
-        if(!nvm_record_array_execution_descriptor(plan,i,&descriptor) || descriptor.ordinal!=descriptor.layout) {
+        if(!nvm_record_array_execution_descriptor(plan,i,&descriptor) ||
+           descriptor.layout!=descriptor.ordinal+m->union_count) {
             nvm_record_array_execution_free(plan);result.status=NVM_ARRAY_UNRESOLVED;
             snprintf(result.message,sizeof result.message,"I require an identity record-layout projection for public execution.");return result;
         }

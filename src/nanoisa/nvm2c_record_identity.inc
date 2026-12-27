@@ -11,7 +11,7 @@
 "        !r->rec && !r->k && !r->vk && !r->m && !r->n && !r->tag && !r->kind && !r->callable_target;\n"
 "}\n"
 "static inline nrec_t nrec_create(uint16_t count, uint8_t kind, uint16_t tag) {\n"
-"    if (count > NREC_WIDTH || kind != 0) NVM2C_ABORT();\n"
+"    if (count > NREC_WIDTH || kind > 1) NVM2C_ABORT();\n"
 "    nrec_owned *node = calloc(1, sizeof *node); if (!node) NVM2C_ABORT();\n"
 "    node->value = (nrec_t){.f=node->f, .s=node->s, .a=node->a, .sa=node->sa,\n"
 "        .ra=node->ra, .rec=node->rec, .k=node->k, .vk=node->vk, .m=node->m,\n"
