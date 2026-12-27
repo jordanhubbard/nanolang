@@ -15,8 +15,8 @@ void nvm_record_array_origins_free(NvmRecordArrayOrigins *);
 bool nvm_record_array_origins_counts(const NvmRecordArrayOrigins *,NvmRecordArrayOriginCounts *);
 bool nvm_record_array_origin(const NvmRecordArrayOrigins *,uint32_t,NvmRecordHeapOrigin *);
 bool nvm_record_array_field_value(const NvmRecordArrayOrigins *,uint32_t,NvmRecordValueOrigins *);
-/* Zero means unconstrained by a record field; otherwise one exact leaf tag
- * bit or one normalized depth-two primitive obligation. These named bits
+/* Zero means no primitive obligation; otherwise one exact leaf tag
+ * bit or one normalized nested primitive obligation. These named bits
  * are not wildcard ARRAY or TAG_STRUCT facts: original referent rows remain
  * available through declaration APIs. */
 #define NVM_RECORD_ARRAY_OF_INT ((uint16_t)(1u << TAG_ARRAY))

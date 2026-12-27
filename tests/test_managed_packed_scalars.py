@@ -19,7 +19,8 @@ class PackedScalars(unittest.TestCase):
             self.run_command(['clang',*native_flags,'-std=c11','-O1','-D_GNU_SOURCE',
                               '-fsanitize=address,undefined','-fno-sanitize-recover=all',
                               ROOT/'tests/nanovm/packed_scalar_reference.c',
-                              *[ROOT/f'src/nanovm/{name}.c' for name in ('heap','heap_cycles','value')],ROOT/'src/nanoisa/isa.c','-o',reference])
+                              *[ROOT/f'src/nanovm/{name}.c' for name in ('heap','heap_cycles','value')],
+                              ROOT/'src/nanoisa/isa.c',ROOT/'src/utf8.c','-o',reference])
             vectors=self.run_command([reference]).stdout
             self.assertEqual(len(vectors.splitlines()),563)
             (work/'packed_vectors.h').write_text(vectors)
@@ -31,8 +32,10 @@ class PackedScalars(unittest.TestCase):
                                   '-fsanitize=address,undefined','-fno-sanitize-recover=all',*options,
                                   '-S','-emit-llvm',core,'-o',ir])
                 self.run_command(['opt','-passes=verify','-disable-output',ir])
+                runtime=work/'native.o'
+                self.run_command(['clang',*native_flags,'-O1','-c',ir,'-o',runtime])
                 self.run_command(['clang',*native_flags,'-fsanitize=address,undefined','-fno-sanitize-recover=all',
-                                  *options,'-I'+str(work),ir,fixture,'-o',exe]);self.run_command([exe])
+                                  *options,'-I'+str(work),runtime,fixture,'-o',exe]);self.run_command([exe])
                 ir=work/'wasm.ll';wasm=work/'core.wasm'
                 flags=['--target=wasm32-unknown-unknown','-std=c11','-O2','-ffreestanding','-fno-builtin',*options]
                 self.run_command(['clang',*flags,'-S','-emit-llvm',core,'-o',ir]);self.run_command(['opt','-passes=verify','-disable-output',ir])

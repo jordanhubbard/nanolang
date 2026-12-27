@@ -177,9 +177,17 @@ class NativeScalarJoins(unittest.TestCase):
             'LOAD_LOCAL 0\nLOAD_LOCAL 1\nI64_ADD\nRET\n.end\n')
         self.compare(source)
 
-    def test_heap_and_unrelated_union_still_refuse_publication(self):
-        for left,right in [('PUSH_VOID','ARR_NEW 1'), ('ARR_NEW 1\nSTORE_GLOBAL 0\nLOAD_GLOBAL 0','PUSH_I64 1'),
-                           ('PUSH_BOOL 1','PUSH_I64 1')]:
+    def test_integer_array_and_scalar_join_retains_both_tags(self):
+        for take_scalar, tag in ((0, 7), (1, 1)):
+            with self.subTest(take_scalar=take_scalar):
+                self.compare(self.program(
+                    f'PUSH_BOOL {take_scalar}\nJMP_TRUE scalar\n'
+                    'ARR_NEW 1\nSTORE_GLOBAL 0\nLOAD_GLOBAL 0\nJMP join\n'
+                    'scalar:\nPUSH_I64 1\n'
+                    f'join:\nTYPE_CHECK {tag}\nASSERT\n'))
+
+    def test_void_array_and_bool_int_joins_refuse_publication(self):
+        for left, right in [('PUSH_VOID', 'ARR_NEW 1'), ('PUSH_BOOL 1', 'PUSH_I64 1')]:
             with self.subTest(left=left,right=right):
                 source=self.program('PUSH_BOOL 0\nJMP_TRUE right\n'+left+'\nJMP join\nright:\n'+right+'\njoin:\nPOP\n')
                 module=self.module(source)

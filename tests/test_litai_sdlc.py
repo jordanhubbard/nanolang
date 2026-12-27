@@ -129,12 +129,23 @@ class AdoptionTests(unittest.TestCase):
             root = pathlib.Path(tmp)
             (root / "src").mkdir()
             (root / "litai").mkdir()
-            (root / "src" / "version.h").write_text('#define NANOLANG_VERSION "5.2.0"\n')
-            (root / "litai" / "literate.project.json").write_text(json.dumps({"version": "5.1.0"}))
-            va = sdlc.version_authority(root, sdlc.load_pin())
-            self.assertEqual(va["version"], "5.2.0")
-            self.assertEqual(len(va["problems"]), 1)
-            self.assertIn("5.1.0", va["problems"][0])
+            version = "5.2.0"
+            (root / "src" / "version.h").write_text(f'#define NANOLANG_VERSION "{version}"\n')
+            mirrors = ("package.json", "litai/literate.project.json")
+            for name in mirrors:
+                (root / name).write_text(json.dumps({"version": version}))
+            pin = sdlc.load_pin()
+            self.assertEqual(sdlc.version_authority(root, pin)["problems"], [])
+            for name in mirrors:
+                with self.subTest(mirror=name):
+                    mirror = root / name
+                    mirror.write_text('{"version": "5.1.0"}')
+                    va = sdlc.version_authority(root, pin)
+                    self.assertEqual(va["version"], version)
+                    self.assertEqual(va["problems"], [
+                        f"{name}#/version is '5.1.0', src/version.h is {version!r}",
+                    ])
+                    mirror.write_text(json.dumps({"version": version}))
 
 
 class PlanTests(unittest.TestCase):
@@ -345,7 +356,7 @@ class CycleTests(unittest.TestCase):
 
     def make_root(self, tmp, build_ok=True):
         root = pathlib.Path(tmp)
-        for rel in ("tools/litai/pin.json", "tools/litai/constraints.txt", "src/version.h",
+        for rel in ("tools/litai/pin.json", "tools/litai/constraints.txt", "src/version.h", "package.json",
                     "litai/literate.project.json", "examples/language/nl_hello.nano"):
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(ROOT / rel, root / rel)

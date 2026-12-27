@@ -4666,10 +4666,25 @@ coverage-check: coverage.info
 		echo "⚠️  bc not found — skipping numeric threshold check"; \
 	fi
 
-# Install binaries
-install: $(COMPILER) vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+# My Linux archive packager adds the C seed's tracked runtime closure after staging.
+.PHONY: stage-release-archive
+stage-release-archive: $(COMPILER_C)
+prefix_install_targets := stage-release-archive
+
+# I require the self-hosted compiler before any prerequisite writes to the prefix.
+ifeq ($(wildcard $(SENTINEL_BOOTSTRAP3)),)
+install:
+	@printf '%s\n' 'I require `make bootstrap3` before `make install`.' >&2
+	@exit 1
+else
+install: $(COMPILER)
+prefix_install_targets += install
+endif
+
+$(prefix_install_targets): vm nvm2c nvm2c-runtime install-resolver install-websocket-public-runtime install-file-public-runtime install-socket-public-runtime install-services-public-runtime
+$(prefix_install_targets):
 	install -d $(PREFIX)/bin
-	install -m 755 $(COMPILER) $(PREFIX)/bin/nanoc
+	install -m 755 $< $(PREFIX)/bin/nanoc
 	install -m 755 bin/nano_virt $(PREFIX)/bin/nano_virt
 	install -m 755 bin/nano_vm $(PREFIX)/bin/nano_vm
 	install -m 755 bin/nano_cop $(PREFIX)/bin/nano_cop
@@ -4892,7 +4907,7 @@ help:
 	@echo "  make coverage-report - Generate HTML coverage report + threshold check (requires lcov)"
 	@echo "  make coverage-check  - Check coverage.info meets threshold (COVERAGE_THRESHOLD=$(COVERAGE_THRESHOLD))"
 	@echo "  make valgrind        - Run memory checks with valgrind"
-	@echo "  make install         - Install to $(PREFIX)/bin"
+	@echo "  make install         - Install to $(PREFIX)/bin after make bootstrap3"
 	@echo "  make uninstall       - Uninstall from $(PREFIX)/bin (for example, PREFIX=/usr/local make uninstall)"
 	@echo "  make vscode-ext      - Build VS Code extension (npm install + compile + vsce package)"
 	@echo ""
@@ -5093,8 +5108,9 @@ $(BIN_DIR)/nanoc_match_or_source: $(COMPILER_C) $(SELFHOST_SOURCES) | $(BIN_DIR)
 test-match-or-source-contracts: $(BIN_DIR)/nanoc_match_or_source nano_virt nano_vm nvm2c nvm2c-runtime
 	@python3 -m unittest -v tests.test_match_or_source_contracts
 
-.PHONY: test-byte-conversion-cseed test-byte-conversion-stages test-byte-conversion-installed
-test-byte-conversion-cseed: stage1 nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
+.PHONY: test-byte-conversion-cseed test-byte-conversion-seeds test-byte-conversion-stages test-byte-conversion-installed
+test-byte-conversion-cseed: stage1
+test-byte-conversion-cseed test-byte-conversion-seeds: $(COMPILER_C) nano_virt nano_vm nvm2c nvm2c-runtime nanoisa_dump
 	python3 -m unittest -v tests.test_byte_conversion_contracts.CSeedByteConversion tests.test_byte_conversion_contracts.NativeByteConversionRefusals
 
 test-byte-conversion-stages: bootstrap3 nano_virt nano_vm nvm2c nvm2c-runtime

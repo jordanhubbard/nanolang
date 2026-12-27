@@ -90,7 +90,7 @@ class CIWorkflowTests(unittest.TestCase):
         )
         step = next(step for step in workflow["jobs"]["retirement"]["steps"]
                     if step.get("name") == "Qualify affine identity with sanitized native products")
-        self.assertEqual(step["if"], "matrix.corpus == 'retirement'")
+        self.assertEqual(step["if"], "matrix.corpus == 'retirement' && !inputs.headers_only")
         self.assertEqual(step["timeout-minutes"], "30")
         self.assertEqual(step["env"]["NANO_FORCE_DETECT_LEAKS"], "1")
         for name in ("ASAN_OPTIONS", "LSAN_OPTIONS"):
@@ -101,12 +101,51 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertRegex(step["run"], r"test_sanitized_runner_reports_leaks_despite_inherited_options &&\s+"
                                       r'make -f Makefile\.gnu CC="\$\{CC:-cc\}" test-affine-selfhost')
 
-    def test_retirement_retains_affine_observations_and_checks_native_providers(self):
+    def test_header_qualification_requires_raw_fixed_point_and_both_test_targets(self):
         workflow = yaml.load(
             (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
             Loader=yaml.BaseLoader,
         )
         steps = {step["name"]: step for step in workflow["jobs"]["retirement"]["steps"] if "name" in step}
+        command = steps["Qualify C-header integers through all three compilers"]["run"]
+        stub = '''make() {
+          [[ "$*" == *"test-header-constant-functions test-selfhost-header-constants" ]] || return 99
+          echo "I ran both header targets."
+          return "$TEST_STATUS"
+        }
+        '''
+        for stage2, test_status, expected_status, executed in (
+            (b"same", "0", 0, True),
+            (b"same", "42", 42, True),
+            (b"different", "0", 1, False),
+        ):
+            with self.subTest(stage2=stage2, test_status=test_status), tempfile.TemporaryDirectory() as directory:
+                work = pathlib.Path(directory)
+                (work / "bin").mkdir()
+                evidence = work / ".test_output/retirement"
+                evidence.mkdir(parents=True)
+                (work / "bin/nanoc_stage1.nvm").write_bytes(b"same")
+                (work / "bin/nanoc_stage2.nvm").write_bytes(stage2)
+                result = subprocess.run(["bash", "-e", "-c", stub + command], cwd=work,
+                                        env=dict(os.environ, TEST_STATUS=test_status), capture_output=True)
+                self.assertEqual(result.returncode, expected_status, result.stdout + result.stderr)
+                self.assertEqual("I ran both header targets." in (evidence / "header-constants.log").read_text(),
+                                 executed)
+
+    def test_retirement_retains_affine_observations_and_checks_native_providers(self):
+        workflow = yaml.load(
+            (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
+            Loader=yaml.BaseLoader,
+        )
+        retirement_steps = workflow["jobs"]["retirement"]["steps"]
+        artifact_names = [step["with"]["name"] for step in retirement_steps
+                          if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(len(artifact_names), len(set(artifact_names)))
+        self.assertEqual(
+            [name for name in artifact_names if name.startswith("qualification-bootstrap-")],
+            ["qualification-bootstrap-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}"],
+        )
+        steps = {step["name"]: step for step in retirement_steps if "name" in step}
         bootstrap = steps["Build and verify fresh compiler generations"]
         affine = steps["Qualify affine identity with sanitized native products"]
         guard = steps["Verify unchanged source and compiler providers"]
