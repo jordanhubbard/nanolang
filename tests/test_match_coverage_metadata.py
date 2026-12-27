@@ -75,6 +75,56 @@ fn main()->int { assert (== (choose Choice.Yes {value:7}) 7) assert (== (select 
                         self.run_checked([ROOT/'bin/nvm2c', rebuilt, '-o', native])
                         self.assertEqual(original_c, native.read_bytes())
 
+    def test_owned_global_inline_union_scrutinee(self):
+        source = '''union Choice { Yes {}, No {} }
+let selected: int = match Choice.Yes {} { Yes(p) => 3 No(p) => 0 }
+resource struct Handle { fd: int }
+fn main() -> int {
+    let owned: Handle = Handle { fd: 6 }
+    let Handle { fd } = owned
+    assert (== fd 6)
+    assert (== selected 3)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        with tempfile.TemporaryDirectory(prefix='nano-owned-global-match-') as directory:
+            work = Path(directory)
+            src = work / 'inline.nano'
+            src.write_text(source)
+            for driver in DRIVERS:
+                with self.subTest(driver=driver):
+                    module = work / f'{driver.name}.nvm'
+                    self.run_checked([driver, src, '--emit-nvm', '-o', module])
+                    canonical = self.run_checked([ROOT / 'bin/nanoisa', 'dump', module])
+                    lines = canonical.splitlines()
+                    strings = [ast.literal_eval(line[8:]).encode('latin1')
+                               for line in lines if line.startswith('.string ')]
+                    functions = [shlex.split(line)[1] for line in lines if line.startswith('.function ')]
+                    values = [strings[int(line.split()[2])] for line in lines
+                              if line.startswith('.metadata ')
+                              and strings[int(line.split()[1])] == b'nano.match.v1']
+                    self.assertEqual(len(values), 1, canonical)
+                    data = values[0]
+                    function, line, column, coverage, coordinates, reserved, length = struct.unpack_from(
+                        '<IIIBBHI', data)
+                    self.assertEqual(functions[function], 'main')
+                    self.assertEqual(coverage, 2)
+                    self.assertIn(coordinates, (1, 2))
+                    self.assertEqual((line, column), (2, 21))
+                    self.assertEqual(reserved, 0)
+                    self.assertEqual(length, len(data) - 20)
+                    self.assertEqual(Path(os.fsdecode(data[20:])).name, src.name)
+                    self.run_checked([ROOT / 'bin/nano_vm', '--verify-only', module])
+                    self.run_checked([ROOT / 'bin/nano_vm', module])
+                    native = work / 'inline.c'
+                    binary = work / 'inline'
+                    self.run_checked([ROOT / 'bin/nvm2c', module, '-o', native])
+                    self.run_checked(shlex.split(os.environ.get('CC', 'cc')) + [
+                        '-std=c11', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
+                        native, '-lm', '-o', binary])
+                    self.run_checked([binary])
+
     def test_generic_templates_remain_unknown(self):
         with tempfile.TemporaryDirectory(prefix='nano-match-generic-') as directory:
             work = Path(directory); src = work/'generic.nano'; output = work/'generic.nvm'
@@ -101,6 +151,17 @@ fn main()->int { assert (== (choose Choice.Yes {value:7}) 7) assert (== (select 
             'fn main()->int { return match 1 { _ if false => 2 } }',
             'fn main()->int { return match 1 { _ => 2 1 => 3 } }',
             'union Choice { Yes {}, No {} } fn main()->int { return match Choice.Yes {} { Yes(y) => 2 } }',
+            '''union Choice { Yes {}, No {} }
+let selected: int = match Choice.Yes {} { Yes(p) => 3 }
+resource struct Handle { fd: int }
+fn main() -> int {
+    let owned: Handle = Handle { fd: 6 }
+    let Handle { fd } = owned
+    assert (== fd 6)
+    return selected
+}
+shadow main { assert (== (main) 3) }
+''',
         ]
         with tempfile.TemporaryDirectory(prefix='nano-match-refuse-') as directory:
             work = Path(directory); src = work/'bad.nano'; output = work/'keep.nvm'

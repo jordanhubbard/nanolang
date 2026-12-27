@@ -41,6 +41,12 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+
+## My inline union scrutinee in ownership-aware initializers ([#1867](https://github.com/jordanhubbard/nanolang/issues/1867))
+
+- [x] I reproduce my C-hosted producer's refusal and register the concrete layout for an inline union scrutinee before publishing my ownership layouts.
+- [ ] I retain the checker's match coverage in both ownership-aware producers and verify matching classifications, NanoVM execution, and C AOT execution through my seed, C-hosted producer, and fresh installed stages.
+
 ## My append-only changelog after integration PR #1862
 
 - [x] Under [#1863](https://github.com/jordanhubbard/nanolang/issues/1863), I reproduce the 13 entries lost when #1862 merged at `278e66f563b1`. I append those entries in their original order and keep my current main changelog byte-for-byte at the start of the file.

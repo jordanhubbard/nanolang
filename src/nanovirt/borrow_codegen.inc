@@ -37,7 +37,9 @@ typedef struct {
     ASTNode **programs;
     unsigned program_count;
     ModuleList *source_modules;
-    const char *root_file;
+    const char *root_file, *initializer_file;
+    NvmMatchCoverage *matches;
+    size_t match_count, match_capacity;
     bool affine_synthetic, checked_borrows;
     struct BorrowPlaceUse { const CheckedBorrowEvent *event; uint32_t function; } *borrow_places;
     size_t borrow_place_count, borrow_place_capacity;
@@ -85,6 +87,33 @@ typedef struct {
 static void borrow_error(BorrowCG *b, ASTNode *n, const char *message) {
     cg_error(b->cg,n?n->line:0,"I require %s in my source borrow profile",message);
 }
+static const char *borrow_program_path(BorrowCG *b, ASTNode *program) {
+    for (unsigned i = 0; b->source_modules && i + 1 < b->program_count; ++i)
+        if (b->programs[i] == program) return b->source_modules->module_paths[i];
+    return b->root_file ? b->root_file : "";
+}
+
+/* I append advisory strings after lowering all executable literals. */
+static bool borrow_stage_match(BorrowCG *b, ASTNode *node) {
+    if (b->match_count == b->match_capacity) {
+        size_t capacity = b->match_capacity ? b->match_capacity * 2 : 16;
+        if (capacity < b->match_capacity || capacity > SIZE_MAX / sizeof(*b->matches))
+            return false;
+        NvmMatchCoverage *matches = realloc(b->matches, capacity * sizeof(*matches));
+        if (!matches) return false;
+        b->matches = matches;
+        b->match_capacity = capacity;
+    }
+    const char *path = b->initializer_file ? b->initializer_file : borrow_program_path(b, b->current_program);
+    unsigned coverage = b->cg->generic_active ? 0 : node->as.match_expr.checked_coverage;
+    b->matches[b->match_count++] = (NvmMatchCoverage){
+        .function = b->current_function, .line = (uint32_t)node->line,
+        .column = (uint32_t)node->column, .coverage = coverage, .coordinates = 1,
+        .source_path = path
+    };
+    return true;
+}
+
 /* I retain only exact identifier nodes encountered while lowering a checked body.
  * Advisory strings are appended after executable constants, preserving code indexes. */
 static void borrow_affine_use(BorrowCG *b, ASTNode *node) {
@@ -99,9 +128,7 @@ static void borrow_affine_use(BorrowCG *b, ASTNode *node) {
        node->checked_affine_use<1 || node->checked_affine_use>2)return;
     for(size_t i=0;i<b->affine_use_count;i++)
         if(b->affine_uses[i].node==node && b->affine_uses[i].function==b->current_function)return;
-    const char *path=b->root_file?b->root_file:"";
-    for(unsigned i=0;i+1<b->program_count;i++)
-        if(b->programs[i]==b->current_program && b->source_modules)path=b->source_modules->module_paths[i];
+    const char *path=borrow_program_path(b,b->current_program);
     if(b->affine_use_count==b->affine_use_capacity) {
         size_t capacity=b->affine_use_capacity?b->affine_use_capacity*2:32;
         if(capacity<b->affine_use_capacity || capacity>SIZE_MAX/sizeof(*b->affine_uses)) {
@@ -508,10 +535,10 @@ static bool borrow_same_owners(BorrowCG *b,unsigned count,const bool *live,const
     }
     return !b->cg->had_error;
 }
-static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *function) {
+static ASTNode *borrow_defining_program(BorrowCG *b,ASTNode *declaration) {
     for(unsigned p=0;p<b->program_count;p++)
         for(int i=0;i<b->programs[p]->as.program.count;i++)
-            if(b->programs[p]->as.program.items[i]==function)return b->programs[p];
+            if(b->programs[p]->as.program.items[i]==declaration)return b->programs[p];
     return NULL;
 }
 static int borrow_function_index(BorrowCG *b,const char *name) {
@@ -1142,6 +1169,10 @@ static int borrow_match_source(BorrowCG *b,ASTNode *n) {
     if(!borrow_match_coverage(b,n,(unsigned)instance)) {
         borrow_error(b,n,"complete named scalar union match coverage");return -1;
     }
+    if (!borrow_stage_match(b, n)) {
+        borrow_error(b, n, "available match coverage storage");
+        return -1;
+    }
     return instance;
 }
 static int borrow_match_binding(BorrowCG *b,unsigned instance,int variant,const char *name) {
@@ -1600,11 +1631,13 @@ static void borrow_function(BorrowCG *b,ASTNode *function,bool shadows,unsigned 
     }
     if(!index) for(unsigned g=0;g<b->global_count && !cg->had_error;g++) {
         ASTNode *declaration=b->globals[g];uint8_t tag=b->global_tags[g];uint32_t layout=b->global_layouts[g];
+        b->initializer_file = borrow_program_path(b, borrow_defining_program(b, declaration));
         uint8_t actual=tag==TAG_UNION?borrow_union_expr(b,declaration->as.let.value,(int)layout):borrow_expr(b,declaration->as.let.value);
         if(actual!=tag || (tag==TAG_UNION && b->expression_layout!=layout))
             borrow_error(b,declaration,"the exact declared global initializer type");
         emit_op(cg,OP_STORE_GLOBAL,(uint32_t)g);
     }
+    b->initializer_file = NULL;
     if(shadows && !index) {
         for(unsigned p=0;p<b->program_count && !cg->had_error;p++) {
             ASTNode *selected=b->programs[p];b->current_program=selected;
@@ -2073,6 +2106,12 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
                 if(b->effect_count)borrow_effect_contracts(b);
             }
         }
+        for (size_t i = 0; i < b->match_count && !cg->had_error; ++i) {
+            const NvmMatchCoverage *fact = &b->matches[i];
+            if (!nvm_add_match_coverage(cg->module, fact->function, fact->line, fact->column,
+                                       fact->coverage, fact->coordinates, fact->source_path))
+                borrow_error(b, NULL, "unambiguous match coverage storage");
+        }
         for(unsigned i=0;i<b->function_count && !cg->had_error;i++) {
             ASTNode *source=b->functions[i];
             if(!nvm_add_function_affine(cg->module,i,
@@ -2138,5 +2177,5 @@ static CodegenResult codegen_borrow_compile(ASTNode *program,Environment *env,Mo
     out.ok=!cg->had_error;out.error_line=cg->error_line;snprintf(out.error_msg,sizeof(out.error_msg),"%s",cg->error_msg);
     if(out.ok)out.module=cg->module;else if(cg->module)nvm_module_free(cg->module);
     nvm_v2_layouts_free(&layouts);for(unsigned i=0;i<b->union_count;i++){free(b->unions[i].name);free_payload_type_info(b->unions[i].arguments);}
-    free(b->field_writes);free(b->field_reads);free(b->borrow_places);free(b->affine_uses);free(b->contracts);free(b->programs);free(cg->code);free(cg);free(b);return out;
+    free(b->matches);free(b->field_writes);free(b->field_reads);free(b->borrow_places);free(b->affine_uses);free(b->contracts);free(b->programs);free(cg->code);free(cg);free(b);return out;
 }
