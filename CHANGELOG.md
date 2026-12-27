@@ -5161,3 +5161,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T07:38:12Z] I record seven scheduled Full Suite passes, commit the measured shard weights, and test the admitted union-prefix record layout (#1599). (task:01a27776, by:Software Engineer/software_engineer)
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-27T15:23:52Z] I record the repeated hosted Linux record-map allocation diagnostic failure that blocks the proposed merge gates. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T21:14:21Z] I record my paired One IR passes and the downstream qualification failures that still block the merge ruleset proposal. (task:01a274ef, by:Software Engineer/software_engineer)
