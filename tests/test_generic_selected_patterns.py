@@ -3,18 +3,19 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from tests.affine_test_support import compile_product, native_compilers
 from tests import test_affine_generic_identity as generic
 
 
 class GenericSelectedPatterns(unittest.TestCase):
     def check(self, source, accepted):
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-generic-pattern-') as tmp:
                 root = Path(tmp)
                 program, output = root / 'main.nano', root / 'program'
                 program.write_text(source)
                 output.write_bytes(b'prior artifact')
-                result = subprocess.run([str(generic.COMPILER_ROOT / compiler), str(program), '-o', str(output)], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, "native", program, output)
                 self.assertEqual(result.returncode == 0, accepted, result.stdout + result.stderr)
                 if accepted:
                     run = subprocess.run([str(output)], capture_output=True, text=True, timeout=10)

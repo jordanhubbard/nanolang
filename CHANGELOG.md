@@ -5162,3 +5162,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:13:39Z] I record my post-#1877 release qualification results and remaining gates (#1878). (task:01a2b88e, by:Software Engineer/software_engineer)
+- [2026-12-27T21:27:34Z] I restore compiler routing for my generic-record and affine rejection harnesses (#1878). (task:01a2b88e, by:Software Engineer/software_engineer)

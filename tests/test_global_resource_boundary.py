@@ -3,14 +3,14 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from tests import test_affine_generic_identity as generic
+from tests.affine_test_support import compile_product, native_compilers
 
 RESOURCE = 'resource struct Handle { fd: int }\n'
 ENDING = 'fn main() -> int { return 0 }\nshadow main { assert (== (main) 0) }\n'
 
 class GlobalResourceBoundary(unittest.TestCase):
     def check(self, source, accepted=False, modules=None):
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-global-owner-') as directory:
                 work = Path(directory)
                 for name, contents in (modules or {}).items():
@@ -18,7 +18,7 @@ class GlobalResourceBoundary(unittest.TestCase):
                 program, output = work / 'main.nano', work / 'program'
                 program.write_text(source)
                 output.write_bytes(b'prior artifact')
-                result = subprocess.run([str(generic.COMPILER_ROOT / compiler), str(program), '-o', str(output)], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, "native", program, output)
                 messages = result.stdout + result.stderr
                 if accepted:
                     self.assertEqual(result.returncode, 0, messages)
