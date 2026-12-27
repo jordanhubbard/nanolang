@@ -100,6 +100,12 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
 - [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
 
+## My post-integration qualification after [#1877](https://github.com/jordanhubbard/nanolang/pull/1877)
+
+- [ ] Under [#1878](https://github.com/jordanhubbard/nanolang/issues/1878), I restore my generic-record rejection harness and replay the original compiler-contracts, retirement, and record-map legs. My [PR qualification](https://github.com/jordanhubbard/nanolang/actions/runs/52145258450) reports five missing `COMPILERS` lookup errors before compiler invocation, two NanoVirt imported-record E001 failures, and one native record-map fixture failure at line 28. I coordinate the retirement and record-map replays with #1860.
+- [ ] I requalify my original collection source matrix with #1127 on Linux and Darwin. In my [PR collection runs](https://github.com/jordanhubbard/nanolang/actions/runs/52145073093), both jobs fail, and my Darwin grouped-match build reaches my ten-second shadow limit.
+- [ ] I restore my Darwin workflow check's YAML dependency and replay the standalone emitter gates at their original deadline with #1298. My [merge-commit emitter run](https://github.com/jordanhubbard/nanolang/actions/runs/52161409825) at `315915d7daef` passes on Ubuntu. On Darwin, my workflow check reports a missing `yaml` module, all three standalone invocations exit 1, and the separate 12-method emitter suite passes.
+
 ## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
 
 - [x] I restore the artifact-string lifetime assertions with an explicit unsafe `file_write` boundary. My shadow, VM and native runs pass on Ubuntu x64.
