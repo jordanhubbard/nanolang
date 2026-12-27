@@ -514,7 +514,9 @@ fn main() -> int {
     let nasm: string = (str_concat root "/first.nasm")
     let first_path: string = (str_concat root "/first.nvm")
     let second_path: string = (str_concat root "/second.nvm")
-    assert (== (file_write nasm assembly) 0)
+    unsafe {
+        assert (== (file_write nasm assembly) 0)
+    }
     assert (== (isa.assemble_save nasm first_path) 0)
     assert (== (isa.assemble_text_save assembly second_path) 0)
     let first: string = (isa.load_print first_path)
