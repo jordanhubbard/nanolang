@@ -5318,3 +5318,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T07:38:12Z] I record seven scheduled Full Suite passes, commit the measured shard weights, and test the admitted union-prefix record layout (#1599). (task:01a27776, by:Software Engineer/software_engineer)
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-27T07:49:01Z] I scope imported REPL reloads to their source so same-named exports keep their own bindings (#1641). (task:01a282ca, by:Software Engineer/software_engineer)
+- [2026-12-27T15:54:21Z] I retain imported source identity for functions admitted by REPL reload so the next reload can report them unchanged (#1641). (task:01a282ca, by:Software Engineer/software_engineer)

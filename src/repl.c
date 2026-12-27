@@ -800,7 +800,8 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
     /* Function records in tmp own checker allocations (names, type info) that
      * die with tmp, so I only borrow AST-owned fields from the tracked program.
      * I decide every patch before touching the live environment. */
-    const ASTNode *loaded_module = get_cached_module_ast(path);
+    const char *module_source = get_cached_module_source_path(path);
+    const ASTNode *loaded_module = get_cached_module_ast(module_source);
     int new_count = 0, patch_count = 0, unchanged_count = 0;
     for (int i = 0; i < n_items; i++) {
         ASTNode *item = program->as.program.items[i];
@@ -860,9 +861,13 @@ static void cmd_reload(const char *path, Environment *env, ReplPrograms *program
         ReplCheckpoint checkpoint;
         repl_checkpoint_take(env, &checkpoint);
         wrapper.as.program.count = new_count;
+        /* I retain the cache-owned source after this command's input is freed. */
+        const char *saved_source_file = env_current_file(env);
+        if (module_source) env_set_current_file(env, module_source);
         typecheck_set_current_file(path);
         int symbols_before = env->symbol_count;
         bool added_ok = type_check_module(&wrapper, env);
+        env_set_current_file(env, saved_source_file);
         typecheck_set_current_file("<repl>");
         /* Parameters and locals the checker bound are placeholders, not
          * session variables; ordinary admission drops them the same way. */
