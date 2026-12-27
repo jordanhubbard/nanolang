@@ -5327,3 +5327,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-26T11:14:13Z] I record my hosted compiler timings, size my default Stage 2 alarm from the slowest completed build, and retain sanitizer diagnostics (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T11:42:56Z] I resolve libcrypto through pkg-config when I link my paired mixed File/TCP native fixture (#990). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-26T17:42:42Z] I record my repeated hosted compiler timings and set my sanitizer command budget from completed builds (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-27T15:30:46Z] I restore my bootstrap dependency fixture for Stage 2 timing and record my repeated sanitizer self-emission (#1050). (task:01a274ef, by:Software Engineer/software_engineer)
