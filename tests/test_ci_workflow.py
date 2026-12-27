@@ -132,7 +132,7 @@ class CIWorkflowTests(unittest.TestCase):
                 self.assertEqual("I ran both header targets." in (evidence / "header-constants.log").read_text(),
                                  executed)
 
-    def test_retirement_retains_affine_observations_and_checks_native_providers(self):
+    def test_qualification_retains_affine_observations_and_checks_providers(self):
         workflow = yaml.load(
             (ROOT / ".github/workflows/retirement-qualification.yml").read_text(encoding="utf-8"),
             Loader=yaml.BaseLoader,
@@ -148,6 +148,7 @@ class CIWorkflowTests(unittest.TestCase):
         steps = {step["name"]: step for step in retirement_steps if "name" in step}
         bootstrap = steps["Build and verify fresh compiler generations"]
         affine = steps["Qualify affine identity with sanitized native products"]
+        advisory = steps["Qualify advisory metadata and paired source effects"]
         guard = steps["Verify unchanged source and compiler providers"]
         upload = steps["Retain qualification evidence"]
 
@@ -157,12 +158,17 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["include-hidden-files"], "true")
         self.assertEqual(bootstrap["env"]["QUALIFICATION_CORPUS"], "${{ matrix.corpus }}")
+        self.assertEqual(advisory["if"], "matrix.corpus == 'contract-effects'")
+        self.assertIn("test-advisory-metadata", advisory["run"].split())
+        self.assertIn("-o nanoisa_emit", advisory["run"])
 
         build_stub = """make() {
           for target in "$@"; do
             case "$target" in
               nvm2c-runtime) printf 'built runtime\n' > bin/nano_aot_runtime.o ;;
               obj/test_affine_c_frontend) printf 'built frontend\n' > "$target" ;;
+              bootstrap3) printf 'built disassembler\n' > bin/nanoisa ;;
+              nanoisa_emit) printf 'built raw emitter\n' > bin/nanoisa_emit ;;
             esac
           done
           return 0
@@ -198,6 +204,10 @@ class CIWorkflowTests(unittest.TestCase):
                 if corpus == "retirement":
                     expected.append(frontend)
                     guarded.append(frontend)
+                if corpus == "contract-effects":
+                    tools = ["bin/nanoisa", "bin/nanoisa_emit"]
+                    expected.extend(tools)
+                    guarded.extend(tools)
                 self.assertCountEqual([line.split("  ", 1)[1] for line in manifest.splitlines()], expected)
 
                 verify = ["bash", "-eo", "pipefail", "-c", guard["run"]]

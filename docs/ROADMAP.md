@@ -41,6 +41,12 @@ records the download, checksum, package metadata and Debian quickstart.
   workflow's 5,400-second stage and 120-second shadow limits. Each receipt
   reports nine successful provider checks. The PR has merge conflicts, and
   this evidence applies to that tested tree and workflow.
+
+## My inline union scrutinee in ownership-aware initializers ([#1867](https://github.com/jordanhubbard/nanolang/issues/1867))
+
+- [x] I reproduce my C-hosted producer's refusal and register the concrete layout for an inline union scrutinee before publishing my ownership layouts.
+- [x] I retain the checker's match coverage in both ownership-aware producers. My Linux x86-64 seed, C-hosted producer, fresh Stage 1, fresh Stage 2, and installed `bin/nanoc` report total union coverage at the same source site and pass NanoVM and ASan/UBSan C AOT execution. My raw stages are byte-identical and all 26 installed ownership-aware global tests pass.
+
 ## My append-only changelog after integration PR #1862
 
 - [x] Under [#1863](https://github.com/jordanhubbard/nanolang/issues/1863), I reproduce the 13 entries lost when #1862 merged at `278e66f563b1`. I append those entries in their original order and keep my current main changelog byte-for-byte at the start of the file.
@@ -17697,6 +17703,16 @@ raw generations and exact Linux/Darwin qualification remain open under #998.
 - I integrate the qualified reference-call pretests, shared conditional helper and exclusive field-write components together, preserving both append-only roadmap histories. I wire both reconstruction suites into the regular target and require a fresh combined raw bootstrap, fixed-point check, three-producer metadata neighbors and reconstruction qualification before crediting aggregate success. Exact Linux/Darwin and full required-scope gates remain open.
 
 - I qualify combined 282d7a9f1 with all 17 fresh bootstrap steps and identical raw generations18e46f065f5743499943d08b413f86a53460da76886c80376ae8f2c614462f05, 13 checked metadata methods94.779s, 54 metadata neighbors228.019s and 40 reconstruction methods599.935s. Eight providers remain unchanged; I retain docs/evidence/checked-field-write-bootstrap-20261019/. Exact Linux/Darwin and full remaining reconstruction scope stay open.
+
+- [x] Under #998 I map the retained row 10407 producers, wire keys and lookups in [my advisory metadata contract](NANOISA_ADVISORY_METADATA.md). I add the existing advisory codec, allocation and public-artifact tests to both `contract-effects` legs and pin the disassembler and raw comparison emitter with the other providers. My Linux codec passes 1,504 checks and 56 conversion allocation boundaries. My workflow control verifies that changing either pinned tool fails the provider check.
+- [x] Under #998 I retain named-union coverage from both ownership-aware match lowerers. My local C seed and C-hosted Nano compiler pass all six match metadata methods, including imported resource statement and value sites, concrete generic union layouts, canonical transport, stripped and forged advisory records, and preservation of prior output on incomplete coverage.
+- [x] Under #998 I preserve the declaration file of each imported initializer match in NanoVirt and retain the function that emits it. My regression compiles two dependencies and the root with matches at the same original coordinates in both lowering profiles.
+- [x] Under #1867 I register inline union scrutinees in my ownership-aware Nano lowerer. I retain the [installed-stage Linux receipt](https://github.com/jordanhubbard/nanolang/issues/1867#issuecomment-8115120748) for that component. My #998 regression also exercises checked totality, transport and prior-output preservation with the combined lowering changes.
+- [ ] Under #998 I qualify that gate on the exact integrated Linux and Darwin candidates, including fresh compiler products, byte-identical raw generations and unchanged provider checks. I retain the tested imported and generic boundaries in my advisory map before claiming row 10407 complete.
+
+My cold local raw emitter build reaches the default ten-second shadow deadline
+tracked in #1298. It builds locally with my paired release workflow's existing
+120-second shadow deadline. The original default-deadline obligation remains open.
 
 - [x] I own `design/5.1-owned-exclusive-control` from immutablef2729ab1b for the existing `source_borrow_control_flow.nano` and `source_borrow_returns.nano` family under #999. I record [exact transport, termination/work proof and checker/emitter interfaces](NANOISA_OWNED_EXCLUSIVE_CONTROL_DESIGN.md) before implementation: v1/v2 single-exclusive authority, return-only or rank-proved helper loops, final-false caller mutation, bounded consistency shadows and unchanged128/two-function output caps. This row records design ownership, not executable acceptance; the component receipt below records reviewed implementation and unchanged-anchor measurements.
 - [x] I retain the first exclusive-control gate's unchanged `source_borrow_control_flow.nano` ordinary Nano refusal: both retained producers measure132/22 diagnostic entry/helper and60/22 shadow;128 remains unchanged and no assertion is removed. The returns anchor passes ordinary120/12 and20/12 shadow, but its producer lowers the returning source loop without a backedge, so this is not executable return-loop transport evidence. Five pure proof controls pass. Initial16.203s terminal retains two cap failures in `docs/evidence/owned-exclusive-control-20261019/first.log`; the separately recorded reviewed adjacent-snapshot reduction subsequently passes ordinary128-local admission.

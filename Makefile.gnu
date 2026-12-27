@@ -7601,8 +7601,9 @@ test-computed-u8-context: bootstrap nano_virt nanoisa_dump nano_vm nvm2c
 
 .PHONY: test-match-coverage-metadata
 test-units: test-match-coverage-metadata
-test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c
-	python3 -m unittest -v tests.test_match_coverage_metadata
+test-match-coverage-metadata: nano_virt nanoisa_dump nano_vm nvm2c $(if $(NANOLANG_MATCH_COMPILERS),,$(BIN_DIR)/nanoc_match_or_source)
+	NANOLANG_MATCH_COMPILERS="$${NANOLANG_MATCH_COMPILERS:-$(CURDIR)/$(BIN_DIR)/nano_virt:$(CURDIR)/$(BIN_DIR)/nanoc_match_or_source}" \
+		python3 -m unittest -v tests.test_match_coverage_metadata
 
 .PHONY: test-shadow-trace-names
 test-shadow-trace-names:
