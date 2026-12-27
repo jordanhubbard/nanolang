@@ -28,9 +28,17 @@ EXPECTED = {
     'private_prefix.nano': '48\n307\n',
     'gnu_alignof.nano': '42\n',
     'gnu_complex.nano': '42\n',
+    'compiler_extensions.nano': '42\n',
 }
 SELF_READING_SHADOWS = set(EXPECTED) - {'private_prefix.nano', 'gnu_alignof.nano', 'gnu_complex.nano'}
 GNU_COMPLEX_KEYWORDS = ('__real', '__real__', '__imag', '__imag__', '__complex', '__complex__')
+COMPILER_EXTENSIONS = (
+    '__typeof_unqual', '__typeof_unqual__', '_ExtInt', '_Float16', '_Float32', '_Float32x',
+    '_Float64', '_Float64x', '_Float128', '_Float128x', '__bf16', '__float128', '__ibm128',
+    '__int128', '__regcall', '__builtin_bit_cast', '__builtin_choose_expr',
+    '__builtin_convertvector', '__builtin_shufflevector', '__builtin_types_compatible_p',
+    '__builtin_vectorelements', '__null', '_Pragma',
+)
 HEADER_PROBE = r'''
 #include "native_local_names.h"
 #include <stdio.h>
@@ -50,6 +58,9 @@ int main(void) {
         "__nl_kw_signed", "real", "imag", ""};
     for (size_t i = 0; i < sizeof ordinary / sizeof ordinary[0]; ++i)
         CHECK(nl_native_c_keyword_name(ordinary[i]) == ordinary[i]);
+    CHECK(strcmp(nl_native_c_keyword_name("_ExtInt"), "__nl_kw__ExtInt") == 0);
+    CHECK(strcmp(nl_native_c_field_name("_ExtInt"), "_ExtInt") == 0);
+    CHECK(strcmp(nl_native_c_field_name("__nl_kw__ExtInt"), "__nl_kw__ExtInt") == 0);
     CHECK(nl_native_c_keyword_name(NULL) == NULL);
     int __nl_kw_signed = 3;  /* the private spelling is itself a legal C identifier */
     CHECK(__nl_kw_signed == 3);
@@ -104,6 +115,14 @@ class NativeCKeywordLocals(unittest.TestCase):
                     for keyword in GNU_COMPLEX_KEYWORDS:
                         self.assertRegex(text, rf'\bint64_t __nl_kw_{keyword}\b')
                         self.assertNotRegex(text, rf'\bint64_t {keyword}\b')
+                if name == 'compiler_extensions.nano':
+                    for keyword in COMPILER_EXTENSIONS:
+                        self.assertRegex(text, rf'\bint64_t __nl_kw_{keyword}\b')
+                        self.assertNotRegex(text, rf'\bint64_t {keyword}\b')
+                    self.run_checked([os.environ.get('CC', 'cc'), '-std=gnu99', '-Wall',
+                                      '-Wextra', '-Werror', '-fsyntax-only', '-I', ROOT / 'src',
+                                      generated])
+                    self.run_checked([ROOT / 'bin/nano_vm', '--verify-only', module])
                 if name in SELF_READING_SHADOWS:
                     self.assertIn('__nl_shadow_init_', text)
 

@@ -29,13 +29,13 @@ git add .
 git -c core.hooksPath=/dev/null commit -qm candidate
 head=$(git rev-parse HEAD)
 
-# I model the install command. The resulting archive still has to run its
+# I model the archive staging command. The resulting archive still has to run its
 # compiler and hello program from the fresh extraction.
 cat > "$work/tools/make" <<'EOF'
 #!/bin/bash
 set -euo pipefail
 [[ ! -e local-build-stamp && $(git rev-parse HEAD) == "$EXPECTED_SHA" ]]
-[[ "$2" == install && "$3" == PREFIX=* ]]
+[[ "$2" == stage-release-archive && "$3" == PREFIX=* ]]
 prefix=${3#PREFIX=}
 mkdir -p "$prefix/bin"
 cat > "$prefix/bin/nanoc" <<'COMPILER'

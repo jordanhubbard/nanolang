@@ -6,11 +6,10 @@
 
 /*
  * I give a NanoLang local or parameter a private C spelling when its legal
- * NanoLang name is a C keyword (issue #1254). `let signed: array<int> = ...`
+ * NanoLang name is reserved in C (issue #1254). `let signed: array<int> = ...`
  * is a valid NanoLang binding, but raw `signed` is not a C identifier.
  *
- * I use this table for local and field spellings. My local emitter also
- * escapes source names that start with `__nl_kw_`.
+ * My local emitter also escapes source names that start with `__nl_kw_`.
  */
 
 #define NL_NATIVE_KEYWORD_PREFIX "__nl_kw_"
@@ -34,20 +33,16 @@
     X(__volatile) X(__volatile__) \
     X(NULL)
 
-/* I return the default C spelling for a keyword. */
-static inline const char *nl_native_c_keyword_name(const char *name) {
-    if (!name) return name;
+#define NL_NATIVE_C_LOCAL_EXTENSIONS(X) \
+    X(__typeof_unqual) X(__typeof_unqual__) X(_ExtInt) X(_Float16) \
+    X(_Float32) X(_Float32x) X(_Float64) X(_Float64x) X(_Float128) X(_Float128x) \
+    X(__bf16) X(__float128) X(__ibm128) X(__int128) X(__regcall) \
+    X(__builtin_bit_cast) X(__builtin_choose_expr) X(__builtin_convertvector) \
+    X(__builtin_shufflevector) X(__builtin_types_compatible_p) X(__builtin_vectorelements) \
+    X(__null) X(_Pragma)
+
 #define NL_NATIVE_KEYWORD_CASE(kw) \
     if (strcmp(name, #kw) == 0) return NL_NATIVE_KEYWORD_PREFIX #kw;
-    NL_NATIVE_C_KEYWORDS(NL_NATIVE_KEYWORD_CASE)
-#ifdef _WIN32
-    NL_NATIVE_KEYWORD_CASE(stdin)
-    NL_NATIVE_KEYWORD_CASE(stdout)
-    NL_NATIVE_KEYWORD_CASE(stderr)
-#endif
-#undef NL_NATIVE_KEYWORD_CASE
-    return name;
-}
 
 /*
  * I return the C member spelling for a NanoLang struct or union field
@@ -58,14 +53,27 @@ static inline const char *nl_native_c_keyword_name(const char *name) {
  * Fields use the same keyword table and the same `__nl_kw_` prefix as locals,
  * so one pure function of the name decides the spelling for every member
  * declaration, field read and write, constructor designator, match payload
- * and generated helper. Source names stay untouched: diagnostics, to-string
- * labels and reflection strings still print `default`. Every name that is
- * already a legal C member maps to itself, so the native layout of every
- * record that compiled before is unchanged; only keyword fields, which never
- * compiled natively, gain a `__nl_kw_` member name in the emitted C.
+ * and generated helper. I retain source names in diagnostics, to-string labels
+ * and reflection strings.
  */
 static inline const char *nl_native_c_field_name(const char *name) {
-    return nl_native_c_keyword_name(name);
+    if (!name) return name;
+    NL_NATIVE_C_KEYWORDS(NL_NATIVE_KEYWORD_CASE)
+#ifdef _WIN32
+    NL_NATIVE_KEYWORD_CASE(stdin)
+    NL_NATIVE_KEYWORD_CASE(stdout)
+    NL_NATIVE_KEYWORD_CASE(stderr)
+#endif
+    return name;
 }
+
+/* I extend the shared spelling policy for local and parameter declarations. */
+static inline const char *nl_native_c_keyword_name(const char *name) {
+    if (!name) return name;
+    NL_NATIVE_C_LOCAL_EXTENSIONS(NL_NATIVE_KEYWORD_CASE)
+    return nl_native_c_field_name(name);
+}
+
+#undef NL_NATIVE_KEYWORD_CASE
 
 #endif

@@ -24,6 +24,10 @@ on:
         description: Run only the Ubuntu compiler-contracts and contract-effects legs
         type: boolean
         default: false
+      affine_only:
+        description: Run only affine identity qualification on Ubuntu and Darwin (takes precedence over ubuntu_contracts)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,9 +51,11 @@ jobs:
         os: [ubuntu-latest, xcode-27]
         corpus: [retirement, compiler-contracts, contract-effects, record-maps]
         exclude:
-          - os: ${{ inputs.ubuntu_contracts && 'xcode-27' || 'unused' }}
-          - corpus: ${{ inputs.ubuntu_contracts && 'retirement' || 'unused' }}
-          - corpus: ${{ inputs.ubuntu_contracts && 'record-maps' || 'unused' }}
+          - os: ${{ inputs.ubuntu_contracts && !inputs.affine_only && 'xcode-27' || 'unused' }}
+          - corpus: ${{ inputs.ubuntu_contracts && !inputs.affine_only && 'retirement' || 'unused' }}
+          - corpus: ${{ (inputs.ubuntu_contracts || inputs.affine_only) && 'record-maps' || 'unused' }}
+          - corpus: ${{ inputs.affine_only && 'compiler-contracts' || 'unused' }}
+          - corpus: ${{ inputs.affine_only && 'contract-effects' || 'unused' }}
     env:
       NANO_CI_MEASURE_RESOURCES: ${{ matrix.os == 'ubuntu-latest' && (matrix.corpus == 'compiler-contracts' || matrix.corpus == 'contract-effects') }}
       CMD_TIMEOUT: '1800'
@@ -163,21 +169,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      - name: Retain setup and bootstrap evidence before long tests
-        if: always()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: qualification-bootstrap-${{ matrix.corpus }}-${{ matrix.os }}-attempt-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/nanolang-ci-logs/
-            .test_output/retirement/
-          include-hidden-files: true
-          if-no-files-found: ignore
-          retention-days: 30
-
       - name: Qualify complete File parser retirement
-        if: matrix.corpus == 'retirement'
+        if: matrix.corpus == 'retirement' && !inputs.affine_only
         # I allow the explicit compiler budgets plus retained schema/shadow controls.
         timeout-minutes: 90
         env:
@@ -188,7 +181,7 @@ jobs:
             2>&1 | tee .test_output/retirement/file-parser.log
 
       - name: Qualify array slicing and checked identity
-        if: matrix.corpus == 'retirement'
+        if: matrix.corpus == 'retirement' && !inputs.affine_only
         timeout-minutes: 40
         run: |
           set -o pipefail
@@ -196,7 +189,7 @@ jobs:
             test-native-array-identity 2>&1 | tee .test_output/retirement/array-slice.log
 
       - name: Qualify installed header constants and imported globals
-        if: matrix.corpus == 'retirement'
+        if: matrix.corpus == 'retirement' && !inputs.affine_only
         timeout-minutes: 40
         run: |
           set -o pipefail
@@ -225,7 +218,7 @@ jobs:
           } 2>&1 | tee .test_output/retirement/affine-identity.log
 
       - name: Qualify complete source snapshots
-        if: matrix.corpus == 'retirement'
+        if: matrix.corpus == 'retirement' && !inputs.affine_only
         # I retain every applicable case; the previous Darwin corpus took 89 minutes.
         timeout-minutes: 150
         run: |
