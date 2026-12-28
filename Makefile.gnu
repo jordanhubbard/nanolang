@@ -3281,6 +3281,11 @@ TEST_TIMEOUT ?= 1800
 TEST_IMPL_GOAL ?= test-impl
 USERGUIDE_TIMEOUT ?= 2400
 SHADOW_CHECK_TIMEOUT ?= 120
+# I give my legacy Stage 2 commands 1.5 times the 1,173.953 s xcode-27
+# emitter measurement, rounded up to 300 s (#1050).
+ifeq ($(origin CMD_TIMEOUT),undefined)
+$(SENTINEL_STAGE2): private CMD_TIMEOUT = 1800
+endif
 CMD_TIMEOUT ?= 600
 TIMEOUT_CMD ?= perl -e 'alarm $(CMD_TIMEOUT); exec @ARGV; die "I cannot execute the requested command: $$!\n"'
 # Bootstrap2 needs extended timeout due to self-hosted compiler performance
@@ -4220,7 +4225,7 @@ $(OBJ_DIR)/eval/%.o: $(SRC_DIR)/eval/%.c $(HEADERS) | $(OBJ_DIR) $(OBJ_DIR)/eval
 
 stage2: $(SENTINEL_STAGE2)
 
-$(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu
+$(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu scripts/selfhost_compile_timing.py
 	@echo ""
 	@echo "=========================================="
 	@echo "Stage 2: Building Self-Hosted Components"
@@ -4244,7 +4249,8 @@ $(SENTINEL_STAGE2): $(SENTINEL_STAGE1) $(SELFHOST_SOURCES) Makefile.gnu
 		log="$(COMPONENT_LOG_DIR)/stage2_$$comp.log"; \
 		echo "  Building $$comp..."; \
 		rm -f "$$out" "$$log"; \
-		if $(TIMEOUT_CMD) $(COMPILER) "$(SRC_NANO_DIR)/$$src.nano" -o "$$out" >"$$log" 2>&1; then \
+		if python3 scripts/selfhost_compile_timing.py "stage2-$$comp" "$$log" \
+			$(TIMEOUT_CMD) $(COMPILER) "$(SRC_NANO_DIR)/$$src.nano" -o "$$out"; then \
 			if [ -x "$$out" ]; then \
 				echo "    ✓ $$comp compiled successfully"; \
 				success=$$((success + 1)); \
