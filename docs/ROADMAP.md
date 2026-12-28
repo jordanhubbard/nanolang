@@ -17390,6 +17390,7 @@ I retain [my bounded nested-array receipt](evidence/nested-int-array-authority-2
 
 ### I preserve imported global declaration context (#986)
 
+- [x] I redirect and restore my standalone typechecker's stderr descriptor around expected diagnostics. My 85 tests pass on Alpine 3.23.3 aarch64 with Clang 21 and Ubuntu 24.04 aarch64 with glibc 2.39. I check that stderr writes made during suppression stay hidden and writes made after restoration reach the original destination. [#1885](https://github.com/jordanhubbard/nanolang/issues/1885)
 - [ ] I retain Linux qualification run39205176925's four fresh-stage failures:
   two imported modules declare `answer` with distinct int/string types, yet the
   first module's `read_answer` is checked against the second module's global.
