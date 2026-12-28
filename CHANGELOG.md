@@ -5319,4 +5319,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T07:40:45Z] I preserve enum identities and signed values in C-seed lists and test the same operations in NanoVM (#1604) (task:01a2783d, by:Software Engineer/software_engineer)
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
-- [2026-12-27T21:43:18Z] I retire fresh STRING operands and consumed results across synchronous interpreter calls, including module-qualified and first-class calls (#1213, PR #1644) (task:01a2833b, by:Software Engineer/software_engineer)
+- [2026-12-27T21:43:43Z] I preserve named opaque identity through nested field values, inferred aliases, and concrete union variants on both C producer routes (#1197). (task:01a28373, by:Software Engineer/software_engineer)
