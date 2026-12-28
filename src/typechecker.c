@@ -1510,62 +1510,125 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
-/* I return the first continuing value whose named type differs from a declared
- * record field when either side is a named opaque handle. Named opaque values
- * flatten to TYPE_STRUCT, so I compare declarations, visiting every if/cond/
- * match/block arm rather than accepting the first arm's name. Unnamed values
- * (literal null, null_opaque, generic) carry no name and stay accepted. */
-static ASTNode *named_opaque_field_mismatch(Environment *env, const char *expected,
-                                            ASTNode *value, const char **actual, int depth) {
-    if (!value || !expected || depth > 64) return NULL;
+/* Two distinct opaque names and one other name suffice for every field
+ * comparison. I retain these names for inferred bindings after their arms
+ * leave scope. Unnamed values contribute no name. */
+typedef struct OpaqueFieldNames {
+    const char *opaque;
+    const char *distinct_opaque;
+    const char *other;
+} OpaqueFieldNames;
+
+static void add_opaque_field_name(Environment *env, OpaqueFieldNames *names, const char *name) {
+    if (!name) return;
+    if (!env_get_opaque_type(env, name)) {
+        if (!names->other) names->other = name;
+    } else if (!names->opaque) {
+        names->opaque = name;
+    } else if (!names->distinct_opaque && strcmp(names->opaque, name)) {
+        names->distinct_opaque = name;
+    }
+}
+
+static void collect_opaque_field_names(Environment *env, ASTNode *value, OpaqueFieldNames *names) {
+    if (!value || ast_always_returns(value)) return;
     switch (value->type) {
-        case AST_IF: {
-            ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.if_stmt.then_branch, actual, depth + 1);
-            return bad ? bad : named_opaque_field_mismatch(env, expected, value->as.if_stmt.else_branch, actual, depth + 1);
-        }
+        case AST_IF:
+            collect_opaque_field_names(env, value->as.if_stmt.then_branch, names);
+            collect_opaque_field_names(env, value->as.if_stmt.else_branch, names);
+            return;
         case AST_COND:
-            for (int i = 0; i < value->as.cond_expr.clause_count; ++i) {
-                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.cond_expr.values[i], actual, depth + 1);
-                if (bad) return bad;
-            }
-            return named_opaque_field_mismatch(env, expected, value->as.cond_expr.else_value, actual, depth + 1);
+            for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
+                collect_opaque_field_names(env, value->as.cond_expr.values[i], names);
+            collect_opaque_field_names(env, value->as.cond_expr.else_value, names);
+            return;
         case AST_MATCH:
-            for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
-                ASTNode *bad = named_opaque_field_mismatch(env, expected, value->as.match_expr.arm_bodies[i], actual, depth + 1);
-                if (bad) return bad;
-            }
-            return NULL;
+            for (int i = 0; i < value->as.match_expr.arm_count; ++i)
+                collect_opaque_field_names(env, value->as.match_expr.arm_bodies[i], names);
+            return;
         case AST_BLOCK:
             if (value->as.block.count > 0) {
                 ASTNode *tail = value->as.block.statements[value->as.block.count - 1];
-                if (tail && ast_is_value_expression(tail->type))
-                    return named_opaque_field_mismatch(env, expected, tail, actual, depth + 1);
+                if (ast_is_value_block_tail(tail))
+                    collect_opaque_field_names(env, tail, names);
             }
-            return NULL;
-        default: {
-            const char *name = get_struct_type_name(value, env);
-            if (!name || !strcmp(name, expected)) return NULL;
-            if (!env_get_opaque_type(env, expected) && !env_get_opaque_type(env, name)) return NULL;
-            *actual = name;
-            return value;
+            return;
+        case AST_IDENTIFIER: {
+            Symbol *symbol = env_get_var_visible_at(env, value->as.identifier, value->line, value->column);
+            const OpaqueFieldNames *inferred = symbol ? symbol->inferred_opaque_field_names : NULL;
+            if (inferred) {
+                add_opaque_field_name(env, names, inferred->opaque);
+                add_opaque_field_name(env, names, inferred->distinct_opaque);
+                add_opaque_field_name(env, names, inferred->other);
+                return;
+            }
+            break;
         }
+        default:
+            break;
     }
+    add_opaque_field_name(env, names, get_struct_type_name(value, env));
+}
+
+/* I compare the declared field name with all continuing named values. */
+static const char *named_opaque_field_mismatch(Environment *env, const char *expected, ASTNode *value) {
+    OpaqueFieldNames names = {0};
+    collect_opaque_field_names(env, value, &names);
+    if (!env_get_opaque_type(env, expected)) return names.opaque;
+    if (names.opaque && strcmp(names.opaque, expected)) return names.opaque;
+    if (names.distinct_opaque) return names.distinct_opaque;
+    return names.other;
 }
 
 /* I reject a distinct named opaque handle at a declared record field. */
 static bool check_named_opaque_field(Environment *env, const char *record, const char *field,
                                      const char *expected, ASTNode *value) {
-    const char *actual = NULL;
-    ASTNode *bad = named_opaque_field_mismatch(env, expected, value, &actual, 0);
-    if (!bad) return true;
+    if (!expected) return true;
+    const char *actual = named_opaque_field_mismatch(env, expected, value);
+    if (!actual) return true;
     char message[384];
     snprintf(message, sizeof(message),
-             "Field '%s' in '%s' expects named type `%s`, got distinct `%s`.",
+             "I require field '%s' in '%s' to use its declared type. It expects named type `%s`, got distinct `%s`.",
              field, record, expected, actual);
-    emit_context_error("E001 TYPE MISMATCH", bad->line, bad->column,
+    emit_context_error("E001 TYPE MISMATCH", value->line, value->column,
                        (int)safe_strlen(field), message,
-                       "Opaque handles keep their declared identity; pass a handle of the field's exact type.");
+                       "Use a handle with the field's declared type.");
     return false;
+}
+
+static const OpaqueFieldNames *retain_inferred_opaque_field_names(Environment *env, ASTNode *value) {
+    OpaqueFieldNames names = {0};
+    collect_opaque_field_names(env, value, &names);
+    /* A single inferred name is already on the binding. */
+    const char *inferred = get_struct_type_name(value, env);
+    if (!names.distinct_opaque && !(names.opaque && names.other)) {
+        const char *only = names.opaque ? names.opaque : names.other;
+        if ((!only && !inferred) || (only && inferred && !strcmp(only, inferred)))
+            return NULL;
+    }
+
+    /* I keep the names with the checker environment across symbol table growth. */
+    size_t opaque_size = names.opaque ? strlen(names.opaque) + 1 : 0;
+    size_t distinct_size = names.distinct_opaque ? strlen(names.distinct_opaque) + 1 : 0;
+    size_t other_size = names.other ? strlen(names.other) + 1 : 0;
+    OpaqueFieldNames *retained = env_own_checker_allocation(env,
+        malloc(sizeof(*retained) + opaque_size + distinct_size + other_size));
+    if (!retained) {
+        fputs("I cannot retain my inferred record value names.\n", stderr);
+        exit(1);
+    }
+    *retained = (OpaqueFieldNames){0};
+    char *storage = (char *)(retained + 1);
+    if (opaque_size) {
+        retained->opaque = memcpy(storage, names.opaque, opaque_size);
+        storage += opaque_size;
+    }
+    if (distinct_size) {
+        retained->distinct_opaque = memcpy(storage, names.distinct_opaque, distinct_size);
+        storage += distinct_size;
+    }
+    if (other_size) retained->other = memcpy(storage, names.other, other_size);
+    return retained;
 }
 
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
@@ -5999,7 +6062,10 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         value->type != AST_ARRAY_LITERAL)
                         matches = payload_annotations_compatible(payload,
                                       try_get_expr_type_info(value, env), 0);
+                    bool named_field_matches = !payload || payload->base_type != TYPE_STRUCT ||
+                        check_named_opaque_field(env, udef->name, field_name, payload->generic_name, value);
                     free_payload_type_info(payload);
+                    if (!named_field_matches) return TYPE_UNKNOWN;
                     if (!matches) {
                         emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1,
                             "I require the concrete union payload type declared by this instance.",
@@ -6014,6 +6080,13 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 Type actual_type = check_expression(expr->as.union_construct.field_values[i], env);
                 check_union_field_contract(env, udef, variant_idx, field_name,
                     expr->as.union_construct.field_values[i]);
+
+                if (expected_type == TYPE_STRUCT && !udef->generic_param_count &&
+                    udef->variant_field_type_names && udef->variant_field_type_names[variant_idx] &&
+                    !check_named_opaque_field(env, udef->name, field_name,
+                        udef->variant_field_type_names[variant_idx][field_index],
+                        expr->as.union_construct.field_values[i]))
+                    return TYPE_UNKNOWN;
 
                 /* For generic unions, accept any type for generic type parameters */
                 /* TODO: Proper type substitution for generic instantiations */
@@ -6770,6 +6843,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             if (declared_type == TYPE_UNKNOWN && stmt->as.let.value) {
                 Type inferred = check_expression(stmt->as.let.value, tc->env);
                 stmt->as.let.var_type = inferred;
+                stmt->as.let.inferred_record_binding = inferred == TYPE_STRUCT;
                 declared_type = inferred;
                 /* Preserve array representation for fields, aliases and calls too. */
                 if (inferred == TYPE_ARRAY && stmt->as.let.element_type == TYPE_UNKNOWN) {
@@ -6802,6 +6876,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                             try_get_expr_type_info(stmt->as.let.value, tc->env));
                 }
                 if (!retain_let_function_type(tc, stmt, inferred)) return TYPE_UNKNOWN;
+                const OpaqueFieldNames *field_names = inferred == TYPE_STRUCT
+                    ? retain_inferred_opaque_field_names(tc->env, stmt->as.let.value) : NULL;
                 /* Register and add to env */
                 Value val = create_void();
                 env_define_var_with_type_info(tc->env, stmt->as.let.name, inferred,
@@ -6809,14 +6885,14 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     stmt->as.let.is_mut, val);
                 Symbol *isym = env_get_var(tc->env, stmt->as.let.name);
                 if (isym) {
+                    isym->inferred_opaque_field_names = field_names;
                     isym->def_line = stmt->line;
                     isym->def_column = stmt->column;
                     if (stmt->as.let.type_name) {
                         free(isym->struct_type_name);
                         isym->struct_type_name = strdup(stmt->as.let.type_name);
-                    } else if (inferred == TYPE_LIST_GENERIC) {
-                        /* A list whose element I did not infer names none, never
-                         * one inherited from an earlier same-named binding. */
+                    } else if (inferred == TYPE_LIST_GENERIC || inferred == TYPE_STRUCT) {
+                        /* An unnamed inferred binding keeps no earlier name. */
                         free(isym->struct_type_name);
                         isym->struct_type_name = NULL;
                     }
@@ -7087,6 +7163,8 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             if (declared_type == TYPE_TUPLE && !check_tuple_contract(tc->env,type_info,stmt->as.let.value))
                 tc->has_error = true;
 
+            const OpaqueFieldNames *field_names = stmt->as.let.inferred_record_binding
+                ? retain_inferred_opaque_field_names(tc->env, stmt->as.let.value) : NULL;
             /* Add to environment */
             /* Use declared_type which has been corrected for unions and enums */
             Type env_type = declared_type;
@@ -7100,6 +7178,7 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             /* Set definition location */
             Symbol *sym = env_get_var(tc->env, stmt->as.let.name);
             if (sym) {
+                sym->inferred_opaque_field_names = field_names;
                 sym->def_line = stmt->line;
                 sym->def_column = stmt->column;
             }

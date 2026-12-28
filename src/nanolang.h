@@ -357,6 +357,7 @@ struct ASTNode {
             bool is_generated; /* I omit parser-owned temporaries from original-name metadata. */
             bool is_destructure;
             bool is_destructure_projection;
+            bool inferred_record_binding; /* I retain this inference across checker passes. */
             int destructure_count;
             char **destructure_names;
         } let;
@@ -664,6 +665,7 @@ typedef struct {
     Value value;
     bool is_global;     /* Top-level binding, not a retained function local */
     ASTNode *global_declaration; /* Borrowed checked declaration; aliases share this identity. */
+    const struct OpaqueFieldNames *inferred_opaque_field_names; /* Owned by the checker environment. */
     bool is_used;        /* Track if variable is ever used (for warnings) */
     bool is_resource;    /* True if this variable's type is a resource type */
     ResourceUseState resource_state;  /* For resource types: track usage state */
