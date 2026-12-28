@@ -27,6 +27,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <time.h>
@@ -105,24 +106,37 @@ char **g_argv = NULL;
 char g_project_root[4096] = ".";
 const char *get_project_root(void) { return g_project_root; }
 
+static int redirect_stderr(FILE *destination) {
+    ASSERT(fflush(stderr) == 0);
+    int fd = fileno(stderr);
+    int saved = dup(fd);
+    ASSERT(saved >= 0);
+    ASSERT(dup2(fileno(destination), fd) == fd);
+    return saved;
+}
+
+static void restore_stderr_descriptor(int saved) {
+    ASSERT(fflush(stderr) == 0);
+    int fd = fileno(stderr);
+    ASSERT(dup2(saved, fd) == fd);
+    ASSERT(close(saved) == 0);
+}
+
 /* Suppress stderr for expected-error paths */
-static FILE *s_orig_stderr = NULL;
+static int s_orig_stderr = -1;
 static unsigned stderr_suppression_depth;
 static void suppress_stderr(void) {
     if (stderr_suppression_depth++ != 0) return;
-    ASSERT(stderr != NULL);
-    fflush(stderr);
     FILE *quiet = fopen("/dev/null", "w");
     ASSERT(quiet != NULL);
-    s_orig_stderr = stderr;
-    stderr = quiet;
+    s_orig_stderr = redirect_stderr(quiet);
+    ASSERT(fclose(quiet) == 0);
 }
 static void restore_stderr(void) {
     ASSERT(stderr_suppression_depth != 0);
     if (--stderr_suppression_depth != 0) return;
-    fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
+    restore_stderr_descriptor(s_orig_stderr);
+    s_orig_stderr = -1;
 }
 
 /* ============================================================================
@@ -1589,15 +1603,15 @@ void test_eval_binary64_prefix_and_strict_cast(void) {
         ASTNode call = {.type = AST_CALL, .as.call = { .name = "string_to_float", .args = arguments, .arg_count = 1 }};
         Value prefix = repl_eval_node(&call, env);
         ASSERT(prefix.type == VAL_FLOAT && prefix.as.float_val == cases[i].prefix);
-        FILE *saved = stderr, *messages = tmpfile();
+        FILE *messages = tmpfile();
         ASSERT(messages != NULL);
-        stderr = messages;
+        int saved = redirect_stderr(messages);
         call.as.call.name = "cast_float";
         Value strict = repl_eval_node(&call, env);
-        fflush(messages);
-        long count = ftell(messages);
-        stderr = saved;
-        fclose(messages);
+        restore_stderr_descriptor(saved);
+        off_t count = lseek(fileno(messages), 0, SEEK_CUR);
+        ASSERT(count >= 0);
+        ASSERT(fclose(messages) == 0);
         ASSERT(strict.type == VAL_FLOAT && strict.as.float_val == cases[i].strict);
         ASSERT((count > 0) == cases[i].rejected);
         uint64_t actual, expected;
@@ -1621,14 +1635,14 @@ void test_eval_binary64_prefix_and_strict_cast(void) {
     nan_call.as.call.name = "cast_float";
     for (size_t i = 0; i < sizeof special / sizeof special[0]; i++) {
         nan_arg.as.string_val = (char *)special[i].text;
-        FILE *saved = stderr, *messages = tmpfile();
+        FILE *messages = tmpfile();
         ASSERT(messages != NULL);
-        stderr = messages;
+        int saved = redirect_stderr(messages);
         Value result = repl_eval_node(&nan_call, env);
-        fflush(messages);
-        long count = ftell(messages);
-        stderr = saved;
-        fclose(messages);
+        restore_stderr_descriptor(saved);
+        off_t count = lseek(fileno(messages), 0, SEEK_CUR);
+        ASSERT(count >= 0);
+        ASSERT(fclose(messages) == 0);
         ASSERT(result.type == VAL_FLOAT);
         memcpy(&nan_bits, &result.as.float_val, sizeof nan_bits);
         ASSERT(nan_bits == special[i].bits && ((count > 0) == special[i].rejected));
@@ -2718,7 +2732,8 @@ void test_eval_for_over_float_array(void) {
 /* Coroutine spawn + scheduler_run (lines 48-56, 2841-2870, 4391-4401) */
 void test_eval_coroutine_spawn_and_run(void) {
     RunCtx ctx;
-    FILE *original_stderr = stderr;
+    struct stat original_stderr, restored_stderr;
+    ASSERT(fstat(fileno(stderr), &original_stderr) == 0);
     suppress_stderr();  /* run_ctx_init nests the same suppression. */
     bool ok = run_ctx_init(&ctx,
         "async fn worker(x: int) -> int { return (* x 2) }\n"
@@ -2729,7 +2744,10 @@ void test_eval_coroutine_spawn_and_run(void) {
         "}\n"
     );
     restore_stderr();
-    ASSERT(stderr == original_stderr && stderr_suppression_depth == 0);
+    ASSERT(stderr_suppression_depth == 0);
+    ASSERT(fstat(fileno(stderr), &restored_stderr) == 0);
+    ASSERT(restored_stderr.st_dev == original_stderr.st_dev);
+    ASSERT(restored_stderr.st_ino == original_stderr.st_ino);
     /* Coroutines may or may not succeed depending on scheduler support,
      * but must not crash. */
     (void)ok;
@@ -4062,6 +4080,135 @@ void test_eval_global_binding_scalar_ownership(void) {
     run_ctx_free(&ctx);
 }
 
+/* I check my live STRING counts before shutdown, alongside each call's result. */
+void test_eval_string_literal_temporaries_retired(void) {
+    const char *source =
+        "module \"tests/fixtures/eval_string_temporaries_provider.nano\" as texts\n"
+        "struct Word { text: string }\n"
+        "struct Wide { a: string, b: string, c: string, d: string, e: string }\n"
+        "union Choice { Some { text: string } }\n"
+        "let borrowed: string = \"ab\"\n"
+        "fn length_of(text: string) -> int { return (str_length text) }\n"
+        "shadow length_of { assert (== (length_of \"abc\") 3) }\n"
+        "fn decorate(text: string) -> string { return (+ text \"!\") }\n"
+        "shadow decorate { assert (== (decorate \"abc\") \"abc!\") }\n"
+        "fn choose() -> fn(string) -> string { return decorate }\n"
+        "shadow choose { assert (== ((choose) \"abc\") \"abc!\") }\n"
+        "fn make_closure(suffix: string) -> fn(string) -> string {\n"
+        "    return fn(text: string) -> string { return (+ text suffix) }\n"
+        "}\n"
+        "shadow make_closure { assert (== ((make_closure \"!\") \"abc\") \"abc!\") }\n"
+        "fn prefix_ops() -> int {\n"
+        "    let text = (+ \"a\" \"b\")\n"
+        "    assert (== text \"ab\")\n"
+        "    return (str_length (+ text text))\n"
+        "}\n"
+        "shadow prefix_ops { assert (== (prefix_ops) 4) }\n"
+        "fn direct() -> int {\n"
+        "    (print \"\")\n"
+        "    return (+ (str_length \"hello\") (length_of \"abc\"))\n"
+        "}\n"
+        "shadow direct { assert (== (direct) 8) }\n"
+        "fn qualified_argument() -> int { return (texts.measured_length (+ \"a\" \"bc\")) }\n"
+        "shadow qualified_argument { assert (== (qualified_argument) 3) }\n"
+        "fn qualified_result() -> int { return (str_length (texts.literal_text)) }\n"
+        "shadow qualified_result { assert (== (qualified_result) 3) }\n"
+        "fn qualified_nested() -> int { return (str_length (texts.decorated (decorate \"ab\"))) }\n"
+        "shadow qualified_nested { assert (== (qualified_nested) 4) }\n"
+        "fn indirect() -> int {\n"
+        "    let callable: fn(string) -> string = decorate\n"
+        "    return (str_length ((choose) (callable \"ab\")))\n"
+        "}\n"
+        "shadow indirect { assert (== (indirect) 4) }\n"
+        "fn captured() -> int {\n"
+        "    let callable = (make_closure \"!\")\n"
+        "    return (str_length (callable \"abc\"))\n"
+        "}\n"
+        "shadow captured { assert (== (captured) 4) }\n"
+        "fn field_copy() -> int { return (str_length (Word { text: (+ borrowed \"c\") }).text) }\n"
+        "shadow field_copy { assert (== (field_copy) 3) }\n"
+        "fn spread_fields() -> Word {\n"
+        "    return { ..Word { text: \"old\" }, text: (texts.literal_text) }\n"
+        "}\n"
+        "shadow spread_fields { assert (== (spread_fields).text \"abc\") }\n"
+        "fn wide_fields() -> int {\n"
+        "    return (str_length (Wide { a: \"a\", b: \"b\", c: \"c\", d: \"d\", e: (+ \"e\" \"f\") }).e)\n"
+        "}\n"
+        "shadow wide_fields { assert (== (wide_fields) 2) }\n"
+        "fn union_fields() -> Choice { return Choice.Some { text: (decorate \"ab\") } }\n"
+        "shadow union_fields {\n"
+        "    assert (match (union_fields) { Some(payload) => (== payload.text \"ab!\") })\n"
+        "}\n"
+        "fn main() -> int { return 0 }\n";
+    RunCtx ctx = {0};
+    ctx.tokens = tokenize(source, &ctx.token_count);
+    ASSERT_NOT_NULL(ctx.tokens);
+    ctx.program = parse_program(ctx.tokens, ctx.token_count);
+    ASSERT_NOT_NULL(ctx.program);
+    clear_module_cache();
+    ctx.env = create_environment();
+    typecheck_set_current_file("<test>");
+    env_set_current_file(ctx.env, "<test>");
+    ASSERT(process_imports(ctx.program, ctx.env, NULL, "<test>"));
+    ASSERT(type_check(ctx.program, ctx.env));
+    ASSERT(run_program(ctx.program, ctx.env));
+
+    const struct {
+        const char *name;
+        int expected;
+        ValueType type;
+    } cases[] = {
+        {"prefix_ops", 4, VAL_INT}, {"direct", 8, VAL_INT},
+        {"qualified_argument", 3, VAL_INT}, {"qualified_result", 3, VAL_INT},
+        {"qualified_nested", 4, VAL_INT}, {"indirect", 4, VAL_INT},
+        {"captured", 4, VAL_INT}, {"field_copy", 3, VAL_INT}, {"wide_fields", 2, VAL_INT},
+        {"spread_fields", 0, VAL_STRUCT}, {"union_fields", 0, VAL_UNION},
+    };
+    Symbol *binding = env_get_var(ctx.env, "borrowed");
+    ASSERT_NOT_NULL(binding);
+    char *borrowed = binding->value.as.string_val;
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        GCStats first = {0};
+        for (int batch = 0; batch < 2; batch++) {
+            for (int call = 0; call < 64; call++) {
+                Value value = call_function(cases[i].name, NULL, 0, ctx.env);
+                ASSERT_EQ(value.type, cases[i].type);
+                if (value.type == VAL_INT) {
+                    ASSERT_EQ(value.as.int_val, cases[i].expected);
+                } else if (value.type == VAL_STRUCT) {
+                    StructValue *record = value.as.struct_val;
+                    ASSERT_EQ(record->field_count, 1);
+                    ASSERT(strcmp(record->field_values[0].as.string_val, "abc") == 0);
+                    nl_record_release(record);
+                } else {
+                    UnionValue *variant = value.as.union_val;
+                    ASSERT_EQ(variant->field_count, 1);
+                    ASSERT(strcmp(variant->field_values[0].as.string_val, "ab!") == 0);
+                    gc_release(variant->field_values[0].as.string_val);
+                    free(variant->field_names[0]);
+                    free(variant->field_names);
+                    free(variant->field_values);
+                    free(variant->variant_name);
+                    free(variant->union_name);
+                    free(variant);
+                }
+            }
+            GCStats stats = gc_get_stats();
+            if (batch == 0) {
+                first = stats;
+            } else if (stats.num_objects != first.num_objects ||
+                       stats.current_usage != first.current_usage) {
+                fprintf(stderr, "\nI retained STRING storage in %s: objects %zu -> %zu, bytes %zu -> %zu.\n",
+                        cases[i].name, first.num_objects, stats.num_objects,
+                        first.current_usage, stats.current_usage);
+                exit(1);
+            }
+        }
+    }
+    ASSERT(strcmp(borrowed, "ab") == 0);
+    run_ctx_free(&ctx);
+}
+
 static void test_hashmaps(void) {
     TEST(eval_hashmap_operations);
     TEST(eval_hashmap_has_and_remove);
@@ -4071,6 +4218,10 @@ static void test_hashmaps(void) {
 }
 
 int main(int argc, char **argv) {
+    if (argc == 2 && strcmp(argv[1], "--string-temporaries") == 0) {
+        TEST(eval_string_literal_temporaries_retired);
+        return 0;
+    }
     if (argc == 2 && strcmp(argv[1], "--hashmap") == 0) {
         test_hashmaps();
         return 0;
@@ -4210,6 +4361,7 @@ int main(int argc, char **argv) {
     TEST(eval_ephemeral_static_array_arguments);
     TEST(eval_generic_list_retains_literal_arrays);
     TEST(eval_string_sibling_mutation_lease);
+    TEST(eval_string_literal_temporaries_retired);
 
     printf("\n✓ All eval tests passed!\n");
     return 0;

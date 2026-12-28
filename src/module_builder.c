@@ -4726,12 +4726,21 @@ static size_t module_assembler_argv(const char *command, char **args, char *stor
 }
 
 static size_t module_assembler_report(char *report, char **args, char *storage, size_t capacity) {
+    static const char alpine_header[] =
+        "Alpine clang version 21.1.2\n"
+        "Target: aarch64-alpine-linux-musl\n"
+        "Thread model: posix\n"
+        "InstalledDir: /usr/lib/llvm21/bin\n"
+        "Configuration file: /etc/clang21/aarch64-alpine-linux-musl.cfg\n"
+        " (in-process)\n";
+    bool alpine = !strncmp(report, alpine_header, sizeof(alpine_header) - 1);
     const char *banner = !strncmp(report, "Apple clang version 21.0.0 ", 27)
         ? "Apple clang version 21.0.0 " : !strncmp(report, "Apple clang version 15.0.0 ", 27)
         ? "Apple clang version 15.0.0 " : !strncmp(report, "Debian clang version 14.0.6\n", 28)
         ? "Debian clang version 14.0.6" : !strncmp(report, "Ubuntu clang version 18.1.3 (1ubuntu1)\n", 39)
         ? "Ubuntu clang version 18.1.3 (1ubuntu1)" : NULL;
-    if (!banner) return 0;
+    if (!alpine && !banner) return 0;
+    if (alpine) report += sizeof(alpine_header) - 1;
     char *selected = NULL;
     for (char *line = report; line && *line;) {
         char *end = strchr(line, '\n');
@@ -4740,11 +4749,11 @@ static size_t module_assembler_report(char *report, char **args, char *storage, 
         if (*line == '"') {
             if (selected) return 0;
             selected = line;
-        } else if (*line && strncmp(line, banner, strlen(banner)) &&
-                   strncmp(line, "Target: ", 8) && strncmp(line, "Thread model: ", 14) &&
-                   strncmp(line, "InstalledDir: ", 14) &&
-                   strcmp(line, "(in-process)") &&
-                   strcmp(line, "clang: warning: argument unused during compilation: '-fPIC' [-Wunused-command-line-argument]")) return 0;
+        } else if (*line &&
+                   strcmp(line, "clang: warning: argument unused during compilation: '-fPIC' [-Wunused-command-line-argument]") &&
+                   (alpine || (strncmp(line, banner, strlen(banner)) &&
+                               strncmp(line, "Target: ", 8) && strncmp(line, "Thread model: ", 14) &&
+                               strncmp(line, "InstalledDir: ", 14) && strcmp(line, "(in-process)")))) return 0;
         line = end ? end + 1 : NULL;
     }
     return selected ? module_assembler_argv(selected, args, storage, capacity) : 0;

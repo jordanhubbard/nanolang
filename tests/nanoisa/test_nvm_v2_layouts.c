@@ -2,8 +2,8 @@
  * Unit tests for the v2 LAYOUTS section.
  *
  * The property this section exists to guarantee is that the table is acyclic:
- * prior-only tables retain their old path; forward all-record tables require
- * an exact DAG. Structural success does not establish execution authority.
+ * I keep the prior-only path and require exact, acyclic edges in forward
+ * tables. I validate execution authority separately.
  */
 
 #include <stdio.h>
@@ -240,10 +240,7 @@ static void test_forward_dag_and_allocation_boundary(void) {
     right.nested_idx=0;
     nvm_v2_layouts_encode(&source,bytes,sizeof bytes);
     CHECK_RESULT(nvm_v2_layouts_decode(bytes,length,&got),NVM_V2_ERR_INDEX_RANGE,"cycle refuses");
-    right.nested_idx=3;entries[4].kind=NVM_V2_LAYOUT_ENUM;
-    nvm_v2_layouts_encode(&source,bytes,sizeof bytes);
-    CHECK_RESULT(nvm_v2_layouts_decode(bytes,length,&got),NVM_V2_ERR_INDEX_RANGE,"forward mixed-kind table refuses");
-    entries[4].kind=NVM_V2_LAYOUT_STRUCT;leaf.type_tag=TAG_ARRAY;
+    right.nested_idx=3;leaf.type_tag=TAG_ARRAY;
     nvm_v2_layouts_encode(&source,bytes,sizeof bytes);
     CHECK_RESULT(nvm_v2_layouts_decode(bytes,length,&got),NVM_V2_ERR_INDEX_RANGE,"forward unsupported leaf refuses");
     leaf.type_tag=TAG_STRING;left.nested_idx=NVM_V2_NO_INDEX;
@@ -258,9 +255,39 @@ static void test_forward_dag_and_allocation_boundary(void) {
     CHECK(layout_budget==0,"prior-only path performs no DFS allocations");fault_layout_free(&got);layout_budget=-1;
 }
 
+static void test_forward_enum_target_kind(void) {
+    NvmV2LayoutField field = { TAG_ENUM, 1, NVM_V2_NO_INDEX };
+    NvmV2Layout entries[] = {
+        { NVM_V2_LAYOUT_STRUCT, 1, NVM_V2_NO_INDEX, &field },
+        { NVM_V2_LAYOUT_ENUM, 0, NVM_V2_NO_INDEX, NULL },
+    };
+    NvmV2Layouts source = { entries, 2 }, got = { 0 };
+    uint8_t bytes[64];
+    size_t length = nvm_v2_layouts_encoded_size(&source);
+
+    CHECK_RESULT(nvm_v2_layouts_encode(&source, bytes, sizeof bytes), NVM_V2_OK,
+                 "forward ENUM declaration encodes");
+    CHECK_RESULT(nvm_v2_layouts_decode(bytes, length, &got), NVM_V2_OK,
+                 "forward ENUM field accepts a zero-field ENUM target");
+    CHECK(got.count == 2 && got.items[1].kind == NVM_V2_LAYOUT_ENUM &&
+          got.items[1].field_count == 0 && got.items[0].field_count == 1 &&
+          got.items[0].fields[0].type_tag == TAG_ENUM && got.items[0].fields[0].nested_idx == 1,
+          "decoded ENUM field retains its exact declaration index");
+    nvm_v2_layouts_free(&got);
+
+    field.type_tag = TAG_STRUCT;
+    CHECK_RESULT(nvm_v2_layouts_encode(&source, bytes, sizeof bytes), NVM_V2_OK,
+                 "forward STRUCT-to-ENUM fixture encodes");
+    CHECK_RESULT(nvm_v2_layouts_decode(bytes, length, &got), NVM_V2_ERR_INDEX_RANGE,
+                 "forward STRUCT field refuses an ENUM target");
+    CHECK(!got.items && !got.count, "cross-kind refusal publishes no table");
+    nvm_v2_layouts_free(&got);
+}
+
 int main(void) {
     printf("\n[nvm_v2_layouts] LAYOUTS section tests...\n\n");
     test_forward_dag_and_allocation_boundary();
+    test_forward_enum_target_kind();
     test_round_trips_a_nested_layout();
     test_forward_nested_reference_is_rejected();
     test_self_nested_reference_is_rejected();
