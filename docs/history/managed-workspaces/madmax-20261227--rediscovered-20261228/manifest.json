@@ -1,0 +1,1346 @@
+{
+  "format": 1,
+  "purpose": "Exact recovery data for quiescent managed workspaces; no implementation integration claim",
+  "host": "madmax",
+  "repository": "jordanhubbard/nanolang",
+  "bundle_sha256": "7e651ac01072714ae607031b3f281ec3c3d464b76cb10a99150d50c582192f6e",
+  "contexts": [
+    {
+      "identity": "207deebb6849",
+      "head": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+      "index_sha256": "b7f2b2c98baccdb069f396bfd96e6a4f28c4acc9371fbfff887f45e9985294f4",
+      "index_tree": "81ae55ccc6cae6a1bee5596f6667a6d5d0212022",
+      "working_tree": "81ae55ccc6cae6a1bee5596f6667a6d5d0212022",
+      "status_z": "",
+      "head_publicly_retained": true,
+      "index_public_commit": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+      "working_public_commit": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+      "files": [],
+      "deleted": [],
+      "local_refs": [
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_00161793dab3d62289f577bfcecfad27-lease_ccc545048589435492",
+          "oid": "769c0891e78f4438f8166c76aebbf4615e54bce0",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_0113ecb6e1ffc8ba959832635a9744f9-lease_fd566b0e71974d46a6",
+          "oid": "8084a400a8653af2b6b11dd24bf01e0093514dd0",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_013d0746015040f1962c12382313c3b8-lease_646ba3ba42a143b495",
+          "oid": "612dcf4af70551cc8e6de5165c7db383e24c2fc8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_02e52b6524d3160f6c54505ddde98214-lease_6a8adafd22b64ebd84",
+          "oid": "dda0290e67f8546ff6ba458793ed92fe733fdfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_041fdf3407774b93a24bbaaa30a7bbb9-lease_de6014b54efb44c293",
+          "oid": "19afddf5ad9c9348ad69c56b0ebacfb6085e17be",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_04bd7f1a9f5f4396b7ba9fb14dd5d370-lease_cabb2145c3e74a6fa8",
+          "oid": "3ac10777abf2eec35c3636b6bf8c8892828fa017",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_0557eb72ec60494983314ecb11a31a36-lease_4e40af5502fe41ccb1",
+          "oid": "8bf17e25b7afb55116595a582c4df97500891a96",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/b0a2761480b093d9"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_05d8bcf570354c00b28dd88e25076fd2-lease_5b2c8d1a2d4445aea8",
+          "oid": "669b33f556cccc74c934bb9f9cdea1b9af5d823c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_05df4079fa61e71d45519b0a6c0b61e6-lease_1af042cade9d4f5581",
+          "oid": "3b604d988a7a568819a905176ac07f71bf3a2964",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_070dbdb1d2e04a36b09a5eab25ddddb3-lease_7fd9365c7bc8402288",
+          "oid": "11d64547812c6a9c6d720e24dfec41948be32dfd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_07f5436b792d41afb114635800de0e3e-lease_ca814ae5992f4d7489",
+          "oid": "4465142eee82f4027c6638f742beb25598e47bf6",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_0ba46839aee94135aaa99a9b7c207499-lease_3e829c4075a44ed8b5",
+          "oid": "51760b94803efe4036af9435a943b329d8c1f492",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_0bdfabc185524f81a964e52d7c88f740-lease_b63e514f81a84c84bb",
+          "oid": "87d249409cab7a558a5de429863eaa43918d236e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_0fd9121fa91d7b9208e9ea79d09d843c-lease_0c86d6639e664e9784",
+          "oid": "fe3949c2056781c441ef4f991da0d6b527c198e8",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/2ed554276fadfd2d"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_11a7c3a3935d43beb83760c2d413a21c-lease_4598564208b54da4bf",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_123d7299a3824f0f9383e5de4401360a-lease_23c455ac54da4dc3a4",
+          "oid": "a1e63c2f2428edc9c91d2fdb32f8eb955e8291e8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_12969bd1034446e090b376d0586f624f-lease_99af8f52ec9644c796",
+          "oid": "2711c6eb2ac202f8a4b9a23162d1d96fad639857",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_146d0626844a4b958bfe0e8697226185-lease_8e2356c0b8c44105bb",
+          "oid": "19afddf5ad9c9348ad69c56b0ebacfb6085e17be",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_17fe744141024df08c2ef3de7599865a-lease_5eb4862006d44716a7",
+          "oid": "f8bcb64caa240ad58f7182683ad5d0a59a2483f5",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1a794d9b72140b592ef09cb4eadb0578-lease_c57ea4f7b03b41b885",
+          "oid": "d48e863469ca753ff06fbb165d0c6bdf1c221c5f",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/0a602f6f8fa3136f"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1ac1c2fd6bc04b5e81932553901b0d4b-lease_c272d78cb4e542e6b3",
+          "oid": "17517dbf8a2b2de372e8183a8fd27c9197ce558c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1acae17c54494dffbc604f167c936f76-lease_a03be9001e92431db3",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1c43624c496c54b58083f103519f556f-lease_fd8dd953a63349229d",
+          "oid": "dfceff206c5bd927c5b43353e575e8b0f245978e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1e101f25c33e3c331c7b2884b1d52b8f-lease_3822922c3b4c439dae",
+          "oid": "2456abd6423c60cfba42d75608093edc52f31b43",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1e7b2d8a0eabe16b338e1abf0fa36f13-lease_5e1bc158f2cb4a44bd",
+          "oid": "7c93756553ed131cf2990a50062684679e9a7c0b",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1edadd5eb33a445d9bf6516744bc405e-lease_15235ca15ff44d24bd",
+          "oid": "5117aaf40cb53baec51206092cd07cca4312bc84",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1edadd5eb33a445d9bf6516744bc405e-lease_6f18941fa3754597b9",
+          "oid": "63d2dc3c5dc5578765f27a38eddcdbb0f30740f7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_1edadd5eb33a445d9bf6516744bc405e-lease_a287ba11757a4b6481",
+          "oid": "63d2dc3c5dc5578765f27a38eddcdbb0f30740f7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_20048de825616195b9f2bc492231a851-lease_d9d5ec63dec24a57ba",
+          "oid": "8bd9b7d8ac98878c4900725b863dc6fcb13db606",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_202f435831b54b26b3b7b9b0b14f7784-lease_85b5ea747bf2455697",
+          "oid": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_20f0d57878f248cd8573e6841825152a-lease_30c5558e705c4618b8",
+          "oid": "a173e120e62907e2a07d21dd5ecb04548f93ea49",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_20f0d57878f248cd8573e6841825152a-lease_791f015796e44c42b7",
+          "oid": "467348f32258974c67243b46a392d0baca6b9180",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_21f85796af1d4720b3f5ef52348dc80e-lease_32ebc32360854a638d",
+          "oid": "6fc4bca180569bcd23bb55cf8fd9ceea265dd8e2",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_21f85796af1d4720b3f5ef52348dc80e-lease_ecbdd682d9d14d5eab",
+          "oid": "6fc4bca180569bcd23bb55cf8fd9ceea265dd8e2",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_224e827f2ed04cd5bae392c304a2ea2a-lease_d671d6eccd174df0b3",
+          "oid": "6beb5820f12cea0aeec39172095fce72391d8697",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_22673ccbd07e4577b342b24af67da14b-lease_1307299975bc43e291",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_22bb4774aeb145f3bcd15d60c532a1b1-lease_27c5a70c090a4668b6",
+          "oid": "f9c20895d1989ab5bf284b4bd1ac192732352cd6",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/cbcf27425f627e3b"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_22bb4774aeb145f3bcd15d60c532a1b1-lease_6cb09f189fd243f9b8",
+          "oid": "ce0e8e9555f98604636cd62954d1c63ca2a9521c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_232233a85c9f445ebf7ce93eddec48cc-lease_3951609db1d543f0bd",
+          "oid": "295b67d038a977ce3ee485a3d832072aef7d05d8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_232233a85c9f445ebf7ce93eddec48cc-lease_b7f6d8b185424cdf9e",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_23b3c6ceb7c4d6b6fcad219ee27fa97e-lease_05b3fbdb9bae4d7d9a",
+          "oid": "9c2f67d3b95ba1cf7ab50e87924ac926b5b956a6",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2601fac15e38ad2c0f9d3e8f5f861654-lease_9eff0cae73ed4feb9e",
+          "oid": "5625307d164fc064a07e7a676919f8cb95408dbf",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2739cdd57fc94ee4a95514e96ebd3fee-lease_30f9b524998c43bd98",
+          "oid": "b4883b1b23c245c49150a7eb9ea46ab020e7b427",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2739cdd57fc94ee4a95514e96ebd3fee-lease_9fb35da65e9847a1b5",
+          "oid": "5bbe0d25defa35347d5d9255f24218e449588c8f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2df218de8df01bb3778f53a3526c438f-lease_4fd6f1d42d4c460b9d",
+          "oid": "8b6e5ba858ec1667eb39c7df38d0c188c691f7f9",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2ef5249b949443adab10c45e16a70c5b-lease_47da22f4b73e4e8990",
+          "oid": "1ec621e42f1426d377aa5dda4ab3349e002883dc",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_2f36aa26a06559ea93b50571801bd104-lease_f5267437a1444f22a0",
+          "oid": "3bd481c033f69acb29f35dba1ddbbc7a72a6787e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_309856ab8480437aab712e39001d2dd9-lease_3900150be5de41c2a7",
+          "oid": "6dff00bc0bc1adab0636262cff4543127f34be71",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_32f2fc1416e14f1f8f0740ac6fc0c3e6-lease_38d99bb9277748f4b4",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_34d2d9345d584ff78fab59261eb112d6-lease_aac431ec9bc84873a4",
+          "oid": "19a4a5f4aebaaaad617e78b5a978793b2576fdee",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_34f40c67d0579535b820f91bb57d00c0-lease_db56d0503f2742869b",
+          "oid": "95f9d1cb477cb80c1c7a37602b18fab3b0aad2b8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_3581c13d862e43f0a76a52e86185b92e-lease_97a363f8ebf640b19b",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_38247bfb11766b9de83cc51c81558ac2-lease_95e44cd82d774ab98c",
+          "oid": "7e5253e22c4ead3e02277c892c615877e38b8e14",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/ab6597e43679fde2"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_394d5652f750797200d410e2a9048d6d-lease_3ba2849af39e44248e",
+          "oid": "cb0b51e556e1383ad3c0db6576574584cddc795d",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/3309892909be47e4"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_3cb8ec397fbc42a491d7c24fe9684351-lease_b17af6f0ed124245a4",
+          "oid": "87d249409cab7a558a5de429863eaa43918d236e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_3fbe2bf2575f3d20da05bf7fe3427971-lease_a751de298702485dbc",
+          "oid": "3b604d988a7a568819a905176ac07f71bf3a2964",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_400dabc268c048a48d86f7ad982e7733-lease_e97f2c788b8243f085",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4027a8e02a744178b8f99d83a92395d7-lease_0e0943db0283443a90",
+          "oid": "e26db7172597e8d95da2a230ee0636ddbc2ebe69",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4148c3859dd74f05a80f3128efa6238e-lease_3d694beeef8945e282",
+          "oid": "dae814c81d53f17f375679889cf0d7e378c55bdc",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/e021b0cde4d740f7"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_426b7f8ea93c0f8d86958d824be9c952-lease_2d63405ec7584a2db8",
+          "oid": "feb298beee50f644f31b354e2eca8846a6721e2b",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_44c3da4d710e4a939c8879b9b5ecd15e-lease_ebb6a54898804e8c90",
+          "oid": "d13f4011081fe47406de51c0f728e5cc866df31c",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/1e1242c2d7f8be44"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_44cc86faa3d344a98b8bf4d12c38397b-lease_9b9d483e2574466d8c",
+          "oid": "e227634aed2fb703be56bc6389f6fa55311c2083",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4524b827bf464fe7bf4d0d43d6f88fd1-lease_813fdb9cd30f41b19e",
+          "oid": "25845744f9d7cd82d697ba221f1caf22b3390321",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_467da218e63ea9836c2fa6412c9026b0-lease_06e2e13074254a4083",
+          "oid": "51760b94803efe4036af9435a943b329d8c1f492",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_469ca558b6e94964b05cf3eef5d89900-lease_1a0e6f14f8724c8e83",
+          "oid": "652c3c4b6ef584fbbe085c8a32f9f93cb0a0750f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_46cb33d875724130a6f767d998f3014b-lease_2bd8a03e145b46d481",
+          "oid": "181fc807e652e3ab28bdda2f3a4dfb701ffb30df",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_484893973f4749ce96fd9600d976cdf6-lease_7bd21d842a644fd6ad",
+          "oid": "fe7cd562590b7c1be8bd4b704c74fc54454f59ca",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4949e598ba254bd2a4f7f7dfa8abf5d9-lease_4b2681d5631c4ac1b3",
+          "oid": "c1c1fb6f429ca3e0e74b2543acff2e43869d483e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4ac22044ffda9f93b336a85573293bc2-lease_f962ecd8478e45acb6",
+          "oid": "cb99b86e838e6e1a26e1b4fecb88bc0a31a842e0",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4b883e3f334e405f847546bdd773c18b-lease_019447c5b30d4c8ba8",
+          "oid": "aa9df0f92bd7925e0757939bba2fb341820b0772",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4c272f7837ec4112ac73db3325e122c0-lease_c38a4897425c4e909f",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4cc79f8f2d1b4f299af565c097847f1f-lease_d8b7bc04cf17411882",
+          "oid": "612dcf4af70551cc8e6de5165c7db383e24c2fc8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4dd0ab35820f4e57ad43d608af1bf395-lease_45bd96a89d30407e8c",
+          "oid": "c008fd8b1cf4cb8126caf700a54ca628f085b08e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4dd0ab35820f4e57ad43d608af1bf395-lease_c3a24e66f5e543838a",
+          "oid": "504a4614be6982550096fa6556f8b577df8b6626",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4f76b90bc54d47b5b4de531930869431-lease_7549814017624b979d",
+          "oid": "8829885f4f9fa42db7e7e4305bef9aea860cc1a4",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/812fcac744f6c24e"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_4ffa2d2afab91335d5e5d333ed25b5fe-lease_6c8eb1ba84694f44b8",
+          "oid": "9660d402f460042a012fa02672ffb874d309b402",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_50f2668605ce4d79b54fabf91b4b8f18-lease_253b05219160446288",
+          "oid": "1699f6e81239e89cd634060418778ea54bb3bc54",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_51f7f950f158e4475af7bb822bc9e2b9-lease_7f59fd5275c84cc88f",
+          "oid": "467348f32258974c67243b46a392d0baca6b9180",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_560bf9f1fca645d7aff9b71004ee3859-lease_cea707a4a6f64374b5",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_5616769907e34a82a4feaee0fca658b1-lease_c2d94c40d94e4e538c",
+          "oid": "de1723ab6da11940fe3ca32ec3581f7150d305c3",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_5620a77752a943188194d853ca858deb-lease_54ee3dbab37547d6a3",
+          "oid": "6066997c5abd7ce9abc6c7cea3a87ab1ecfae46e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_589709f18d304e6bb828a56583be7755-lease_29aab420bd2644a598",
+          "oid": "74cec4918b0196896421fa840bb32a4bc6a0e3e4",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_5e86f861c17e44859bc371a8d0c4b27d-lease_14729bd6dfaa49008d",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_5e86f861c17e44859bc371a8d0c4b27d-lease_59763ae1e8244d6b96",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_5f807ded474a473ca5776018c32c636f-lease_9f36c162d9594fd5b6",
+          "oid": "83ec381b00bd11fe873c7bcb8112e8401c4d8b54",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_614bfb48fd6eddfa0deb0145f2ab29a1-lease_5b8207c4d6164fadaf",
+          "oid": "2711c6eb2ac202f8a4b9a23162d1d96fad639857",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_61fc127a19be474ea666c678c45f4780-lease_4de7cf42073849288b",
+          "oid": "3ac10777abf2eec35c3636b6bf8c8892828fa017",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_61fc127a19be474ea666c678c45f4780-lease_ed63d394940d462aa7",
+          "oid": "dd37a8227ac91f3a2c02dfbd725721eb0a8a2108",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_634c83a18dbb4a47ae1597a07549cca5-lease_885b02a1ceff4a35b0",
+          "oid": "bdf472d2ec356fc21f9f6979dd7742368b677f1f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_63d066b7a4527283e74b782d0180708f-lease_34f03ab187e943b389",
+          "oid": "feb298beee50f644f31b354e2eca8846a6721e2b",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_647c015a6b4b4e76a3c223a6f920b7a1-lease_379cee076ba94b65ac",
+          "oid": "f7e29a480b965a1e912562ed72fc9826d3ca10b0",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_653e3fed281afed2ad1bf974ac1f3642-lease_3b251361d0484a7fa1",
+          "oid": "8d5f1874ca3ac5e05c444ee01cd273a8fb8e5da2",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_65ab040f1a056d9bd06dd4260d8f75e6-lease_db777020aa194f148d",
+          "oid": "9f84f492ee9bceb3165ec3470825d016f75f5dbd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_6999f05320704454b524a271ad71e873-lease_dfe81199a5174936b8",
+          "oid": "162e7c02f52a275d5bc893ec4be48d8d446c90b7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_6aaf7dd86a9f4d0587e18613812c4b55-lease_456d85cc25ea4972b9",
+          "oid": "7dd9c7903603d37541d0f0531ff5735cc8d54703",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_6b5c1b4ac20243eaafd1520cbd2773ac-lease_358d8cdcdbcf45159e",
+          "oid": "78c6552844b7b4bca075385a88fa374ad9bd18e2",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/b186f082aa42000b"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_6cac13465b0a9acafe0d0d845b1afe16-lease_8ea7cd87ceab4c0694",
+          "oid": "559976a78c8b9687b1d22f50c0983e90a6b4cfbc",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_6f2210a1853d189571dab3055eed67e7-lease_80af1eb9bd8c445b83",
+          "oid": "dda0290e67f8546ff6ba458793ed92fe733fdfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_71b8cf39fceb414da8e7877aace3e710-lease_073c3fb570d448e5a2",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_74b6c863cd0a41558d49787c3872e79f-lease_edd70dc3aee144ccbe",
+          "oid": "25a685adfb4f9bf32c68c9e6de04eb0298673c45",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_74b6c863cd0a41558d49787c3872e79f-lease_f54bedc2aba542a0b6",
+          "oid": "25a685adfb4f9bf32c68c9e6de04eb0298673c45",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_75cc788c27d6491b8c55f7a5cd044414-lease_d2a8c9119524459195",
+          "oid": "612dcf4af70551cc8e6de5165c7db383e24c2fc8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_75da2d51a32c4e10a4d9ef6832abc96f-lease_be578b9b1fc04e158a",
+          "oid": "5b1f8959c6dbaa5512ccb4c34a2ffd1309a9dfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_77559754491df2fc2ef59e048626556b-lease_0a08fb9e34de4340b7",
+          "oid": "e8863c017229389ad689751cc7a89d4a2afb1d65",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7961791855a6daed95cfd042cdb4c380-lease_25fa5d2ba2a344b48e",
+          "oid": "d815d4beb27e74d826488c14216231627a9f9099",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/e25ad9390a0e478e"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7961791855a6daed95cfd042cdb4c380-lease_523d5853651f419aa6",
+          "oid": "5625307d164fc064a07e7a676919f8cb95408dbf",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_79f60a1a86dad51acd61f6ff8ff192ef-lease_2786ba6be2ff4c119f",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_79f60a1a86dad51acd61f6ff8ff192ef-lease_a8d7f53a9de5430894",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_79f60a1a86dad51acd61f6ff8ff192ef-lease_fa90c0452333422685",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7afc6b4fc32546459fd9c16f83b3d4d8-lease_2de7138abc61498582",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7afc6b4fc32546459fd9c16f83b3d4d8-lease_9c8a83ce824d4132a4",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7b6e8957be5b4abf8b0ea4751fd9b635-lease_17ec9d1e699e44cbbf",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7c697095d2d64577afb9171401d9affe-lease_217b22566610435da2",
+          "oid": "302f129df38f10c8291d120fcdb7aa5ece59874e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7c697095d2d64577afb9171401d9affe-lease_4f6197f75d264704bb",
+          "oid": "302f129df38f10c8291d120fcdb7aa5ece59874e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7d654304b594442f9ca555658ab2b44a-lease_049d3f6c8b42449f95",
+          "oid": "592c690ea226f572e5808df2b5b9545719fb07b0",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_7d654304b594442f9ca555658ab2b44a-lease_2bb6306013154ab191",
+          "oid": "c008fd8b1cf4cb8126caf700a54ca628f085b08e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8064e9156d1246ada3673b4014802040-lease_96fb2bf946554edca9",
+          "oid": "c1c1fb6f429ca3e0e74b2543acff2e43869d483e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_81009331be0142a999bd669e09fc8dde-lease_fb9ff56fcef34c62b8",
+          "oid": "1376f4a0b61558ea5a3ae12eeb58bc347d3d078e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_811f280202174ac88a501ca3281d5e58-lease_c078ba813dc442cbbd",
+          "oid": "50801166436f29bfb22a9aa5c401f5958865216f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8500a5ea65584cc3a5cfb02a7812b16b-lease_d865474ac1c145d686",
+          "oid": "a58dd71d2197a49b434cf69742faac141d907957",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8618bac3cb6a42448c0066867deaed69-lease_8bf65b73f02c4ebdb1",
+          "oid": "d3f2085c04aed44b92a7a17b0b755d28794df56c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_862889b9369e4511a465fe838e69224e-lease_f65f92c2598648f68e",
+          "oid": "b1ee3c576ce2da5690cd89a2a8d05f5306cad4ed",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_864952b2f88e43199182c6f0c60a5f4c-lease_30a9b3e779024997a6",
+          "oid": "f213d971088d6d31184360b1682e24f56487d8d7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_864952b2f88e43199182c6f0c60a5f4c-lease_7ef72173c115497489",
+          "oid": "aa458c71bbb581fd32b69a272d1c09ddbc29352c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_864952b2f88e43199182c6f0c60a5f4c-lease_d9f792d555724706bb",
+          "oid": "f5e47362030242fceff15b8fd1bf3033ff4891b7",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/a2e32c2f3964b933"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8858b85ba5704451a321dab10f7d90fe-lease_f892f4e7f76249ebb5",
+          "oid": "5038dda677883bcbab9963010739a4d90d3757aa",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_89e52710e6d2526eb291d3a7b117ab50-lease_b222e82b57e2444d81",
+          "oid": "3bd481c033f69acb29f35dba1ddbbc7a72a6787e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8ad90858f649414499fa3b2e135a5d14-lease_041d5ba83e9f411794",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8ad90858f649414499fa3b2e135a5d14-lease_266e3324865b47ba94",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8babad5374294e02ab0e8147a6d717ed-lease_44daa5b6bf2443e49f",
+          "oid": "afafce716b2e7f113a2d57d375f9f74344d4664f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8be9d68e99a7b0ed085eff5e893d9860-lease_7b2e15787ee440678e",
+          "oid": "a623378d4dd29434492bea049f9a451a59b42962",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8bee9e1410ad44c2ab714b8dab98fdfa-lease_238ebc0152c3400192",
+          "oid": "94f872895a38369340dd7fa6ab688f9843ca7719",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8c10a946dfa14d92b491fd80f4635187-lease_181d9c07de4549f08a",
+          "oid": "d66362a10e3bb43087b36db577d7a00cb4f1d269",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_8ff65f8d56044fde8f8b3bea5e4c8e89-lease_2809983a376b4275aa",
+          "oid": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9100c1f44ce6d10af666d181b6eb824d-lease_3d0022b1559e4ffeb2",
+          "oid": "3bd481c033f69acb29f35dba1ddbbc7a72a6787e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9146bd436ee336bbb69153548cebedeb-lease_6839e1824562493591",
+          "oid": "796e939405ad70f10447f65eaad6154748e24f41",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_91ae827be4154eaa8f22698aeecc8cf1-lease_3b21f1ee23f24a1683",
+          "oid": "430d8a2861ba54a1d63b5c3ffa9358cd2a434581",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/137f1eafbea02a0b"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_92b508e8b835d046bfc0a99003823633-lease_7fcba1e007844c44a2",
+          "oid": "00e1f67c74d50f155d4bb86676eb618ba557da9b",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_941cb0d7c43b4d479188e42ea810dfe2-lease_4b2cb4cc9d1d4609a4",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_941cb0d7c43b4d479188e42ea810dfe2-lease_4c09e21c12c34ccf83",
+          "oid": "ea6fad705275eb2b0ee5757a5482604506731eba",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_941cb0d7c43b4d479188e42ea810dfe2-lease_78a7269a5cf74c4fb5",
+          "oid": "ea6fad705275eb2b0ee5757a5482604506731eba",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_941cb0d7c43b4d479188e42ea810dfe2-lease_80378602573b441ea7",
+          "oid": "982fb540a95e62f329b3e1d0a3123739c5a8e9a4",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_941cb0d7c43b4d479188e42ea810dfe2-lease_c961eae529294a42bd",
+          "oid": "45c650abab962092afc064beef8bbeb8fdb3522b",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/b616f3996aac1cf1"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_942fb307760a4460a49eb49986049103-lease_f622926dcc2c41a2aa",
+          "oid": "30926e612c274ff71aee50b1bbaaea808e253931",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_94d61370acb44862a22b716ad0aa5ef8-lease_171a9db20fbc48dabf",
+          "oid": "d74735a08020f77f157432fc35d2de3fc0c1c50c",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/1ec1821b038f4c10"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_95a5d10435ec578fed9a3395efe74f35-lease_21f6e2bef8ca43f485",
+          "oid": "bd626792728e0687f06b8289fd82731e795b19f3",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/4ee8330d82737546"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_95a5d10435ec578fed9a3395efe74f35-lease_7c258722e9fb4bde85",
+          "oid": "d174e97ad3a54269c5dcfca67bedeb07f3e1d9d4",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_95a5d10435ec578fed9a3395efe74f35-lease_d997601cb721451897",
+          "oid": "87bde38e73dda4493bc4b3d35ad0bd48ac42e3c9",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_99b74dba668b48a18287a989258f7ea8-lease_393e1151f4e64f9a9a",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9a7214c876e24c3491f8d1d49c1384a1-lease_9e611689f66d4953a7",
+          "oid": "51760b94803efe4036af9435a943b329d8c1f492",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9ab0ee7e1337458c98324b1cb62210ec-lease_ae0ed897609a49468d",
+          "oid": "91a04084303260e6a9f412c03f475ca444444d1e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9ba60ac436cb431699945896f2d4caa1-lease_904754fbb16744ac96",
+          "oid": "612dcf4af70551cc8e6de5165c7db383e24c2fc8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9c6fae270c964a25b8949c5929e2f686-lease_4c3b58a9456642e4af",
+          "oid": "cbc91f6c6f21b2bf5433d763b323c7dacb718ef2",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9c768255d97544cc9e850ef547b90fc3-lease_6a4ddd89a0544f6f91",
+          "oid": "013ba73e008363487743da7fb7240bc4f5ddbea0",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/9bd147ed0f2c262d"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9c850e94e5a74b6f8941622e2872af23-lease_1ec173167d2546c7a3",
+          "oid": "489d3253e03fbe51021f8cd8e306ba66c0378fc8",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/18943b930fff4457"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9dd1a4c93be74bc79cb4de808eef0d83-lease_ce02d5cfd2ae459b91",
+          "oid": "87e0cef0e2473b5a9987615d15f8a38fe2a0e445",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9f69372a5971e6ff64e95326246200ca-lease_8abc25178833467995",
+          "oid": "ded3ee5a05a24b853eafe5fe83162d5125d9846e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_9f95d78c2f4a47b8b53196ce4d7a2d91-lease_8afdd770f34c4ec7b6",
+          "oid": "d8150bb04ee19ba260a76740b4d30efb75dd0a97",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a13c30e77f703469932d36d7d1065b41-lease_f629c68b7b184117a2",
+          "oid": "1ba0aa4ff83224f1448680d070e158edf94e395a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a13c30e77f703469932d36d7d1065b41-lease_f65f32f8d180495da1",
+          "oid": "3bd481c033f69acb29f35dba1ddbbc7a72a6787e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a39c3a86cb8f4a1cb73a3ee82943f915-lease_56dd7abb2a11499eb1",
+          "oid": "878c5367ded35490276cc256b4d94728d9a44fdb",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a47320503e11474e8a4b51dab4b347a4-lease_36af21e87a1f4952b5",
+          "oid": "58f650183f77a535305e208b272a82c3fe79b21e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a478c928daf246129a8b8fb82da27fd6-lease_40462f1f78fa44ff85",
+          "oid": "a99feae1de65b003439c7adfa9f36a3d7bf3562e",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/a1d55eb0753f57d5"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a4fde0d59ad24fe18c285a76ad58c176-lease_c28c44b0aebc4f288b",
+          "oid": "287c17c4629c3ac2c772f206769dc460d8f6ee54",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_a6d2c314d94542a48f11a2bac05af8c2-lease_2e2b083b673a409c80",
+          "oid": "7bda6684cc416a3fdb1eb5f185822afaa84ce01d",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_aa0af01832a14676983081f4441885cc-lease_822a11c2e1d6469bb3",
+          "oid": "fe7cd562590b7c1be8bd4b704c74fc54454f59ca",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ab516c43dbdf4915b76d178409b2e56b-lease_db44969003014552a8",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ab9646880e7f483a9f7bc359876f0415-lease_b6be759398b2431ca0",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_aee5f0b393274fb59f4ec33e6db3f3af-lease_0bff5a4442c14f15a6",
+          "oid": "71775d6967d7217e98d9962f540a849cd0439565",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b0c4ad8c9a824e64ab8fd3fa6881146e-lease_93d0ed75ac484c72b6",
+          "oid": "92596a74f01077a668446e0bf089923e858f231f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b1abce9793352c19be59e159bcf7447c-lease_7bc650e419c9404588",
+          "oid": "dda0290e67f8546ff6ba458793ed92fe733fdfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b30c41ca616e4143aa0dd0edc333c190-lease_0c26ddcf10d44871bf",
+          "oid": "1bbae0bb051efb1c6b356a98d12be0494b9ff935",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b6f54605c59c4e1abff628422c77922f-lease_48f6c7482673441181",
+          "oid": "5b1f8959c6dbaa5512ccb4c34a2ffd1309a9dfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b757c580964340b6a62c92a0385e81ec-lease_8e8b2e1133dd49ee82",
+          "oid": "1651b0233636cb453b50a996416c343c9d338941",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b785df597011c5fe37814d93fb5a08a6-lease_6893a9ea97094f2cb7",
+          "oid": "78c700417193070159311df552e804bc50253c0d",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b7c534c9150ee4bb4b8bca62b37b50dd-lease_43e5f348f48c4e0287",
+          "oid": "0918789835d0e3516d2762de9a7badcae8bac2eb",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b8c2e917cfa7532a0914fcfde71877d3-lease_1a934b8a12014caeac",
+          "oid": "a79851af21b24bd70c208bc56460d2a7e6e08176",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_b99be298b54f42728493b820cfbf9e58-lease_9e1dbfc2484a403597",
+          "oid": "6f227bc288b9137b3ba97f188893b88dbabc93ad",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bb7a198c6d5c430baca291f999785f76-lease_7e80e4c028ce48aa9a",
+          "oid": "816522294e328e8cae040e96580c33714732e905",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bba6228369c04b6c900f628d501e5553-lease_35181964f95746f8a4",
+          "oid": "2456abd6423c60cfba42d75608093edc52f31b43",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bba6228369c04b6c900f628d501e5553-lease_e783dd7edc354da993",
+          "oid": "2456abd6423c60cfba42d75608093edc52f31b43",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bbeb2c8a852c4ebbaba0d96655a16e76-lease_ffedfa2479a846729d",
+          "oid": "87d249409cab7a558a5de429863eaa43918d236e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bc02b0a4d83141ceb2153abc107f2f92-lease_802199016a7a4d06bd",
+          "oid": "c1c1fb6f429ca3e0e74b2543acff2e43869d483e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bcc4271b0de244c2810c09e004f6cd2e-lease_c972e1defed04073a6",
+          "oid": "5ee83558e21450410578124addbb234444132bcd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_be1b5b951f7a499da6b995bed61871f9-lease_174f7af0da3f43f5a0",
+          "oid": "abeeead857a8dbd5538024d42daed9aba54e0801",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_bfb09ee12f324772a208dd00a1b4fe7e-lease_abd150f243e14545a5",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c035d8c695fefe01213666c883d50d7e-lease_7689b7110dac420995",
+          "oid": "894a51e324820996cf335ddc91c202d925cb7101",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c0fe61a767e9e204f823d879d50d1757-lease_f14f6ba3cc7b40688b",
+          "oid": "d5be278df5c8f592b5c0a6d4d77d8eb94bdf8e83",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/ac096a996933233c"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c2cd6757ca772d96fe31bd7982d41333-lease_4adb8ae0f1934a5596",
+          "oid": "f3e3a81b8bf2e0a313e3421951e28ae11b6cb80a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c692a020a81a4b11bea6d7c99f98689e-lease_9a834c092d5545d1a1",
+          "oid": "51760b94803efe4036af9435a943b329d8c1f492",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c823774da05944e5b80e676b5bbe4958-lease_e206be9e96af4e51a3",
+          "oid": "6ef52a9496a043e93983c6ecefef2ddbcdfaaf8a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c87e9c77a6fe4bb2a569de6651c5bf70-lease_98a8ce71db2c4addac",
+          "oid": "87e0cef0e2473b5a9987615d15f8a38fe2a0e445",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c87e9c77a6fe4bb2a569de6651c5bf70-lease_b351a6cd9c0e4896a9",
+          "oid": "87e0cef0e2473b5a9987615d15f8a38fe2a0e445",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_c9d5ab186d124bf6205034b6fc07978f-lease_17391a66069349e6a9",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_cb59ff20c2204f81c8969607ec7e55a1-lease_fc884b51243c44189b",
+          "oid": "2711c6eb2ac202f8a4b9a23162d1d96fad639857",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_cc32b93698db405696235e96ce8fc194-lease_38d7e7ccb5ce45ffa4",
+          "oid": "b91b5bf8ad326106c2fd1db4efeb2023daf8816d",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_cdd1c76d4bca49efa589b407c418de14-lease_17bf88e43b794ed788",
+          "oid": "a787dc17d6765d6bbfb53d0291faf03310c93667",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d3310bef8bd541ba9e1e267ee213eb9e-lease_a1318e0e5f9e471989",
+          "oid": "e46518744ef1f0a93c83c0fdec38479348ac6b65",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/05776dd31614dac9"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d3328e094c95412b85c242dc30875e70-lease_6747bed5679148148c",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d339344b5846bb6269cbc4f30343d76c-lease_bd83776244784ce08e",
+          "oid": "480c05cfaa681b4a78a97c393dd7ff635ced8234",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d35028a1b27f45948ffccb351fc7bd4a-lease_a09a2227779d4b3e9f",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d35028a1b27f45948ffccb351fc7bd4a-lease_b4326f30465d4bf681",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d36c571fef9a4dcca2d2a1a845040b27-lease_bff1b6b18cf04995aa",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d53cd80b7ac548d6accd9ddbd94817f1-lease_1730909f625e445a8e",
+          "oid": "874e5fc70fb393cb92169118b61524ca7a2fa777",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/5f7b5097eca704bd"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d758f4e8215042889e48821b329aa870-lease_905762024ae14e3cbb",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d9b5e9ba5a1d578953d74e6b026329e5-lease_59d66031608541c2af",
+          "oid": "dda0290e67f8546ff6ba458793ed92fe733fdfdd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d9e85990a21944fe836852591361f2ff-lease_16741b3a861640558d",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_d9e85990a21944fe836852591361f2ff-lease_9b8c0917435b4bf793",
+          "oid": "d54a5ec237a2e5a49ad22f476c9725f6cf6dcb5f",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_da5a3af7ded84469998dffa6a4f98153-lease_b115574a4fbc42fba6",
+          "oid": "e2cf3a8df649da0d33d5e502a06786dca73b1e9a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_dc171e3db9cb497c981d7f06621baa5d-lease_be53a98a7c2b4aee88",
+          "oid": "6f9c2eccccd8cdef0dd6a9562a3e5c9ca1a39aa4",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_de992b992c064ceb917bda531312f531-lease_c8ea75a473e745158b",
+          "oid": "5ae26d407b00d2accd0518e1d3786acb2d652f26",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e09e3f77008168571eb9cc7970871c4d-lease_90167f7e9b4a41239a",
+          "oid": "69d5626b79eec88f17709b90d2f0b630de7c94ce",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e0f2c52ae84842f084d49cff3394d7e1-lease_128a3247ffcf44eda2",
+          "oid": "e144eb649fba47d6a67957ab0890168d384bb5a7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e480f999f53d48d7aff980a6bdce16dd-lease_1e73e0a25a2641c187",
+          "oid": "565a493fb9de7d2f8045797baa56732b1782204e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e62d1cd35b49296604012df95de7911b-lease_e7bb6aa431654a1f95",
+          "oid": "5671448bd0d5d8c0ae9ffc1fdc386840db76d2fe",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e65fad401e65d182556b185627ffb07d-lease_cdcf33542268453dbb",
+          "oid": "12097460628f5710c4a1d189e060a9fd37fe78d7",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e7a7395191d44cf793d684e21ea16a79-lease_6ccb947fab66426f93",
+          "oid": "51760b94803efe4036af9435a943b329d8c1f492",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e7a7395191d44cf793d684e21ea16a79-lease_8135d895460847a2b1",
+          "oid": "19ef1b1fad12ad7fd3b4aca533ea08e0b884f1c2",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e81212c768d148639429d1d2be9f826d-lease_c2a321012c5049a29e",
+          "oid": "0843b339acb003339347e110271217881598782c",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e82be6ed29d68d38e400ae18d80e09e6-lease_478443913dfc413685",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e852a4626f23400a83a2381546aa6214-lease_583a244f676f450fa9",
+          "oid": "e0a5fdd6f49fd883eaa11952c767b6953ff875a6",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e852a4626f23400a83a2381546aa6214-lease_faa43e8b70e8446f92",
+          "oid": "e0a5fdd6f49fd883eaa11952c767b6953ff875a6",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_e95cc31af6e64db2bc6cceb4b5985ce8-lease_0da5972ab1ab4b7f92",
+          "oid": "c008fd8b1cf4cb8126caf700a54ca628f085b08e",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ea1a3ae068019af489ecd859a9db5e9b-lease_09f449b270e745b390",
+          "oid": "b6a309e8b8154ab1fe7e512d70677cf65c5eb011",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_eafcf0055540788f203222e525231a4e-lease_8e295f7aae574fb2ae",
+          "oid": "467348f32258974c67243b46a392d0baca6b9180",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ebd6288d083fb6b175276f5a957644aa-lease_db98d840cb3b4b849b",
+          "oid": "ea0042af215a88ca4437ec8f9b2c744ea5e57987",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ec3252f81f41470d85947aa8e5d2303b-lease_6c0069c703724d7fbe",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ed0f455484d04f13818362fd857d2889-lease_80150a09d7c349648d",
+          "oid": "f37c746d111b793b9e694447d0553ba9200dc574",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ed8e4810c6554f3c9dd73def105ca6a1-lease_6d709281c54c463aae",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ee63b2c32c5b600e16289566bab6ea3b-lease_2b160bd4e76b4f16ae",
+          "oid": "d04a61063c0d3b5f0454776104378e73d8774dd5",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/31193d68bef069a2"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_efde11810990406ba36311702a0746d6-lease_9a907a1586ea45c695",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f201f1249e0a4567ad56a15b024b1408-lease_501ed6b1d6e34cffaf",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f201f1249e0a4567ad56a15b024b1408-lease_e03c40635dfc4318b1",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f38c6358bf944c218f179daf1490ebe2-lease_c7fe8dbb1667467995",
+          "oid": "204d51cc218829eb6b12b0972a136f5c34b879ff",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f3eae0c6453a32bd50f58fb36d3cde0c-lease_3d7fbb634b4341489d",
+          "oid": "2711c6eb2ac202f8a4b9a23162d1d96fad639857",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f60e4cd8305d9a90591eb41354c712c3-lease_576dd4d8f2974c56b4",
+          "oid": "9259778eee29e0b2ee4b45f198f2fc81beb9c33d",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f78020ad5c124c36bc26175241bc2539-lease_12a06087b4ea463d8c",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f7adcf66bd6e4efabe990eb0bf6b2aea-lease_937e3b4f10634457a8",
+          "oid": "302f389325e024ea76b5ee9d564fe92c2b3c73ee",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f7adcf66bd6e4efabe990eb0bf6b2aea-lease_aa888bbecd6a494db9",
+          "oid": "30ec9ff9970db57928d5a6bf79488f5abe9b8d8a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f7adcf66bd6e4efabe990eb0bf6b2aea-lease_dc99d9d4c1fc4aea8d",
+          "oid": "fe7cd562590b7c1be8bd4b704c74fc54454f59ca",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f7d0d3a4358649fe9a0d25678a759af1-lease_635c2965a1814870b0",
+          "oid": "e0c7eb76d415520f7298b9d20a22cba2f4825b00",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f8d1480bd20d48759f3f0ca34565a527-lease_0447fde80ed04ce7b4",
+          "oid": "01b6f3562d8f1cb85a28f3125a104dded5d07391",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f8d1480bd20d48759f3f0ca34565a527-lease_201820c0a1514c518e",
+          "oid": "01b6f3562d8f1cb85a28f3125a104dded5d07391",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_f8dc08d9daf14e43b4f469cf77b5136b-lease_6ca4387bc6cf4bdab3",
+          "oid": "c5d329d910c7e125c36dfaea9ed820f530a09a5b",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_fa906fc996d843d1bb4cbefc72503f95-lease_5c0535ec1a5745f4bf",
+          "oid": "3ac10777abf2eec35c3636b6bf8c8892828fa017",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_fac4c77bdbd24b7998807b582103aace-lease_f770c9288b6847ea8d",
+          "oid": "ee58b013f9f0235c3eab28896b6fa2ad4857a013",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_fafcd141cc456d57db7910cffd777fd5-lease_d4a0ff01ccd74c3e8b",
+          "oid": "887247592b02b5b794510b9ffe7ca650c5387c6f",
+          "publicly_retained": false,
+          "recovery_ref": "refs/recovery/madmax/207deebb6849/local/8dc9664bcdebcbf9"
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_fca5000374ef49988da33e5617e703b8-lease_d7c5f114d0b1492bb2",
+          "oid": "c4536f791bbd9aed611020af3fe4605e8139745a",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_fdb1477733a44a9fb9ef1881abf4757c-lease_8ee823ba7fbf4ceab3",
+          "oid": "abeeead857a8dbd5538024d42daed9aba54e0801",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_ff0c4a970d97478ca04383622b1449d0-lease_3f070c2293ea47619c",
+          "oid": "612dcf4af70551cc8e6de5165c7db383e24c2fc8",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_repair_8d389457a0ceb62e0abb21b3-lease_76d63f8ddb55425f9d",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/mac/agent_bullwinkle/task_repair_95447c77fd4f0bedd8f303d7-lease_0ee640ad6b214bb9a1",
+          "oid": "76de1c6a85bbf0f516d1fcc5374d84db0360b4cd",
+          "publicly_retained": true
+        },
+        {
+          "ref": "refs/heads/main",
+          "oid": "b189e3e2113f177f7dab7bd907faf7841b75dd54",
+          "publicly_retained": true
+        }
+      ]
+    }
+  ],
+  "new_refs": [
+    "refs/recovery/madmax/207deebb6849/local/b0a2761480b093d9",
+    "refs/recovery/madmax/207deebb6849/local/2ed554276fadfd2d",
+    "refs/recovery/madmax/207deebb6849/local/0a602f6f8fa3136f",
+    "refs/recovery/madmax/207deebb6849/local/cbcf27425f627e3b",
+    "refs/recovery/madmax/207deebb6849/local/ab6597e43679fde2",
+    "refs/recovery/madmax/207deebb6849/local/3309892909be47e4",
+    "refs/recovery/madmax/207deebb6849/local/e021b0cde4d740f7",
+    "refs/recovery/madmax/207deebb6849/local/1e1242c2d7f8be44",
+    "refs/recovery/madmax/207deebb6849/local/812fcac744f6c24e",
+    "refs/recovery/madmax/207deebb6849/local/b186f082aa42000b",
+    "refs/recovery/madmax/207deebb6849/local/e25ad9390a0e478e",
+    "refs/recovery/madmax/207deebb6849/local/a2e32c2f3964b933",
+    "refs/recovery/madmax/207deebb6849/local/137f1eafbea02a0b",
+    "refs/recovery/madmax/207deebb6849/local/b616f3996aac1cf1",
+    "refs/recovery/madmax/207deebb6849/local/1ec1821b038f4c10",
+    "refs/recovery/madmax/207deebb6849/local/4ee8330d82737546",
+    "refs/recovery/madmax/207deebb6849/local/9bd147ed0f2c262d",
+    "refs/recovery/madmax/207deebb6849/local/18943b930fff4457",
+    "refs/recovery/madmax/207deebb6849/local/a1d55eb0753f57d5",
+    "refs/recovery/madmax/207deebb6849/local/ac096a996933233c",
+    "refs/recovery/madmax/207deebb6849/local/05776dd31614dac9",
+    "refs/recovery/madmax/207deebb6849/local/5f7b5097eca704bd",
+    "refs/recovery/madmax/207deebb6849/local/31193d68bef069a2",
+    "refs/recovery/madmax/207deebb6849/local/8dc9664bcdebcbf9"
+  ],
+  "bundle_parts": [
+    {
+      "name": "recovered.bundle",
+      "bytes": 1606452,
+      "sha256": "7e651ac01072714ae607031b3f281ec3c3d464b76cb10a99150d50c582192f6e"
+    }
+  ]
+}
