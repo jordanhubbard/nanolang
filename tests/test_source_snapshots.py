@@ -170,6 +170,7 @@ class SourceSnapshots(unittest.TestCase):
         rejected = ["GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
+                    "GNU assembler (GNU Binutils) 2.45.1\nCopyright text\n",
                     "GNU assembler (GNU Binutils) 9.99\nPrevious version 2.42\n",
                     "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n",
                     # Issue #1157: stock 2.46 stays refused until its retained-read
