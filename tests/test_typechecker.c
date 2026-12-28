@@ -11,9 +11,11 @@
  */
 
 #include "../src/nanolang.h"
+#include <fcntl.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 
 #define TEST(name) printf("  Testing %s...", #name); test_##name(); printf(" ✓\n")
 #define ASSERT(cond) \
@@ -29,16 +31,21 @@ char g_project_root[4096] = ".";
 const char *get_project_root(void) { return g_project_root; }
 
 /* Suppress stderr during expected-error paths */
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
+static int suppress_stderr(void) {
+    ASSERT(fflush(stderr) == 0);
+    int saved_stderr = dup(STDERR_FILENO);
+    ASSERT(saved_stderr >= 0);
+    int null_fd = open("/dev/null", O_WRONLY);
+    ASSERT(null_fd >= 0);
+    ASSERT(dup2(null_fd, STDERR_FILENO) >= 0);
+    ASSERT(close(null_fd) == 0);
+    return saved_stderr;
 }
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
+
+static void restore_stderr(int saved_stderr) {
+    ASSERT(fflush(stderr) == 0);
+    ASSERT(dup2(saved_stderr, STDERR_FILENO) >= 0);
+    ASSERT(close(saved_stderr) == 0);
 }
 
 /* ============================================================================
@@ -71,9 +78,9 @@ static bool tc_passes(const char *src) {
     clear_module_cache();
     Environment *env = create_environment();
     typecheck_set_current_file("<test>");
-    suppress_stderr();
+    int saved_stderr = suppress_stderr();
     bool ok = type_check(ctx.program, env);
-    restore_stderr();
+    restore_stderr(saved_stderr);
     free_environment(env);
     parse_ctx_free(&ctx);
     return ok;
@@ -86,9 +93,9 @@ static bool tc_module_passes(const char *src) {
     clear_module_cache();
     Environment *env = create_environment();
     typecheck_set_current_file("<module>");
-    suppress_stderr();
+    int saved_stderr = suppress_stderr();
     bool ok = type_check_module(ctx.program, env);
-    restore_stderr();
+    restore_stderr(saved_stderr);
     free_environment(env);
     parse_ctx_free(&ctx);
     return ok;
@@ -505,9 +512,9 @@ void test_tc_nested_functions(void) {
 void test_tc_err_null_program(void) {
     /* Null program should fail gracefully */
     Environment *env = create_environment();
-    suppress_stderr();
+    int saved_stderr = suppress_stderr();
     bool ok = type_check(NULL, env);
-    restore_stderr();
+    restore_stderr(saved_stderr);
     ASSERT(!ok);
     free_environment(env);
 }

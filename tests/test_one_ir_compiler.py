@@ -1,4 +1,5 @@
 """I require a native compiler built from bytecode to compile a real program."""
+from contextlib import nullcontext
 import os
 import re
 from pathlib import Path
@@ -9,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+from scripts.selfhost_compile_timing import compile_timing
 from tests.native_process import native_compile_timeout, run_captured
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,15 +136,17 @@ class OneIrCompiler(unittest.TestCase):
                 self.run_checked([cc, "-std=c11", "-Wall", "-Wextra", "-Werror", source, "-o", binary], build=True)
                 self.run_checked([binary])
 
-    def run_checked(self, args, timeout=180, extra_env=None, *, build=False):
+    def run_checked(self, args, timeout=180, extra_env=None, *, build=False, timing_label=None):
         env = dict(os.environ, NANO_MODULE_PATH=str(ROOT / "modules"))
         env.update(extra_env or {})
         try:
-            result = run_captured(args, cwd=ROOT, env=env, timeout=timeout, build=build)
+            with compile_timing(timing_label) if timing_label else nullcontext():
+                result = run_captured(args, cwd=ROOT, env=env, timeout=timeout, build=build)
+                self.assertEqual(result.returncode, 0,
+                                 f"I failed {args[0]}\n" +
+                                 (result.stdout + result.stderr).decode(errors="replace")[-6000:])
         except subprocess.TimeoutExpired as error:
             self.fail(f"I exceeded {error.timeout}s running {args[0]}")
-        self.assertEqual(result.returncode, 0,
-                         f"I failed {args[0]}\n" + (result.stdout + result.stderr).decode(errors="replace")[-6000:])
         return result.stdout
 
     def test_global_discovery_rebuilds_optional_boolean_join_facts(self):
@@ -393,14 +397,14 @@ static inline void tracked_free(void *p) {
             work = Path(tmp)
             seed, module, source, compiler = (work / name for name in
                                               ("seed", "compiler.nvm", "compiler.c", "compiler"))
-            self.run_checked([ROOT / "bin/nanoc_c", ROOT / "src_nano/nanoc_v06.nano",
-                              "-o", seed], timeout=600)
             # I retain the canonical frontend's dependency and root shadow checks.
-            # This compile takes about 356 seconds of CPU on a development machine, and
-            # hosted ubuntu-latest and xcode-27 both exceeded the former 600-second
-            # budget, so I allow it 1500 seconds.
+            # I multiply the hosted maxima (302.013 s seed, 825.506 s self-emission
+            # with ASan/UBSan and swap) by 1.75 and round up to 300 s (#1050).
+            self.run_checked([ROOT / "bin/nanoc_c", ROOT / "src_nano/nanoc_v06.nano",
+                              "-o", seed], timeout=600, timing_label="one-ir-nanoc_v06-c-seed")
             self.run_checked([seed, ROOT / "src_nano/nanoc_v06.nano", "--emit-nvm",
-                              "-o", module], timeout=1500, extra_env=helper_env)
+                              "-o", module], timeout=1500, extra_env=helper_env,
+                             timing_label="one-ir-nanoc_v06-selfhost")
             self.assertGreater(module.stat().st_size, 0)
             self.run_checked([ROOT / "bin/nvm2c", module, "-o", source], timeout=240)
             self.assert_no_vm_wrapper(source.read_text())
@@ -514,7 +518,9 @@ fn main() -> int {
     let nasm: string = (str_concat root "/first.nasm")
     let first_path: string = (str_concat root "/first.nvm")
     let second_path: string = (str_concat root "/second.nvm")
-    assert (== (file_write nasm assembly) 0)
+    unsafe {
+        assert (== (file_write nasm assembly) 0)
+    }
     assert (== (isa.assemble_save nasm first_path) 0)
     assert (== (isa.assemble_text_save assembly second_path) 0)
     let first: string = (isa.load_print first_path)
@@ -534,6 +540,7 @@ fn main() -> int {
     (println "facade-ok")
     return 0
 }
+shadow main { assert (== (main) 0) }
 '''.replace('__FACADE_ROOT__', str(work)))
             self.run_checked([ROOT / "bin/nano_virt", source, "--emit-nvm", "-o", module])
             self.assertEqual(self.run_checked([ROOT / "bin/nano_vm", module, "--", work]), b"facade-ok\n")

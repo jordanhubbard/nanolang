@@ -823,7 +823,11 @@ class PatchPublicationShellTest(PublicationFixture, unittest.TestCase):
     version = "5.1.1"
     root_number = 1610
 
+    def deferred_issues(self):
+        return json.loads((ROOT / "tests/fixtures/release_patch_deferrals.json").read_text())
+
     def test_patch_verification_publication_and_recovery(self):
+        self.state["issues"].extend(self.deferred_issues())
         self.invoke("--verify-handoff", str(self.handoff_path))
         self.assertEqual(self.state["actions"], [])
         self.invoke("--publish-handoff", str(self.handoff_path))
@@ -849,11 +853,44 @@ class PatchPublicationShellTest(PublicationFixture, unittest.TestCase):
         self.assertIn("issue #1610", result.stderr)
         self.assertIn("issue #1280", result.stderr)
         self.assertIn("issue #976", result.stderr)
-        self.state["issues"] = []
+        self.state["issues"] = self.deferred_issues()
         result = self.invoke("patch", success=False)
         self.assertIn("require the explicit publication handoff", result.stderr)
         self.assertEqual(self.state["actions"], [])
         self.assertEqual(self.git("status", "--porcelain").stdout, "")
+
+    def test_patch_deferrals_do_not_apply_to_v510(self):
+        self.state["issues"] = self.deferred_issues()
+        result = self.invoke("5.1.0", success=False)
+        for item in self.state["issues"]:
+            self.assertIn(f'issue #{item["number"]}:', result.stderr)
+        self.assertEqual(self.state["actions"], [])
+
+    def test_patch_retains_changed_explicit_and_unregistered_work(self):
+        original_issues = self.state["issues"]
+        deferred, other = self.deferred_issues()
+        for change in (
+            {"title": "Changed title"},
+            {"body": deferred["body"] + "\nI found another failure."},
+            {"labels": [{"name": "bug"}]},
+            {"milestone": {"number": 99, "title": "v5.2.0"}},
+            {"labels": [{"name": "release/v5.1.1"}]},
+            {"body": deferred["body"] + "\nI require v5.1.1."},
+            {"number": 2020},
+            {"number": 976},
+        ):
+            with self.subTest(field=next(iter(change)), number=change.get("number")):
+                item = {**deferred, **change}
+                self.state["issues"] = [*original_issues, item, other]
+                result = self.invoke("patch", success=False)
+                self.assertIn(f'issue #{item["number"]}:', result.stderr)
+                self.assertNotIn(f'issue #{other["number"]}:', result.stderr)
+                self.refuse("only remaining release work")
+
+    def test_patch_deferrals_require_the_candidate_supplement_digest(self):
+        self.state["issues"].extend(self.deferred_issues())
+        self.handoff["supplement_sha256"] = "0" * 64
+        self.refuse("changed scope supplement")
 
     def test_patch_rejects_early_coordination_closure(self):
         self.state["issues"].pop()
@@ -871,8 +908,15 @@ class PatchPublicationShellTest(PublicationFixture, unittest.TestCase):
                 self.refuse("merged release PR at the exact landed candidate")
 
     def test_patch_rejects_docs_only_build_standin(self):
+        self.state["issues"].extend(self.deferred_issues())
         self.state["ci_job"]["steps"] = [{"name": "Report the skipped long job", "conclusion": "success"}]
         self.refuse("real exact-candidate CI test-quick step")
+
+    def test_patch_still_requires_passing_candidate_sanitizers(self):
+        self.state["issues"].extend(self.deferred_issues())
+        sanitizer = next(row for row in self.state["checks"] if row["name"] == "Memory Sanitizers")
+        sanitizer["conclusion"] = "failure"
+        self.refuse("successful latest checks")
 
     def test_patch_rejects_security_scan_for_different_source_tree(self):
         self.state["release_pr_commit"]["tree"]["sha"] = "0" * 40

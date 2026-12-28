@@ -1,0 +1,23 @@
+pub fn measured_length(text: string) -> int {
+    return (str_length text)
+}
+
+shadow measured_length {
+    assert (== (measured_length "abc") 3)
+}
+
+pub fn decorated(text: string) -> string {
+    return (+ text "!")
+}
+
+shadow decorated {
+    assert (== (decorated "abc") "abc!")
+}
+
+pub fn literal_text() -> string {
+    return "abc"
+}
+
+shadow literal_text {
+    assert (== (literal_text) "abc")
+}

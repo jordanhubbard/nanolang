@@ -237,9 +237,8 @@ jobs:
         env:
           NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS: "60"
           BOOTSTRAP_NANOISA_TIMEOUT: "5400"
-        # Hosted run 38332008529 on macos-14 spent 3 and 7 minutes on the parser and
-        # typecheck components and then hit the 600-second command bound compiling
-        # nanoisa_emitter, so I bound each component compile separately.
+        # For #1050 I give the slowest completed uninstrumented emitter
+        # (1,173.953 s on xcode-27) 53.3% headroom per component.
         run: make test-quick TEST_TIMEOUT=3600 CMD_TIMEOUT=1800
 
       - name: Run test suite with JUnit XML output
@@ -262,8 +261,7 @@ jobs:
         run: bash tests/run_negative_tests.sh
 
       - name: Validate user guide snippets
-        # userguide-check depends on the legacy build, whose Stage 2 component compiles reached the 600-second
-        # command bound on macos-14 (hosted run 38468734010), so this step never reached the snippets there.
+        # I use the same measured Stage 2 command budget for the legacy build.
         run: make userguide-check CMD_TIMEOUT=1800
 
       - name: Show error logs on failure
@@ -434,9 +432,9 @@ jobs:
       # I retain a three-hour instrumented generation budget after the hosted
       # raw compiler exceeded 7200 seconds; shadow deadlines remain separate.
       BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
+      # I give the slowest completed ASan/UBSan emitter (2,483.893 s) 1.75x,
+      # rounded up to 300-second increments for 81.2% headroom (#1050).
+      CMD_TIMEOUT: &sanitizer-cmd-timeout "4500"
       CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest
@@ -558,9 +556,7 @@ jobs:
       NANO_SHADOW_TIMEOUT_SECONDS: "300"
       # I match the Stage 1 environment for exact checkpoint validation.
       BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
+      CMD_TIMEOUT: *sanitizer-cmd-timeout
       CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest
@@ -711,9 +707,7 @@ jobs:
       NANO_SHADOW_TIMEOUT_SECONDS: "300"
       # I match the Stage 1 environment for exact checkpoint validation.
       BOOTSTRAP_NANOISA_TIMEOUT: "10800"
-      # I allow an instrumented component compile one hour: hosted run 39707859417
-      # reached the former 1800-second alarm compiling typecheck under ASan.
-      CMD_TIMEOUT: "3600"
+      CMD_TIMEOUT: *sanitizer-cmd-timeout
       CFLAGS: "-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer"
       LDFLAGS: "-lm -lcrypto -fsanitize=address,undefined"
     runs-on: ubuntu-latest

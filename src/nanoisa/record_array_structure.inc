@@ -53,7 +53,8 @@ static NvmArrayEligibilityResult record_structure_prepare(const NvmModule *m,
             return ra_result(NVM_ARRAY_INVALID,fi,"I require a value-producing body for a declared result.");
         if(f->local_count>256)return ra_result(NVM_ARRAY_LIMIT,fi,"I reached my local bound.");
         if(f->upvalue_count || f->result_count>1 ||
-           !(f->result_tag<=TAG_STRING || f->result_tag==TAG_ARRAY || f->result_tag==TAG_STRUCT))
+           !(f->result_tag<=TAG_STRING || f->result_tag==TAG_ARRAY || f->result_tag==TAG_STRUCT ||
+             (!map_out && m->union_count && f->result_tag==TAG_UNION)))
             return ra_result(NVM_ARRAY_UNRESOLVED,fi,"I require ordinary direct-call signatures.");
         if(f->code_offset>m->code_size || f->code_length>m->code_size-f->code_offset)
             return ra_result(NVM_ARRAY_INVALID,fi,"I require bounded original code ranges.");
@@ -62,7 +63,8 @@ static NvmArrayEligibilityResult record_structure_prepare(const NvmModule *m,
         for(uint16_t p=0;p<f->arity;p++) {
             if(p>=256)return ra_result(NVM_ARRAY_LIMIT,fi,"I reached my parameter bound.");
             uint8_t tag=m->function_param_types && m->function_param_types[fi]?m->function_param_types[fi][p]:TAG_VOID;
-            if(!(tag<=TAG_STRING || tag==TAG_ARRAY || tag==TAG_STRUCT))
+            if(!(tag<=TAG_STRING || tag==TAG_ARRAY || tag==TAG_STRUCT ||
+                 (!map_out && m->union_count && tag==TAG_UNION)))
                 return ra_result(NVM_ARRAY_UNRESOLVED,fi,"I require ordinary parameter tags.");
         }
         for(uint32_t pc=0;pc<f->code_length;) {
@@ -70,8 +72,12 @@ static NvmArrayEligibilityResult record_structure_prepare(const NvmModule *m,
             if(!width)return ra_result(NVM_ARRAY_INVALID,fi,"I require decodable original instructions.");
             if(++total>65536)return ra_result(NVM_ARRAY_LIMIT,fi,"I reached my instruction bound.");
             counts[fi]++;
-            if((!nvm_record_array_opcode_supported(in.opcode) && !(map_out && nvm_record_map_opcode(in.opcode))) ||
-               (in.opcode==OP_AGG_PACK && (in.operands[0].u8!=AGG_RECORD || in.operands[2].u16)))
+            bool union_ok=!map_out && m->union_count>0;
+            if((!nvm_record_array_opcode_supported(in.opcode) && !(map_out && nvm_record_map_opcode(in.opcode)) &&
+                !(union_ok && (in.opcode==OP_AGG_TAG || in.opcode==OP_HALT))) ||
+               (in.opcode==OP_AGG_PACK &&
+                !((in.operands[0].u8==AGG_RECORD && !in.operands[2].u16) ||
+                  (union_ok && in.operands[0].u8==AGG_VARIANT))))
                 return ra_result(NVM_ARRAY_UNRESOLVED,fi,"I have no ordinary record-array transfer for this opcode.");
             if((in.opcode==OP_LOAD_GLOBAL || in.opcode==OP_STORE_GLOBAL) && in.operands[0].u32>=256)
                 return ra_result(NVM_ARRAY_LIMIT,fi,"I reached my global bound.");

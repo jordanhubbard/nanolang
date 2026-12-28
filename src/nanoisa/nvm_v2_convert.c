@@ -377,7 +377,7 @@ static NvmV2Result nvm_from_module_core(const NvmModule *mod, NvmV2Module *out,c
         NvmV2Result retained = record_map ?
             nvm_ownership_map_layouts_private_decode_detailed(mod->layout_data,mod->layout_size,&out->layouts,NULL) :
             nvm_record_array_candidate(mod) ?
-            nvm_ownership_layouts_private_decode(mod->layout_data,mod->layout_size,&out->layouts) :
+            nvm_ownership_mixed_layouts_private_decode_detailed(mod->layout_data,mod->layout_size,&out->layouts,NULL) :
             nvm_v2_layouts_decode(mod->layout_data,mod->layout_size,&out->layouts);
         if (retained != NVM_V2_OK) { nvm_v2_module_free(out); return retained; }
         out->extra_features |= NVM_V2_FEATURE_RETAINED_LAYOUTS;

@@ -2,7 +2,8 @@
  * v2 LAYOUTS section: the on-disk referent for AGG_PACK, AGG_GET, AGG_SET and
  * AGG_TAG.
  *
- * I preserve prior-only tables and additionally decode exact all-record DAGs.
+ * I preserve prior-only tables and decode exact forward record edges and
+ * zero-field enum declarations.
  * A forward-containing table is validated iteratively before publication;
  * downstream consumers may rely on acyclicity, not declaration ordering.
  * Structural decoding does not establish ordinary or resource authority.
@@ -27,17 +28,28 @@ static void free_fields(NvmV2Layout *items, uint32_t n) {
     for (uint32_t i = 0; i < n; i++) free(items[i].fields);
 }
 
-/* I qualify only exact scalar/string/record DAGs on the extended path. */
+/* I check exact field kinds before walking the forward graph. */
 static NvmV2Result forward_record_graph(const NvmV2Layout *items, uint32_t count, bool array_leaves, bool mixed_unions, bool map_leaves, bool *allocation_failed) {
     for (uint32_t i = 0; i < count; i++) {
         const NvmV2Layout *layout = &items[i];
+        if (layout->kind == NVM_V2_LAYOUT_ENUM) {
+            if (layout->field_count) return NVM_V2_ERR_INDEX_RANGE;
+            continue;
+        }
         if (layout->kind != NVM_V2_LAYOUT_STRUCT &&
             !(mixed_unions && layout->kind == NVM_V2_LAYOUT_UNION)) return NVM_V2_ERR_INDEX_RANGE;
         for (uint16_t j = 0; j < layout->field_count; j++) {
             const NvmV2LayoutField *field = &layout->fields[j];
             if (field->type_tag == TAG_STRUCT) {
-                if (field->nested_idx >= count || (mixed_unions &&
-                    (layout->kind != NVM_V2_LAYOUT_STRUCT || items[field->nested_idx].kind != NVM_V2_LAYOUT_STRUCT)))
+                if (layout->kind != NVM_V2_LAYOUT_STRUCT || field->nested_idx >= count ||
+                    items[field->nested_idx].kind != NVM_V2_LAYOUT_STRUCT)
+                    return NVM_V2_ERR_INDEX_RANGE;
+            } else if (field->type_tag == TAG_ENUM) {
+                if (layout->kind != NVM_V2_LAYOUT_STRUCT || field->nested_idx >= count ||
+                    items[field->nested_idx].kind != NVM_V2_LAYOUT_ENUM)
+                    return NVM_V2_ERR_INDEX_RANGE;
+            } else if (mixed_unions && field->type_tag == TAG_UNION && layout->kind == NVM_V2_LAYOUT_STRUCT) {
+                if (field->nested_idx >= i || items[field->nested_idx].kind != NVM_V2_LAYOUT_UNION)
                     return NVM_V2_ERR_INDEX_RANGE;
             } else if (field->type_tag == TAG_INT || field->type_tag == TAG_U8 ||
                        field->type_tag == TAG_FLOAT || field->type_tag == TAG_BOOL ||

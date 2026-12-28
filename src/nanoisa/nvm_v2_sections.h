@@ -139,9 +139,10 @@ bool nvm_v2_signature_equal(const NvmV2Signature *a, const NvmV2Signature *b);
  *       nested_idx  u32   layout index, or NVM_V2_NO_INDEX when scalar
  *       name_idx    u32   CONSTANTS index, or NVM_V2_NO_INDEX
  *
- * I decode prior-only tables and exact all-STRUCT scalar/string/record DAGs.
- * Forward-containing tables require an iterative acyclicity check. A decoded
- * table has no cycles; ordinary/resource authority is validated separately.
+ * I decode prior-only tables and check forward-containing tables for cycles
+ * with an iterative walk. In those tables I accept zero-field ENUM declarations
+ * and require STRUCT and ENUM fields to name a layout of the same kind.
+ * I validate ordinary and resource authority separately.
  */
 
 #define NVM_V2_NO_INDEX 0xFFFFFFFFu

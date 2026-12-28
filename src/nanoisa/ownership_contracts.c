@@ -38,6 +38,11 @@ static NvmV2Result check_layouts(const NvmV2Layouts *layouts, const uint8_t *fla
             return NVM_V2_ERR_SECTION_TYPE;
         if (!(flag & NVM_LAYOUT_COMPLETE)) continue;
         const NvmV2Layout *layout = &layouts->items[i];
+        if (layout->kind == NVM_V2_LAYOUT_ENUM) {
+            if (layout->field_count || (flag & NVM_LAYOUT_RESOURCE))
+                return NVM_V2_ERR_SECTION_TYPE;
+            continue;
+        }
         if (layout->kind != NVM_V2_LAYOUT_STRUCT &&
             !(union_fields && layout->kind == NVM_V2_LAYOUT_UNION))
             return NVM_V2_ERR_SECTION_TYPE;
@@ -50,6 +55,13 @@ static NvmV2Result check_layouts(const NvmV2Layouts *layouts, const uint8_t *fla
             } else if (map_fields && field->type_tag == TAG_HASHMAP &&
                        layout->kind == NVM_V2_LAYOUT_STRUCT && flag == NVM_LAYOUT_COMPLETE) {
                 if (field->nested_idx != NVM_V2_NO_INDEX) return NVM_V2_ERR_SECTION_TYPE;
+            } else if (field->type_tag == TAG_ENUM && layout->kind == NVM_V2_LAYOUT_STRUCT &&
+                       field->nested_idx < layouts->count &&
+                       (!resource_table || field->nested_idx < i) &&
+                       layouts->items[field->nested_idx].kind == NVM_V2_LAYOUT_ENUM &&
+                       (flags[field->nested_idx] & NVM_LAYOUT_COMPLETE) &&
+                       !(flags[field->nested_idx] & NVM_LAYOUT_RESOURCE)) {
+                /* Checked nominal enum field; runtime lowers enum values to integer. */
             } else if ((field->type_tag == TAG_STRUCT ||
                         (union_fields && field->type_tag == TAG_UNION)) &&
                        field->nested_idx < layouts->count &&
@@ -274,6 +286,7 @@ typedef struct {
     uint32_t *starts;
     uint16_t *variants;
     bool ambiguous;
+    bool ordinary_union_fields;
 } OwnershipProjection;
 static NvmV2Result union_facts_read(NvmV2Cursor *cursor,const NvmModule *module,
                                     const NvmV2Layouts *layouts,const uint8_t *flags,
@@ -411,7 +424,9 @@ static NvmV2Result ownership_validate_owned(const NvmModule *module,
     if ((result = nvm_v2_take(&cursor, count, &flags)) != NVM_V2_OK ||
         (result = nvm_v2_align4(&cursor)) != NVM_V2_OK ||
         (result = check_layouts(layouts, flags, &needs, private_plan!=NULL,
-                                version==NVM_OWNERSHIP_EXTENSION_VERSION && !private_plan,map!=NULL)) != NVM_V2_OK ||
+                                version==NVM_OWNERSHIP_EXTENSION_VERSION &&
+                                (!private_plan || (projection && projection->ordinary_union_fields)),
+                                map!=NULL)) != NVM_V2_OK ||
         (result = nvm_v2_u32(&cursor, &count)) != NVM_V2_OK) goto done;
     if (private_plan) for (uint32_t i=0;i<layouts->count;i++) private_plan->flags[i]=flags[i];
     if (count != module->function_count || (count && !module->functions)) {
@@ -480,7 +495,10 @@ static NvmV2Result ownership_validate_owned(const NvmModule *module,
         }
         if (extensions.array_fields.data) {
             if (!private_plan) { result=NVM_V2_ERR_FORMAT_VERSION;goto done; }
-            if ((result=oaa_array_fields(extensions.array_fields,private_plan))!=NVM_V2_OK) goto done;
+            /* I copy flat record referents in the mixed declaration projection.
+             * The legacy array and map readers keep their narrower schemas. */
+            if ((result=oaa_array_fields(extensions.array_fields,private_plan,
+                                         projection && !map))!=NVM_V2_OK) goto done;
         }
     }
     if (map && (!map_view.data || !map_payload(map,map_view,layouts,flags))) {
