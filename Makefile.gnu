@@ -8032,7 +8032,7 @@ test-nano-cli-tracing: $(INTERPRETER)
 test-units: test-nano-cli-tracing
 
 .PHONY: test-nvm2c-recursive-nested-array-write
-test-nvm2c-recursive-nested-array-write: nano_virt nano_vm nvm2c nvm2c-runtime
+test-nvm2c-recursive-nested-array-write: nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c nvm2c-runtime
 	python3 -m unittest -v tests.test_nvm2c_recursive_nested_array_write
 
 test-units: test-nvm2c-recursive-nested-array-write
