@@ -1240,6 +1240,7 @@ ModuleList *create_module_list(void);
 void free_module_list(ModuleList *list);
 void module_list_add(ModuleList *list, const char *module_path);
 const char *resolve_module_path(const char *module_path, const char *current_file);
+const char *resolve_module_source_path(const char *module_path, const char *current_file);
 bool register_declared_module_metadata(const ASTNode *declaration, Environment *env);
 char *find_module_in_paths(const char *module_name);
 char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t temp_dir_size);

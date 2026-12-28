@@ -78,14 +78,14 @@ jobs:
         run: |
           ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
             libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
-            libsdl2-ttf-dev libutf8proc-dev
+            libsdl2-ttf-dev libutf8proc-dev zstd
 
       - name: Install Darwin dependencies
         if: runner.os == 'macOS'
         timeout-minutes: 20
         run: |
           ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 \
-            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc zstd
           # I expose the installed keg-only header to my declared constant search path.
           sqlite_header="$(brew --prefix)/include/sqlite3.h"
           if [[ ! -e "$sqlite_header" ]]; then

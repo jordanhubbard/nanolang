@@ -3509,7 +3509,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         /* I use the same target-file identity as the module loader. */
@@ -4770,7 +4770,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
         for (int i = 0; i < program->as.program.count; ++i) {
             ASTNode *item = program->as.program.items[i];
             if (item->type != AST_IMPORT) continue;
-            const char *resolved = resolve_module_path(item->as.import_stmt.module_path, source);
+            const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, source);
             if (!resolved) continue;
             if (!module_is_ffi_only(resolved)) {
                 char *suffix = native_source_suffix(resolved);
@@ -4836,7 +4836,7 @@ static void collect_module_headers_from_imports(ASTNode *program, const char *so
              * fails when the compiler runs with CWD=/tmp and no module
              * headers are emitted, causing -Wimplicit-function-declaration
              * for every SDL/UI helper called in the generated C. */
-            const char *module_path = resolve_module_path(item->as.import_stmt.module_path, source_file);
+            const char *module_path = resolve_module_source_path(item->as.import_stmt.module_path, source_file);
             if (module_path) {
                 collect_headers_from_module(module_path);
                 free((char*)module_path);  /* Cast away const for free() */
@@ -4965,7 +4965,7 @@ static void collect_module_function_types(ASTNode *program, FunctionTypeRegistry
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         ASTNode *module_ast = get_cached_module_ast(resolved);

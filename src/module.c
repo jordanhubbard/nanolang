@@ -28,7 +28,9 @@ __attribute__((weak)) const char *get_project_root(void) {
 }
 
 /* Module cache to prevent duplicate imports and preserve ASTs */
-typedef struct {
+typedef struct ModuleCache {
+    const struct ModuleCache *package_parent;
+    char **loaded_packages;  /* Canonical archive path, or NULL for ordinary sources. */
     char **loaded_paths;
     ASTNode **loaded_asts;  /* Corresponding ASTs for each path */
     int count;
@@ -39,9 +41,10 @@ static ModuleCache *module_cache = NULL;
 
 static void init_module_cache(void) {
     if (!module_cache) {
-        module_cache = malloc(sizeof(ModuleCache));
+        module_cache = calloc(1, sizeof(ModuleCache));
         module_cache->count = 0;
         module_cache->capacity = 16;
+        module_cache->loaded_packages = calloc(module_cache->capacity, sizeof(char *));
         module_cache->loaded_paths = malloc(sizeof(char*) * module_cache->capacity);
         module_cache->loaded_asts = malloc(sizeof(ASTNode*) * module_cache->capacity);
     }
@@ -82,12 +85,44 @@ const char *get_cached_module_source_path(const char *module_path) {
     return index < 0 || !module_cache->loaded_asts[index] ? NULL : module_cache->loaded_paths[index];
 }
 
-static void cache_module(const char *module_path) {
+/* I reuse the archive's selected source when I reparse linked module objects. */
+static const char *cached_package_source(const ModuleCache *cache, const char *path) {
+    for (; cache; cache = cache->package_parent) {
+        for (int i = 0; i < cache->count; ++i) {
+            if (cache->loaded_packages[i] && strcmp(cache->loaded_packages[i], path) == 0)
+                return cache->loaded_paths[i];
+        }
+    }
+    return NULL;
+}
+
+static bool is_module_package(const char *path) {
+    const char suffix[] = ".nano.tar.zst";
+    size_t length = strlen(path);
+    return length >= sizeof(suffix) - 1 &&
+           strcmp(path + length - (sizeof(suffix) - 1), suffix) == 0;
+}
+
+/* I return the actual source for emission after the import loader has run. */
+const char *resolve_module_source_path(const char *module_path, const char *current_file) {
+    const char *resolved = resolve_module_path(module_path, current_file);
+    if (!resolved || !is_module_package(resolved)) return resolved;
+    char *canonical = realpath(resolved, NULL);
+    const char *source = cached_package_source(module_cache, canonical ? canonical : resolved);
+    free(canonical);
+    if (!source) return resolved;
+    free((char *)resolved);
+    return strdup(source);
+}
+
+static void cache_module(const char *module_path, const char *package_path) {
     init_module_cache();
     if (is_module_cached(module_path)) return;
     
     if (module_cache->count >= module_cache->capacity) {
         module_cache->capacity *= 2;
+        module_cache->loaded_packages = realloc(module_cache->loaded_packages,
+                                                sizeof(char *) * module_cache->capacity);
         module_cache->loaded_paths = realloc(module_cache->loaded_paths, 
                                              sizeof(char*) * module_cache->capacity);
         module_cache->loaded_asts = realloc(module_cache->loaded_asts,
@@ -95,6 +130,7 @@ static void cache_module(const char *module_path) {
     }
     char *key = realpath(module_path, NULL);
     module_cache->loaded_paths[module_cache->count] = key ? key : strdup(module_path);
+    module_cache->loaded_packages[module_cache->count] = package_path ? strdup(package_path) : NULL;
     module_cache->loaded_asts[module_cache->count] = NULL;  /* Set later */
     module_cache->count++;
 }
@@ -112,6 +148,8 @@ static void cache_module_with_ast(const char *module_path, ASTNode *ast) {
     /* Not cached yet - add new entry */
     if (module_cache->count >= module_cache->capacity) {
         module_cache->capacity *= 2;
+        module_cache->loaded_packages = realloc(module_cache->loaded_packages,
+                                                sizeof(char *) * module_cache->capacity);
         module_cache->loaded_paths = realloc(module_cache->loaded_paths,
                                              sizeof(char*) * module_cache->capacity);
         module_cache->loaded_asts = realloc(module_cache->loaded_asts,
@@ -119,6 +157,7 @@ static void cache_module_with_ast(const char *module_path, ASTNode *ast) {
     }
     char *key = realpath(module_path, NULL);
     module_cache->loaded_paths[module_cache->count] = key ? key : strdup(module_path);
+    module_cache->loaded_packages[module_cache->count] = NULL;
     module_cache->loaded_asts[module_cache->count] = ast;
     module_cache->count++;
 }
@@ -133,8 +172,10 @@ int module_cache_count(void) {
 ASTNode *module_cache_pop(void) {
     if (!module_cache || module_cache->count == 0) return NULL;
     int last = --module_cache->count;
+    free(module_cache->loaded_packages[last]);
     free(module_cache->loaded_paths[last]);
     ASTNode *ast = module_cache->loaded_asts[last];
+    module_cache->loaded_packages[last] = NULL;
     module_cache->loaded_paths[last] = NULL;
     module_cache->loaded_asts[last] = NULL;
     return ast;
@@ -143,12 +184,14 @@ ASTNode *module_cache_pop(void) {
 void clear_module_cache(void) {
     if (module_cache) {
         for (int i = 0; i < module_cache->count; i++) {
+            free(module_cache->loaded_packages[i]);
             free(module_cache->loaded_paths[i]);
             /* Free ASTs - they were allocated during module loading and are no longer needed */
             if (module_cache->loaded_asts[i]) {
                 free_ast(module_cache->loaded_asts[i]);
             }
         }
+        free(module_cache->loaded_packages);
         free(module_cache->loaded_paths);
         free(module_cache->loaded_asts);
         free(module_cache);
@@ -316,7 +359,7 @@ char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t
     /* Extract package using tar with zstd */
     char extract_cmd[2048];
     snprintf(extract_cmd, sizeof(extract_cmd),
-            "tar -I zstd -xf '%s' -C '%s' 2>/dev/null",
+            "tar -xf '%s' -C '%s' 2>/dev/null",
             package_path, temp_dir);
     
     int result = system(extract_cmd);
@@ -678,7 +721,8 @@ static Function *find_module_function(Environment *env, const char *module_name,
 }
 
 /* Load and parse a module file */
-static ASTNode *load_module_internal(const char *module_path, Environment *env, bool use_cache, ModuleList *modules_to_track) {
+static ASTNode *load_module_internal(const char *module_path, Environment *env, bool use_cache, ModuleList *modules_to_track,
+                                     const char *package_path) {
     if (!module_path) return NULL;
     
     /* Check if module is already loaded (only if using cache) */
@@ -700,7 +744,7 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
         }
 
         /* Mark module as loading to prevent circular imports */
-        cache_module(module_path);
+        cache_module(module_path, package_path);
     }
     
     /* Read source file */
@@ -916,15 +960,12 @@ static ASTNode *load_module_internal(const char *module_path, Environment *env, 
 ASTNode *load_module(const char *module_path, Environment *env) {
     if (!module_path) return NULL;
     char *canonical = realpath(module_path, NULL);
-    ASTNode *program = load_module_internal(canonical ? canonical : module_path, env, true, NULL);
+    ASTNode *program = load_module_internal(canonical ? canonical : module_path, env, true, NULL, NULL);
     free(canonical);
     return program;
 }
 
-/* Load module from a package file */
-ASTNode *load_module_from_package(const char *package_path, Environment *env, char *temp_dir_out, size_t temp_dir_size) {
-    if (!package_path || !env) return NULL;
-    
+static char *package_entry_path(const char *package_path, char *temp_dir_out, size_t temp_dir_size) {
     /* Unpack package to temporary directory */
     char temp_dir[512];
     char *unpacked_dir = unpack_module_package(package_path, temp_dir, sizeof(temp_dir));
@@ -932,7 +973,7 @@ ASTNode *load_module_from_package(const char *package_path, Environment *env, ch
         return NULL;
     }
     
-    /* Copy temp directory to output if provided */
+    /* I return the selected entry separately from the extraction directory. */
     if (temp_dir_out && temp_dir_size > 0) {
         strncpy(temp_dir_out, unpacked_dir, temp_dir_size - 1);
         temp_dir_out[temp_dir_size - 1] = '\0';
@@ -966,13 +1007,34 @@ ASTNode *load_module_from_package(const char *package_path, Environment *env, ch
         fclose(test);
     }
     
-    /* Load the module */
-    ASTNode *module_ast = load_module(module_nano_path, env);
-    
-    /* Note: We don't free unpacked_dir here - caller is responsible for cleanup */
-    /* The temp directory will be cleaned up by the caller */
-    
-    return module_ast;
+    char *source = realpath(module_nano_path, NULL);
+    free(unpacked_dir);
+    return source;
+}
+
+static ASTNode *load_package_source(const char *package_path, Environment *env, ModuleList *modules,
+                                    char **source_out, char *temp_dir_out, size_t temp_dir_size) {
+    const char *cached = cached_package_source(module_cache, package_path);
+    char *source = cached ? strdup(cached) : package_entry_path(package_path, temp_dir_out, temp_dir_size);
+    if (!source) return NULL;
+    if (cached && temp_dir_out && temp_dir_size > 0) {
+        const char *slash = strrchr(source, '/');
+        snprintf(temp_dir_out, temp_dir_size, "%.*s", slash ? (int)(slash - source) : 0, source);
+    }
+    ASTNode *program = load_module_internal(source, env, true, modules, package_path);
+    if (source_out) *source_out = source;
+    else free(source);
+    return program;
+}
+
+ASTNode *load_module_from_package(const char *package_path, Environment *env,
+                                 char *temp_dir_out, size_t temp_dir_size) {
+    if (!package_path || !env) return NULL;
+    char *canonical = realpath(package_path, NULL);
+    if (!canonical) return NULL;
+    ASTNode *program = load_package_source(canonical, env, NULL, NULL, temp_dir_out, temp_dir_size);
+    free(canonical);
+    return program;
 }
 
 static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList *modules, const char *current_file);
@@ -1147,12 +1209,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
         return false;
     }
     
-    /* Track unpacked package directories for cleanup */
-    char **unpacked_dirs = NULL;
-    int unpacked_count = 0;
-    int unpacked_capacity = 4;
-    unpacked_dirs = malloc(sizeof(char*) * unpacked_capacity);
-    
     /* First pass: collect all imports and resolve paths */
     for (int i = 0; i < program->as.program.count; i++) {
         ASTNode *item = program->as.program.items[i];
@@ -1164,11 +1220,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
             if (!module_path) {
                 fprintf(stderr, "Error at line %d, column %d: Failed to resolve module path '%s'\n",
                         item->line, item->column, item->as.import_stmt.module_path);
-                /* Cleanup unpacked directories */
-                for (int j = 0; j < unpacked_count; j++) {
-                    free(unpacked_dirs[j]);
-                }
-                free(unpacked_dirs);
                 return false;
             }
 
@@ -1181,28 +1232,13 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
             }
             
             ASTNode *module_ast = NULL;
-            char temp_dir[512] = {0};
-            
-            /* Check if this is a package file (.nano.tar.zst) */
-            if (strstr(module_path, ".nano.tar.zst") != NULL) {
-                /* Load from package */
-                module_ast = load_module_from_package(module_path, env, temp_dir, sizeof(temp_dir));
-                
-                /* Track unpacked directory for cleanup */
-                if (temp_dir[0] != '\0') {
-                    if (unpacked_count >= unpacked_capacity) {
-                        unpacked_capacity *= 2;
-                        unpacked_dirs = realloc(unpacked_dirs, sizeof(char*) * unpacked_capacity);
-                    }
-                    unpacked_dirs[unpacked_count++] = strdup(temp_dir);
-                }
-                
-                /* Use the unpacked .nano file path for module list */
-                if (temp_dir[0] != '\0') {
-                    char unpacked_nano[1024];
-                    snprintf(unpacked_nano, sizeof(unpacked_nano), "%s/module.nano", temp_dir);
+
+            if (is_module_package(module_path)) {
+                char *source = NULL;
+                module_ast = load_package_source(module_path, env, modules, &source, NULL, 0);
+                if (source) {
                     free(module_path);
-                    module_path = strdup(unpacked_nano);
+                    module_path = source;
                 }
             } else {
                 /* Regular .nano file */
@@ -1211,17 +1247,12 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                     fprintf(stderr, "Error at line %d, column %d: Module file '%s' not found\n",
                             item->line, item->column, module_path);
                     free(module_path);
-                    /* Cleanup unpacked directories */
-                    for (int j = 0; j < unpacked_count; j++) {
-                        free(unpacked_dirs[j]);
-                    }
-                    free(unpacked_dirs);
                     return false;
                 }
                 fclose(test);
 
                 /* Load module and track transitive imports for compilation */
-                module_ast = load_module_internal(module_path, env, true, modules);
+                module_ast = load_module_internal(module_path, env, true, modules, NULL);
             }
             
             /* I return an AST for a completed cached load. A NULL AST is a
@@ -1230,11 +1261,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                 fprintf(stderr, "Error at line %d, column %d: Failed to load module '%s'\n",
                         item->line, item->column, module_path);
                 free(module_path);
-                /* Cleanup unpacked directories */
-                for (int j = 0; j < unpacked_count; j++) {
-                    free(unpacked_dirs[j]);
-                }
-                free(unpacked_dirs);
                 return false;
             }
             
@@ -1407,10 +1433,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                                 item->line, item->column, alias);
                         free(module_name_for_alias);
                         free(module_path);
-                        for (int k = 0; k < unpacked_count; k++) {
-                            free(unpacked_dirs[k]);
-                        }
-                        free(unpacked_dirs);
                         return false;
                     }
                     
@@ -1423,8 +1445,7 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                         if (!env_import_enum(env, alias, definition)) {
                             fprintf(stderr, "I cannot bind conflicting enum import alias: %s\n", alias);
                             free(module_name_for_alias); free(module_path);
-                            for (int k = 0; k < unpacked_count; ++k) free(unpacked_dirs[k]);
-                            free(unpacked_dirs); return false;
+                            return false;
                         }
                         enum_alias = true; break;
                     }
@@ -1437,10 +1458,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                                 item->line, item->column, symbol, alias);
                         free(module_name_for_alias);
                         free(module_path);
-                        for (int k = 0; k < unpacked_count; k++) {
-                            free(unpacked_dirs[k]);
-                        }
-                        free(unpacked_dirs);
                         return false;
                     }
                     
@@ -1454,8 +1471,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
                         free(alias_func.alias_of);
                         free(module_name_for_alias);
                         free(module_path);
-                        for (int k = 0; k < unpacked_count; k++) free(unpacked_dirs[k]);
-                        free(unpacked_dirs);
                         return false;
                     }
                     /* I own these two copies for the lifetime of the environment. */
@@ -1497,12 +1512,6 @@ static bool process_imports_owned(ASTNode *program, Environment *env, ModuleList
         }
     }
     
-    /* Note: Unpacked directories are tracked but not cleaned up here */
-    /* They will be cleaned up when the program exits or by the caller */
-    /* For interpreter: cleaned up at end of session */
-    /* For compiler: cleaned up after compilation */
-    free(unpacked_dirs);
-    
     return true;
 }
 
@@ -1526,6 +1535,8 @@ static bool compile_module_object(const char *module_path,
      */
     ModuleCache *saved_cache = module_cache;
     module_cache = NULL;
+    init_module_cache();
+    module_cache->package_parent = saved_cache;
 
     /*
      * IMPORTANT:
@@ -1536,6 +1547,7 @@ static bool compile_module_object(const char *module_path,
     Environment *module_env = create_environment();
     if (!module_env) {
         fprintf(stderr, "Error: Failed to create environment for module compilation\n");
+        clear_module_cache();
         module_cache = saved_cache;
         return false;
     }
@@ -1545,7 +1557,7 @@ static bool compile_module_object(const char *module_path,
 
     /* Use a fresh module cache per module compilation to avoid cross-env AST reuse */
 
-    ASTNode *module_ast = load_module_internal(module_path, module_env, true, NULL);
+    ASTNode *module_ast = load_module_internal(module_path, module_env, true, NULL, NULL);
     if (!module_ast) {
         fprintf(stderr, "Error: Failed to load module '%s' for compilation\n", module_path);
         clear_module_cache();
