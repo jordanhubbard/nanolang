@@ -5333,3 +5333,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T21:20:07Z] I record the hosted bootstrap dependency repair and sanitizer checkpoint results for #1050. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
 - [2026-12-28T01:23:23Z] I restore release qualification for affine compiler routing, imported record identity, record-map allocation diagnostics, and emitter YAML setup. (task:01a2b972, by:Software Engineer/software_engineer)
+- [2026-12-28T01:51:14Z] I lower the archived process capture case and record the remaining source 869 and shadow deadline failures. (task:01a2b972, by:Software Engineer/software_engineer)

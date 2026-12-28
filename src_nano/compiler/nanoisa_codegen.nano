@@ -3802,6 +3802,7 @@ fn nisa_host_result(name: string) -> string {
     let character: string = (nisa_character_host_result name)
     if (!= character "") { return character }
     if (== name "vm_array_sort") { return "array" }
+    if (== name "vm_process_run") { return "array<string>" }
     if (or (== name "nl_os_setenv") (== name "nl_os_unsetenv")) { return "int" }
     if (== name "getenv") { return "string" }
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
@@ -3842,6 +3843,7 @@ shadow nisa_host_result {
     assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_string_from_bytes") "string")
     assert (== (nisa_host_result "vm_array_sort") "array")
+    assert (== (nisa_host_result "vm_process_run") "array<string>")
     assert (== (nisa_host_result "nl_os_setenv") "int")
     assert (== (nisa_host_result "nl_os_unsetenv") "int")
     assert (== (nisa_host_result "getenv") "string")
@@ -3999,6 +4001,7 @@ fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
         if (or (== name "array_sort") (>= (string_stdlib_arity name) 0)) { return "" }
         # I preserve the identity of an explicit foreign declaration.
         if (!= (character_builtin_result name) "") { return "" }
+        if (== name "process_run") { return "vm_process_run" }
         if (== name "getenv") { return name }
     }
     let builtin: string = (nisa_builtin_host_symbol name)
@@ -4024,6 +4027,10 @@ shadow nisa_call_host_symbol {
     let raw_parser: Parser = (parse_program raw_tokens (list_LexerToken_length raw_tokens) "env.nano")
     assert (== (nisa_call_host_symbol raw_parser "getenv") "getenv")
     assert (== (nisa_call_host_symbol raw_parser "file_exists") "vm_file_exists")
+    let process_tokens: List<LexerToken> = (tokenize_string "extern fn process_run(command:string)->array<string>" "process.nano" (diag_list_new))
+    let process_parser: Parser = (parse_program process_tokens (list_LexerToken_length process_tokens) "process.nano")
+    assert (== (nisa_call_host_symbol process_parser "process_run") "vm_process_run")
+    assert (== (nisa_call_host_symbol raw_parser "process_run") "")
 }
 
 fn nisa_import_find(symbol: string) -> int {
@@ -4842,20 +4849,21 @@ fn nisa_register_extern(parser: Parser, function: ASTFunction) -> int {
         let rejected: string = (nisa_fail "I require the declared Regex opaque type for its runtime ABI")
         return -1
     }
-    let result: string = (nisa_host_result function.name)
+    let host_name: string = (cond ((== function.name "process_run") "vm_process_run") (else function.name))
+    let result: string = (nisa_host_result host_name)
     if (and (== result "") (nisa_native_eligible parser function)) { return (nisa_register_native parser function) }
     if (or (== result "") (!= result function.return_type)) {
         let rejected: string = (nisa_fail (+ "unsupported extern result or symbol " function.name))
         return -1
     }
-    if (!= function.param_count (nisa_host_arity function.name)) {
+    if (!= function.param_count (nisa_host_arity host_name)) {
         let rejected: string = (nisa_fail (+ "extern arity does not match my host ABI: " function.name))
         return -1
     }
     let mut i: int = 0
     while (< i function.param_count) {
         let parameter: ASTLet = (parser_get_let parser (+ function.param_start i))
-        if (!= parameter.var_type (nisa_host_parameter_at function.name i)) {
+        if (!= parameter.var_type (nisa_host_parameter_at host_name i)) {
             let rejected: string = (nisa_fail (+ "extern parameter does not match my host ABI: " function.name))
             return -1
         }
@@ -4864,11 +4872,11 @@ fn nisa_register_extern(parser: Parser, function: ASTFunction) -> int {
     if (or (>= (nisa_regex_arity function.name) 0) (>= (nisa_math_arity function.name) 0)) {
         return (nisa_register_host_provider function)
     }
-    if (!= (nisa_character_host_result function.name) "") {
-        let existing: int = (nisa_import_find function.name)
+    if (or (== host_name "vm_process_run") (!= (nisa_character_host_result host_name) "")) {
+        let existing: int = (nisa_import_find host_name)
         if (>= existing 0) { return existing }
     }
-    return (nisa_import_add function.name)
+    return (nisa_import_add host_name)
 }
 shadow nisa_register_extern {
     let reset_wrong: int = (nisa_reset)
@@ -4938,6 +4946,12 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (< index 0) { return "" }
         }
     }
+    if (== symbol "vm_process_run") {
+        let declaration: int = (nisa_call_index parser call)
+        if (< declaration 0) { return (nisa_fail "I require a bound declaration for process capture") }
+        set index (nisa_register_extern parser (parser_get_function parser declaration))
+        if (< index 0) { return "" }
+    }
     if (>= (nisa_regex_arity symbol) 0) {
         let declaration: int = (nisa_call_index parser call)
         if (< declaration 0) { return (nisa_fail "I require a bound declaration for this regex call") }
@@ -4993,6 +5007,10 @@ shadow nisa_emit_host_call {
     assert (str_contains decoded ".import \"\" \"vm_string_from_bytes\" string array")
     assert (str_contains decoded "ARR_LITERAL 2 0")
     assert (== (nanoisa_emit_nasm "fn main()->string{return (string_from_bytes [1])}") "")
+    let captured: string = (nanoisa_emit_nasm "extern fn process_run(command:string)->array<string> fn main()->int{unsafe {return (array_length (process_run \"true\"))}}")
+    assert (str_contains captured ".import \"\" \"vm_process_run\" array string")
+    assert (str_contains captured "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "extern fn process_run(command:string)->array<int> fn main()->int{unsafe {return (array_length (process_run \"true\"))}}") "")
     let _: int = (nisa_reset)
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
     let source: string = (+ "f" "n main() -> string { return (getenv \"TEST\") }")
