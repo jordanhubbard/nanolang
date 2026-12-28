@@ -5320,3 +5320,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
 - [2026-12-27T22:17:45Z] I check both opaque-null join arms, include the daemon client's file-open declarations, and record sanitizer qualification results. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-28T00:53:16Z] I report shape allocation failures from native record-map emission and record my sanitizer qualification results (#1053, #1860). (task:01a274ef, by:Software Engineer/software_engineer)
