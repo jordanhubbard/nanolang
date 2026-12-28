@@ -194,7 +194,6 @@ jobs:
         timeout-minutes: 60
         env:
           TMPDIR: ${{ github.workspace }}/.test_output/retirement
-          NANO_SHADOW_TIMEOUT_SECONDS: '10'
         run: |
           set -o pipefail
           make -f Makefile.gnu CC="${CC:-cc}" test-canonical-match-guards test-nanoisa-match-guards \

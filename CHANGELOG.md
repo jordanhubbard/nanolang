@@ -5336,3 +5336,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
 - [2026-12-27T06:40:03Z] I exercise false runtime guards at the unchecked NanoISA backstop and add the scalar match gates to Linux and Darwin retirement qualification (#981). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-28T05:07:01Z] I use my shared retirement shadow budget for scalar match qualification (#981). (task:01a274ef, by:Software Engineer/software_engineer)
