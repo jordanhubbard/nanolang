@@ -22,8 +22,11 @@ fn main() -> int {
     assert (== (at (array_slice words 0 1) 0) "retained")
     let nested: array<array<int>> = [child]
     let nested_copy: array<array<int>> = (array_slice nested 0 1)
+    assert (!= nested_copy nested)
     let retained_child: array<int> = (at nested_copy 0)
     assert (== retained_child child)
+    (array_set nested 0 [0])
+    assert (== (at nested_copy 0) child)
     let records: array<Pair> = [Pair { number: 42, child: child }]
     let copied: array<Pair> = (array_slice records 0 1)
     assert (!= copied records)

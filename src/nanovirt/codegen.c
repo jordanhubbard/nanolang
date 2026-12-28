@@ -109,6 +109,8 @@ typedef struct {
     int *variant_values;
     int variant_count;
     uint32_t def_idx;
+    ASTNode *declaration;
+    bool declaration_ambiguous;
 } CgEnumDef;
 
 typedef struct {
@@ -118,6 +120,8 @@ typedef struct {
     int *variant_field_counts;
     char ***variant_field_names;
     uint32_t def_idx;
+    ASTNode *declaration;
+    bool declaration_ambiguous;
 } CgUnionDef;
 
 typedef struct {
@@ -315,9 +319,11 @@ static uint16_t local_add(CG *cg, const char *name, int line) {
 
 static uint8_t ordinary_slot_tag(Type type) {
     switch(type) {
-    case TYPE_INT:return TAG_INT; case TYPE_U8:return TAG_U8;
+    case TYPE_INT: case TYPE_ENUM: return TAG_INT;
+    case TYPE_U8:return TAG_U8;
     case TYPE_FLOAT:return TAG_FLOAT; case TYPE_BOOL:return TAG_BOOL;
     case TYPE_STRING:return TAG_STRING; case TYPE_STRUCT:return TAG_STRUCT;
+    case TYPE_UNION:return TAG_UNION;
     case TYPE_ARRAY:return TAG_ARRAY; case TYPE_HASHMAP:return TAG_HASHMAP;
     default:return TAG_COUNT;
     }
@@ -2766,7 +2772,15 @@ static void compile_union_fields(CG *cg, CgUnionDef *definition, int variant,
         compile_expr(cg, values[i]);
         if (cg->had_error) break;
         slots[field] = local_add(cg, "", line);
-        if (!cg->had_error) emit_op(cg, OP_STORE_LOCAL, (int)slots[field]);
+        if (!cg->had_error) {
+            Type ft = (definition->declaration && definition->declaration->type == AST_UNION_DEF &&
+                       definition->declaration->as.union_def.variant_field_types &&
+                       definition->declaration->as.union_def.variant_field_types[variant])
+                ? definition->declaration->as.union_def.variant_field_types[variant][field]
+                : TYPE_UNKNOWN;
+            if (ft != TYPE_UNKNOWN) local_name_begin(cg, slots[field], "", ft, line);
+            emit_op(cg, OP_STORE_LOCAL, (int)slots[field]);
+        }
     }
     if (!cg->had_error) {
         for (int i = 0; i < count; ++i) emit_op(cg, OP_LOAD_LOCAL, (int)slots[i]);
@@ -5109,6 +5123,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         if (item->type == AST_ENUM_DEF && cg.enum_count < MAX_ENUM_DEFS) {
             CgEnumDef *ed = &cg.enums[cg.enum_count];
             ed->name = item->as.enum_def.name;
+            ed->declaration = item;
             ed->variant_names = item->as.enum_def.variant_names;
             ed->variant_values = item->as.enum_def.variant_values;
             ed->variant_count = item->as.enum_def.variant_count;
@@ -5120,6 +5135,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         if (item->type == AST_UNION_DEF && cg.union_count < MAX_UNION_DEFS) {
             CgUnionDef *ud = &cg.unions[cg.union_count];
             ud->name = item->as.union_def.name;
+            ud->declaration = item;
             ud->variant_count = item->as.union_def.variant_count;
             ud->variant_names = item->as.union_def.variant_names;
             ud->variant_field_counts = item->as.union_def.variant_field_counts;
@@ -5278,6 +5294,8 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                         bool dup = false;
                         for (int e = 0; e < cg.enum_count; e++) {
                             if (strcmp(cg.enums[e].name, mitem->as.enum_def.name) == 0) {
+                                if (cg.enums[e].declaration != mitem)
+                                    cg.enums[e].declaration_ambiguous = true;
                                 dup = true;
                                 break;
                             }
@@ -5285,6 +5303,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                         if (!dup) {
                             CgEnumDef *ed = &cg.enums[cg.enum_count];
                             ed->name = mitem->as.enum_def.name;
+                            ed->declaration = mitem;
                             ed->variant_names = mitem->as.enum_def.variant_names;
                             ed->variant_values = mitem->as.enum_def.variant_values;
                             ed->variant_count = mitem->as.enum_def.variant_count;
@@ -5298,6 +5317,8 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                         bool dup = false;
                         for (int u = 0; u < cg.union_count; u++) {
                             if (strcmp(cg.unions[u].name, mitem->as.union_def.name) == 0) {
+                                if (cg.unions[u].declaration != mitem)
+                                    cg.unions[u].declaration_ambiguous = true;
                                 dup = true;
                                 break;
                             }
@@ -5305,6 +5326,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                         if (!dup) {
                             CgUnionDef *ud = &cg.unions[cg.union_count];
                             ud->name = mitem->as.union_def.name;
+                            ud->declaration = mitem;
                             ud->variant_count = mitem->as.union_def.variant_count;
                             ud->variant_names = mitem->as.union_def.variant_names;
                             ud->variant_field_counts = mitem->as.union_def.variant_field_counts;
@@ -5436,12 +5458,15 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                     bool dup = false;
                     for (int e = 0; e < cg.enum_count; e++) {
                         if (strcmp(cg.enums[e].name, mitem->as.enum_def.name) == 0) {
+                            if (cg.enums[e].declaration != mitem)
+                                cg.enums[e].declaration_ambiguous = true;
                             dup = true; break;
                         }
                     }
                     if (!dup) {
                         CgEnumDef *ed = &cg.enums[cg.enum_count];
                         ed->name = mitem->as.enum_def.name;
+                        ed->declaration = mitem;
                         ed->variant_names = mitem->as.enum_def.variant_names;
                         ed->variant_values = mitem->as.enum_def.variant_values;
                         ed->variant_count = mitem->as.enum_def.variant_count;
@@ -5454,12 +5479,15 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
                     bool dup = false;
                     for (int u = 0; u < cg.union_count; u++) {
                         if (strcmp(cg.unions[u].name, mitem->as.union_def.name) == 0) {
+                            if (cg.unions[u].declaration != mitem)
+                                cg.unions[u].declaration_ambiguous = true;
                             dup = true; break;
                         }
                     }
                     if (!dup) {
                         CgUnionDef *ud = &cg.unions[cg.union_count];
                         ud->name = mitem->as.union_def.name;
+                        ud->declaration = mitem;
                         ud->variant_count = mitem->as.union_def.variant_count;
                         ud->variant_names = mitem->as.union_def.variant_names;
                         ud->variant_field_counts = mitem->as.union_def.variant_field_counts;
@@ -5540,6 +5568,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
         init_fn.result_tag = TAG_VOID;
         init_fn.result_count = 0;
         uint32_t init_idx = nvm_add_function(cg.module, &init_fn);
+        cg.current_fn_idx = init_idx;
 
         cg.code_size = 0;
         cg.local_count = 0;
@@ -5595,7 +5624,6 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
             entry->code_length = cg.code_size;
             entry->local_count = cg.local_count;
         }
-        (void)init_idx;
     }
 
     /* ── Pass 2: Compile function bodies ────────────────────────── */

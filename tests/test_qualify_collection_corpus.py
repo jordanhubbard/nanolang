@@ -9,7 +9,8 @@ import xml.etree.ElementTree as ET
 
 from scripts.qualify_collection_corpus import (
     advanced_product, BOOTSTRAP_PRODUCTS, boundary_refusals, PRIVATE_RECORD,
-    valid_report_counts, verified_boundary_refusal, verified_resource_cli, verify_bootstrap,
+    report_exceptions, valid_report_counts, verified_boundary_refusal, verified_resource_cli,
+    verify_bootstrap,
 )
 
 
@@ -223,6 +224,28 @@ class AdvancedProductTests(unittest.TestCase):
 
 
 class ReportIntegrityTests(unittest.TestCase):
+    def test_exceptions_keep_unmatched_failures_errors_and_skips_in_report_order(self):
+        root = ET.fromstring(
+            '<testsuite>'
+            '<testcase classname="unit" name="matched"><failure/></testcase>'
+            '<testcase classname="app" name="wrong_refusal"><failure/></testcase>'
+            '<testcase classname="lang" name="skipped"><skipped/></testcase>'
+            '<testcase classname="app" name="passed"/>'
+            '<testcase classname="app" name="deadline"><error/></testcase>'
+            '<testcase classname="unit" name="not_run"><skipped/></testcase>'
+            '</testsuite>'
+        )
+        self.assertEqual(report_exceptions(root, {'matched'}), {
+            'unexpected_failures': [
+                {'classname': 'app', 'name': 'wrong_refusal'},
+                {'classname': 'app', 'name': 'deadline'},
+            ],
+            'skipped_cases': [
+                {'classname': 'lang', 'name': 'skipped'},
+                {'classname': 'unit', 'name': 'not_run'},
+            ],
+        })
+
     def test_rejects_wrong_counts_even_with_all_case_nodes(self):
         root = ET.fromstring(
             '<testsuites tests="2" failures="1" skipped="0">'

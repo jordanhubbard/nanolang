@@ -350,5 +350,48 @@ I sample the unchanged resource CLI with a Clang 21 `-O0` diagnostic
 driver built from `e29ac1e98dc7`. During import discovery and merged
 lexing, debugger frames show `strlen` inside `nstr_char_at`. I track
 the remaining repeated scans under [#1872](https://github.com/jordanhubbard/nanolang/issues/1872).
+
+## My paired replay after import discovery reuse
+
+I rehash the two terminal source 869 archives from run `52081381227` at
+`44af185730241acee8bcec956b29b708ffbfdbca`. I check member CRCs, the five
+bootstrap product digests per host, all eight current report digests and
+their compiler providers. Each report retains the exact ordered 237-case
+selection from its archived route and the original 120-second compile and
+60-second run limits.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52081381227/artifacts/17967737654) | `5cd3a5f2898387dbefe5badfc479be162cae096706f859f47cb5a77e5bb98fac` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52081381227/artifacts/17972005076) | `0bba174504451f78a3dec2186b97acbc057e2478b7686fd3ed6a4e45d2822b4b` |
+
+On each host I record 226 passes and 11 matched refusals per C route.
+I record 224 passes, one matched E009 refusal and the same 12 unexpected
+failures per fresh stage. All eight reports have zero skips. The latter
+failures appear in this order on both hosts and both fresh stages.
+
+1. `test_process`
+2. `test_pybridge_full`
+3. `test_pybridge_matplotlib_smoke`
+4. `test_pybridge_smoke`
+5. `test_repl_history`
+6. `test_resource_effect_checker`
+7. `test_row_poly`
+8. `test_std_modules_env_process_fs_binary`
+9. `test_std_peg`
+10. `test_mac_exec_once_vm`
+11. `test_launcher_capture`
+12. `test_mac_exec_once`
+
+The filesystem case has the bound-declaration diagnostic already tested
+under #1822. I still count it as unexpected in my full replay contract.
+The resource checker reaches the 120-second compile deadline on both hosts.
+The separately submitted process candidate at `20b395a82bf0` has a
+cancelled run. Its Ubuntu ZIP contains the historical audit and an
+intermediate bootstrap, with no current corpus XML. [Process candidate run](https://github.com/jordanhubbard/nanolang/actions/runs/52205300516)
+
+I record unexpected failures and skipped cases by ordered JUnit identity in
+my route summaries. My XML, command logs and exact refusal checks retain
+their existing roles.
 My installed-stage corpus still requires the original 120-second compile
 and 60-second run limits.

@@ -36,13 +36,14 @@ shadow main { assert (== (main) 0) }
 
     def test_nested_explicit_type_arguments(self):
         self.paired('''union Box<T> { Some { value: T }, None {} }
-fn read(value: Box<array<int>>) -> int {
- match value { Some(v) => { return (at v.value 1) } None(n) => { return 0 } }
+fn read(value: Box<array<int>>) -> array<int> {
+ return match value { Some(v) => v.value None(n) => [0,0] }
 }
-shadow read { assert (== (read Box<array<int>>.Some { value: [3,8] }) 8) }
+shadow read { assert (== (at (read Box<array<int>>.Some { value: [3,8] }) 1) 8) }
 fn main() -> int {
  let value: Box<array<int>> = Box<array<int>>.Some { value: [3,8] }
- assert (== (read value) 8) assert (== (read Box<array<int>>.None {}) 0)
+ assert (== (at (read value) 1) 8)
+ assert (== (at (read Box<array<int>>.None {}) 1) 0)
  return 0
 }
 shadow main { assert (== (main) 0) }

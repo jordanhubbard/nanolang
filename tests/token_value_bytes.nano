@@ -33,7 +33,7 @@ fn token_count_checks() -> void {
     let grammar_input: string = " { rule <- \"a\\nb\" }"
     let bodies: List<LexerToken> = (list_LexerToken_new)
     let grammar_bytes: int = (str_length grammar_input)
-    let end: int = (process_grammar_body grammar_input 0 grammar_bytes bodies 1 1)
+    let end: int = (process_grammar_body (bytes_from_string grammar_input) 0 grammar_bytes bodies 1 1)
     assert (== end grammar_bytes)
     let body: LexerToken = (list_LexerToken_get bodies 0)
     let body_bytes: int = (str_length body.value)

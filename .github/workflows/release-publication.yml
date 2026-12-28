@@ -10,6 +10,7 @@ on:
       - 'skills/releasing/**'
       - 'tests/__init__.py'
       - 'tests/test_release_publication.py'
+      - 'tests/fixtures/release_patch_deferrals.json'
       - 'docs/RELEASE_DELIVERY_PLAN.json'
       - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
       - 'docs/release-gates/*ruleset.json'
@@ -24,6 +25,7 @@ on:
       - 'skills/releasing/**'
       - 'tests/__init__.py'
       - 'tests/test_release_publication.py'
+      - 'tests/fixtures/release_patch_deferrals.json'
       - 'docs/RELEASE_DELIVERY_PLAN.json'
       - 'docs/RELEASE_SCOPE_SUPPLEMENT.json'
       - 'docs/release-gates/*ruleset.json'
@@ -76,7 +78,8 @@ jobs:
           paths = ['.github/workflows/release-publication.yml', '.github/merge-gates.json',
                    'scripts/release.sh', 'scripts/examples_qualification.py', 'skills/releasing/lib/publication.py',
                    'skills/releasing/publish_handoff.py', 'skills/releasing/lib/scope.py',
-                   'tests/test_release_publication.py', 'docs/RELEASE_DELIVERY_PLAN.json',
+                   'tests/test_release_publication.py', 'tests/fixtures/release_patch_deferrals.json',
+                   'docs/RELEASE_DELIVERY_PLAN.json',
                    'docs/RELEASE_SCOPE_SUPPLEMENT.json', 'docs/release-gates/proposed-ruleset.json',
                    'docs/release-gates/retirement-only-ruleset.json', 'Makefile.gnu']
           def hashes():

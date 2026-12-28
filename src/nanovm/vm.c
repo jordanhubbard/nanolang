@@ -1559,8 +1559,13 @@ static VmResult vm_record_array_retain_preflight(VmState *vm,VmCallFrame *frame,
         if(index>=vm->stack_size)return VM_ERR_TYPE_ERROR;
         retained=vm->stack[index];
         if(decoded->super_op==VM_SUPER_LOAD_LOCAL_FIELD) {
-            if(retained.tag!=TAG_STRUCT || !retained.as.sval || decoded->super_operand>=retained.as.sval->field_count)return VM_ERR_TYPE_ERROR;
-            retained=retained.as.sval->fields[decoded->super_operand];
+            if(retained.tag==TAG_STRUCT) {
+                if(!retained.as.sval || decoded->super_operand>=retained.as.sval->field_count)return VM_ERR_TYPE_ERROR;
+                retained=retained.as.sval->fields[decoded->super_operand];
+            } else if(retained.tag==TAG_UNION) {
+                if(!retained.as.uval || decoded->super_operand>=retained.as.uval->field_count)return VM_ERR_TYPE_ERROR;
+                retained=retained.as.uval->fields[decoded->super_operand];
+            } else return VM_ERR_TYPE_ERROR;
         }
         break;
     }
@@ -1570,8 +1575,14 @@ static VmResult vm_record_array_retain_preflight(VmState *vm,VmCallFrame *frame,
     case OP_DUP:case OP_ARR_PUSH:retained=stack_peek(vm,0);break;
     case OP_AGG_GET: {
         NanoValue owner=stack_peek(vm,0);uint16_t field=in->operands[0].u16;
-        if(owner.tag!=TAG_STRUCT || !owner.as.sval || field>=owner.as.sval->field_count)return VM_ERR_TYPE_ERROR;
-        retained=owner.as.sval->fields[field];break;
+        if(owner.tag==TAG_STRUCT) {
+            if(!owner.as.sval || field>=owner.as.sval->field_count)return VM_ERR_TYPE_ERROR;
+            retained=owner.as.sval->fields[field];
+        } else if(owner.tag==TAG_UNION) {
+            if(!owner.as.uval || field>=owner.as.uval->field_count)return VM_ERR_TYPE_ERROR;
+            retained=owner.as.uval->fields[field];
+        } else return VM_ERR_TYPE_ERROR;
+        break;
     }
     case OP_ARR_GET: {
         NanoValue owner=stack_peek(vm,1),index=stack_peek(vm,0);

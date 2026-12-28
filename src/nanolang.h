@@ -18,12 +18,11 @@
 
 #include "generated/compiler_schema.h"
 
-/* Backtrace support for assertions */
-#ifdef __APPLE__
+/* I use the libc backtrace API where libc provides it. */
+#if defined(__APPLE__) || defined(__GLIBC__)
 #include <execinfo.h>
-#include <unistd.h>
-#elif defined(__linux__)
-#include <execinfo.h>
+#endif
+#if defined(__APPLE__) || defined(__linux__)
 #include <unistd.h>
 #endif
 
@@ -358,6 +357,7 @@ struct ASTNode {
             bool is_generated; /* I omit parser-owned temporaries from original-name metadata. */
             bool is_destructure;
             bool is_destructure_projection;
+            bool inferred_record_binding; /* I retain this inference across checker passes. */
             int destructure_count;
             char **destructure_names;
         } let;
@@ -665,6 +665,7 @@ typedef struct {
     Value value;
     bool is_global;     /* Top-level binding, not a retained function local */
     ASTNode *global_declaration; /* Borrowed checked declaration; aliases share this identity. */
+    const struct OpaqueFieldNames *inferred_opaque_field_names; /* Owned by the checker environment. */
     bool is_used;        /* Track if variable is ever used (for warnings) */
     bool is_resource;    /* True if this variable's type is a resource type */
     ResourceUseState resource_state;  /* For resource types: track usage state */
@@ -1244,6 +1245,7 @@ char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t
 ASTNode *load_module(const char *module_path, Environment *env);
 ASTNode *load_module_from_package(const char *package_path, Environment *env, char *temp_dir_out, size_t temp_dir_size);
 ASTNode *get_cached_module_ast(const char *module_path);
+const char *get_cached_module_source_path(const char *module_path);
 char *module_program_name(ASTNode *program, const char *module_path);
 int64_t module_get_import_count(const char *module_path);
 const char *module_get_import_path(const char *module_path, int64_t index);
@@ -1436,7 +1438,7 @@ static inline int safe_printf(const char *format, ...) {
 
 /* Print backtrace to stderr */
 static inline void print_backtrace(void) {
-#if defined(__APPLE__) || defined(__linux__)
+#if defined(__APPLE__) || defined(__GLIBC__)
     void *array[64];
     int size = backtrace(array, 64);
     char **symbols = backtrace_symbols(array, size);
