@@ -5335,3 +5335,6 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T06:31:05Z] I preserve the declaring record type of a qualified public global during C-seed field checking (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T07:30:38Z] I preserve typed imported-global storage and dependency-first initialization in my legacy C-seed native product (#986). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-28T01:25:30Z] I run my C-seed native imported-global and evaluator gates alongside installed-stage checks in the reconciled Linux and Darwin workflow (#986). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
+- [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
+- [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
