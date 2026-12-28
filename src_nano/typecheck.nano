@@ -3195,18 +3195,14 @@ shadow extract_list_element_type {
 
 /* Check if string starts with prefix */
 pub fn tc_str_starts_with(s: string, prefix: string) -> bool {
-    let prefix_len: int = (str_length prefix)
-    if (> prefix_len (str_length s)) {
-        return false
-    } else {
-        let sub: string = (str_substring s 0 prefix_len)
-        return (== sub prefix)
-    }
+    return (str_starts_with s prefix)
 }
 
 shadow tc_str_starts_with {
     assert (tc_str_starts_with "list_int_new" "list_")
     assert (not (tc_str_starts_with "hello" "list_"))
+    assert (tc_str_starts_with "hello" "")
+    assert (not (tc_str_starts_with "" "list_"))
 }
 
 /* Find last occurrence of character in string */
@@ -4048,25 +4044,14 @@ shadow module_qualified_suffix {
 }
 
 fn tc_str_ends_with(s: string, suffix: string) -> bool {
-    let n: int = (str_length s)
-    let m: int = (str_length suffix)
-    if (> m n) {
-        return false
-    } else {
-        if (== m 0) {
-            return true
-        } else {
-            let start: int = (- n m)
-            let tail: string = (str_substring s start m)
-            return (== tail suffix)
-        }
-    }
+    return (str_ends_with s suffix)
 }
 
 shadow tc_str_ends_with {
     assert (tc_str_ends_with "list_Point_new" "_new")
     assert (not (tc_str_ends_with "list_Point_new" "_get"))
     assert (tc_str_ends_with "" "")
+    assert (not (tc_str_ends_with "" "_new"))
 }
 
 shadow env_lookup {
@@ -4493,7 +4478,18 @@ shadow check_array_literal_context {
     assert (not (types_equal bad_alias expected))
 }
 
-fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+fn tc_spread_node(parser: Parser, id: int, kind: int) -> bool {
+    if (!= kind ParseNodeType.PNODE_STRUCT_LITERAL) { return false }
+    let literal: ASTStructLiteral = (parser_get_struct_literal parser id)
+    return (and (> literal.field_count 0) (== (at literal.field_names 0) ".."))
+}
+shadow tc_spread_node {
+    let parser: Parser = (resource_test_parser "struct P{x:int} fn f(p:P)->P{return {..p}}")
+    assert (tc_spread_node parser 0 ParseNodeType.PNODE_STRUCT_LITERAL)
+    assert (not (tc_spread_node parser 0 ParseNodeType.PNODE_IDENTIFIER))
+}
+
+fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, destination: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let source: NSType = (check_expr_node parser (at literal.field_value_ids 0) (at literal.field_value_types 0) symbols diags file_name)
     let mut record_index: int = -1
     let mut r: int = 0
@@ -4505,7 +4501,30 @@ fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: array<Sy
         (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require a declared record source for a spread." (Diagnostics.diag_location file_name literal.line literal.column)))
         return (type_unknown_named "spread")
     }
-    let record: ASTStruct = (parser_get_struct_def parser record_index)
+    let base: ASTStruct = (parser_get_struct_def parser record_index)
+    let mut record: ASTStruct = base
+    if (and (!= destination "") (!= destination source.name)) {
+        let identity: string = (resource_type_identity parser destination literal.line)
+        set r 0
+        while (< r parser.structs_count) {
+            if (== identity (+ "#record:" (int_to_string r))) { set record (parser_get_struct_def parser r) break }
+            set r (+ r 1)
+        }
+        if (or (!= record.name destination) (or base.is_extern (or record.is_extern (or base.is_resource record.is_resource)))) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require ordinary declared records for a spread across record types." (Diagnostics.diag_location file_name literal.line literal.column)))
+            return (type_unknown_named "spread")
+        }
+        for field in (range 0 record.field_count) {
+            let name: string = (at record.field_names field)
+            if (not (resource_name_in literal.field_names name)) {
+                let inherited: OptionType = (lookup_declared_field_type parser base.name name)
+                let expected: NSType = (type_from_string_with_parser parser (at record.field_types field))
+                if (or (not inherited.has_value) (!= (type_to_string inherited.value) (type_to_string expected))) {
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" (+ "I require the spread source to supply the declared type for field " name) (Diagnostics.diag_location file_name literal.line literal.column)))
+                }
+            }
+        }
+    }
     let mut i: int = 1
     while (< i literal.field_count) {
         let name: string = (at literal.field_names i)
@@ -4535,7 +4554,8 @@ fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: array<Sy
         if (not found) { (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require a declared field name for a spread override." (Diagnostics.diag_location file_name literal.line literal.column))) }
         set i (+ i 1)
     }
-    return source
+    if (== record.name base.name) { return source }
+    return (type_from_string_with_parser parser record.name)
 }
 shadow tc_record_spread {
     let good: Parser = (resource_test_parser "struct Point{x:int,y:int} fn main()->int{let p:Point=Point{x:1,y:2} let q={..p,x:7} return q.x}")
@@ -4543,6 +4563,10 @@ shadow tc_record_spread {
     assert (not (typecheck_phase good "spread.nano").had_error)
     let bad: Parser = (resource_test_parser "struct Point{x:int} fn main()->int{let p:Point=Point{x:1} let q={..p,x:true} return 7}")
     assert (typecheck_phase bad "spread.nano").had_error
+    let reordered: Parser = (resource_test_parser "struct A{x:int,y:string} struct B{y:string,x:int,z:bool} fn f(a:A)->B{return {..a,z:true}}")
+    assert (not (typecheck_phase reordered "spread.nano").had_error)
+    let missing: Parser = (resource_test_parser "struct A{x:int,y:string} struct B{y:string,z:bool} fn f(a:A)->B{return {..a}}")
+    assert (typecheck_phase missing "spread.nano").had_error
 }
 
 # I check callable storage fields even when their containing function is unused.
@@ -4801,7 +4825,7 @@ shadow tc_declared_value_context {
 fn check_anonymous_record_context(parser: Parser, node_id: int, actual: NSType, expected: NSType, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let literal: ASTStructLiteral = (parser_get_struct_literal parser node_id)
     if (!= literal.struct_name "") { return actual }
-    if (and (> literal.field_count 0) (== (at literal.field_names 0) "..")) { return actual }
+    if (and (> literal.field_count 0) (== (at literal.field_names 0) "..")) { return (tc_record_spread parser literal expected.name symbols diags file_name) }
     let identity: string = (resource_type_identity parser expected.name literal.line)
     let mut selected: int = -1
     let mut r: int = 0
@@ -4865,6 +4889,35 @@ shadow check_anonymous_record_context {
     assert (not (types_equal rejected expected))
     assert (== (parser_get_struct_literal bad 0).struct_name "")
     assert (> (list_CompilerDiagnostic_length diags) 0)
+}
+
+fn tc_open_row_argument(parser: Parser, actual: NSType, expected: NSType, line: int) -> bool {
+    if (or (!= actual.kind TypeKind.TYPE_STRUCT) (!= (nb_private_field_record actual.name line) "")) { return false }
+    let row: RowTypeFields = (parser_row_field_types expected.name)
+    if (not row.is_open) { return false }
+    if (== actual.name expected.name) { return true }
+    for i in (range 0 parser.structs_count) {
+        let record: ASTStruct = (parser_get_struct_def parser i)
+        if (== record.name actual.name) {
+            if (or record.is_extern record.is_resource) { return false }
+            for field in (range 0 (array_length row.names)) {
+                let mut candidate: int = 0
+                while (< candidate record.field_count) {
+                    if (== (at record.field_names candidate) (at row.names field)) { break }
+                    set candidate (+ candidate 1)
+                }
+                if (or (>= candidate record.field_count) (!= (at record.field_types candidate) (at row.types field))) { return false }
+            }
+            return true
+        }
+    }
+    return false
+}
+shadow tc_open_row_argument {
+    let parser: Parser = (resource_test_parser "struct Person{age:int,name:string} struct Wrong{name:int}")
+    assert (tc_open_row_argument parser (type_from_string "Person") (type_from_string "{name:string|r}") 1)
+    assert (not (tc_open_row_argument parser (type_from_string "Wrong") (type_from_string "{name:string|r}") 1))
+    assert (not (tc_open_row_argument parser (type_from_string "Person") (type_from_string "{name:string}") 1))
 }
 
 fn check_constructor_argument(parser: Parser, node_id: int, node_type: int, actual: NSType, expected: NSType, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
@@ -6445,7 +6498,8 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                             let number_arg: ASTNumber = (parser_get_number parser arg_ref2.node_id)
                             if (== number_arg.value "0") { set opaque_null true } else { (print "") }
                         } else { (print "") }
-                        if (and (not opaque_null) (not (or widens (types_equal arg_t2 param_t)))) {
+                        let row_matches: bool = (and (str_starts_with param_t.name "{") (tc_open_row_argument parser arg_t2 param_t call_node.line))
+                        if (and (not opaque_null) (not (or row_matches (or widens (types_equal arg_t2 param_t))))) {
                             let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to '" (+ fn_id_node.name (+ "': expected " (+ (type_to_string param_t) (+ ", got " (type_to_string arg_t2))))))))
                             let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
                             (Diagnostics.diag_list_add diags diag)
@@ -6530,7 +6584,8 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                             let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
                             let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
                             let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
-                            if (not (or widens (types_equal actual expected))) {
+                            let row_matches: bool = (and (str_starts_with expected.name "{") (tc_open_row_argument parser actual expected mqc_node.line))
+                            if (not (or row_matches (or widens (types_equal actual expected)))) {
                                 let message: string = (+ "I require the declared qualified argument type: expected " (+ (type_to_string expected) (+ ", got " (type_to_string actual))))
                                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
                             }
@@ -6582,6 +6637,14 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E009" message (Diagnostics.diag_location file_name fa.line fa.column)))
                 return (type_unknown_named obj_t.name)
             }
+            if (str_starts_with obj_t.name "{") {
+                let row: RowTypeFields = (parser_row_field_types obj_t.name)
+                for i in (range 0 (array_length row.names)) {
+                    if (== (at row.names i) fa.field_name) { return (type_from_string_with_parser parser (at row.types i)) }
+                }
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require the field to be declared in the record row." (Diagnostics.diag_location file_name fa.line fa.column)))
+                return (type_unknown_named fa.field_name)
+            }
             let field_t: NSType = (lookup_field_type parser obj_t.name fa.field_name)
             if (== field_t.kind TypeKind.TYPE_UNKNOWN) {
                 return (check_variant_field_type parser obj_t.name fa.field_name obj_t.element_type_name)
@@ -6621,7 +6684,7 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
     } else { (print "") }
     if (== node_type ParseNodeType.PNODE_STRUCT_LITERAL) {
         let sl: ASTStructLiteral = (parser_get_struct_literal parser node_id)
-        if (and (> sl.field_count 0) (== (at sl.field_names 0) "..")) { return (tc_record_spread parser sl symbols diags file_name) }
+        if (and (> sl.field_count 0) (== (at sl.field_names 0) "..")) { return (tc_record_spread parser sl "" symbols diags file_name) }
         (check_record_callable_fields parser sl symbols diags file_name)
         return NSType {
             kind: TypeKind.TYPE_STRUCT,
@@ -7112,6 +7175,8 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
                        (and (== let_node.value_type ParseNodeType.PNODE_MATCH)
                             (str_starts_with (resource_type_identity parser declared_type.name let_node.line) "#record:"))) {
             set init_type_raw (check_match_expr_with_context parser let_node.value symbols diags file_name declared_type)
+        } else if (and (== declared_type.kind TypeKind.TYPE_STRUCT) (tc_spread_node parser let_node.value let_node.value_type)) {
+            set init_type_raw declared_type
         } else {
             set init_type_raw (check_expr_node parser let_node.value let_node.value_type symbols diags file_name)
         }
@@ -7267,6 +7332,8 @@ fn check_return_statement(parser: Parser, ret_node: ASTReturn, expected_type: NS
             if (not (tc_constructor_value_exact parser expr_t_raw expected_type)) {
                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key and value types." (Diagnostics.diag_location file_name ret_node.line ret_node.column)))
             }
+        } else if (and (== expected_type.kind TypeKind.TYPE_STRUCT) (tc_spread_node parser ret_node.value ret_node.value_type)) {
+            set expr_t_raw expected_type
         } else {
             set expr_t_raw (check_expr_node parser ret_node.value ret_node.value_type symbols diags file_name)
         }
