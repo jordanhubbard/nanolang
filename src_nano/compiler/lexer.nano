@@ -8,7 +8,7 @@
 
 import "src_nano/compiler/ir.nano"
 import "src_nano/compiler/token_value_bytes.nano"
-from "src_nano/compiler/diagnostics.nano" import diag_lexer_error, diag_location, diag_list_add, diag_list_has_errors, diag_list_new
+from "src_nano/compiler/diagnostics.nano" import diag_lexer_error, diag_location, diag_list_add, diag_list_get, diag_list_has_errors, diag_list_new
 from "std/fs.nano" import read
 
 pure fn is_identifier_start(c: int) -> bool {
@@ -289,11 +289,25 @@ shadow push_tok {
     assert (== tok.value_bytes 2)
 }
 
-fn process_string(source: string, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
+# I index my source by byte and retain the sentinel used by lexer lookahead.
+fn source_byte_at(bytes: array<u8>, index: int, length: int) -> int {
+    if (or (< index 0) (>= index length)) { return -1 }
+    return (cast_int (at bytes index))
+}
+
+shadow source_byte_at {
+    let bytes: array<u8> = (bytes_from_string "é")
+    assert (== (source_byte_at bytes 0 2) 195)
+    assert (== (source_byte_at bytes 1 2) 169)
+    assert (== (source_byte_at bytes -1 2) -1)
+    assert (== (source_byte_at bytes 2 2) -1)
+}
+
+fn process_string(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
     let mut pos: int = (+ i 1)
     let start: int = pos
-    while (and (< pos len) (!= (char_at source pos) 34)) {
-        if (and (== (char_at source pos) 92) (< (+ pos 1) len)) {
+    while (and (< pos len) (!= (source_byte_at bytes pos len) 34)) {
+        if (and (== (source_byte_at bytes pos len) 92) (< (+ pos 1) len)) {
             set pos (+ pos 2)
         } else {
             set pos (+ pos 1)
@@ -303,7 +317,7 @@ fn process_string(source: string, i: int, len: int, tokens: List<LexerToken>, li
         return -1
     } else {
         let str_length: int = (- pos start)
-        let str_value: string = (str_substring source start str_length)
+        let str_value: string = (string_from_bytes (array_slice bytes start str_length))
         (push_tok tokens LexerTokenType.TOKEN_STRING str_value line column)
         return (+ pos 1)
     }
@@ -312,36 +326,36 @@ fn process_string(source: string, i: int, len: int, tokens: List<LexerToken>, li
 shadow process_string {
     let tokens: List<LexerToken> = (list_LexerToken_new)
     let src: string = "\"hello\""
-    let new_pos: int = (process_string src 0 7 tokens 1 1)
+    let new_pos: int = (process_string (bytes_from_string src) 0 7 tokens 1 1)
     assert (== new_pos 7)  /* position after closing quote */
     assert (== (list_LexerToken_length tokens) 1)
 }
 
-fn process_number(source: string, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
+fn process_number(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
     let mut pos: int = i
     let start: int = pos
-    if (== (char_at source pos) 45) {
+    if (== (source_byte_at bytes pos len) 45) {
         set pos (+ pos 1)
     } else {
         (print "")
     }
 
-    while (and (< pos len) (is_digit_char (char_at source pos))) {
+    while (and (< pos len) (is_digit_char (source_byte_at bytes pos len))) {
         set pos (+ pos 1)
     }
 
-    if (and (and (< pos len) (== (char_at source pos) 46)) (and (< (+ pos 1) len) (is_digit_char (char_at source (+ pos 1))))) {
+    if (and (and (< pos len) (== (source_byte_at bytes pos len) 46)) (and (< (+ pos 1) len) (is_digit_char (source_byte_at bytes (+ pos 1) len)))) {
         set pos (+ pos 1)
-        while (and (< pos len) (is_digit_char (char_at source pos))) {
+        while (and (< pos len) (is_digit_char (source_byte_at bytes pos len))) {
             set pos (+ pos 1)
         }
         let float_length: int = (- pos start)
-        let float_value: string = (str_substring source start float_length)
+        let float_value: string = (string_from_bytes (array_slice bytes start float_length))
         (push_tok tokens LexerTokenType.TOKEN_FLOAT float_value line column)
         return pos
     } else {
         let num_length: int = (- pos start)
-        let num_value: string = (str_substring source start num_length)
+        let num_value: string = (string_from_bytes (array_slice bytes start num_length))
         (push_tok tokens LexerTokenType.TOKEN_NUMBER num_value line column)
         return pos
     }
@@ -350,7 +364,7 @@ fn process_number(source: string, i: int, len: int, tokens: List<LexerToken>, li
 shadow process_number {
     let tokens: List<LexerToken> = (list_LexerToken_new)
     let src: string = "123"
-    let new_pos: int = (process_number src 0 3 tokens 1 1)
+    let new_pos: int = (process_number (bytes_from_string src) 0 3 tokens 1 1)
     assert (== new_pos 3)
     assert (== (list_LexerToken_length tokens) 1)
     let tok: LexerToken = (list_LexerToken_get tokens 0)
@@ -361,14 +375,14 @@ shadow process_number {
  * Called after the 'grammar' keyword token has been emitted.
  * Skips whitespace, expects '{', reads raw text until the matching '}',
  * and emits it as TOKEN_STRING. Returns the position after the closing '}'. */
-fn process_grammar_body(source: string, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
+fn process_grammar_body(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
     let mut pos: int = i
     /* Skip whitespace before '{' */
-    while (and (< pos len) (is_whitespace_char (char_at source pos))) {
+    while (and (< pos len) (is_whitespace_char (source_byte_at bytes pos len))) {
         set pos (+ pos 1)
     }
     /* Must be '{' (ASCII 123) */
-    if (or (>= pos len) (!= (char_at source pos) 123)) {
+    if (or (>= pos len) (!= (source_byte_at bytes pos len) 123)) {
         return i  /* No brace — leave caller to handle the error */
     } else {
         (print "")
@@ -377,7 +391,7 @@ fn process_grammar_body(source: string, i: int, len: int, tokens: List<LexerToke
     let body_start: int = pos
     let mut depth: int = 1
     while (and (< pos len) (> depth 0)) {
-        let c: int = (char_at source pos)
+        let c: int = (source_byte_at bytes pos len)
         if (== c 123) {
             set depth (+ depth 1)
         } else {
@@ -393,7 +407,7 @@ fn process_grammar_body(source: string, i: int, len: int, tokens: List<LexerToke
     }
     /* Extract body (excludes the closing '}') */
     let body_len: int = (- pos body_start)
-    let body: string = (str_substring source body_start body_len)
+    let body: string = (string_from_bytes (array_slice bytes body_start body_len))
     # I retain raw grammar body bytes, not string-literal escape counts.
     let body_token: LexerToken = LexerToken { token_type: LexerTokenType.TOKEN_STRING, value: body, line: line, column: column, value_bytes: body_len }
     (list_LexerToken_push tokens body_token)
@@ -404,26 +418,26 @@ shadow process_grammar_body {
     let tokens: List<LexerToken> = (list_LexerToken_new)
     /* Simulate source positioned just after 'grammar', pointing at ' { rule <- "x" }' */
     let src: string = " { rule <- \"x\" }"
-    let new_pos: int = (process_grammar_body src 0 16 tokens 1 1)
+    let new_pos: int = (process_grammar_body (bytes_from_string src) 0 16 tokens 1 1)
     assert (== (list_LexerToken_length tokens) 1)
     let tok: LexerToken = (list_LexerToken_get tokens 0)
     assert (== tok.token_type 3)  /* TOKEN_STRING */
     assert (== new_pos 16)
 }
 
-fn process_identifier(source: string, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
+fn process_identifier(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
     let mut pos: int = i
     let start: int = pos
-    while (and (< pos len) (is_identifier_char (char_at source pos))) {
+    while (and (< pos len) (is_identifier_char (source_byte_at bytes pos len))) {
         set pos (+ pos 1)
     }
     let id_length: int = (- pos start)
-    let id_value: string = (str_substring source start id_length)
+    let id_value: string = (string_from_bytes (array_slice bytes start id_length))
     let token_type: int = (keyword_or_identifier id_value)
     (push_tok tokens token_type id_value line column)
     /* Special case: grammar keyword — immediately read { body } as a raw string */
     if (== token_type LexerTokenType.TOKEN_GRAMMAR) {
-        return (process_grammar_body source pos len tokens line column)
+        return (process_grammar_body bytes pos len tokens line column)
     } else {
         return pos
     }
@@ -432,7 +446,7 @@ fn process_identifier(source: string, i: int, len: int, tokens: List<LexerToken>
 shadow process_identifier {
     let tokens: List<LexerToken> = (list_LexerToken_new)
     let src: string = "myvar"
-    let new_pos: int = (process_identifier src 0 5 tokens 1 1)
+    let new_pos: int = (process_identifier (bytes_from_string src) 0 5 tokens 1 1)
     assert (== new_pos 5)
     assert (== (list_LexerToken_length tokens) 1)
     let tok: LexerToken = (list_LexerToken_get tokens 0)
@@ -443,7 +457,7 @@ shadow process_identifier {
     /* Test grammar keyword reads body */
     let tokens: List<LexerToken> = (list_LexerToken_new)
     let src: string = "grammar { rule <- \"x\" }"
-    let new_pos: int = (process_identifier src 0 23 tokens 1 1)
+    let new_pos: int = (process_identifier (bytes_from_string src) 0 23 tokens 1 1)
     assert (== (list_LexerToken_length tokens) 2)  /* TOKEN_GRAMMAR + TOKEN_STRING */
     let t0: LexerToken = (list_LexerToken_get tokens 0)
     let t1: LexerToken = (list_LexerToken_get tokens 1)
@@ -452,7 +466,7 @@ shadow process_identifier {
     assert (== new_pos 23)
 }
 
-fn process_char_literal(source: string, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
+fn process_char_literal(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, line: int, column: int) -> int {
     let mut pos: int = (+ i 1)
     if (>= pos len) {
         return -1
@@ -460,7 +474,7 @@ fn process_char_literal(source: string, i: int, len: int, tokens: List<LexerToke
         (print "")
     }
 
-    let mut ch: int = (char_at source pos)
+    let mut ch: int = (source_byte_at bytes pos len)
     if (== ch 92) {
         set pos (+ pos 1)
         if (>= pos len) {
@@ -468,7 +482,7 @@ fn process_char_literal(source: string, i: int, len: int, tokens: List<LexerToke
         } else {
             (print "")
         }
-        let esc: int = (char_at source pos)
+        let esc: int = (source_byte_at bytes pos len)
         if (== esc 110) { set ch 10 } else {
         if (== esc 116) { set ch 9 } else {
         if (== esc 114) { set ch 13 } else {
@@ -489,7 +503,7 @@ fn process_char_literal(source: string, i: int, len: int, tokens: List<LexerToke
         (print "")
     }
 
-    if (!= (char_at source pos) 39) {
+    if (!= (source_byte_at bytes pos len) 39) {
         return -1
     } else {
         let value_str: string = (int_to_string ch)
@@ -501,7 +515,7 @@ fn process_char_literal(source: string, i: int, len: int, tokens: List<LexerToke
 shadow process_char_literal {
     let tokens: List<LexerToken> = (list_LexerToken_new)
     let src: string = "'A'"
-    let new_pos: int = (process_char_literal src 0 3 tokens 1 1)
+    let new_pos: int = (process_char_literal (bytes_from_string src) 0 3 tokens 1 1)
     assert (== new_pos 3)
     assert (== (list_LexerToken_length tokens) 1)
     let tok: LexerToken = (list_LexerToken_get tokens 0)
@@ -556,7 +570,7 @@ shadow emit_fstring_part_tokens {
 /* Process an f-string starting at source[i] ('f').
  * Desugars f"text {expr} text" into nested (str_concat ...) token sequences.
  * Returns the new position (after closing quote), or -1 on error. */
-fn process_fstring(source: string, i: int, len: int, tokens: List<LexerToken>, diags: List<CompilerDiagnostic>, file_name: string, line: int, column: int) -> int {
+fn process_fstring(bytes: array<u8>, i: int, len: int, tokens: List<LexerToken>, diags: List<CompilerDiagnostic>, file_name: string, line: int, column: int) -> int {
     /* source[i]=='f' (102), source[i+1]=='"' (34) */
     let mut pos: int = (+ i 2)  /* skip f" */
 
@@ -567,10 +581,10 @@ fn process_fstring(source: string, i: int, len: int, tokens: List<LexerToken>, d
     let mut found_end: bool = false
 
     while (and (< pos len) (not found_end)) {
-        let c: int = (char_at source pos)
+        let c: int = (source_byte_at bytes pos len)
         if (== c 34) {
             /* Closing quote: save trailing static part */
-            let text: string = (str_substring source part_start (- pos part_start))
+            let text: string = (string_from_bytes (array_slice bytes part_start (- pos part_start)))
             if (!= (str_length text) 0) {
                 (list_string_push part_texts text)
                 (list_int_push part_is_exprs 0)
@@ -587,7 +601,7 @@ fn process_fstring(source: string, i: int, len: int, tokens: List<LexerToken>, d
                 if (== c 123) {
                     /* { starts interpolated expression */
                     /* Save preceding static part */
-                    let text: string = (str_substring source part_start (- pos part_start))
+                    let text: string = (string_from_bytes (array_slice bytes part_start (- pos part_start)))
                     if (!= (str_length text) 0) {
                         (list_string_push part_texts text)
                         (list_int_push part_is_exprs 0)
@@ -599,7 +613,7 @@ fn process_fstring(source: string, i: int, len: int, tokens: List<LexerToken>, d
                     let mut depth: int = 1
                     set pos (+ pos 1)
                     while (and (< pos len) (> depth 0)) {
-                        let cc: int = (char_at source pos)
+                        let cc: int = (source_byte_at bytes pos len)
                         if (== cc 123) {
                             set depth (+ depth 1)
                         } else {
@@ -614,7 +628,7 @@ fn process_fstring(source: string, i: int, len: int, tokens: List<LexerToken>, d
                     }
                     if (== depth 0) {
                         /* expr_text = source[expr_start .. pos-2], length = pos-1-expr_start */
-                        let expr_text: string = (str_substring source expr_start (- (- pos 1) expr_start))
+                        let expr_text: string = (string_from_bytes (array_slice bytes expr_start (- (- pos 1) expr_start)))
                         if (!= (str_length expr_text) 0) {
                             (list_string_push part_texts expr_text)
                             (list_int_push part_is_exprs 1)
@@ -688,7 +702,7 @@ shadow process_fstring {
     let diags: List<CompilerDiagnostic> = (diag_list_new)
     /* f"Hello {name}!" -> (str_concat "Hello " (str_concat (to_string name) "!")) */
     let src: string = "f\"Hello {name}!\""
-    let new_pos: int = (process_fstring src 0 (str_length src) tokens diags "test.nano" 1 1)
+    let new_pos: int = (process_fstring (bytes_from_string src) 0 (str_length src) tokens diags "test.nano" 1 1)
     assert (> new_pos 0)
     assert (not (diag_list_has_errors diags))
     /* 12 tokens: ( str_concat "Hello " ( str_concat ( to_string name ) "!" ) ) */
@@ -698,14 +712,15 @@ shadow process_fstring {
 pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDiagnostic>) -> List<LexerToken> {
     let mut tokens: List<LexerToken> = (list_LexerToken_new)
     let mut i: int = 0
-    let len: int = (str_length source)
+    let bytes: array<u8> = (bytes_from_string source)
+    let len: int = (array_length bytes)
     let mut line: int = 1
     let mut column: int = 1
     let mut line_start: int = 0
     let mut lex_failed: bool = false
 
     while (< i len) {
-        let c: int = (char_at source i)
+        let c: int = (source_byte_at bytes i len)
 
         if (is_whitespace_char c) {
             if (== c 10) {
@@ -717,23 +732,23 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
         } else {
             /* Line comment */
             if (== c 35) {
-                while (and (< i len) (!= (char_at source i) 10)) {
+                while (and (< i len) (!= (source_byte_at bytes i len) 10)) {
                     set i (+ i 1)
                 }
             } else {
                 /* Block comment */
-                if (and (== c 47) (and (< (+ i 1) len) (== (char_at source (+ i 1)) 42))) {
+                if (and (== c 47) (and (< (+ i 1) len) (== (source_byte_at bytes (+ i 1) len) 42))) {
                     set i (+ i 2)
                     let mut done_comment: bool = false
                     while (and (< i len) (not done_comment)) {
-                        let cc: int = (char_at source i)
+                        let cc: int = (source_byte_at bytes i len)
                         if (== cc 10) {
                             set line (+ line 1)
                             set line_start (+ i 1)
                         } else {
                             (print "")
                         }
-                        if (and (== cc 42) (and (< (+ i 1) len) (== (char_at source (+ i 1)) 47))) {
+                        if (and (== cc 42) (and (< (+ i 1) len) (== (source_byte_at bytes (+ i 1) len) 47))) {
                             set i (+ i 2)
                             set done_comment true
                         } else {
@@ -742,52 +757,52 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
                     }
                 } else {
                     set column (- (+ i 1) line_start)
-                    if (and (== c 33) (or (>= (+ i 1) len) (!= (char_at source (+ i 1)) 61))) {
+                    if (and (== c 33) (or (>= (+ i 1) len) (!= (source_byte_at bytes (+ i 1) len) 61))) {
                         (push_tok tokens LexerTokenType.TOKEN_NOT "!" line column)
                         set i (+ i 1)
                         continue
                     }
-                    if (and (== c 124) (or (>= (+ i 1) len) (!= (char_at source (+ i 1)) 62))) {
+                    if (and (== c 124) (or (>= (+ i 1) len) (!= (source_byte_at bytes (+ i 1) len) 62))) {
                         (push_tok tokens LexerTokenType.TOKEN_BAR "" line column)
                         set i (+ i 1)
                         continue
                     }
 
-                    if (and (< (+ i 1) len) (and (== c 58) (== (char_at source (+ i 1)) 58))) {
+                    if (and (< (+ i 1) len) (and (== c 58) (== (source_byte_at bytes (+ i 1) len) 58))) {
                         (push_tok tokens LexerTokenType.TOKEN_DOUBLE_COLON "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 45) (== (char_at source (+ i 1)) 62))) {
+                    if (and (< (+ i 1) len) (and (== c 45) (== (source_byte_at bytes (+ i 1) len) 62))) {
                         (push_tok tokens LexerTokenType.TOKEN_ARROW "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 61) (== (char_at source (+ i 1)) 62))) {
+                    if (and (< (+ i 1) len) (and (== c 61) (== (source_byte_at bytes (+ i 1) len) 62))) {
                         (push_tok tokens LexerTokenType.TOKEN_ARROW "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 61) (== (char_at source (+ i 1)) 61))) {
+                    if (and (< (+ i 1) len) (and (== c 61) (== (source_byte_at bytes (+ i 1) len) 61))) {
                         (push_tok tokens LexerTokenType.TOKEN_EQ "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 33) (== (char_at source (+ i 1)) 61))) {
+                    if (and (< (+ i 1) len) (and (== c 33) (== (source_byte_at bytes (+ i 1) len) 61))) {
                         (push_tok tokens LexerTokenType.TOKEN_NE "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 60) (== (char_at source (+ i 1)) 61))) {
+                    if (and (< (+ i 1) len) (and (== c 60) (== (source_byte_at bytes (+ i 1) len) 61))) {
                         (push_tok tokens LexerTokenType.TOKEN_LE "" line column)
                         set i (+ i 2)
                     } else {
-                    if (and (< (+ i 1) len) (and (== c 62) (== (char_at source (+ i 1)) 61))) {
+                    if (and (< (+ i 1) len) (and (== c 62) (== (source_byte_at bytes (+ i 1) len) 61))) {
                         (push_tok tokens LexerTokenType.TOKEN_GE "" line column)
                         set i (+ i 2)
                     } else {
                     /* Pipe operator: |> */
-                    if (and (< (+ i 1) len) (and (== c 124) (== (char_at source (+ i 1)) 62))) {
+                    if (and (< (+ i 1) len) (and (== c 124) (== (source_byte_at bytes (+ i 1) len) 62))) {
                         (push_tok tokens LexerTokenType.TOKEN_PIPE "" line column)
                         set i (+ i 2)
                     } else {
                     /* PEG rule arrow: <- (ASCII 60, 45) */
-                    if (and (< (+ i 1) len) (and (== c 60) (== (char_at source (+ i 1)) 45))) {
+                    if (and (< (+ i 1) len) (and (== c 60) (== (source_byte_at bytes (+ i 1) len) 45))) {
                         (push_tok tokens LexerTokenType.TOKEN_LARROW "" line column)
                         set i (+ i 2)
                     } else {
@@ -803,28 +818,28 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
                         } else {
                             let mut new_pos: int = -1
                             if (== c 39) {
-                                set new_pos (process_char_literal source i len tokens line column)
+                                set new_pos (process_char_literal bytes i len tokens line column)
                                 if (== new_pos -1) {
                                     let diag: CompilerDiagnostic = (diag_lexer_error "L0001" "Unterminated or invalid character literal" (diag_location file_name line column))
                                     (diag_list_add diags diag)
                                 } else { (print "") }
                             } else {
                                 if (== c 34) {
-                                    set new_pos (process_string source i len tokens line column)
+                                    set new_pos (process_string bytes i len tokens line column)
                                     if (== new_pos -1) {
                                         let diag: CompilerDiagnostic = (diag_lexer_error "L0002" "Unterminated string literal" (diag_location file_name line column))
                                         (diag_list_add diags diag)
                                     } else { (print "") }
                                 } else {
-                                    if (or (is_digit_char c) (and (and (== c 45) (< (+ i 1) len)) (is_digit_char (char_at source (+ i 1))))) {
-                                        set new_pos (process_number source i len tokens line column)
+                                    if (or (is_digit_char c) (and (and (== c 45) (< (+ i 1) len)) (is_digit_char (source_byte_at bytes (+ i 1) len)))) {
+                                        set new_pos (process_number bytes i len tokens line column)
                                     } else {
                                     /* f-string interpolation: f"..." */
-                                    if (and (== c 102) (and (< (+ i 1) len) (== (char_at source (+ i 1)) 34))) {
-                                        set new_pos (process_fstring source i len tokens diags file_name line column)
+                                    if (and (== c 102) (and (< (+ i 1) len) (== (source_byte_at bytes (+ i 1) len) 34))) {
+                                        set new_pos (process_fstring bytes i len tokens diags file_name line column)
                                     } else {
                                         if (is_identifier_start c) {
-                                            set new_pos (process_identifier source i len tokens line column)
+                                            set new_pos (process_identifier bytes i len tokens line column)
                                         } else {
                                             if (== c 40) {
                                                 (push_tok tokens LexerTokenType.TOKEN_LPAREN "" line column)
@@ -900,7 +915,7 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
                                                                                                             set lex_failed true
                                                                                                             set new_pos (+ i 1)
                                                                                                             if (>= c 192) {
-                                                                                                                while (and (< new_pos len) (and (>= (char_at source new_pos) 128) (<= (char_at source new_pos) 191))) {
+                                                                                                                while (and (< new_pos len) (and (>= (source_byte_at bytes new_pos len) 128) (<= (source_byte_at bytes new_pos len) 191))) {
                                                                                                                     set new_pos (+ new_pos 1)
                                                                                                                 }
                                                                                                             }
@@ -931,7 +946,7 @@ pub fn tokenize_string(source: string, file_name: string, diags: List<CompilerDi
                             } else {
                                 # I count source bytes, not decoded escape values.
                                 while (< i new_pos) {
-                                    if (== (char_at source i) 10) {
+                                    if (== (source_byte_at bytes i len) 10) {
                                         set line (+ line 1)
                                         set line_start (+ i 1)
                                     }
@@ -1026,6 +1041,31 @@ shadow tokenize_string {
     let toks_bad: List<LexerToken> = (tokenize_string bad "cafe.nano" diags_bad)
     assert (== (list_LexerToken_length toks_bad) 0)
     assert (diag_list_has_errors diags_bad)
+    let unicode_diags: List<CompilerDiagnostic> = (diag_list_new)
+    let unicode: List<LexerToken> = (tokenize_string "\"é茶\" next" "unicode.nano" unicode_diags)
+    let literal: LexerToken = (list_LexerToken_get unicode 0)
+    assert (== literal.value "é茶")
+    assert (== literal.value_bytes 5)
+    assert (== (list_LexerToken_get unicode 1).column 9)
+    assert (not (diag_list_has_errors unicode_diags))
+
+    let invalid_bytes: array<u8> = [34, 195, 34, 32, 255]
+    let malformed: string = (string_from_bytes invalid_bytes)
+    let malformed_diags: List<CompilerDiagnostic> = (diag_list_new)
+    let malformed_tokens: List<LexerToken> = (tokenize_string malformed "malformed.nano" malformed_diags)
+    assert (== (list_LexerToken_length malformed_tokens) 0)
+    let unexpected: CompilerDiagnostic = (diag_list_get malformed_diags 0)
+    assert (== unexpected.code "L0003")
+    assert (== unexpected.location.line 1)
+    assert (== unexpected.location.column 5)
+
+    let truncated_diags: List<CompilerDiagnostic> = (diag_list_new)
+    let truncated: List<LexerToken> = (tokenize_string "  \"é" "truncated.nano" truncated_diags)
+    assert (== (list_LexerToken_length truncated) 1)
+    let unterminated: CompilerDiagnostic = (diag_list_get truncated_diags 0)
+    assert (== unterminated.code "L0002")
+    assert (== unterminated.location.column 3)
+
     let positions: List<LexerToken> = (tokenize_string "\"a\nb\" next\n\"a\\nb\" last" "positions.nano" diags)
     let next: LexerToken = (list_LexerToken_get positions 1)
     let last: LexerToken = (list_LexerToken_get positions 3)

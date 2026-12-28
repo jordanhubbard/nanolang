@@ -34,6 +34,8 @@ static void check_records(bool run_before_shadows) {
         "let ys: array<Outer> = xs\n"
         "fn nested_count() -> int { return (at xs 0).inner.n }\n"
         "shadow nested_count {\n"
+        "  let inner: array<Inner> = [Inner { label: \"direct\", n: 6, values: values }]\n"
+        "  assert (== (at inner 0).n 6)\n"
         "  assert (== (nested_count) 7)\n"
         "  assert (== (array_get ys 0).inner.label \"nested\")\n"
         "  assert (== (at (at xs 0).inner.values 1) 4)\n"
@@ -71,6 +73,55 @@ static void check_builtin_arguments(void) {
         assert(g_scheduler.coroutines[i].id < first_coroutine);
 }
 
+static void check_static_array_temporaries(void) {
+    check_program(
+        "let shared: array<string> = [\"caller\"]\n"
+        "let mut saved: array<array<string>> = []\n"
+        "fn ident(xs: array<string>) -> array<string> { return xs }\n"
+        "shadow ident {\n"
+        "  let empty: array<int> = []\n"
+        "  let local: array<string> = [\"alias\"]\n"
+        "  let alias: array<string> = local\n"
+        "  let borrowed: array<string> = shared\n"
+        "  assert (== (array_length empty) 0)\n"
+        "  assert (== (at alias 0) \"alias\")\n"
+        "  assert (== (at borrowed 0) \"caller\")\n"
+        "  assert (== (array_length [\"m\"]) 1)\n"
+        "  assert (== (array_length (ident [\"m\"])) 1)\n"
+        "  assert (== (array_length (ident shared)) 1)\n"
+        "  assert (== (at shared 0) \"caller\")\n"
+        "  let nested: array<array<string>> = [shared, [\"child\"]]\n"
+        "  assert (== (at (at nested 1) 0) \"child\")\n"
+        "}\n"
+        "fn choose() -> fn(array<string>) -> array<string> { return ident }\n"
+        "shadow choose { assert (== (array_length ((choose) [\"computed\"])) 1) }\n"
+        "fn make_local() -> array<string> {\n"
+        "  if true {\n"
+        "    let local: array<string> = [\"returned\"]\n"
+        "    return local\n"
+        "  }\n"
+        "  return []\n"
+        "}\n"
+        "shadow make_local {\n"
+        "  assert (== (at (make_local) 0) \"returned\")\n"
+        "  let result: array<string> = (make_local)\n"
+        "  assert (== (at result 0) \"returned\")\n"
+        "}\n"
+        "fn publish() -> void {\n"
+        "  if true {\n"
+        "    let local: array<string> = [\"saved\"]\n"
+        "    (array_push saved local)\n"
+        "  }\n"
+        "}\n"
+        "shadow publish {\n"
+        "  (publish)\n"
+        "  assert (== (at (at saved 0) 0) \"saved\")\n"
+        "}\n"
+        "fn join_literal() -> string { return (str_join [\"a\", \"b\"] \"+\") }\n"
+        "shadow join_literal { assert (== (join_literal) \"a+b\") }\n"
+        MAIN_SHADOW, false);
+}
+
 static void check_deferred_array(void) {
     int id = g_scheduler.count;
     check_program(
@@ -87,10 +138,19 @@ static void check_deferred_array(void) {
         "  (launch [9])\n"
         "  unsafe { (scheduler_run) }\n"
         "  assert (== (at (at queued 1) 0) 9)\n"
+        "  if true {\n"
+        "    let local: array<int> = [11]\n"
+        "    (launch local)\n"
+        "  }\n"
+        "  unsafe { (scheduler_run) }\n"
+        "  assert (== (at (at queued 2) 0) 11)\n"
         "}\n" MAIN_SHADOW, false);
     assert(nano_coro_is_done(id));
     assert(nano_coro_result(id).as.int_val == 9);
     assert(nano_coro_release(id));
+    assert(nano_coro_is_done(id + 1));
+    assert(nano_coro_result(id + 1).as.int_val == 11);
+    assert(nano_coro_release(id + 1));
 }
 
 static void check_lexical_callables(void) {
@@ -116,6 +176,7 @@ int main(void) {
     check_records(true);
     check_deferred_array();
     check_builtin_arguments();
+    check_static_array_temporaries();
     check_lexical_callables();
     gc_shutdown();
     return 0;

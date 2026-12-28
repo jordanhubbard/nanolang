@@ -76,6 +76,12 @@ ASTNode *get_cached_module_ast(const char *module_path) {
     return index < 0 ? NULL : module_cache->loaded_asts[index];
 }
 
+/* I lend the canonical source path for as long as the module stays cached. */
+const char *get_cached_module_source_path(const char *module_path) {
+    int index = cached_module_index(module_path);
+    return index < 0 || !module_cache->loaded_asts[index] ? NULL : module_cache->loaded_paths[index];
+}
+
 static void cache_module(const char *module_path) {
     init_module_cache();
     if (is_module_cached(module_path)) return;

@@ -170,6 +170,7 @@ class SourceSnapshots(unittest.TestCase):
         rejected = ["GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
+                    "GNU assembler (GNU Binutils) 2.45.1\nCopyright text\n",
                     "GNU assembler (GNU Binutils) 9.99\nPrevious version 2.42\n",
                     "unrelated banner\nGNU assembler (GNU Binutils) 2.42\n",
                     # Issue #1157: stock 2.46 stays refused until its retained-read
@@ -903,6 +904,16 @@ os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])
                         f'os.execv({compiler!r}, [{compiler!r}] + sys.argv[1:])\n')
                     wrapper.chmod(0o700)
                     env["NANO_CC"] = str(wrapper)
+                    if report_failure and not tool_fifo:
+                        result = subprocess.run([str(self.support.probe), "build", str(module)],
+                                                env=dict(env, NANO_TEST_UNIT_FAIL="1"),
+                                                capture_output=True, timeout=30)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn(b"I could not retain", result.stderr)
+                        build_root = self.support.probe_path("root", module, env)
+                        self.assertFalse(os.path.lexists(build_root / "current"))
+                        self.assertEqual(list(build_root.glob(".nano-build-*")), [])
+                        self.assertEqual(list(build_root.glob(".nano-gen-*")), [])
                     self.support.probe_path("build", module, env, timeout=30)
                     first = self.support.probe_path("directory", module, env)
                     if macro:
@@ -2494,10 +2505,20 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
         accepted_reports.append(debian + command)
         apple15 = banner.replace("21.0.0", "15.0.0")
         ubuntu18 = debian.replace("Debian clang version 14.0.6", "Ubuntu clang version 18.1.3 (1ubuntu1)")
-        accepted_reports.extend((apple15 + command, ubuntu18 + command))
+        alpine_config = "Configuration file: /etc/clang21/aarch64-alpine-linux-musl.cfg\n"
+        alpine = ("Alpine clang version 21.1.2\nTarget: aarch64-alpine-linux-musl\n"
+                  "Thread model: posix\nInstalledDir: /usr/lib/llvm21/bin\n"
+                  + alpine_config + " (in-process)\n")
+        accepted_reports.extend((apple15 + command, ubuntu18 + command, alpine + command))
         reports = accepted_reports + [apple15.replace("15.0.0", "15.0.01") + command,
                    ubuntu18.replace("18.1.3", "18.1.30") + command,
                    ubuntu18.replace("(1ubuntu1)", "(1ubuntu2)") + command,
+                   alpine.replace("21.1.2", "21.1.20") + command,
+                   alpine.replace("Target: aarch64", "Target: x86_64") + command,
+                   alpine.replace(alpine_config, "") + command,
+                   alpine.replace(alpine_config, alpine_config * 2) + command,
+                   alpine.replace(alpine_config, "Configuration file: /tmp/clang.cfg\n") + command,
+                   alpine + command + command, debian + alpine_config + command,
                    ubuntu18 + command + command] + ["", banner, command, accepted + command, accepted + "unexpected command\n",
                    debian.replace("14.0.6", "14.0.61") + command, debian.replace("14.0.6", "18.0.0") + command,
                    debian + command + command, debian.replace("(in-process)", "(unknown)") + command,
@@ -2514,6 +2535,33 @@ os.execv({shutil.which("cc")!r}, [{shutil.which("cc")!r}] + sys.argv[1:])
                 self.assertEqual(result.stderr, b"")
                 if result.returncode == 0:
                     self.assertEqual(json.loads(result.stdout), ["/fixture/compiler with space", "-cc1as", "-o", "object with 'quotes'.o"])
+
+    def test_alpine_standalone_assembler_report_matches_execution(self):
+        compiler = shutil.which("cc")
+        version = subprocess.run([compiler, "--version"], capture_output=True, check=True, text=True, timeout=10)
+        if version.stdout.splitlines()[:2] != [
+            "Alpine clang version 21.1.2", "Target: aarch64-alpine-linux-musl"
+        ]:
+            self.skipTest("I require the qualified Alpine aarch64 Clang driver")
+        with tempfile.TemporaryDirectory(prefix="nano-alpine-assembler-") as tmp:
+            source = Path(tmp) / "source with 'quotes'.s"
+            source.write_text(".text\nnop\n" + GNU_STACK_NOTE)
+            output = Path(tmp) / "object with spaces.o"
+            for debug in ("-g0", "-g"):
+                with self.subTest(debug=debug):
+                    command = [compiler, "-fPIC", debug, "-x", "assembler", "-c", str(source), "-o", str(output)]
+                    report = subprocess.run(command + ["-###"], capture_output=True, check=True, text=True, timeout=10)
+                    actual = subprocess.run(command + ["-v"], capture_output=True, check=True, text=True, timeout=10)
+                    decoded = subprocess.run([str(self.support.probe), "assembler-report", report.stderr],
+                                             capture_output=True, check=True, timeout=10)
+                    jobs = [shlex.split(line) for line in actual.stderr.splitlines() if line.lstrip().startswith('"')]
+                    args = json.loads(decoded.stdout)
+                    self.assertEqual(jobs, [args])
+                    self.assertEqual(args[1], "-cc1as")
+                    native = output.read_bytes()
+                    output.unlink()
+                    subprocess.run(args, capture_output=True, check=True, timeout=10)
+                    self.assertEqual(output.read_bytes(), native)
 
     def test_apple_selected_external_backend_expands_macro_reads(self):
         if not self.clang or sys.platform != "darwin":

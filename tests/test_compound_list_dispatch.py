@@ -236,6 +236,46 @@ shadow main { assert (== (main) 0) }
                 self.check(source)
                 self.check_vm(source, native=True)
 
+    def test_enum_plain_list(self):
+        source = '''enum Mode { Zero, Gap=17, Low=-3 }
+fn probe()->int {
+ let items:List<Mode> = (list_Mode_new)
+ (list_Mode_push items Mode.Low)
+ let r:Mode = (list_Mode_get items 0)
+ return r
+}
+shadow probe { assert (== (probe) -3) }
+fn main()->int { return (+ (probe) 3) }
+shadow main { assert (== (main) 0) }
+'''
+        self.check(source)
+        self.check_vm(source)
+
+    def test_enum_reserved_list(self):
+        source = '''enum Mode { Zero, Gap=17, Low=-3 }
+fn main()->int {
+ let items = (list_Mode_with_capacity 9)
+ assert (== (list_Mode_capacity items) 9)
+ assert (list_Mode_is_empty items)
+ (list_Mode_push items Mode.Low)
+ (list_Mode_insert items 0 Mode.Gap)
+ assert (not (list_Mode_is_empty items))
+ assert (== (list_Mode_length items) 2)
+ assert (== (list_Mode_get items 0) 17)
+ let low = (list_Mode_pop items)
+ assert (== low -3)
+ (list_Mode_set items 0 Mode.Zero)
+ assert (== (list_Mode_get items 0) 0)
+ (list_Mode_remove items 0)
+ assert (list_Mode_is_empty items)
+ (list_Mode_free items)
+ return 0
+}
+shadow main { assert (== (main) 0) }
+'''
+        self.check(source)
+        self.check_vm(source)
+
     def test_primitive_reserved_capacity(self):
         for element, value, expected in [('bool', 'true', '(list_bool_get items 0)'),
                                          ('int', '42', '(== (list_int_get items 0) 42)'),

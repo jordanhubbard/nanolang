@@ -32,7 +32,7 @@ class BootstrapDependencies(unittest.TestCase):
             self.file(name, 100)
         for name in ["schema/compiler_schema.json", "scripts/gen_compiler_schema.py",
                      "scripts/gen_compiler_schema.nano", "scripts/bootstrap_nanoisa.py",
-                     "tests/bootstrap_native_guard.py"]:
+                     "scripts/selfhost_compile_timing.py", "tests/bootstrap_native_guard.py"]:
             self.file(name, 80)
         for name in ("tools/generate_module_index.c", "src/runtime/dyn_array.c", "src/runtime/gc_struct.c"):
             self.file(name, 80)
@@ -93,7 +93,9 @@ class BootstrapDependencies(unittest.TestCase):
             with self.subTest(target=target, changed=None):
                 self.assertEqual(self.query(target), 0)
             inputs = self.sources + ["Makefile.gnu"]
-            if target not in (".stage2.built", ".stage3.built"):
+            if target in (".stage2.built", ".stage3.built"):
+                inputs += ["scripts/selfhost_compile_timing.py"]
+            else:
                 inputs += ["scripts/bootstrap_nanoisa.py", "tests/bootstrap_native_guard.py"]
             for source in inputs:
                 with self.subTest(target=target, changed=source):
