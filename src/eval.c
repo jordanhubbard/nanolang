@@ -92,6 +92,8 @@ static void eval_array_temps_close(EvalArrayTemps *temps, Environment *env,
                                    Value result, EvalArrayTemps *receiver);
 static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
                                          bool *owned_callable, EvalArrayTemps *arrays);
+static Value eval_statement_with_string_return(ASTNode *stmt, Environment *env,
+        bool *owned_callable, EvalArrayTemps *arrays, bool *owned_string);
 
 /* ── Coroutine spawn helpers ─────────────────────────────────────────── */
 
@@ -140,11 +142,16 @@ static const void *g_eval_return_target = NULL;
  * value already read. I retain the same pointer (no copy, no adoption of the
  * binding's own reference) and release each lease, including duplicates,
  * exactly once when the operation completes. */
+typedef struct {
+    char *text;
+    bool owned;
+} EvalStringOperand;
+
 typedef struct EvalStringLeaseFrame {
-    char **leased;
-    int leased_count;
-    int leased_capacity;
-    char *inline_leased[4];
+    EvalStringOperand *operands;
+    int count;
+    int capacity;
+    EvalStringOperand inline_operands[4];
 } EvalStringLeaseFrame;
 
 /* A later sibling can rebind state only when it evaluates more than a
@@ -161,10 +168,10 @@ static bool eval_lease_sibling_may_mutate(const ASTNode *node) {
 }
 
 static void eval_string_lease_init(EvalStringLeaseFrame *frame) {
-    frame->leased = frame->inline_leased;
-    frame->leased_count = 0;
-    frame->leased_capacity = (int)(sizeof(frame->inline_leased) /
-                                   sizeof(frame->inline_leased[0]));
+    frame->operands = frame->inline_operands;
+    frame->count = 0;
+    frame->capacity = (int)(sizeof(frame->inline_operands) /
+                            sizeof(frame->inline_operands[0]));
 }
 
 /* Return the highest sibling index (> 0) that may mutate bindings, or -1 if
@@ -177,49 +184,70 @@ static int eval_string_lease_last_mutating(ASTNode **args, int arg_count) {
     return -1;
 }
 
-/* Retain a managed STRING operand for the duration of this operation without
- * copying it or adopting its binding's reference. */
-static void eval_string_lease_retain(EvalStringLeaseFrame *frame, Value value) {
-    if (!frame || value.type != VAL_STRING) return;
+/* I take the producer's reference or retain a borrowed managed operand
+ * when a later sibling can change its binding. */
+static void eval_string_operand_note(EvalStringLeaseFrame *frame, Value value, bool owned) {
+    if (!frame || value.type != VAL_STRING || !value.as.string_val) return;
     char *text = value.as.string_val;
-    if (!text || !gc_is_managed(text)) return;
-    if (frame->leased_count == frame->leased_capacity) {
-        int capacity = frame->leased_capacity * 2;
-        char **grown = malloc((size_t)capacity * sizeof(char *));
+    if (!owned && !gc_is_managed(text)) return;
+    if (frame->count == frame->capacity) {
+        int capacity = frame->capacity * 2;
+        EvalStringOperand *grown = malloc((size_t)capacity * sizeof(*grown));
         if (!grown) {
             fprintf(stderr, "I could not retain an active STRING operand.\n");
             exit(EXIT_FAILURE);
         }
-        memcpy(grown, frame->leased, (size_t)frame->leased_count * sizeof(char *));
-        if (frame->leased != frame->inline_leased) free(frame->leased);
-        frame->leased = grown;
-        frame->leased_capacity = capacity;
+        memcpy(grown, frame->operands, (size_t)frame->count * sizeof(*grown));
+        if (frame->operands != frame->inline_operands) free(frame->operands);
+        frame->operands = grown;
+        frame->capacity = capacity;
     }
-    gc_retain(text);
-    frame->leased[frame->leased_count++] = text;
+    if (!owned) gc_retain(text);
+    frame->operands[frame->count++] = (EvalStringOperand){text, owned};
 }
 
-/* I release every lease once. A result that still aliases a leased value
- * whose only remaining reference is my lease receives its own copy first. */
+static void eval_string_lease_retain(EvalStringLeaseFrame *frame, Value value) {
+    eval_string_operand_note(frame, value, false);
+}
+
+/* I transfer an owned operand when it is also the result. For a borrowed
+ * result, I copy it before releasing the last active-read reference. */
 static Value eval_string_lease_close(EvalStringLeaseFrame *frame, Value result) {
-    for (int i = 0; i < frame->leased_count; ++i) {
-        char *text = frame->leased[i];
-        if (result.type == VAL_STRING && result.as.string_val == text &&
-            gc_get_header(text)->ref_count <= 1) {
-            Value copy = create_string(text);
-            result.as.string_val = copy.as.string_val;
+    for (int i = 0; i < frame->count; ++i) {
+        EvalStringOperand operand = frame->operands[i];
+        char *text = operand.text;
+        if (result.type == VAL_STRING && result.as.string_val == text) {
+            if (operand.owned) continue;
+            if (gc_get_header(text)->ref_count <= 1)
+                result.as.string_val = create_string(text).as.string_val;
         }
-        gc_release(text);
+        if (!operand.owned || gc_is_managed(text)) gc_release(text);
+        else free(text);
     }
-    if (frame->leased != frame->inline_leased) free(frame->leased);
-    frame->leased = NULL;
-    frame->leased_count = 0;
+    if (frame->operands != frame->inline_operands) free(frame->operands);
     return result;
+}
+
+static Value eval_expression_with_string_owner(ASTNode *expr, Environment *env,
+        bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays, bool *owned_string);
+
+static Value eval_string_operand(ASTNode *expr, Environment *env,
+        bool *owned_callable, EvalArrayTemps *arrays, EvalStringLeaseFrame *frame,
+        bool consume, bool retain) {
+    bool owned = false;
+    Value value = eval_expression_with_string_owner(expr, env, NULL, owned_callable,
+                                                     arrays, consume ? &owned : NULL);
+    if (!value.is_return && (owned || retain)) eval_string_operand_note(frame, value, owned);
+    return value;
+}
+
+static bool eval_sync_user_function(const Function *func) {
+    return func && func->body && !func->is_extern && !func->is_async;
 }
 
 static Value call_function_at(const char *name, Value *args, int arg_count,
                              Environment *env, int line, int column, EvalClosure *closure,
-                             EvalArrayTemps *arrays);
+                             EvalArrayTemps *arrays, bool source_call, bool *owned_string);
 
 static Value eval_capture_failure(ASTNode *site, const char *name, const char *reason) {
     fprintf(stderr, "I cannot retain lexical binding '%s' at %d:%d: %s.\n",
@@ -500,12 +528,12 @@ static void release_loop_record_binding(Environment *env, int loop_var_index, Va
 
 /* I restore lexical bindings on every exit, retaining a yielded local string. */
 static Value eval_scoped_block(ASTNode **statements, int count, Environment *env,
-                               EvalArrayTemps *receiver) {
+                               EvalArrayTemps *receiver, bool *owned_string) {
     EvalArrayTemps locals = eval_array_temps_open();
     int first = env->symbol_count;
     Value result = create_void();
     for (int i = 0; i < count; ++i) {
-        result = eval_statement_with_owners(statements[i], env, NULL, &locals);
+        result = eval_statement_with_string_return(statements[i], env, NULL, &locals, owned_string);
         if (result.is_return || result.is_break || result.is_continue) break;
     }
     if (result.type == VAL_STRING) {
@@ -3149,7 +3177,8 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
         
         /* Handle unary minus: (- x) */
         if (op == TOKEN_MINUS && arg_count == 1) {
-            Value arg = eval_expression(node->as.prefix_op.args[0], env);
+            Value arg = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true, false);
             if (arg.is_return) return arg;
             if (arg.type == VAL_INT) {
                 return create_int(-arg.as.int_val);
@@ -3196,11 +3225,12 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
             fprintf(stderr, "Error: Binary arithmetic operators require 2 arguments\n");
             return create_void();
         }
-        Value left = eval_expression(node->as.prefix_op.args[0], env);
+        Value left = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true,
+                                         eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]));
         if (left.is_return) return left;
-        if (eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]))
-            eval_string_lease_retain(lease_frame, left);
-        Value right = eval_expression(node->as.prefix_op.args[1], env);
+        Value right = eval_string_operand(node->as.prefix_op.args[1], env, NULL, NULL,
+                                         lease_frame, true, false);
         if (right.is_return) return right;
 
         /* Array arithmetic (elementwise) */
@@ -3508,11 +3538,12 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
             fprintf(stderr, "Error: Comparison operators require 2 arguments\n");
             return create_void();
         }
-        Value left = eval_expression(node->as.prefix_op.args[0], env);
+        Value left = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true,
+                                         eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]));
         if (left.is_return) return left;
-        if (eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]))
-            eval_string_lease_retain(lease_frame, left);
-        Value right = eval_expression(node->as.prefix_op.args[1], env);
+        Value right = eval_string_operand(node->as.prefix_op.args[1], env, NULL, NULL,
+                                         lease_frame, true, false);
         if (right.is_return) return right;
 
         if (left.type == VAL_INT && right.type == VAL_INT) {
@@ -3568,11 +3599,12 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
             fprintf(stderr, "Error: Equality operators require 2 arguments\n");
             return create_void();
         }
-        Value left = eval_expression(node->as.prefix_op.args[0], env);
+        Value left = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true,
+                                         eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]));
         if (left.is_return) return left;
-        if (eval_lease_sibling_may_mutate(node->as.prefix_op.args[1]))
-            eval_string_lease_retain(lease_frame, left);
-        Value right = eval_expression(node->as.prefix_op.args[1], env);
+        Value right = eval_string_operand(node->as.prefix_op.args[1], env, NULL, NULL,
+                                         lease_frame, true, false);
         if (right.is_return) return right;
 
         bool equal = false;
@@ -3662,17 +3694,20 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
             fprintf(stderr, "Error: Logical operators require 2 arguments\n");
             return create_void();
         }
-        Value left = eval_expression(node->as.prefix_op.args[0], env);
+        Value left = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true, false);
         if (left.is_return || left.is_break || left.is_continue) return left;
 
         if (op == TOKEN_AND) {
             if (!is_truthy(left)) return create_bool(false);
-            Value right = eval_expression(node->as.prefix_op.args[1], env);
+            Value right = eval_string_operand(node->as.prefix_op.args[1], env, NULL, NULL,
+                                         lease_frame, true, false);
             if (right.is_return || right.is_break || right.is_continue) return right;
             return create_bool(is_truthy(right));
         } else { /* OR */
             if (is_truthy(left)) return create_bool(true);
-            Value right = eval_expression(node->as.prefix_op.args[1], env);
+            Value right = eval_string_operand(node->as.prefix_op.args[1], env, NULL, NULL,
+                                         lease_frame, true, false);
             if (right.is_return || right.is_break || right.is_continue) return right;
             return create_bool(is_truthy(right));
         }
@@ -3683,7 +3718,8 @@ static Value eval_prefix_op_impl(ASTNode *node, Environment *env,
             fprintf(stderr, "Error: 'not' requires 1 argument\n");
             return create_void();
         }
-        Value arg = eval_expression(node->as.prefix_op.args[0], env);
+        Value arg = eval_string_operand(node->as.prefix_op.args[0], env, NULL, NULL,
+                                         lease_frame, true, false);
         if (arg.is_return) return arg;
         return create_bool(!is_truthy(arg));
     }
@@ -3699,14 +3735,16 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
                             EvalClosure *bound_closure,
                             bool *owned_record, bool *owned_callable,
-                            EvalArrayTemps *arrays, EvalStringLeaseFrame *lease_frame);
+                            EvalArrayTemps *arrays, EvalStringLeaseFrame *lease_frame,
+                            bool *owned_string);
 static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *name,
                                 EvalCallName call_name, Value *args, const bool *fresh_args,
-                                bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays);
+                                bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays,
+                                bool *owned_string);
 
 /* I retain the invoking source node while native builtins call back into me. */
 static Value eval_call(ASTNode *node, Environment *env, bool *owned_record, bool *owned_callable,
-                       EvalArrayTemps *arrays) {
+                       EvalArrayTemps *arrays, bool *owned_string) {
     ASTNode *saved_site = g_eval_call_site;
     g_eval_call_site = node;
     char *bound_name = NULL;
@@ -3728,18 +3766,34 @@ static Value eval_call(ASTNode *node, Environment *env, bool *owned_record, bool
     eval_string_lease_init(&frame);
     Value result = eval_string_lease_close(&frame,
         eval_call_impl(node, env, bound_name, bound_closure,
-                       owned_record, owned_callable, arrays, &frame));
+                       owned_record, owned_callable, arrays, &frame, owned_string));
     if (bound_closure) release_eval_closure(bound_closure);
     free(bound_name);
     g_eval_call_site = saved_site;
     return result;
 }
 
+static bool eval_call_reads_string_args(EvalCallName call_name) {
+    switch (call_name) {
+        case EVAL_CALL_print: case EVAL_CALL_println:
+        case EVAL_CALL_str_length: case EVAL_CALL_str_concat: case EVAL_CALL_str_substring:
+        case EVAL_CALL_str_contains: case EVAL_CALL_str_equals:
+        case EVAL_CALL_str_starts_with: case EVAL_CALL_str_ends_with:
+        case EVAL_CALL_str_index_of: case EVAL_CALL_str_last_index_of:
+        case EVAL_CALL_str_trim: case EVAL_CALL_str_trim_left: case EVAL_CALL_str_trim_right:
+        case EVAL_CALL_str_to_lower: case EVAL_CALL_str_to_upper: case EVAL_CALL_str_replace:
+            return true;
+        default:
+            return false;
+    }
+}
+
 /* Evaluate function call */
 static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_name,
                             EvalClosure *bound_closure,
                             bool *owned_record, bool *owned_callable,
-                            EvalArrayTemps *arrays, EvalStringLeaseFrame *lease_frame) {
+                            EvalArrayTemps *arrays, EvalStringLeaseFrame *lease_frame,
+                            bool *owned_string) {
     if (node->as.call.func_expr || bound_closure) {
         bool owns_callee = false;
         EvalClosure *closure = bound_closure;
@@ -3791,10 +3845,12 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
             fprintf(stderr, "I cannot allocate this call's argument storage.\n");
             exit(EXIT_FAILURE);
         }
+        bool consumes_strings = eval_sync_user_function(func);
         int last_mutating = eval_string_lease_last_mutating(node->as.call.args, count);
         for (int i = 0; i < count; i++) {
-            args[i] = eval_expression_with_owners(node->as.call.args[i], env,
-                                                  NULL, &fresh_args[i], argument_owner);
+            args[i] = eval_string_operand(node->as.call.args[i], env, &fresh_args[i],
+                                         argument_owner, lease_frame, consumes_strings,
+                                         i < last_mutating);
             if (args[i].is_return) {
                 for (int j = 0; j < i; ++j)
                     if (fresh_args[j]) free_function_value(args[j]);
@@ -3806,7 +3862,6 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
                 free(func_name);
                 return result;
             }
-            if (i < last_mutating) eval_string_lease_retain(lease_frame, args[i]);
         }
         if (!func) {
             fprintf(stderr, "Error: Function '%s' not found\n", func_name);
@@ -3820,7 +3875,8 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         }
 
         Value result = call_function_at(func_name, args, count, env,
-                                        node->line, node->column, closure, arrays);
+                                        node->line, node->column, closure, arrays, true,
+                                        owned_string);
         eval_array_temps_close(&arguments, env, result, arrays);
         for (int i = 0; i < count; ++i)
             if (fresh_args[i]) free_function_value(args[i]);
@@ -3989,21 +4045,22 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
         (call_name == EVAL_CALL_array_concat && (!named_func || !named_func->is_extern));
     EvalArrayTemps arguments = eval_array_temps_open();
     Value result;
+    bool consumes_strings = call_name == EVAL_CALL_unknown
+        ? eval_sync_user_function(named_func) : eval_call_reads_string_args(call_name);
     int last_mutating = eval_string_lease_last_mutating(node->as.call.args, count);
     for (int i = 0; i < count; i++) {
-        args[i] = eval_expression_with_owners(node->as.call.args[i], env,
-                                              NULL, &fresh_args[i],
-                                              consumes_arrays ? &arguments : NULL);
+        args[i] = eval_string_operand(node->as.call.args[i], env, &fresh_args[i],
+                                     consumes_arrays ? &arguments : NULL, lease_frame,
+                                     consumes_strings, i < last_mutating);
         if (args[i].is_return) {
             for (int j = 0; j < i; ++j)
                 if (fresh_args[j]) free_function_value(args[j]);
             result = args[i];
             goto release_arguments;
         }
-        if (i < last_mutating) eval_string_lease_retain(lease_frame, args[i]);
     }
     result = eval_dispatch_call(node, env, name, call_name, args, fresh_args,
-                                owned_record, owned_callable, arrays);
+                                owned_record, owned_callable, arrays, owned_string);
 release_arguments:
     eval_array_temps_close(&arguments, env, result, arrays);
     if (fresh_args != inline_fresh) free(fresh_args);
@@ -4013,7 +4070,8 @@ release_arguments:
 
 static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *name,
                                 EvalCallName call_name, Value *args, const bool *fresh_args,
-                                bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays) {
+                                bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays,
+                                bool *owned_string) {
     /* File operations */
     if (call_name == EVAL_CALL_file_read) return builtin_file_read(args);
     if (call_name == EVAL_CALL_file_read_bytes) return builtin_file_read_bytes(args);
@@ -5627,13 +5685,15 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     Value result = create_void();
     const char *saved_owned_function_return = g_eval_owned_function_return;
     g_eval_owned_function_return = NULL;
+    bool owns_return_string = false;
+    bool sync_user = eval_sync_user_function(func);
     for (int i = 0; i < func->body->as.block.count; i++) {
         ASTNode *stmt = func->body->as.block.statements[i];
         if (stmt->type == AST_RETURN) {
             if (stmt->as.return_stmt.value) {
                 bool owns_return = false;
-                result = eval_expression_with_owners(stmt->as.return_stmt.value, env,
-                                                     NULL, &owns_return, &locals);
+                result = eval_expression_with_string_owner(stmt->as.return_stmt.value, env,
+                    NULL, &owns_return, &locals, sync_user ? &owns_return_string : NULL);
                 if (owns_return && result.type == VAL_FUNCTION)
                     g_eval_owned_function_return = result.as.function_val.function_name;
             }
@@ -5652,16 +5712,10 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     env_set_current_file(env, saved_source_file);
     tracing_pop_call();
 
-    /*
-     * Make a copy of the result BEFORE cleaning up parameters.
-     *
-     * Function-local variables (including string temporaries) are freed when we
-     * unwind the call frame, so any returned value that references them must
-     * deep-copy those strings.
-     */
+    /* I transfer a fresh STRING or copy a borrowed result before unwinding. */
     Value return_value = result;
     if (result.type == VAL_STRING) {
-        return_value = create_string(result.as.string_val);
+        if (!owns_return_string) return_value = create_string(result.as.string_val);
     } else if (result.type == VAL_FUNCTION) {
         /* #1140: An owned returned callable moves to the caller; a borrowed one
          * (a parameter, local or global binding) is copied before unwinding. */
@@ -5730,6 +5784,8 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     eval_array_temps_close(&locals, env, return_value, arrays);
 
     if (owned_callable) *owned_callable = return_value.type == VAL_FUNCTION;
+    if (owned_string) *owned_string = sync_user && return_value.type == VAL_STRING &&
+        !return_value.is_return;
     return return_value;
 }
 
@@ -5744,15 +5800,219 @@ static void discard_partial_owned_array(Array *array, int initialized) {
     free(array);
 }
 
-/* I release direct field literals once their parent has copied them,
+/* I release direct record literals once their parent has copied them,
  * or if evaluating a later field interrupted the construction. */
 static void release_record_literal_fields(ASTNode **fields, Value *values, int count) {
     for (int i = 0; i < count; i++) {
         if (fields[i]->type == AST_STRUCT_LITERAL && values[i].type == VAL_STRUCT)
             nl_record_release(values[i].as.struct_val);
-        else if (fields[i]->type == AST_STRING && values[i].type == VAL_STRING)
-            gc_release(values[i].as.string_val);
     }
+}
+
+static Value eval_struct_literal_impl(ASTNode *expr, Environment *env, bool *owned_record) {
+    /* Evaluate struct literal: Point { x: 10, y: 20 } */
+
+    const char *struct_name = expr->as.struct_literal.struct_name;
+    int field_count = expr->as.struct_literal.field_count;
+
+    /* Union variant construction is currently parsed as a struct literal with a dotted name:
+     *   UnionName.Variant { ... }
+     * If UnionName is a known union, evaluate it as a union value.
+     */
+    if (struct_name) {
+        const char *dot = strchr(struct_name, '.');
+        if (dot) {
+            char union_name_buf[256];
+            size_t union_len = (size_t)(dot - struct_name);
+            if (union_len > 0 && union_len < sizeof(union_name_buf)) {
+                memcpy(union_name_buf, struct_name, union_len);
+                union_name_buf[union_len] = '\0';
+                const char *variant_name = dot + 1;
+
+                UnionDef *udef = env_get_union(env, union_name_buf);
+                if (udef) {
+                    int variant_idx = env_get_union_variant_index(env, union_name_buf, variant_name);
+                    if (variant_idx < 0) {
+                        fprintf(stderr, "Error: Unknown variant '%s' in union '%s'\n", variant_name, union_name_buf);
+                        return create_void();
+                    }
+
+                    if (field_count != udef->variant_field_counts[variant_idx]) {
+                        fprintf(stderr, "Error: Variant '%s.%s' expects %d fields, got %d\n",
+                                union_name_buf, variant_name, udef->variant_field_counts[variant_idx], field_count);
+                        return create_void();
+                    }
+
+                    Value *field_values = NULL;
+                    EvalStringLeaseFrame lease_frame;
+                    eval_string_lease_init(&lease_frame);
+                    int last_mutating = eval_string_lease_last_mutating(
+                        expr->as.struct_literal.field_values, field_count);
+                    if (field_count > 0) {
+                        field_values = malloc(sizeof(Value) * field_count);
+                        for (int i = 0; i < field_count; i++) {
+                            field_values[i] = eval_string_operand(expr->as.struct_literal.field_values[i], env,
+                                NULL, NULL, &lease_frame, true, i < last_mutating);
+                            if (field_values[i].is_return) {
+                                Value result = eval_string_lease_close(&lease_frame, field_values[i]);
+                                free(field_values);
+                                return result;
+                            }
+                        }
+                    }
+
+                    Value result = eval_string_lease_close(&lease_frame,
+                        create_union(union_name_buf, variant_idx, variant_name,
+                                     expr->as.struct_literal.field_names, field_values, field_count));
+
+                    if (field_values) free(field_values);
+                    return result;
+                }
+            }
+        }
+    }
+
+
+    /* Handle spread syntax: {..base, extra: val}
+     * Note: struct_name may be non-NULL here if the typechecker inferred the
+     * target type from a 'let x: T = {..base, ...}' declaration. We must
+     * handle spread regardless of whether struct_name is set. */
+    if (expr->as.struct_literal.spread_source) {
+        bool owns_base = false;
+        Value base_val = eval_expression_with_ownership(
+            expr->as.struct_literal.spread_source, env, &owns_base, NULL);
+        if (base_val.is_return) return base_val;
+        StructValue *base_sv = base_val.type == VAL_STRUCT ? base_val.as.struct_val : NULL;
+        int base_count = base_sv ? base_sv->field_count : 0;
+        const char *context_name = struct_name ? struct_name :
+            (base_sv ? base_sv->struct_name : NULL);
+        StructDef *context = context_name ? env_get_struct(env, context_name) : NULL;
+        int over_count = expr->as.struct_literal.field_count;
+        int merged_cap = base_count + over_count;
+        char **merged_names  = malloc(sizeof(char*) * (merged_cap + 1));
+        Value *merged_values = malloc(sizeof(Value) * (merged_cap + 1));
+        int merged_count = 0;
+        ASTNode **overrides = expr->as.struct_literal.field_values;
+        EvalStringLeaseFrame lease_frame;
+        eval_string_lease_init(&lease_frame);
+        bool any_override_mutates = false;
+        for (int oi = 0; oi < over_count; oi++) {
+            if (eval_lease_sibling_may_mutate(overrides[oi])) {
+                any_override_mutates = true;
+                break;
+            }
+        }
+        /* Copy base fields not overridden */
+        for (int bi = 0; bi < base_count; bi++) {
+            bool overridden = false;
+            for (int oi = 0; oi < over_count; oi++) {
+                if (strcmp(base_sv->field_names[bi],
+                           expr->as.struct_literal.field_names[oi]) == 0) {
+                    overridden = true; break;
+                }
+            }
+            if (!overridden) {
+                merged_names[merged_count]  = base_sv->field_names[bi];
+                merged_values[merged_count] = base_sv->field_values[bi];
+                if (any_override_mutates)
+                    eval_string_lease_retain(&lease_frame, merged_values[merged_count]);
+                merged_count++;
+            }
+        }
+        /* Add override/new fields */
+        Value *override_values = merged_values + merged_count;
+        int last_mutating = eval_string_lease_last_mutating(overrides, over_count);
+        for (int oi = 0; oi < over_count; oi++) {
+            merged_names[merged_count]  = expr->as.struct_literal.field_names[oi];
+            merged_values[merged_count] = eval_string_operand(overrides[oi], env,
+                NULL, NULL, &lease_frame, true, oi < last_mutating);
+            if (merged_values[merged_count].is_return) {
+                Value result = eval_string_lease_close(&lease_frame,
+                    merged_values[merged_count]);
+                release_record_literal_fields(overrides, override_values, oi);
+                if (owns_base) nl_record_release(base_sv);
+                free(merged_names);
+                free(merged_values);
+                return result;
+            }
+            if (!eval_record_field_context(context, merged_names[merged_count],
+                    &merged_values[merged_count])) {
+                eval_string_lease_close(&lease_frame, create_void());
+                release_record_literal_fields(overrides, override_values, oi + 1);
+                if (owns_base) nl_record_release(base_sv);
+                free(merged_names);
+                free(merged_values);
+                return create_void();
+            }
+            merged_count++;
+        }
+        /* Prefer the declared struct_name (set by typechecker) over the
+         * base value's name, so typed spreads like 'let x: T = {..base,...}'
+         * produce a struct named T rather than whatever base's type was. */
+        const char *res_name = struct_name ? struct_name
+                             : (base_sv ? base_sv->struct_name : NULL);
+        Value result = eval_string_lease_close(&lease_frame,
+            create_struct(res_name ? res_name : "anonymous",
+                          merged_names, merged_values, merged_count));
+        release_record_literal_fields(overrides, override_values, over_count);
+        if (owns_base) nl_record_release(base_sv);
+        free(merged_names);
+        free(merged_values);
+        if (owned_record) *owned_record = true;
+        return result;
+    }
+
+    /* Get struct definition to verify field order */
+    StructDef *struct_def = env_get_struct(env, struct_name);
+    if (!struct_def) {
+        fprintf(stderr, "Error: Undefined struct '%s'\n", struct_name);
+        return create_void();
+    }
+
+
+    /* Allocate arrays for field names and values */
+    char **field_names = malloc(sizeof(char*) * field_count);
+    Value *field_values = malloc(sizeof(Value) * field_count);
+
+
+    /* Evaluate each field value */
+    ASTNode **fields = expr->as.struct_literal.field_values;
+    EvalStringLeaseFrame lease_frame;
+    eval_string_lease_init(&lease_frame);
+    int last_mutating = eval_string_lease_last_mutating(fields, field_count);
+    for (int i = 0; i < field_count; i++) {
+        field_names[i] = expr->as.struct_literal.field_names[i];
+        field_values[i] = eval_string_operand(fields[i], env, NULL, NULL,
+                                              &lease_frame, true, i < last_mutating);
+        if (field_values[i].is_return) {
+            Value result = eval_string_lease_close(&lease_frame, field_values[i]);
+            release_record_literal_fields(fields, field_values, i);
+            free(field_names);
+            free(field_values);
+            return result;
+        }
+        if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
+            eval_string_lease_close(&lease_frame, create_void());
+            release_record_literal_fields(fields, field_values, i + 1);
+            free(field_names);
+            free(field_values);
+            return create_void();
+        }
+    }
+
+
+    /* Create struct value */
+    Value result = eval_string_lease_close(&lease_frame,
+        create_struct(struct_name, field_names, field_values, field_count));
+    release_record_literal_fields(fields, field_values, field_count);
+    if (owned_record) *owned_record = true;
+
+    /* I release the staging arrays after copying the fields. */
+    free(field_names);
+    free(field_values);
+
+
+    return result;
 }
 
 static Value eval_expression(ASTNode *expr, Environment *env) {
@@ -5768,7 +6028,13 @@ static Value eval_expression_with_ownership(ASTNode *expr, Environment *env,
 static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
                                          bool *owned_record, bool *owned_callable,
                                          EvalArrayTemps *arrays) {
+    return eval_expression_with_string_owner(expr, env, owned_record, owned_callable, arrays, NULL);
+}
+
+static Value eval_expression_with_string_owner(ASTNode *expr, Environment *env,
+        bool *owned_record, bool *owned_callable, EvalArrayTemps *arrays, bool *owned_string) {
     if (owned_callable) *owned_callable = false;
+    if (owned_string) *owned_string = false;
     if (!expr) return create_void();
 
 
@@ -5780,6 +6046,7 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
             return create_float(expr->as.float_val);
 
         case AST_STRING: {
+            if (owned_string) *owned_string = true;
             /* #1298: without a backslash, decoding returns an identical copy. */
             if (!strchr(expr->as.string_val, '\\')) return create_string(expr->as.string_val);
             char *unescaped = nl_unescape_string(expr->as.string_val);
@@ -5854,12 +6121,16 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
             return create_void();
         }
 
-        case AST_PREFIX_OP:
-            return eval_prefix_op(expr, env);
+        case AST_PREFIX_OP: {
+            Value result = eval_prefix_op(expr, env);
+            if (owned_string) *owned_string = !result.is_return && result.type == VAL_STRING &&
+                expr->as.prefix_op.op == TOKEN_PLUS;
+            return result;
+        }
 
         case AST_CALL:
             if (expr->as.call.borrow_mode) return eval_expression(expr->as.call.args[0], env);
-            return eval_call(expr, env, owned_record, owned_callable, arrays);
+            return eval_call(expr, env, owned_record, owned_callable, arrays, owned_string);
 
         case AST_MODULE_QUALIFIED_CALL: {
             const char *module_alias = expr->as.module_qualified_call.module_alias;
@@ -5894,14 +6165,16 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
                 ? &arguments : NULL;
             EvalStringLeaseFrame lease_frame;
             eval_string_lease_init(&lease_frame);
+            bool consumes_strings = eval_sync_user_function(func);
             int last_mutating = eval_string_lease_last_mutating(
                 expr->as.module_qualified_call.args, arg_count);
             if (arg_count > 0) {
                 args = malloc(sizeof(Value) * (size_t)arg_count);
                 fresh_args = calloc((size_t)arg_count, sizeof(bool));
                 for (int i = 0; i < arg_count; i++) {
-                    args[i] = eval_expression_with_owners(expr->as.module_qualified_call.args[i], env,
-                                                          NULL, &fresh_args[i], argument_owner);
+                    args[i] = eval_string_operand(expr->as.module_qualified_call.args[i], env,
+                        &fresh_args[i], argument_owner, &lease_frame, consumes_strings,
+                        i < last_mutating);
                     if (args[i].is_return) {
                         for (int j = 0; j < i; ++j)
                             if (fresh_args[j]) free_function_value(args[j]);
@@ -5913,13 +6186,12 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
                         if (closure) release_eval_closure(closure);
                         return result;
                     }
-                    if (i < last_mutating) eval_string_lease_retain(&lease_frame, args[i]);
                 }
             }
 
             Value result = eval_string_lease_close(&lease_frame,
                 call_function_at(qualified_name, args, arg_count, env,
-                                 expr->line, expr->column, closure, arrays));
+                                 expr->line, expr->column, closure, arrays, true, owned_string));
             eval_array_temps_close(&arguments, env, result, arrays);
             if (closure) release_eval_closure(closure);
             for (int i = 0; i < arg_count; ++i)
@@ -6055,213 +6327,8 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
                                                owned_record, owned_callable, arrays);
         }
 
-        case AST_STRUCT_LITERAL: {
-            /* Evaluate struct literal: Point { x: 10, y: 20 } */
-            
-            const char *struct_name = expr->as.struct_literal.struct_name;
-            int field_count = expr->as.struct_literal.field_count;
-
-            /* Union variant construction is currently parsed as a struct literal with a dotted name:
-             *   UnionName.Variant { ... }
-             * If UnionName is a known union, evaluate it as a union value.
-             */
-            if (struct_name) {
-                const char *dot = strchr(struct_name, '.');
-                if (dot) {
-                    char union_name_buf[256];
-                    size_t union_len = (size_t)(dot - struct_name);
-                    if (union_len > 0 && union_len < sizeof(union_name_buf)) {
-                        memcpy(union_name_buf, struct_name, union_len);
-                        union_name_buf[union_len] = '\0';
-                        const char *variant_name = dot + 1;
-
-                        UnionDef *udef = env_get_union(env, union_name_buf);
-                        if (udef) {
-                            int variant_idx = env_get_union_variant_index(env, union_name_buf, variant_name);
-                            if (variant_idx < 0) {
-                                fprintf(stderr, "Error: Unknown variant '%s' in union '%s'\n", variant_name, union_name_buf);
-                                return create_void();
-                            }
-
-                            if (field_count != udef->variant_field_counts[variant_idx]) {
-                                fprintf(stderr, "Error: Variant '%s.%s' expects %d fields, got %d\n",
-                                        union_name_buf, variant_name, udef->variant_field_counts[variant_idx], field_count);
-                                return create_void();
-                            }
-
-                            Value *field_values = NULL;
-                            EvalStringLeaseFrame lease_frame;
-                            eval_string_lease_init(&lease_frame);
-                            int last_mutating = eval_string_lease_last_mutating(
-                                expr->as.struct_literal.field_values, field_count);
-                            if (field_count > 0) {
-                                field_values = malloc(sizeof(Value) * field_count);
-                                for (int i = 0; i < field_count; i++) {
-                                    field_values[i] = eval_expression(expr->as.struct_literal.field_values[i], env);
-                                    if (field_values[i].is_return) {
-                                        Value result = eval_string_lease_close(&lease_frame, field_values[i]);
-                                        free(field_values);
-                                        return result;
-                                    }
-                                    if (i < last_mutating)
-                                        eval_string_lease_retain(&lease_frame, field_values[i]);
-                                }
-                            }
-
-                            Value result = eval_string_lease_close(&lease_frame,
-                                create_union(union_name_buf, variant_idx, variant_name,
-                                             expr->as.struct_literal.field_names, field_values, field_count));
-
-                            if (field_values) free(field_values);
-                            return result;
-                        }
-                    }
-                }
-            }
-            
-            
-            /* Handle spread syntax: {..base, extra: val}
-             * Note: struct_name may be non-NULL here if the typechecker inferred the
-             * target type from a 'let x: T = {..base, ...}' declaration. We must
-             * handle spread regardless of whether struct_name is set. */
-            if (expr->as.struct_literal.spread_source) {
-                bool owns_base = false;
-                Value base_val = eval_expression_with_ownership(
-                    expr->as.struct_literal.spread_source, env, &owns_base, NULL);
-                if (base_val.is_return) return base_val;
-                StructValue *base_sv = base_val.type == VAL_STRUCT ? base_val.as.struct_val : NULL;
-                int base_count = base_sv ? base_sv->field_count : 0;
-                const char *context_name = struct_name ? struct_name :
-                    (base_sv ? base_sv->struct_name : NULL);
-                StructDef *context = context_name ? env_get_struct(env, context_name) : NULL;
-                int over_count = expr->as.struct_literal.field_count;
-                int merged_cap = base_count + over_count;
-                char **merged_names  = malloc(sizeof(char*) * (merged_cap + 1));
-                Value *merged_values = malloc(sizeof(Value) * (merged_cap + 1));
-                int merged_count = 0;
-                ASTNode **overrides = expr->as.struct_literal.field_values;
-                EvalStringLeaseFrame lease_frame;
-                eval_string_lease_init(&lease_frame);
-                bool any_override_mutates = false;
-                for (int oi = 0; oi < over_count; oi++) {
-                    if (eval_lease_sibling_may_mutate(overrides[oi])) {
-                        any_override_mutates = true;
-                        break;
-                    }
-                }
-                /* Copy base fields not overridden */
-                for (int bi = 0; bi < base_count; bi++) {
-                    bool overridden = false;
-                    for (int oi = 0; oi < over_count; oi++) {
-                        if (strcmp(base_sv->field_names[bi],
-                                   expr->as.struct_literal.field_names[oi]) == 0) {
-                            overridden = true; break;
-                        }
-                    }
-                    if (!overridden) {
-                        merged_names[merged_count]  = base_sv->field_names[bi];
-                        merged_values[merged_count] = base_sv->field_values[bi];
-                        if (any_override_mutates)
-                            eval_string_lease_retain(&lease_frame, merged_values[merged_count]);
-                        merged_count++;
-                    }
-                }
-                /* Add override/new fields */
-                Value *override_values = merged_values + merged_count;
-                int last_mutating = eval_string_lease_last_mutating(overrides, over_count);
-                for (int oi = 0; oi < over_count; oi++) {
-                    merged_names[merged_count]  = expr->as.struct_literal.field_names[oi];
-                    merged_values[merged_count] = eval_expression(overrides[oi], env);
-                    if (merged_values[merged_count].is_return) {
-                        Value result = eval_string_lease_close(&lease_frame,
-                            merged_values[merged_count]);
-                        release_record_literal_fields(overrides, override_values, oi);
-                        if (owns_base) nl_record_release(base_sv);
-                        free(merged_names);
-                        free(merged_values);
-                        return result;
-                    }
-                    if (!eval_record_field_context(context, merged_names[merged_count],
-                            &merged_values[merged_count])) {
-                        eval_string_lease_close(&lease_frame, create_void());
-                        release_record_literal_fields(overrides, override_values, oi + 1);
-                        if (owns_base) nl_record_release(base_sv);
-                        free(merged_names);
-                        free(merged_values);
-                        return create_void();
-                    }
-                    if (oi < last_mutating)
-                        eval_string_lease_retain(&lease_frame, merged_values[merged_count]);
-                    merged_count++;
-                }
-                /* Prefer the declared struct_name (set by typechecker) over the
-                 * base value's name, so typed spreads like 'let x: T = {..base,...}'
-                 * produce a struct named T rather than whatever base's type was. */
-                const char *res_name = struct_name ? struct_name
-                                     : (base_sv ? base_sv->struct_name : NULL);
-                Value result = eval_string_lease_close(&lease_frame,
-                    create_struct(res_name ? res_name : "anonymous",
-                                  merged_names, merged_values, merged_count));
-                release_record_literal_fields(overrides, override_values, over_count);
-                if (owns_base) nl_record_release(base_sv);
-                free(merged_names);
-                free(merged_values);
-                if (owned_record) *owned_record = true;
-                return result;
-            }
-
-            /* Get struct definition to verify field order */
-            StructDef *struct_def = env_get_struct(env, struct_name);
-            if (!struct_def) {
-                fprintf(stderr, "Error: Undefined struct '%s'\n", struct_name);
-                return create_void();
-            }
-            
-            
-            /* Allocate arrays for field names and values */
-            char **field_names = malloc(sizeof(char*) * field_count);
-            Value *field_values = malloc(sizeof(Value) * field_count);
-            
-            
-            /* Evaluate each field value */
-            ASTNode **fields = expr->as.struct_literal.field_values;
-            EvalStringLeaseFrame lease_frame;
-            eval_string_lease_init(&lease_frame);
-            int last_mutating = eval_string_lease_last_mutating(fields, field_count);
-            for (int i = 0; i < field_count; i++) {
-                field_names[i] = expr->as.struct_literal.field_names[i];
-                field_values[i] = eval_expression(fields[i], env);
-                if (field_values[i].is_return) {
-                    Value result = eval_string_lease_close(&lease_frame, field_values[i]);
-                    release_record_literal_fields(fields, field_values, i);
-                    free(field_names);
-                    free(field_values);
-                    return result;
-                }
-                if (!eval_record_field_context(struct_def, field_names[i], &field_values[i])) {
-                    eval_string_lease_close(&lease_frame, create_void());
-                    release_record_literal_fields(fields, field_values, i + 1);
-                    free(field_names);
-                    free(field_values);
-                    return create_void();
-                }
-                if (i < last_mutating) eval_string_lease_retain(&lease_frame, field_values[i]);
-            }
-
-
-            /* Create struct value */
-            Value result = eval_string_lease_close(&lease_frame,
-                create_struct(struct_name, field_names, field_values, field_count));
-            release_record_literal_fields(fields, field_values, field_count);
-            if (owned_record) *owned_record = true;
-
-            /* I release the staging arrays after copying the fields. */
-            free(field_names);
-            free(field_values);
-            
-            
-            return result;
-        }
+        case AST_STRUCT_LITERAL:
+            return eval_struct_literal_impl(expr, env, owned_record);
 
         case AST_FIELD_ACCESS: {
             if (expr->checked_global) {
@@ -6343,6 +6410,7 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
                     } else if (field.type == VAL_STRING) {
                         field = create_string(field.as.string_val);
                     }
+                    if (owned_string) *owned_string = field.type == VAL_STRING;
                     return field;
                 }
             }
@@ -6380,14 +6448,14 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
 
                 for (int i = 0; i < field_count; i++) {
                     field_names[i] = expr->as.union_construct.field_names[i];
-                    field_values[i] = eval_expression(expr->as.union_construct.field_values[i], env);
+                    field_values[i] = eval_string_operand(expr->as.union_construct.field_values[i], env,
+                        NULL, NULL, &lease_frame, true, i < last_mutating);
                     if (field_values[i].is_return) {
                         Value result = eval_string_lease_close(&lease_frame, field_values[i]);
                         free(field_names);
                         free(field_values);
                         return result;
                     }
-                    if (i < last_mutating) eval_string_lease_retain(&lease_frame, field_values[i]);
                 }
             }
 
@@ -6490,7 +6558,7 @@ static Value eval_expression_with_owners(ASTNode *expr, Environment *env,
             /* Blocks can be used as expressions in match arms
              * I yield the final expression and preserve function-scoped control flow.
              */
-            return eval_scoped_block(expr->as.block.statements, expr->as.block.count, env, arrays);
+            return eval_scoped_block(expr->as.block.statements, expr->as.block.count, env, arrays, NULL);
         }
 
         case AST_RETURN: {
@@ -6746,6 +6814,11 @@ static Value own_function_identifier(ASTNode *expression, Environment *env,
 /* Evaluate statement */
 static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
                                          bool *owned_callable, EvalArrayTemps *arrays) {
+    return eval_statement_with_string_return(stmt, env, owned_callable, arrays, NULL);
+}
+
+static Value eval_statement_with_string_return(ASTNode *stmt, Environment *env,
+        bool *owned_callable, EvalArrayTemps *arrays, bool *owned_string) {
     if (!stmt) return create_void();
 
     /* DAP breakpoint/step hook — fires before each statement when debugging */
@@ -7049,8 +7122,8 @@ static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
             Value result;
             bool owns_return = false;
             if (stmt->as.return_stmt.value) {
-                result = eval_expression_with_owners(stmt->as.return_stmt.value, env,
-                                                 NULL, &owns_return, arrays);
+                result = eval_expression_with_string_owner(stmt->as.return_stmt.value, env,
+                    NULL, &owns_return, arrays, owned_string);
             } else {
                 result = create_void();
             }
@@ -7065,7 +7138,8 @@ static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
         }
 
         case AST_BLOCK: {
-            return eval_scoped_block(stmt->as.block.statements, stmt->as.block.count, env, arrays);
+            return eval_scoped_block(stmt->as.block.statements, stmt->as.block.count, env, arrays,
+                                     owned_string);
         }
 
         case AST_BREAK: {
@@ -7081,11 +7155,14 @@ static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
         }
 
         case AST_PRINT: {
-            Value value = eval_expression(stmt->as.print.expr, env);
-            if (value.is_return) return value;
+            EvalStringLeaseFrame frame;
+            eval_string_lease_init(&frame);
+            Value value = eval_string_operand(stmt->as.print.expr, env, NULL, NULL, &frame,
+                                              true, false);
+            if (value.is_return) return eval_string_lease_close(&frame, value);
             print_value(value);
             if (stmt->as.print.is_println) printf("\n");
-            return create_void();
+            return eval_string_lease_close(&frame, create_void());
         }
 
         case AST_ASSERT: {
@@ -7138,7 +7215,7 @@ static Value eval_statement_with_owners(ASTNode *stmt, Environment *env,
         case AST_UNSAFE_BLOCK: {
             /* Unsafe blocks are treated like regular blocks in the interpreter */
             return eval_scoped_block(stmt->as.unsafe_block.statements, stmt->as.unsafe_block.count,
-                                     env, arrays);
+                                     env, arrays, NULL);
         }
 
         case AST_STRUCT_DEF:
@@ -7557,7 +7634,7 @@ bool run_program(ASTNode *program, Environment *env) {
 /* Call a function by name with arguments */
 static Value call_function_at(const char *name, Value *args, int arg_count,
                              Environment *env, int line, int column, EvalClosure *closure,
-                             EvalArrayTemps *arrays) {
+                             EvalArrayTemps *arrays, bool source_call, bool *owned_string) {
     /* Check if this is a generic list function (List_TypeName_new, List_TypeName_push, etc.) */
     if (strncmp(name, "List_", 5) == 0) {
         /* Extract element type name and operation from function name */
@@ -7704,7 +7781,10 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     const char *saved_owned_function_return = g_eval_owned_function_return;
     g_eval_owned_function_return = NULL;
     EvalArrayTemps locals = eval_array_temps_open();
-    Value result = eval_statement_with_owners(func->body, env, NULL, &locals);
+    bool owns_return_string = false;
+    bool sync_user = eval_sync_user_function(func);
+    Value result = eval_statement_with_string_return(func->body, env, NULL, &locals,
+                                                     sync_user ? &owns_return_string : NULL);
     const char *owned_function_return = g_eval_owned_function_return;
     g_eval_owned_function_return = saved_owned_function_return;
     g_eval_return_target = saved_return_target;
@@ -7712,10 +7792,14 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     env_set_current_file(env, saved_source_file);
     tracing_pop_call();
 
-    /* Make a copy of the result if it's a string BEFORE cleaning up parameters */
+    /* I copy borrowed STRING results before cleanup and preserve the host's copy. */
     Value return_value = result;
-    if (result.type == VAL_STRING) {
+    if (result.type == VAL_STRING && (!owns_return_string || !source_call)) {
         return_value = create_string(result.as.string_val);
+        if (owns_return_string) {
+            if (gc_is_managed(result.as.string_val)) gc_release(result.as.string_val);
+            else free(result.as.string_val);
+        }
     }
     /* #1298: a host caller owns returned record names, as with create_struct. */
     if (result.type == VAL_STRUCT) nl_record_own_names(result.as.struct_val);
@@ -7754,6 +7838,8 @@ static Value call_function_at(const char *name, Value *args, int arg_count,
     env->symbol_count = original_symbol_count;
     eval_array_temps_close(&locals, env, return_value, arrays);
 
+    if (owned_string) *owned_string = sync_user && return_value.type == VAL_STRING &&
+        !return_value.is_return;
     return return_value;
 }
 
@@ -7761,7 +7847,8 @@ Value call_function(const char *name, Value *args, int arg_count, Environment *e
     /* A builtin callback inherits its invoking call. Host calls have no location. */
     return call_function_at(name, args, arg_count, env,
                             g_eval_call_site ? g_eval_call_site->line : 0,
-                            g_eval_call_site ? g_eval_call_site->column : 0, NULL, NULL);
+                            g_eval_call_site ? g_eval_call_site->column : 0,
+                            NULL, NULL, false, NULL);
 }
 
 /* ============================================================================
@@ -7786,7 +7873,8 @@ Value call_function_value(Value callable, Value *args, int arg_count, Environmen
     if (closure) closure->owners++;
     Value result = call_function_at(callable.as.function_val.function_name, args, arg_count, env,
                                      g_eval_call_site ? g_eval_call_site->line : 0,
-                                     g_eval_call_site ? g_eval_call_site->column : 0, closure, NULL);
+                                     g_eval_call_site ? g_eval_call_site->column : 0,
+                                     closure, NULL, false, NULL);
     if (closure) release_eval_closure(closure);
     return result;
 }
