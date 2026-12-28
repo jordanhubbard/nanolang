@@ -105,25 +105,53 @@ fn main() -> int {
               p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,timeout=30)
               self.assertEqual(p.returncode,0,p.stdout+p.stderr)
     def test_imported_record_identity(self):
+        compilers = self.mutation_compilers()
         with tempfile.TemporaryDirectory() as tmp:
-          root=Path(tmp)
-          (root/'left.nano').write_text('module Left\npub struct Entry { a: int }\npub fn entries() -> array<Entry> { return [Entry { a: 7 }] }\nshadow entries { assert (== (array_length (entries)) 1) }\npub fn take(values: array<Entry>) -> int { return (array_length values) }\nshadow take { assert (== (take []) 0) }\n')
-          (root/'right.nano').write_text('module Right\npub struct Entry { a: int }\n')
-          for wrong in (False,True):
-            source=root/'main.nano';output=root/'result'
-            source.write_text('module "left.nano" as left\nmodule "right.nano" as right\nfn main() -> int { let values: array<left.Entry> = (left.entries) assert (== (left.take values) 1) assert (== (left.take ['+('right' if wrong else 'left')+'.Entry { a: 3 }]) 1) return 0 }'+END)
-            for compiler in ('nanoc_c','nano_virt'):
-              with self.subTest(wrong=wrong,compiler=compiler):
-                output.write_text('prior-output');p=self.compile(compiler,source,output)
-                if wrong:
-                  self.assertNotEqual(p.returncode,0)
-                  self.assertIn(ARRAY_ELEMENT_DIAGNOSTIC, p.stdout + p.stderr)
-                  self.assertEqual(output.read_text(),'prior-output')
-                else:
-                  self.assertEqual(p.returncode,0,p.stdout+p.stderr)
-                  cmd=[output] if compiler=='nanoc_c' else [ROOT/'bin/nano_vm',output]
-                  p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True,timeout=30)
-                  self.assertEqual(p.returncode,0,p.stdout+p.stderr)
+            root = Path(tmp)
+            (root / 'left.nano').write_text('''module Left
+pub struct Entry { a: int }
+pub fn entries() -> array<Entry> { return [Entry { a: 7 }] }
+shadow entries { assert (== (array_length (entries)) 1) }
+pub fn take(values: array<Entry>) -> int { return (array_length values) }
+shadow take { assert (== (take []) 0) }
+''')
+            (root / 'right.nano').write_text('module Right\npub struct Entry { a: int }\n')
+            for owners in (('left',), ('right',), ('left', 'right')):
+                source = root / 'main.nano'
+                elements = ', '.join(f'{owner}.Entry {{ a: 3 }}' for owner in owners)
+                source.write_text(f'''module "left.nano" as left
+module "right.nano" as right
+fn main() -> int {{
+    let values: array<left.Entry> = (left.entries)
+    assert (== (left.take values) 1)
+    assert (== (left.take [{elements}]) {len(owners)})
+    return 0
+}}
+''' + END)
+                for compiler in compilers:
+                    with self.subTest(owners=owners, compiler=compiler):
+                        output = root / compiler
+                        prior = b'prior-output\0'
+                        output.write_bytes(prior)
+                        result = self.compile(compiler, source, output)
+                        diagnostics = result.stdout + result.stderr
+                        if 'right' in owners:
+                            self.assertNotEqual(result.returncode, 0, diagnostics)
+                            if compiler == 'selfhost':
+                                self.assertIn('NSType checking failed', diagnostics)
+                                self.assertIn(
+                                    'I require each array literal element to match its declared storage type.',
+                                    diagnostics,
+                                )
+                            else:
+                                self.assertIn(ARRAY_ELEMENT_DIAGNOSTIC, diagnostics)
+                            self.assertEqual(output.read_bytes(), prior)
+                        else:
+                            self.assertEqual(result.returncode, 0, diagnostics)
+                            command = [output] if compiler == 'nanoc_c' else [ROOT / 'bin/nano_vm', output]
+                            run = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=30)
+                            self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+
     def test_declared_push_keeps_its_result_identity(self):
         text=DECL+'''fn array_push(ignored: array<First>, item: First) -> array<Second> {
  return [Second { a: item.a }]
