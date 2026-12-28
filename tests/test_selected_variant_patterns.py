@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from tests.affine_test_support import compile_product, native_compilers
 from tests import test_affine_generic_identity as generic
 
 DECL = '''union Choice { Some { number: int, text: string }, Other { number: int, text: string }, None {} }
@@ -19,13 +20,13 @@ shadow read { let value: Choice = Choice.Some { number: 7, text: "kept" } assert
 fn main() -> int { let value: Choice = Choice.Some { number: 9, text: "kept" } return (- (read value) 9) }
 shadow main { assert (== (main) 0) }
 '''
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-variant-pattern-') as tmp:
                 root = Path(tmp)
                 program, output = root / 'main.nano', root / 'program'
                 program.write_text(source)
                 output.write_bytes(b'prior artifact')
-                p = subprocess.run([str(generic.COMPILER_ROOT / compiler), str(program), '-o', str(output)], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                p = compile_product(compiler, "native", program, output)
                 if accepted:
                     self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
                     run = subprocess.run([str(output)], capture_output=True, text=True, timeout=10)

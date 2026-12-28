@@ -1,8 +1,8 @@
 """I retain concrete union payload types during recursive native literal emission."""
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
+from tests.affine_test_support import compile_product, native_compilers
 from tests import test_affine_generic_identity as generic
 
 class UnionLiteralContext(unittest.TestCase):
@@ -54,13 +54,13 @@ shadow main { assert (== (main) 0) }
 ''')
 
     def reject(self, source):
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-union-context-') as tmp:
                 root = Path(tmp)
                 program, output = root / 'main.nano', root / 'program'
                 program.write_text(source)
                 output.write_bytes(b'prior artifact')
-                result = subprocess.run([str(generic.COMPILER_ROOT / compiler), str(program), '-o', str(output)], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, "native", program, output)
                 self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
                 self.assertEqual(output.read_bytes(), b'prior artifact')
 

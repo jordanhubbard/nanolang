@@ -72,11 +72,18 @@ jobs:
           sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize >> .test_output/emitter-deadline/host.txt 2>/dev/null \
             || nproc >> .test_output/emitter-deadline/host.txt
 
+      - name: Verify the Python YAML dependency
+        run: |
+          if ! python3 -c 'import yaml' 2>/dev/null; then
+            python3 -m pip install --user pyyaml \
+              || python3 -m pip install --user --break-system-packages pyyaml
+          fi
+          python3 -c 'import yaml'
+
       - name: Build C seed and emitter test tools
         timeout-minutes: 30
         run: |
           set -o pipefail
-          python3 -c 'import yaml' || python3 -m pip install --break-system-packages --user pyyaml
           make -f Makefile.gnu -j2 CC="${CC:-cc}" bin/nanoc_c nanoisa_dump nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/emitter-deadline/build.log
 

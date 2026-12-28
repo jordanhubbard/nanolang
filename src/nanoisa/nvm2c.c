@@ -10264,6 +10264,8 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
     return b.data;
 
 fail:
+    /* I report shape failures even when a caller stops before checking the graph. */
+    if (!b.failed) shape_ok(&b);
     free(kinds);
     free(rec_fields);
     free(inference);

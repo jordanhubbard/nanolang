@@ -100,6 +100,17 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
 - [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
 
+## My post-integration qualification after #1877 ([#1878](https://github.com/jordanhubbard/nanolang/issues/1878))
+
+- [x] I restore the shared affine compiler routes from `397616ba5606` for my original generic-record rejection and neighboring native fixtures. All 66 original methods pass locally through the C seed and NanoVirt routes with their diagnostic and prior-output assertions. My [Ubuntu compiler-contracts replay](https://github.com/jordanhubbard/nanolang/actions/runs/52174109230/job/161335890105) passes on the originating repair.
+- [ ] I replay the complete compiler-contracts corpus with the repaired harness and fresh Stage 1 and Stage 2 providers at the integrated revision on Linux and Darwin.
+- [x] I take the qualified receiver's nominal type from its checked global declaration. I reproduce E001 in both original NanoVirt cases and pass all 29 imported-global methods on Ubuntu arm64, including the verified VM and ASan/UBSan native routes.
+- [ ] I replay my full retirement gate on both hosts with #986, #1666, and #1860. My [integrated Darwin retirement job](https://github.com/jordanhubbard/nanolang/actions/runs/52175781407/job/161341341097) reports E001 for the field receiver in both original imported-record cases.
+- [ ] I replay my original transient and persistent native record-map allocation sweeps with #1860 and #1053. My [integrated Linux record-map job](https://github.com/jordanhubbard/nanolang/actions/runs/52175781407/job/161341341004) reaches line 28 after the shape allocation fails without leaving a diagnostic.
+- [ ] I requalify my original source 869 collection matrix with #1127 on Linux and Darwin. My [paired collection run](https://github.com/jordanhubbard/nanolang/actions/runs/52145073093) reports multiple failed steps on both hosts. My unchanged grouped-match build reaches the ten-second shadow limit on both. The last started shadow is `nisa_emit_indirect_call` on [Ubuntu](https://github.com/jordanhubbard/nanolang/actions/runs/52145073093/job/161242682751) and `nisa_emit_union_context` on [Darwin](https://github.com/jordanhubbard/nanolang/actions/runs/52145073093/job/161242682951).
+- [ ] I verify my YAML dependency before building the emitter and require a passing Darwin workflow check.
+- [ ] I replay my standalone emitter gates with #1298. In my [Darwin receipt](https://github.com/jordanhubbard/nanolang/actions/runs/52161409825/artifacts/17996614640), PyYAML installs after the initial import probe. All three standalone invocations reach my ten-second shadow limit. My traced setup and all 12 methods of my separate suite pass. The [paired Ubuntu job](https://github.com/jordanhubbard/nanolang/actions/runs/52161409825/job/161294969447) passes.
+
 ## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
 
 - [x] I restore the artifact-string lifetime assertions with an explicit unsafe `file_write` boundary. My shadow, VM and native runs pass on Ubuntu x64.

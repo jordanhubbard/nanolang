@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from tests import test_affine_generic_identity as generic
+from tests.affine_test_support import compile_product, native_compilers
 
 PREFIX = '''resource struct Handle { fd: int }
 union Choice { Some { left: Handle, right: Handle, label: string }, Plain { number: int }, None {} }
@@ -33,13 +33,13 @@ shadow main { assert (== (main) 0) }
         self.program(source, accepted)
 
     def program(self, source, accepted, diagnostics=None):
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-selected-owner-') as tmp:
                 root = Path(tmp)
                 program, output = root/'main.nano', root/'program'
                 program.write_text(source)
                 output.write_bytes(b'prior artifact')
-                result = subprocess.run([str(generic.COMPILER_ROOT/compiler), str(program), '-o', str(output)], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, "native", program, output)
                 if accepted:
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                     run = subprocess.run([str(output)], capture_output=True, text=True, timeout=10)
