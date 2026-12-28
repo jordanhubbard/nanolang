@@ -18,12 +18,11 @@
 
 #include "generated/compiler_schema.h"
 
-/* Backtrace support for assertions */
-#ifdef __APPLE__
+/* I use the libc backtrace API where libc provides it. */
+#if defined(__APPLE__) || defined(__GLIBC__)
 #include <execinfo.h>
-#include <unistd.h>
-#elif defined(__linux__)
-#include <execinfo.h>
+#endif
+#if defined(__APPLE__) || defined(__linux__)
 #include <unistd.h>
 #endif
 
@@ -1437,7 +1436,7 @@ static inline int safe_printf(const char *format, ...) {
 
 /* Print backtrace to stderr */
 static inline void print_backtrace(void) {
-#if defined(__APPLE__) || defined(__linux__)
+#if defined(__APPLE__) || defined(__GLIBC__)
     void *array[64];
     int size = backtrace(array, 64);
     char **symbols = backtrace_symbols(array, size);

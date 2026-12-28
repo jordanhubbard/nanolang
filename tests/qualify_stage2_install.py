@@ -58,7 +58,7 @@ def qualify(make, cc, evidence):
             raise RuntimeError('I require the installed host libraries to match my bootstrap receipt.')
         (evidence / 'host-checksums.json').write_text(json.dumps(actual, indent=2, sort_keys=True) + '\n')
 
-        env = {'PATH': os.defpath, 'LC_ALL': 'C'}
+        env = {'PATH': os.defpath, 'LC_ALL': 'C', 'CC': cc}
         compiler = relocated / 'bin/nanoc'
         trace = evidence / 'libraries.log'
         if sys.platform == 'darwin':
