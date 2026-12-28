@@ -940,6 +940,7 @@ void env_define_var_with_type_info(Environment *env, const char *name, Type type
     sym.value = value;
     sym.is_global = false;
     sym.global_declaration = NULL;
+    sym.inferred_opaque_field_names = NULL;
     sym.is_used = false;  /* Initialize as unused */
     sym.is_resource = false;  /* Will be set by type checker if type is a resource struct */
     sym.resource_state = RESOURCE_UNUSED;  /* Initialize resource state */
@@ -1412,7 +1413,8 @@ bool env_array_push_is_builtin(Environment *env, int line, int column) {
 const char *env_array_operation(Environment *env, ASTNode *call) {
     if (!call || call->type != AST_CALL || call->as.call.func_expr) return "";
     const char *name = call->as.call.name;
-    if (!name || (!builtin_is_array_operation(name) && strcmp(name, "array_concat"))) return "";
+    if (!name || (!builtin_is_array_operation(name) &&
+                  strcmp(name, "array_concat") && strcmp(name, "array_slice"))) return "";
     if (env_get_var_visible_at(env, name, call->line, call->column)) return "";
     Function *function = env_get_function_at(env, name, call->line, call->column);
     if (function && (function->body || function->is_extern)) return "";

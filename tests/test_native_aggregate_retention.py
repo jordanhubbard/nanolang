@@ -107,7 +107,8 @@ class NativeAggregateRetention(unittest.TestCase):
             source.write_text('#define main nano_program_main\n' + source.read_text() + r'''
 #undef main
 int main(void) {
-    int64_t ints[] = {42}; narr_s a = {ints, 1, NULL};
+    int64_t ints[] = {42};
+    narr_s a = {.data = ints, .len = 1, .owner = NULL, .legacy_byte_words = 0};
     const char *texts[] = {"literal"}; nsarr_s s = {texts, 1, NULL};
     nrec_t records[1] = {{.n=1}}; records[0].f[0] = 77;
     nrarr_s r = {records, 1, NULL};

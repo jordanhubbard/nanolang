@@ -82,9 +82,10 @@ class RecordArrayPublic(unittest.TestCase):
             self.assertLessEqual(total,240 if mutation else 200,observed_stdout.decode(errors='replace'))
         receipt = run('public-api', [str(ROOT / 'bin/test_record_array_public'), str(artifacts)])
         self.assertIn(b'public record-array checks', receipt.stdout)
-        sources = sorted([*artifacts.glob('array-*.c'), *artifacts.glob('flow-*.c'),
+        sources = sorted([*artifacts.glob('array-*.c'), *artifacts.glob('union-prefix-*.c'),
+                          *artifacts.glob('flow-*.c'),
                           *artifacts.glob('mutation-*.c')])
-        self.assertEqual(len(sources), 15)
+        self.assertEqual(len(sources), 20)
         sources.append(artifacts/'branch-uninitialized.c')
         failures=sorted(artifacts.glob('failure-mutation-*.c'))
         self.assertEqual(len(failures),15)

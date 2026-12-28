@@ -42,5 +42,32 @@
   "test_selections_changed": false,
   "assertions_changed": false,
   "timeouts_changed": false,
-  "ruleset_changed": false
+  "ruleset_changed": false,
+  "patch_deferrals": {
+    "release": "v5.1.1",
+    "review_issue": 1280,
+    "approved": true,
+    "sources": [
+      "https://github.com/jordanhubbard/nanolang/pull/1609",
+      "https://github.com/jordanhubbard/nanolang/issues/1610"
+    ],
+    "assignments": [
+      {
+        "number": 1378,
+        "delivery": "v5.2.0",
+        "milestone_number": 4,
+        "original_title": "Complete and CI-qualify my full make test suite (exceeds 4 h; two known failures)",
+        "reviewed_body_sha256": "398aa044d5f938136159c99d76e6e8a3b0eef1b3e00a6c69a7e430661a1f84a8",
+        "reviewed_labels": []
+      },
+      {
+        "number": 1383,
+        "delivery": "v5.2.0",
+        "milestone_number": 4,
+        "original_title": "Make my Memory Sanitizers job finish inside its 120 minute step budget",
+        "reviewed_body_sha256": "b2d0a774cce53ce6c7ce17766563a6f3e92ea0996d1e37dc01d7d0cc47b89aa5",
+        "reviewed_labels": []
+      }
+    ]
+  }
 }

@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """I bootstrap raw NanoISA generations, then translate their native products."""
 import argparse
+import errno
 import hashlib
 import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -171,12 +173,7 @@ class Bootstrap:
         source = self.work / f'{label}.c'
         binary = self.work / label
         self.run(label + '-translate', [self.root / 'bin/nvm2c', module, '-o', source])
-        host_flags = ['-rdynamic', '-ldl'] if sys.platform.startswith('linux') else (
-            ['-Wl,-E'] if sys.platform.startswith('freebsd') else [])
-        command = self.manifest['compiler'] + ['-std=c11'] + self.manifest['cflags']
-        command += [str(source), str(self.root / 'bin/nano_aot_runtime.o'), '-lm']
-        command += host_flags + self.manifest['ldflags'] + ['-o', str(binary)]
-        self.run(label + '-native', command)
+        self.run(label + '-native', self.native_command(source, binary))
         # I keep the seed's compiler identity for dependency shadow cache checks.
         # Native product compilation is allowed here, after the VM generation.
         hello = self.work / (label + '-hello')
@@ -184,6 +181,13 @@ class Bootstrap:
                                          '-o', hello], self.guarded_environment())
         self.run(label + '-hello-execute', [hello])
         return self.record_artifact(binary, f'nanoc_{label}')
+
+    def native_command(self, source, binary):
+        host_flags = ['-rdynamic', '-ldl'] if sys.platform.startswith('linux') else (
+            ['-Wl,-E'] if sys.platform.startswith('freebsd') else [])
+        return [*self.manifest['compiler'], '-std=c11', *self.manifest['cflags'],
+                str(source), str(self.root / 'bin/nano_aot_runtime.o'), '-lm',
+                *host_flags, *self.manifest['ldflags'], '-o', str(binary)]
 
     def stage1(self):
         base = self.root / 'obj/bootstrap-nanoisa'
@@ -236,14 +240,17 @@ class Bootstrap:
         self.manifest['phase'] = 'stage1'
         self.publish_receipt()
 
-    def load(self):
+    def read_receipt(self):
         self.manifest = json.loads(self.receipt.read_text())
         if self.manifest.get('version') != 1 or self.manifest.get('root') != str(self.root):
             raise RuntimeError('I require a bootstrap receipt for this checkout.')
+        self.work = Path(self.manifest['work'])
+
+    def load(self):
+        self.read_receipt()
         if self.manifest.get('shadow_timeout_seconds') != self.shadow_timeout:
             raise RuntimeError('I require the recorded bootstrap shadow deadline; '
                                'use --shadow-timeout with the Stage 1 setting.')
-        self.work = Path(self.manifest['work'])
         self.check_inputs()
 
     def stage2(self):
@@ -278,10 +285,63 @@ class Bootstrap:
         print('I have not established reproducibility across clean environments or proved compiler semantic correctness.')
         self.publish_receipt()
 
+    def install(self, prefix):
+        self.read_receipt()
+        if self.manifest['phase'] != 'stage2' or not (self.root / '.bootstrap3.built').is_file():
+            raise RuntimeError('I require `make bootstrap3` before `make install`.')
+        self.check_inputs()
+        self.check_artifacts(['nanoc_stage2.nvm'])
+        hosts = self.manifest['hosts']
+        libraries = sorted(Path(path) for path in pinned_host_libraries(self.root, hosts).values())
+        if not libraries:
+            raise RuntimeError('I require the recorded Stage 2 host libraries for installation.')
+        checksums = {path.name: hosts[str(path)] for path in libraries}
+        generation = hashlib.sha256(json.dumps(checksums, sort_keys=True).encode()).hexdigest()
+        relative_closure = Path('lib/nanolang/compiler-hosts') / generation
+        closure = prefix / relative_closure
+        closure.parent.mkdir(parents=True, exist_ok=True)
+        bindir = prefix / 'bin'
+        bindir.mkdir(parents=True, exist_ok=True)
+        if sys.platform.startswith('linux'):
+            artifact_directory = relative_closure
+        else:
+            loader_dir = '@loader_path' if sys.platform == 'darwin' else '$ORIGIN'
+            artifact_directory = f'{loader_dir}/../{relative_closure}'
+        define = f'-DNVM2C_ARTIFACT_DIRECTORY="{artifact_directory}"'
+
+        with tempfile.TemporaryDirectory(prefix='.nanoc-', dir=bindir) as directory, \
+                tempfile.TemporaryDirectory(prefix='.hosts-', dir=closure.parent) as host_directory:
+            source = Path(directory) / 'nanoc.c'
+            binary = Path(directory) / 'nanoc'
+            staged = Path(host_directory) / generation
+            staged.mkdir()
+            staged.chmod(0o755)
+            for library in libraries:
+                shutil.copyfile(library, staged / library.name)
+                (staged / library.name).chmod(0o755)
+                if digest(staged / library.name) != checksums[library.name]:
+                    raise RuntimeError(f'I found changed host-library bytes in {library}.')
+
+            subprocess.run([self.root / 'bin/nvm2c', self.root / 'bin/nanoc_stage2.nvm', '-o', source],
+                           cwd=self.root, check=True, timeout=self.timeout)
+            subprocess.run([*self.native_command(source, binary), define],
+                           cwd=self.root, check=True, timeout=self.timeout)
+            binary.chmod(0o755)
+            try:
+                staged.rename(closure)
+            except OSError as error:
+                if error.errno not in (errno.EEXIST, errno.ENOTEMPTY):
+                    raise
+                if any(digest(closure / name) != checksum for name, checksum in checksums.items()):
+                    raise RuntimeError(f'I found changed host-library bytes in {closure}.') from error
+            binary.replace(bindir / 'nanoc')
+        print(f'I installed the verified Stage 2 host libraries in {closure}.')
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('stage', choices=('stage1', 'stage2', 'verify'))
+    parser.add_argument('stage', choices=('stage1', 'stage2', 'verify', 'install'))
+    parser.add_argument('--prefix', type=Path, help='I require an installation prefix for install.')
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--shadow-timeout', type=int,
                         help='I bound the complete shadow suite to 1–300 seconds '
@@ -289,8 +349,14 @@ def main():
     args = parser.parse_args()
     if args.timeout <= 0:
         parser.error('I require a positive stage timeout.')
+    if (args.stage == 'install') != (args.prefix is not None):
+        parser.error('I require --prefix with install.')
     try:
-        getattr(Bootstrap(ROOT, args.timeout, args.shadow_timeout), args.stage)()
+        bootstrap = Bootstrap(ROOT, args.timeout, args.shadow_timeout)
+        if args.stage == 'install':
+            bootstrap.install(args.prefix.resolve())
+        else:
+            getattr(bootstrap, args.stage)()
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(str(error), file=sys.stderr)
         return 1
