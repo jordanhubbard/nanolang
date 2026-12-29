@@ -384,7 +384,9 @@ class CycleTests(unittest.TestCase):
                 "version_line": f"litai {pin['version']} (publication unverified; git {pin['git_commit']})"}
         facts = {"authority_review": "current", "release_authority": "original-source", "problems": []}
         with mock.patch.object(sdlc, "bootstrap", return_value=boot), \
-                mock.patch.object(sdlc, "authority_check", return_value=facts), mock.patch("sys.stdout"):
+                mock.patch.object(sdlc, "authority_check", return_value=facts), \
+                mock.patch("sys.stdout"), mock.patch.dict(os.environ):
+            os.environ.pop("NANO_SHADOW_TIMEOUT_SECONDS", None)
             code = sdlc.run_cycle(args)
         return code, json.loads((out / "litai-sdlc-linux-amd64.json").read_text(encoding="utf-8"))
 

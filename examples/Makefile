@@ -696,7 +696,7 @@ test: $(COMPILER) $(BIN_DIR)/run_examples$(BIN_SUFFIX)$(BIN_EXT)
 	@echo "All example tests passed!"
 
 # I derive my standalone provider closure from the compiler's module manifest.
-FORTH_SEE_SOURCES = $(addprefix ../modules/forth_see/,$(shell python3 -c 'import json; print(" ".join(json.load(open("../modules/forth_see/module.json"))["c_sources"]))'))
+FORTH_SEE_SOURCES = $(addprefix ../modules/forth_see/,$(shell python3 -c 'import json; manifest = json.load(open("../modules/forth_see/module.json")); print(" ".join(manifest["c_sources"] + manifest.get("shared_c_sources", [])))'))
 FORTH_SEE_BUILD_DIR ?= ../modules/forth_see/.build
 $(FORTH_SEE_BUILD_DIR)/libforth_see.so: $(FORTH_SEE_SOURCES) ../modules/forth_see/module.json ../modules/forth_see/forth_see.h ../modules/nanoisa/nanoisa.h
 	@mkdir -p "$(@D)"

@@ -5339,3 +5339,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T00:53:16Z] I report shape allocation failures from native record-map emission and record my sanitizer qualification results (#1053, #1860). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-28T02:20:56Z] I stage my Alpine bootstrap logs and manifests for the host artifact uploader (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-28T04:03:42Z] I verify my hosted Alpine bootstrap receipt and bring the sanitizer candidate onto shared integration (#1053, #1876). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-29T20:57:13Z] I restore the standalone UTF-8 provider closure and isolate the SDLC default-budget fixture for sanitizer qualification (task:01a274ef, by:Software Engineer/software_engineer)

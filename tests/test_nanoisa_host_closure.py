@@ -18,10 +18,11 @@ class NanoisaHostClosure(unittest.TestCase):
                 with self.subTest(module=module):
                     directory = ROOT/'modules'/module
                     manifest = json.loads((directory/'module.json').read_text())
+                    sources = manifest['c_sources'] + manifest.get('shared_c_sources', [])
                     library = Path(tmp)/(module+'.so')
                     command = [os.environ.get('CC', 'cc'), '-std=c11', '-D_GNU_SOURCE',
                                '-fPIC', '-shared', '-I'+str(ROOT/'src'), '-I'+str(ROOT/'src/nanoisa'),
-                               *[str(directory/source) for source in manifest['c_sources']],
+                               *[str(directory/source) for source in sources],
                                '-lm', '-o', str(library)]
                     built = subprocess.run(command, capture_output=True, timeout=180)
                     self.assertEqual(built.returncode, 0, built.stdout+built.stderr)

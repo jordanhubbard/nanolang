@@ -52,6 +52,9 @@
     "../../src/nanovm/heap.c",
     "../../src/nanovm/heap_cycles.c"
   ],
+  "shared_c_sources": [
+    "../../src/utf8.c"
+  ],
   "ldflags": [],
   "system_packages": [],
   "dependencies": []
