@@ -5336,3 +5336,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
 - [2026-12-29T22:05:45Z] Issue #1702: add native-vs-NanoVirt/VM parity regression test (test-resource-effect-checker-parity) and Darwin macos-26 ASan qualification workflow for tests/resource_effect_checker.nano (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-29T23:26:36Z] Issue #1702: move Darwin macos-26 ASan workflow logs/artifacts to RUNNER_TEMP so make clean does not delete .test_output/1702 before shadow execution (task:01a28a83, by:Software Engineer/software_engineer)
