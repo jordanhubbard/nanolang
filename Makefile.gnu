@@ -3698,6 +3698,7 @@ test-quick: build test-empty-record-array-fields test-nominal-record-array-contr
 	@$(MAKE) --no-print-directory check-stdlib-docs
 	@$(MAKE) --no-print-directory test-forth-gforth-diff
 	@$(MAKE) --no-print-directory test-affine-selfhost
+	@$(MAKE) --no-print-directory test-projected-operands
 	@$(MAKE) --no-print-directory test-wrapper-packaged-interpreter
 	@$(MAKE) --no-print-directory test-forth-jackson
 	@$(MAKE) --no-print-directory test-scheme
@@ -3766,6 +3767,11 @@ test-units: test-cseed-extern-unsafe-context
 test-parser-parenthesized: $(COMPILER_C)
 	$(COMPILER_C) tests/parser_parenthesized.nano -o $(BIN_DIR)/parser_parenthesized_test
 	$(BIN_DIR)/parser_parenthesized_test
+
+.PHONY: test-projected-operands
+test-projected-operands: bootstrap3 nano_virt nano_vm
+	@python3 -m unittest -v tests.test_projected_operands
+test-units: test-projected-operands
 
 .PHONY: test-parser-recovery
 test-parser-recovery: $(COMPILER_C) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
