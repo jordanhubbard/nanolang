@@ -415,6 +415,136 @@ shadow main {{ assert (== (main) 0) }}
 """)
             self.assert_refusal(work, label, source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
 
+    def test_conditional_declared_record_values(self):
+        self.exercise("""struct Point { x: int }
+struct Outer { inner: Point }
+
+fn make_point() -> Point { return Point { x: 42 } }
+shadow make_point { assert (== (make_point).x 42) }
+
+fn choose_return(use_call: bool) -> Point {
+    return (if use_call { (make_point) } else { { x: 41 } })
+}
+shadow choose_return {
+    assert (== (choose_return true).x 42)
+    assert (== (choose_return false).x 41)
+}
+
+fn choose_cond(flag: bool) -> Point {
+    return (cond (flag { x: 10 }) (else { x: 20 }))
+}
+shadow choose_cond {
+    assert (== (choose_cond true).x 10)
+    assert (== (choose_cond false).x 20)
+}
+
+fn take(p: Point) -> int { return p.x }
+shadow take { assert (== (take { x: 5 }) 5) }
+
+fn apply(callback: fn(Point) -> int, flag: bool) -> int {
+    return (callback (if flag { { x: 7 } } else { { x: 8 } }))
+}
+shadow apply {
+    assert (== (apply take true) 7)
+    assert (== (apply take false) 8)
+}
+
+fn early_exit(stop: bool) -> int {
+    let point: Point = (if stop { return 99 } else { { x: 11 } })
+    return point.x
+}
+shadow early_exit {
+    assert (== (early_exit true) 99)
+    assert (== (early_exit false) 11)
+}
+
+fn main() -> int {
+    let mut point: Point = (if true { { x: 1 } } else { { x: 2 } })
+    set point (if false { { x: 3 } } else { { x: 4 } })
+    let outer: Outer = Outer { inner: (if true { { x: 9 } } else { { x: 10 } }) }
+    let direct: int = (take (if false { { x: 5 } } else { { x: 6 } }))
+    let nested: Point = (if true { (if false { { x: 12 } } else { { x: 13 } }) } else { { x: 14 } })
+    assert (== point.x 4)
+    assert (== outer.inner.x 9)
+    assert (== direct 6)
+    assert (== nested.x 13)
+    assert (== (choose_return true).x 42)
+    assert (== (choose_return false).x 41)
+    assert (== (choose_cond true).x 10)
+    assert (== (choose_cond false).x 20)
+    assert (== (apply take true) 7)
+    assert (== (early_exit true) 99)
+    assert (== (early_exit false) 11)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""", check_direct=True, expected_opcodes=("AGG_PACK", "AGG_GET"))
+
+    def test_imported_conditional_return_record(self):
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="imported-if-return-", dir=output))
+        (work / "lib.nano").write_text("""module witness_library
+pub struct Function { value: int }
+pub fn make() -> Function { return Function { value: 42 } }
+shadow make { assert (== (make).value 42) }
+""")
+        source = work / "main.nano"
+        source.write_text("""module witness_caller
+module "lib.nano" as library
+struct Function { value: int }
+
+fn choose(use_call: bool) -> library.Function {
+    return (if use_call { (library.make) } else { { value: 41 } })
+}
+shadow choose {
+    assert (== (choose true).value 42)
+    assert (== (choose false).value 41)
+}
+fn main() -> int {
+    assert (== (choose true).value 42)
+    assert (== (choose false).value 41)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+""")
+        self.exercise(None, source_path=source, check_direct=False, expected_opcodes=("AGG_PACK", "AGG_GET"))
+
+        bad = work / "bad.nano"
+        bad.write_text("""module witness_caller
+module "lib.nano" as library
+struct Function { value: int }
+
+fn choose(use_call: bool) -> library.Function {
+    return (if use_call { (library.make) } else { Function { value: 41 } })
+}
+fn main() -> int { return (- (choose false).value 41) }
+""")
+        self.assert_refusal(work, "imported-vs-local-if", bad, diagnostic=r"\b(?:E0001|E0010|E001)\b")
+
+    def test_conditional_record_refusals_preserve_output(self):
+        declarations = """struct Point { x: int }
+struct Other { x: int }
+struct Outer { inner: Point }
+fn take(p: Point) -> int { return p.x }
+"""
+        cases = (
+            ("return-wrong-named-arm", "fn choose(c: bool) -> Point { return (if c { Other { x: 1 } } else { { x: 2 } }) }\nfn main() -> int { return (choose false).x }"),
+            ("return-wrong-field-type", "fn choose(c: bool) -> Point { return (if c { Point { x: 1 } } else { { x: true } }) }\nfn main() -> int { return (choose false).x }"),
+            ("let-wrong-arm", "fn main() -> int { let p: Point = (if true { Other { x: 1 } } else { { x: 2 } }) return p.x }"),
+            ("set-wrong-arm", "fn main() -> int { let mut p: Point = { x: 1 } set p (if true { Other { x: 2 } } else { { x: 3 } }) return p.x }"),
+            ("direct-call-wrong-arm", "fn main() -> int { return (take (if true { Other { x: 1 } } else { { x: 2 } })) }"),
+            ("indirect-call-wrong-arm", "fn main() -> int { let f: fn(Point) -> int = take return (f (if true { Other { x: 1 } } else { { x: 2 } })) }"),
+            ("field-wrong-arm", "fn main() -> int { let o: Outer = Outer { inner: (if true { Other { x: 1 } } else { { x: 2 } }) } return o.inner.x }"),
+        )
+        output = ROOT / ".test_output" / self.artifact_directory
+        output.mkdir(parents=True, exist_ok=True)
+        work = Path(tempfile.mkdtemp(prefix="conditional-record-refusal-", dir=output))
+        for label, body in cases:
+            source = work / f"{label}.nano"
+            source.write_text(declarations + body + "\n")
+            self.assert_refusal(work, label, source, diagnostic=r"\b(?:E0001|E0010|E001)\b")
+
 
 class CSeedAnonymousRecords(AnonymousRecordContracts, unittest.TestCase):
     compiler = BIN / "nano_virt"
