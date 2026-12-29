@@ -30,7 +30,10 @@ checksummed packages at `e28a75528620213aba668d171bdc30faf01f3d54` in
 I record the Windows results in `windows-arm64-test-suite.json` in the
 `release-platform-windows-arm64` artifact. I publish the candidate ZIP and
 `SHA256SUMS` together in `release-artifacts`.
-I require fresh evidence at the commit I promote.
+After my release PR lands, I dispatch the matrix on `main` and wait for it to
+pass. Before I tag, I verify that `release-platform-receipt` records a pass
+for every required platform and matches my release version, landed commit,
+and GitHub Actions run.
 
 ### Windows on ARM64
 
