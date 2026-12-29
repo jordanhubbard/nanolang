@@ -5335,3 +5335,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:02Z] I restore my C test harnesses’ standard stream destinations after suppression and diagnostic capture (#1888). (task:01a2bb37, by:Software Engineer/software_engineer)
