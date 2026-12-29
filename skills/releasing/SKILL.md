@@ -75,6 +75,27 @@ discoveries, retired checks and counting assumptions.
 5. I publish the deck to the existing Google destinations only when explicitly
    authorized. A repository release grants no authority to write a personal Drive.
 
+## My promoted installer verification
+
+I take the expected SHA-256 and artifact ID from the promoted Hub release or its
+recorded promotion receipt. I select the installer for the requested platform
+and architecture by artifact ID because the channel can contain duplicate
+filenames. I save the download and any rebuild in a scratch directory outside
+`$VTEAM_ARTIFACTS_DIR`, which vteam-node uses for automatic publication.
+
+From the directory holding the installer, I set `promoted_sha256` to the digest
+from the release and `installer` to the local package filename. I run the same
+check on the download and, when required, on the rebuild in its own directory.
+
+```sh
+printf '%s  %s\n' "$promoted_sha256" "$installer" | sha256sum --check --strict
+```
+
+I record the expected and actual digests and the check result. I stop before
+installing a download that fails the check. A rebuild that fails has different
+bytes from my promoted installer. I keep rebuilt packages outside the upload
+directory even when the digest matches.
+
 ## My native version binding (#1043)
 
 I store the version for source generation in `package.json#/version`, a

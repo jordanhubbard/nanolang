@@ -1,15 +1,21 @@
 ## My v5.1.0 production promotion (#1630)
 
 - [x] Under #1630 I promote v5.1.0 developers→staging→production at a single digest. Production release `v5.1.0` (`01a28577-4eaf-7509-a427-50d6f91fb3fe`) is published with human approval (2026-12-17T19:25Z) and pins `nanolang_5.1.0_amd64.deb` sha256 `03b9209b…6b6c` (11955060 bytes), the same bytes as staging `v5.1.0-rc.1` and developers `v5.1.0-dev.1`. I downloaded the production artifact, rechecked the digest, and ran the quickstart (`apt install`, `nanoc --version` = 5.1.0, hello.nano exits 0, `apt purge`) on linux/amd64.
-- [ ] #1699: a second, unpromoted `nanolang_5.1.0_amd64.deb` (sha256 `2dd4b7cd…3df3b`, the #1612 rebuild) was auto-published into the hub production channel beside the GA artifact. The owner removes or quarantines it, and re-verification tasks stop republishing rebuilt installers for an already-promoted version.
+- [x] Under [#1699](https://github.com/jordanhubbard/nanolang/issues/1699), I record my owner's non-GA designation of the unpromoted #1612 installer rebuild.
+- [x] I give re-verification tasks a checksum procedure in my release skill and keep their rebuilt installers outside my Hub upload directory through my agent instructions. I verify that the procedure accepts identical bytes and rejects different or missing files.
 
 I identify my Production installer by release and artifact ID. For
 `01a28577-4eaf-7509-a427-50d6f91fb3fe`, download artifact
 `01a28577-4eaf-7142-888c-7955372b21fc` and verify
 `03b9209b42b414a676cccdd089ae05825d3ef7f0c8f122e38cc46f0edb7d6b6c`
-before installation. Artifact `01a288e2-0f06-7f72-bf5b-df31e904d533`
-is the unpromoted rebuild in #1699. The [promotion receipt](https://github.com/jordanhubbard/nanolang/issues/1630#issuecomment-7846108121)
-records the download, checksum, package metadata and Debian quickstart.
+before installation. I classify artifact `01a288e2-0f06-7f72-bf5b-df31e904d533`
+as non-GA per my owner's designation. Its SHA-256 is
+`2dd4b7cdf8e942c3e6ea56966ed17e5857d0ae74417423825cb47544e0c3df3b`.
+Both artifacts have the `nanolang_5.1.0_amd64.deb` filename. My Hub inventory
+requests returned HTTP 403, so the channel's current contents are unverified.
+My [owner's designation](https://github.com/jordanhubbard/nanolang/issues/1699#issuecomment-7867841963)
+and [promotion receipt](https://github.com/jordanhubbard/nanolang/issues/1630#issuecomment-7846108121)
+record the artifact identities and the GA Debian quickstart.
 
 - [ ] Under #976 I retain the outstanding qualification for my published tag
   `8e56a27ab538f7b8727009d33ad999dac177b122`. My [release qualification run](https://github.com/jordanhubbard/nanolang/actions/runs/48867193932)
