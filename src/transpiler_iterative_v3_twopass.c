@@ -51,7 +51,7 @@ extern const char *g_trace_func_name; /* function name for tracing guard */
  * GENERIC TYPE NAME HELPERS
  * ========================================================================= */
 
-static bool build_monomorphized_name_from_typeinfo_iter(char *dest, size_t dest_size, TypeInfo *info) {
+static bool build_monomorphized_name_from_typeinfo_iter(char *dest, size_t dest_size, const TypeInfo *info) {
     if (!dest || !dest_size || !info || !info->generic_name || info->type_param_count <= 0) return false;
     char *name = typeinfo_to_generic_arg_name(info);
     if (!name) return false;
@@ -768,15 +768,16 @@ static bool native_array_pop_is_builtin(ASTNode *call, Environment *env) {
     return !function || (!function->body && !function->is_extern && !function->params);
 }
 
-static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
+static const TypeInfo *native_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_TUPLE_INDEX) {
-        const TypeInfo *tuple = array_expr_type_info(expr->as.tuple_index.tuple, env);
+        const TypeInfo *tuple = native_expr_type_info(expr->as.tuple_index.tuple, env);
         int index = expr->as.tuple_index.index;
         return tuple && tuple->base_type == TYPE_TUPLE && tuple->tuple_elements &&
             index >= 0 && index < tuple->tuple_element_count ? tuple->tuple_elements[index] : NULL;
     }
     if (!expr) return NULL;
     if (expr->type == AST_TUPLE_LITERAL) return expr->as.tuple_literal.type_info;
+    if (expr->type == AST_UNION_CONSTRUCT) return expr->as.union_construct.type_info;
     if (expr->type == AST_CALL && expr->as.call.name &&
         strcmp(expr->as.call.name, "array_push") == 0 &&
         !env_array_push_is_builtin(env, expr->line, expr->column)) {
@@ -803,10 +804,20 @@ static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr->type == AST_CALL && expr->as.call.name &&
         strcmp(expr->as.call.name, "at") == 0 &&
         expr->as.call.arg_count == 2) {
-        const TypeInfo *array = array_expr_type_info(expr->as.call.args[0], env);
+        const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
         return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
     }
     return NULL;
+}
+
+static const char *native_record_display_type(ASTNode *expr, Environment *env, char concrete[256]) {
+    const TypeInfo *info = native_expr_type_info(expr, env);
+    if (info && info->type_param_count && info->generic_name &&
+        env_get_annotation_union(env, info->generic_name)) {
+        const TypeInfo *type = native_generic_bindings ? native_generic_local(env, info) : info;
+        if (build_monomorphized_name_from_typeinfo_iter(concrete, 256, type)) return concrete;
+    }
+    return get_struct_type_name(expr, env);
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
@@ -834,7 +845,7 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
             return infer_array_element_type(array_expr->as.call.args[0], env);
     }
 
-    const TypeInfo *info = array_expr_type_info(array_expr, env);
+    const TypeInfo *info = native_expr_type_info(array_expr, env);
     if (info && info->base_type == TYPE_ARRAY && info->element_type) {
         return resolved_array_element(info->element_type->base_type, info->element_type->generic_name, env);
     }
@@ -949,7 +960,7 @@ static Type array_mutation_element(ASTNode *expr, Environment *env, const TypeIn
             return TYPE_UNKNOWN;
         default: {
             Type element = infer_array_element_type(expr, env);
-            if (info && element != TYPE_UNKNOWN) *info = array_expr_type_info(expr, env);
+            if (info && element != TYPE_UNKNOWN) *info = native_expr_type_info(expr, env);
             return element;
         }
     }
@@ -1386,7 +1397,7 @@ static void build_ordered_hashmap_call(WorkList *list, ASTNode *call, Environmen
 /* I borrow complete callback annotations for sized callable array reads. */
 static void build_callable_array_read(WorkList *list, ASTNode *array,
         ASTNode *callback, int parameter, Environment *env) {
-    const TypeInfo *info = array_expr_type_info(array, env);
+    const TypeInfo *info = native_expr_type_info(array, env);
     FunctionSignature *signature = info && info->element_type ? info->element_type->fn_sig : NULL;
     FunctionSignature *operation = NULL;
     if (!signature && callback && callback->contextual_func_name) {
@@ -2068,7 +2079,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.call.args[0], env);
                         emit_literal(list, ")");
                     } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                        const char *type_name = get_struct_type_name(expr->as.call.args[0], env);
+                        char concrete[256];
+                        const char *type_name = native_record_display_type(expr->as.call.args[0], env, concrete);
                         if (type_name) {
                             emit_formatted(list, "nl_to_string_%s(", type_name);
                             build_expr(list, expr->as.call.args[0], env);
@@ -2107,7 +2119,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.call.args[0], env);
                         emit_literal(list, ")");
                     } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                        const char *type_name = get_struct_type_name(expr->as.call.args[0], env);
+                        char concrete[256];
+                        const char *type_name = native_record_display_type(expr->as.call.args[0], env, concrete);
                         if (type_name) {
                             emit_formatted(list, "nl_to_string_%s(", type_name);
                             build_expr(list, expr->as.call.args[0], env);
@@ -2156,7 +2169,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     build_expr(list, arg, env);
                     emit_literal(list, ")");
                 } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                    const char *type_name = get_struct_type_name(arg, env);
+                    char concrete[256];
+                    const char *type_name = native_record_display_type(arg, env, concrete);
                     if (type_name) {
                         emit_formatted(list, "nl_to_string_%s(", type_name);
                         build_expr(list, arg, env);
@@ -2662,7 +2676,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 Type element = infer_array_element_type(array, env);
                 const char *struct_name = element == TYPE_STRUCT ? get_struct_type_name(expr, env) : NULL;
                 if (element == TYPE_FUNCTION) {
-                    const TypeInfo *array_info = array_expr_type_info(array, env);
+                    const TypeInfo *array_info = native_expr_type_info(array, env);
                     FunctionSignature *signature = array_info && array_info->element_type
                         ? array_info->element_type->fn_sig : NULL;
                     if (!signature) { fprintf(stderr, "I require the complete callable array signature.\n"); exit(1); }
@@ -2779,7 +2793,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     }
                 }
                 
-                const TypeInfo *array_info = array_expr_type_info(array_arg, env);
+                const TypeInfo *array_info = native_expr_type_info(array_arg, env);
                 if (array_info && array_info->element_type) elem_type = array_info->element_type->base_type;
                 if (elem_type == TYPE_FUNCTION) {
                     FunctionSignature *signature = array_info && array_info->element_type

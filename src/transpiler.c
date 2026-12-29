@@ -3202,6 +3202,113 @@ static void generate_module_metadata(Environment *env, StringBuilder *sb) {
     sb_append(sb, "/* ========== End Module Metadata ========== */\n\n");
 }
 
+/* I carry the declared leaf type through the erased DynArray storage. */
+static void generate_array_field_display(Environment *env, StringBuilder *sb, const TypeInfo *info,
+                                         const char *variant, const char *field) {
+    unsigned depth = 0;
+    while (info && info->base_type == TYPE_ARRAY) {
+        ++depth;
+        info = info->element_type;
+    }
+    const char *name = info ? info->generic_name : NULL;
+    StructDef *record = name ? env_get_struct(env, name) : NULL;
+    UnionDef *sum = name ? env_get_annotation_union(env, name) : NULL;
+    char *concrete = NULL;
+    if (sum && !sum->is_extern && info->type_param_count)
+        concrete = typeinfo_to_generic_arg_name(info);
+    else if ((record && !record->is_extern) || (sum && !sum->is_extern && !sum->generic_param_count))
+        concrete = strdup(name);
+
+    const char *indent = variant ? "            " : "    ";
+    if (concrete)
+        sb_appendf(sb, "%snl_fmt_append_record_array(&sb, ", indent);
+    else
+        sb_appendf(sb, "%snl_fmt_sb_append_cstr(&sb, nl_to_string_array(", indent);
+    if (variant) sb_appendf(sb, "u.data.%s.", variant);
+    else sb_append(sb, "v.");
+    sb_append(sb, nl_native_c_field_name(field));
+    if (concrete) {
+        sb_appendf(sb, ", %u, sizeof(%s), nl_fmt_record_slot_%s);\n",
+                   depth, get_prefixed_type_name(concrete), concrete);
+    } else {
+        sb_append(sb, "));\n");
+    }
+    free(concrete);
+}
+
+static void generate_record_display_declaration(StringBuilder *sb, const char *name) {
+    const char *type = get_prefixed_type_name(name);
+    sb_appendf(sb, "static const char* nl_to_string_%s(%s value);\n", name, type);
+    sb_appendf(sb, "static inline const char* nl_fmt_record_slot_%s(const void* slot) {\n"
+                   "    return nl_to_string_%s(*(const %s*)slot);\n"
+                   "}\n", name, name, type);
+}
+
+static void generate_union_display(Environment *env, StringBuilder *sb, UnionDef *def,
+                                   const char *concrete, const TypeInfo *arguments) {
+    const char *name = def->original_name ? def->original_name : def->name;
+    sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n",
+               concrete, get_prefixed_type_name(concrete));
+    sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
+    sb_append(sb, "    switch (u.tag) {\n");
+    for (int arm = 0; arm < def->variant_count; ++arm) {
+        const char *variant = def->variant_names[arm];
+        sb_appendf(sb, "        case %s: {\n", get_prefixed_tag_name(concrete, variant));
+        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s.%s\");\n", name, variant);
+        int count = def->variant_field_counts[arm];
+        if (count) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" { \");\n");
+        for (int field = 0; field < count; ++field) {
+            const char *field_name = def->variant_field_names[arm][field];
+            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s%s: \");\n",
+                       field ? ", " : "", field_name);
+
+            TypeInfo *info = resolve_union_payload_type_info(def, arm, field, arguments);
+            Type type = info ? info->base_type : def->variant_field_types[arm][field];
+            const char *field_type = info ? info->generic_name : NULL;
+            if (!field_type && def->variant_field_type_names && def->variant_field_type_names[arm])
+                field_type = def->variant_field_type_names[arm][field];
+            char *monomorphized = NULL;
+            const char *formatter = NULL;
+            const char *fallback = "?";
+            switch (type) {
+                case TYPE_INT: case TYPE_U8: formatter = "int"; break;
+                case TYPE_FLOAT: formatter = "float"; break;
+                case TYPE_BOOL: formatter = "bool"; break;
+                case TYPE_STRING: formatter = "string"; break;
+                case TYPE_ARRAY:
+                    generate_array_field_display(env, sb, info, variant, field_name);
+                    free_payload_type_info(info);
+                    continue;
+                case TYPE_ENUM: formatter = field_type ? field_type : "int"; break;
+                case TYPE_STRUCT: case TYPE_UNION: {
+                    StructDef *record = field_type ? env_get_struct(env, field_type) : NULL;
+                    UnionDef *sum = field_type ? env_get_annotation_union(env, field_type) : NULL;
+                    if (field_type && env_get_opaque_type(env, field_type)) fallback = "<opaque>";
+                    else if ((record && record->is_extern) || (sum && sum->is_extern)) fallback = "<extern>";
+                    else if (sum && info && info->type_param_count) {
+                        monomorphized = typeinfo_to_generic_arg_name(info);
+                        formatter = monomorphized;
+                    } else if (field_type) formatter = field_type;
+                    else fallback = "<struct>";
+                    break;
+                }
+                default: break;
+            }
+            if (formatter)
+                sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
+                           formatter, variant, nl_native_c_field_name(field_name));
+            else
+                sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s\");\n", fallback);
+            free(monomorphized);
+            free_payload_type_info(info);
+        }
+        if (count) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" }\");\n");
+        sb_append(sb, "            break;\n        }\n");
+    }
+    sb_append(sb, "        default: nl_fmt_sb_append_cstr(&sb, \"<union>\");\n");
+    sb_append(sb, "    }\n    return nl_fmt_sb_build(&sb);\n}\n\n");
+}
+
 static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
     sb_append(sb, "/* ========== To-String Helpers ========== */\n\n");
 
@@ -3220,8 +3327,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         StructDef *sdef = &env->structs[i];
         if (!sdef || !sdef->name) continue;
         if (sdef->is_extern) continue;
-        const char *prefixed_struct = get_prefixed_type_name(sdef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s v);\n", sdef->name, prefixed_struct);
+        generate_record_display_declaration(sb, sdef->name);
     }
 
     for (int i = 0; i < env->union_count; i++) {
@@ -3229,8 +3335,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         if (!udef || !udef->name) continue;
         if (udef->generic_param_count > 0) continue;
         if (udef->is_extern) continue;
-        const char *prefixed_union = get_prefixed_type_name(udef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", udef->name, prefixed_union);
+        generate_record_display_declaration(sb, udef->name);
     }
 
     if (env && env->generic_instances) {
@@ -3250,8 +3355,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 continue;
             }
 
-            const char *prefixed_union = get_prefixed_type_name(monomorphized_name);
-            sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", monomorphized_name, prefixed_union);
+            generate_record_display_declaration(sb, monomorphized_name);
         }
     }
 
@@ -3285,7 +3389,9 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         const char *prefixed_struct = get_prefixed_type_name(sdef->name);
         sb_appendf(sb, "static const char* nl_to_string_%s(%s v) {\n", sdef->name, prefixed_struct);
         sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
-        sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s { \");\n", sdef->original_name ? sdef->original_name : sdef->name);
+        sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s%s\");\n",
+                   sdef->original_name ? sdef->original_name : sdef->name,
+                   sdef->field_count ? " { " : " {}");
 
         for (int j = 0; j < sdef->field_count; j++) {
             if (j > 0) {
@@ -3295,7 +3401,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s: \");\n", sdef->field_names[j]);
 
             Type ft = sdef->field_types[j];
-            if (ft == TYPE_INT) {
+            if (ft == TYPE_INT || ft == TYPE_U8) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_FLOAT) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
@@ -3304,7 +3410,8 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
             } else if (ft == TYPE_STRING) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ARRAY) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_array(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                const TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[j] : NULL;
+                generate_array_field_display(env, sb, info, NULL, sdef->field_names[j]);
             } else if (ft == TYPE_ENUM) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
@@ -3312,122 +3419,43 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 } else {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
                 }
-            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
-                if (sdef->field_type_names && sdef->field_type_names[j]) {
-                    OpaqueTypeDef *opaque = env_get_opaque_type(env, sdef->field_type_names[j]);
+            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION || ft == TYPE_GENERIC) {
+                char *field_type = native_record_field_name(env, sdef, j);
+                if (field_type) {
+                    OpaqueTypeDef *opaque = env_get_opaque_type(env, field_type);
                     if (opaque) {
                         sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                     } else {
-                        StructDef *field_sdef = env_get_struct(env, sdef->field_type_names[j]);
-                        UnionDef *field_udef = env_get_annotation_union(env, sdef->field_type_names[j]);
+                        StructDef *field_sdef = env_get_struct(env, field_type);
+                        UnionDef *field_udef = env_get_annotation_union(env, field_type);
                         if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
                             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                                       sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
+                                       field_type, nl_native_c_field_name(sdef->field_names[j]));
                         }
                     }
                 } else {
                     sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<struct>\");\n");
                 }
+                free(field_type);
             } else {
                 sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"?\");\n");
             }
         }
 
-        sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \" }\");\n");
+        if (sdef->field_count) sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \" }\");\n");
         sb_append(sb, "    return nl_fmt_sb_build(&sb);\n");
         sb_append(sb, "}\n\n");
     }
 
-    /* Unions (non-generic) */
-    for (int i = 0; i < env->union_count; i++) {
-        UnionDef *udef = &env->unions[i];
-        if (!udef || !udef->name) continue;
-        if (udef->generic_param_count > 0) continue;
-        if (udef->is_extern) continue;
-
-        const char *prefixed_union = get_prefixed_type_name(udef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n", udef->name, prefixed_union);
-        sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
-        sb_append(sb, "    switch (u.tag) {\n");
-
-        for (int j = 0; j < udef->variant_count; j++) {
-            const char *prefixed_tag = get_prefixed_tag_name(udef->name, udef->variant_names[j]);
-            sb_appendf(sb, "        case %s: {\n", prefixed_tag);
-            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s.%s\");\n", udef->name, udef->variant_names[j]);
-            if (udef->variant_field_counts[j] > 0) {
-                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" { \");\n");
-                for (int k = 0; k < udef->variant_field_counts[j]; k++) {
-                    if (k > 0) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \", \");\n");
-                    sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s: \");\n",
-                               udef->variant_field_names[j][k]);
-
-                    Type ft = udef->variant_field_types[j][k];
-                    if (ft == TYPE_INT) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_FLOAT) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_float(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_BOOL) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_STRING) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_string(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_ARRAY) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_array(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_ENUM) {
-                        if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
-                            udef->variant_field_type_names[j][k]) {
-                            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
-                                       udef->variant_field_type_names[j][k],
-                                       udef->variant_names[j],
-                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
-                        } else {
-                            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
-                                       udef->variant_names[j],
-                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
-                        }
-                    } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
-                        if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
-                            udef->variant_field_type_names[j][k]) {
-                            OpaqueTypeDef *opaque = env_get_opaque_type(env, udef->variant_field_type_names[j][k]);
-                            if (opaque) {
-                                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
-                            } else {
-                                StructDef *field_sdef = env_get_struct(env, udef->variant_field_type_names[j][k]);
-                                UnionDef *field_udef = env_get_annotation_union(env, udef->variant_field_type_names[j][k]);
-                                if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
-                                    sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
-                                } else {
-                                    sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
-                                               udef->variant_field_type_names[j][k],
-                                               udef->variant_names[j],
-                                               nl_native_c_field_name(udef->variant_field_names[j][k]));
-                                }
-                            }
-                        } else {
-                            sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<struct>\");\n");
-                        }
-                    } else {
-                        sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"?\");\n");
-                    }
-                }
-                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" }\");\n");
-            }
-            sb_append(sb, "            break;\n");
-            sb_append(sb, "        }\n");
-        }
-        sb_append(sb, "        default: nl_fmt_sb_append_cstr(&sb, \"<union>\");\n");
-        sb_append(sb, "    }\n");
-        sb_append(sb, "    return nl_fmt_sb_build(&sb);\n");
-        sb_append(sb, "}\n\n");
+    for (int i = 0; i < env->union_count; ++i) {
+        UnionDef *def = &env->unions[i];
+        if (def->name && !def->generic_param_count && !def->is_extern)
+            generate_union_display(env, sb, def, def->name, NULL);
     }
 
-    /* Generic union instantiations (tag-only) */
+    /* Generic union instantiations */
     if (env && env->generic_instances) {
         for (int i = 0; i < env->generic_instance_count && i < 1000; i++) {
             GenericInstantiation *inst = &env->generic_instances[i];
@@ -3445,19 +3473,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 continue;
             }
 
-            const char *prefixed_union = get_prefixed_type_name(monomorphized_name);
-            sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n", monomorphized_name, prefixed_union);
-            sb_append(sb, "    switch (u.tag) {\n");
-            for (int j = 0; j < udef->variant_count; j++) {
-                sb_appendf(sb, "        case nl_%s_TAG_%s: return \"%s.%s\";\n",
-                           monomorphized_name,
-                           udef->variant_names[j],
-                           inst->generic_name,
-                           udef->variant_names[j]);
-            }
-            sb_appendf(sb, "        default: return \"%s.<unknown>\";\n", inst->generic_name);
-            sb_append(sb, "    }\n");
-            sb_append(sb, "}\n\n");
+            generate_union_display(env, sb, udef, monomorphized_name, inst->type_info);
         }
     }
 
