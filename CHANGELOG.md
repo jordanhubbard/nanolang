@@ -1,5 +1,3 @@
-Auto packing the repository in background for optimum performance.
-See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5337,7 +5335,7 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
-- [2026-12-27T07:38:48Z] I translate both owner-heap list imports in nvm2c and preserve exact capacity through reservation and growth (#1605). (task:01a2783d, by:Software Engineer/software_engineer)
+- [2026-12-29T21:52:47Z] I check callable return and empty static array teardown in my standalone interpreter (#1709). (task:01a28ca7, by:Software Engineer/software_engineer)
 - My C seed recognizes its built-in native array shims. The guide's
   `std/fs.walkdir` call runs with ABI 2, and I still check the markers of
   independently compiled foreign providers (#1769).
