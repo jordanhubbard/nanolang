@@ -18,6 +18,7 @@ struct Box {
 struct P { x: int, y: string }
 struct Empty {}
 union Choice<T> { Some { item: T } }
+struct GenericHolder { choice: Choice<int> }
 union S { A { n: int }, Wrapped { point: P, shape: Shape } }
 struct Nested { point: P, wrapped: S, empty: Empty, measure: float }
 
@@ -37,6 +38,7 @@ fn main() -> int {
     let choice: Choice<int> = Choice.Some { item: 8 }
     (print choice)
     (println "")
+    (println GenericHolder { choice: choice })
     return 0
 }
 

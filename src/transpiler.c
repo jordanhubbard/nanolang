@@ -3376,24 +3376,26 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 } else {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
                 }
-            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
-                if (sdef->field_type_names && sdef->field_type_names[j]) {
-                    OpaqueTypeDef *opaque = env_get_opaque_type(env, sdef->field_type_names[j]);
+            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION || ft == TYPE_GENERIC) {
+                char *field_type = native_record_field_name(env, sdef, j);
+                if (field_type) {
+                    OpaqueTypeDef *opaque = env_get_opaque_type(env, field_type);
                     if (opaque) {
                         sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                     } else {
-                        StructDef *field_sdef = env_get_struct(env, sdef->field_type_names[j]);
-                        UnionDef *field_udef = env_get_annotation_union(env, sdef->field_type_names[j]);
+                        StructDef *field_sdef = env_get_struct(env, field_type);
+                        UnionDef *field_udef = env_get_annotation_union(env, field_type);
                         if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
                             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                                       sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
+                                       field_type, nl_native_c_field_name(sdef->field_names[j]));
                         }
                     }
                 } else {
                     sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<struct>\");\n");
                 }
+                free(field_type);
             } else {
                 sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"?\");\n");
             }

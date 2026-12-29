@@ -37,6 +37,7 @@ VM_PARITY = {
         'Nested { point: P { x: 4, y: c }, wrapped: S.Wrapped { point: P { x: 3, y: b }, '
         'shape: Shape.Small { volatile: 9 } }, empty: Empty {}, measure: 2.0 }\n'
         'Choice.Some { item: 8 }\n'
+        'GenericHolder { choice: Choice.Some { item: 8 } }\n'
     ),
 }
 KEYWORD_FIELDS = ('default', 'static', 'signed', 'volatile', 'register', 'unsigned',
