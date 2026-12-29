@@ -566,8 +566,10 @@ struct ASTNode {
         /* Postfix ? try operator: expr? */
         struct {
             ASTNode *operand;       /* The expression being try-unwrapped */
-            char *union_type_name;  /* Filled by typechecker: C union name (e.g. "Result") */
-            char *ok_field_name;    /* Filled by typechecker: first field of Ok variant */
+            char *union_type_name;  /* Checked concrete union name for native lowering. */
+            char *ok_field_name;    /* First declared field of Ok. */
+            TypeInfo *ok_type_info;
+            int err_variant_index;
         } try_op;
         /* Parallel block: par { let a = ..., let b = ... } */
         struct {

@@ -517,9 +517,10 @@ compilation as a check, not proof of resource safety.
 ## Errors
 
 Use `Result<T, E>` or another explicit union for failures callers can handle.
-Match the variants where context exists to recover or report. The postfix `?`
-operator is accepted for compatible result propagation, but an explicit
-`match` is better when adding context or cleanup.
+With postfix `?`, I evaluate the operand once, read the first declared field of
+`Ok`, or return the original `Err` from the enclosing function. I require an
+`Ok`/`Err` union and the same concrete union as the function's return type.
+Use an explicit `match` to add context, clean up, or recover.
 
 Use `assert` in shadows for invariants and expected behavior. Do not use an
 assertion as routine input validation. At process boundaries, print a concise

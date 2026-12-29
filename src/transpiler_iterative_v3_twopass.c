@@ -1961,46 +1961,6 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.prefix_op.args[0], env);
                         emit_literal(list, "))");
                     }
-                } else if (op == TOKEN_QUESTION) {
-                    /* ? try-propagate: desugars to:
-                     * ({ nl_X _nl_try_r = inner; if (_nl_try_r.tag == nl_X_TAG_Err) return _nl_try_r; _nl_try_r.data.Ok.val; })
-                     */
-                    ASTNode *inner = expr->as.prefix_op.args[0];
-                    const char *union_name_raw = get_struct_type_name(inner, env);
-                    if (!union_name_raw) union_name_raw = "Result";
-                    char union_name[256];
-                    strncpy(union_name, union_name_raw, sizeof(union_name) - 1);
-                    union_name[sizeof(union_name) - 1] = '\0';
-
-                    const char *err_variant = "Err";
-                    const char *ok_variant = "Ok";
-                    const char *ok_field = "val";
-
-                    UnionDef *udef = env_get_union(env, union_name);
-                    if (udef) {
-                        for (int vi = 0; vi < udef->variant_count; vi++) {
-                            if (strcmp(udef->variant_names[vi], "Err") == 0) {
-                                err_variant = udef->variant_names[vi];
-                            } else if (strcmp(udef->variant_names[vi], "Ok") == 0) {
-                                ok_variant = udef->variant_names[vi];
-                                if (udef->variant_field_counts[vi] > 0) {
-                                    ok_field = udef->variant_field_names[vi][0];
-                                }
-                            }
-                        }
-                    }
-
-                    /* Copy prefixed names into local buffers before subsequent calls overwrite them */
-                    char c_type_buf[256];
-                    snprintf(c_type_buf, sizeof(c_type_buf), "%s", get_prefixed_type_name(union_name));
-                    char err_tag_buf[512];
-                    snprintf(err_tag_buf, sizeof(err_tag_buf), "%s", get_prefixed_tag_name(union_name, err_variant));
-
-                    emit_literal(list, "({ ");
-                    emit_formatted(list, "%s _nl_try_r = ", c_type_buf);
-                    build_expr(list, inner, env);
-                    emit_formatted(list, "; if (_nl_try_r.tag == %s) return _nl_try_r; ", err_tag_buf);
-                    emit_formatted(list, "_nl_try_r.data.%s.%s; })", ok_variant, nl_native_c_field_name(ok_field));
                 }
             }
             break;
@@ -3221,24 +3181,22 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             break;
 
         case AST_TRY_OP: {
-            /* Desugar expr? to:
-             *   ({ nl_UNION _nl_try_r = EXPR;
-             *      if (_nl_try_r.tag == nl_UNION_TAG_Err) return _nl_try_r;
-             *      _nl_try_r.data.Ok.FIELD; })
-             */
-            const char *union_name = expr->as.try_op.union_type_name;
-            const char *ok_field  = expr->as.try_op.ok_field_name;
-            if (!union_name) union_name = "Result";
-            if (!ok_field)  ok_field  = "val";
-            const char *prefixed = get_prefixed_type_name(union_name);
-            emit_literal(list, "({ ");
-            emit_formatted(list, "%s _nl_try_r = ", prefixed);
+            const char *name = expr->as.try_op.union_type_name;
+            emit_literal(list, "({ __auto_type _nl_try_r = ");
             build_expr(list, expr->as.try_op.operand, env);
-            emit_formatted(list, "; if (_nl_try_r.tag == nl_%s_TAG_Err) return _nl_try_r;", union_name);
-            emit_formatted(list, " _nl_try_r.data.Ok.%s; })", nl_native_c_field_name(ok_field));
+            emit_formatted(list, "; if (_nl_try_r.tag == %s) ",
+                           get_prefixed_tag_name(name, "Err"));
+            if (in_effect_handler) {
+                emit_formatted(list, "{ *(%s *)_frame->lexical_result = _nl_try_r; nl_effect_escape(_frame); }",
+                               get_prefixed_type_name(name));
+            } else {
+                emit_literal(list, "return _nl_try_r;");
+            }
+            emit_formatted(list, " _nl_try_r.data.Ok.%s; })",
+                           nl_native_c_field_name(expr->as.try_op.ok_field_name));
             break;
         }
-            
+
         case AST_STRUCT_LITERAL: {
             /* Struct literal: StructName { field1: val1, field2: val2 } */
             const char *struct_name = expr->as.struct_literal.struct_name;

@@ -1,0 +1,98 @@
+union Result<T, E> {
+    Ok { value: T },
+    Err { error: E }
+}
+
+union Outcome<T, E> {
+    Err { code: int, message: E },
+    Ok { volatile: T, extra: int }
+}
+
+fn halve(n: int) -> Result<int, string> {
+    if (== (% n 2) 0) {
+        return Result<int, string>.Ok { value: (/ n 2) }
+    }
+    return Result<int, string>.Err { error: "odd" }
+}
+
+shadow halve {
+    match (halve 8) {
+        Ok(v) => { assert (== v.value 4) }
+        Err(_) => { assert false }
+    }
+}
+
+fn quarter(n: int) -> Result<int, string> {
+    let h: int = (halve n)?
+    return (halve h)
+}
+
+shadow quarter {
+    match (quarter 8) {
+        Ok(v) => { assert (== v.value 2) }
+        Err(_) => { assert false }
+    }
+    match (quarter 7) {
+        Ok(_) => { assert false }
+        Err(e) => { assert (== e.error "odd") }
+    }
+}
+
+fn choose(n: int) -> Outcome<string, string> {
+    (println "choose")
+    if (== n 0) {
+        return Outcome<string, string>.Ok { extra: 9, volatile: "ok" }
+    }
+    return Outcome<string, string>.Err { message: "rejected", code: n }
+}
+
+shadow choose {
+    match (choose 0) {
+        Ok(v) => { assert (== v.volatile "ok") }
+        Err(_) => { assert false }
+    }
+}
+
+fn relay(n: int) -> Outcome<string, string> {
+    let result: Outcome<string, string> = (choose n)
+    return Outcome<string, string>.Ok { volatile: (+ "prefix " result?), extra: 10 }
+}
+
+shadow relay {
+    match (relay 0) {
+        Ok(v) => { assert (== v.volatile "prefix ok") }
+        Err(_) => { assert false }
+    }
+    match (relay 37) {
+        Ok(_) => { assert false }
+        Err(e) => {
+            assert (== e.code 37)
+            assert (== e.message "rejected")
+        }
+    }
+}
+
+fn main() -> int {
+    match (quarter 8) {
+        Ok(v) => { (println v.value) }
+        Err(e) => { (println e.error) }
+    }
+    match (quarter 7) {
+        Ok(v) => { (println v.value) }
+        Err(e) => { (println e.error) }
+    }
+    match (relay 0) {
+        Ok(v) => { (println v.volatile) }
+        Err(e) => { (println e.message) }
+    }
+    match (relay 37) {
+        Ok(v) => { (println v.volatile) }
+        Err(e) => {
+            (println e.code)
+            (println e.message)
+        }
+    }
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

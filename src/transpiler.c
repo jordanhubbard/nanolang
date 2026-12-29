@@ -1229,6 +1229,9 @@ static void collect_tuple_types_from_expr(ASTNode *expr, TupleTypeRegistry *reg)
                 collect_tuple_types_from_expr(expr->as.tuple_literal.elements[i], reg);
             }
             break;
+        case AST_TRY_OP:
+            collect_tuple_types_from_expr(expr->as.try_op.operand, reg);
+            break;
         case AST_PREFIX_OP:
             for (int i = 0; i < expr->as.prefix_op.arg_count; i++) {
                 collect_tuple_types_from_expr(expr->as.prefix_op.args[i], reg);

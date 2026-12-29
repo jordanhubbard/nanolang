@@ -2789,22 +2789,6 @@ static ASTNode *parse_expression(Stage1Parser *p) {
             }
         }
 
-        /* Check for ? try-propagate operator: expr? */
-        if (match(p, TOKEN_QUESTION)) {
-            Token *q_tok = current_token(p);
-            int q_line = q_tok->line;
-            int q_col = q_tok->column;
-            advance(p);  /* consume '?' */
-
-            ASTNode *try_node = create_node(AST_PREFIX_OP, q_line, q_col);
-            try_node->as.prefix_op.op = TOKEN_QUESTION;
-            try_node->as.prefix_op.args = malloc(sizeof(ASTNode*));
-            try_node->as.prefix_op.args[0] = expr;
-            try_node->as.prefix_op.arg_count = 1;
-            expr = try_node;
-            continue;
-        }
-
         /* Check for pipe operator: lhs |> f  desugars to  (f lhs) */
         if (match(p, TOKEN_PIPE)) {
             Token *pipe_tok = current_token(p);
@@ -2848,8 +2832,6 @@ static ASTNode *parse_expression(Stage1Parser *p) {
             advance(p);  /* consume '?' */
             ASTNode *try_node = create_node(AST_TRY_OP, q_line, q_col);
             try_node->as.try_op.operand = expr;
-            try_node->as.try_op.union_type_name = NULL;
-            try_node->as.try_op.ok_field_name = NULL;
             expr = try_node;
             continue;
         }
@@ -4894,6 +4876,9 @@ static ASTNode *clone_ast_node(const ASTNode *node) {
         case AST_IDENTIFIER:
             cloned->as.identifier = node->as.identifier ? strdup(node->as.identifier) : NULL;
             break;
+        case AST_TRY_OP:
+            cloned->as.try_op.operand = clone_ast_node(node->as.try_op.operand);
+            break;
         case AST_PREFIX_OP:
             cloned->as.prefix_op.op = node->as.prefix_op.op;
             cloned->as.prefix_op.arg_count = node->as.prefix_op.arg_count;
@@ -4941,6 +4926,9 @@ static void substitute_identifier(ASTNode *node, const char *old_name, const cha
                 node->as.identifier = strdup(new_name);
             }
             break;
+        case AST_TRY_OP:
+            substitute_identifier(node->as.try_op.operand, old_name, new_name);
+            break;
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++) {
                 substitute_identifier(node->as.prefix_op.args[i], old_name, new_name);
@@ -4971,6 +4959,9 @@ static void update_ast_location(ASTNode *node, int line, int column) {
     node->column = column;
     
     switch (node->type) {
+        case AST_TRY_OP:
+            update_ast_location(node->as.try_op.operand, line, column);
+            break;
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++) {
                 update_ast_location(node->as.prefix_op.args[i], line, column);
@@ -6363,6 +6354,7 @@ void free_ast(ASTNode *node) {
             free_ast(node->as.try_op.operand);
             free(node->as.try_op.union_type_name);
             free(node->as.try_op.ok_field_name);
+            free_payload_type_info(node->as.try_op.ok_type_info);
             break;
         case AST_EFFECT_DECL:
             free(node->as.effect_decl.effect_name);
