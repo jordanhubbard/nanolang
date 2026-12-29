@@ -3949,21 +3949,23 @@ shadow env_add_symbol {
 }
 
 fn env_copy_symbols(symbols: array<Symbol>) -> array<Symbol> {
-    let mut copy: array<Symbol> = []
-    let mut i: int = 0
-    while (< i (array_length symbols)) {
-        set copy (array_push copy (at symbols i))
-        set i (+ i 1)
-    }
-    return copy
+    return (array_slice symbols 0 (array_length symbols))
 }
 
 shadow env_copy_symbols {
-    let original: array<Symbol> = []
+    let empty: array<Symbol> = []
+    assert (== (array_length (env_copy_symbols empty)) 0)
+    let outer: Symbol = (symbol_new "value" (type_int) false false 0 (empty_param_types) (type_void))
+    let inner: Symbol = (symbol_new "value" (type_bool) false false 0 (empty_param_types) (type_void))
+    let original: array<Symbol> = [outer, inner]
     let copy: array<Symbol> = (env_copy_symbols original)
+    assert (== (at copy 0).sym_type.kind TypeKind.TYPE_INT)
+    assert (== (at copy 1).sym_type.kind TypeKind.TYPE_BOOL)
+    (array_set copy 1 outer)
+    assert (== (at original 1).sym_type.kind TypeKind.TYPE_BOOL)
     let added: array<Symbol> = (env_add_symbol copy (symbol_new "local" (type_int) false false 0 (empty_param_types) (type_void)))
-    assert (== (array_length original) 0)
-    assert (== (array_length added) 1)
+    assert (== (array_length original) 2)
+    assert (== (array_length added) 3)
 }
 
 # I classify locals from every statement list, including nested expression blocks.

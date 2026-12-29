@@ -395,3 +395,35 @@ my route summaries. My XML, command logs and exact refusal checks retain
 their existing roles.
 My installed-stage corpus still requires the original 120-second compile
 and 60-second run limits.
+
+## My paired replay on `d150b01e`
+
+I rehash both Source 869 archives, check their member CRCs, and verify the
+five bootstrap products and the recorded compiler providers for all eight
+JUnit reports. I compare the ordered identities against each archived route.
+All reports retain 237 cases, zero skips and the original 120-second compile
+and 60-second run limits.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52222416792/artifacts/18023683873) | `1d7614a22af3cc063afa652c73ea3334a5304bff9071136780b214883a1eeee6` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52222416792/artifacts/18025572315) | `10beaf740ae439ef95a4e95d7ece9805dc0061263131c15ac89853df5d88febf` |
+
+Both C routes record 226 passes and 11 verified refusals. Both fresh stages
+record 224 passes, one verified refusal and the same 12 unexpected case
+identities as my paired replay at `44af18573024`. Both Source 869 acceptance
+steps fail. The separate resource CLI steps pass at their extended compile
+budget. The resource case reaches the 120-second compile deadline in all
+four installed-stage corpus reports. [Hosted run](https://github.com/jordanhubbard/nanolang/actions/runs/52222416792)
+
+## My lexical scope copy
+
+I use `array_slice` to copy the symbol array for a new lexical scope. My
+translated compiler uses the existing record-array slice path, which
+reserves the destination and copies the occupied range in bulk. My shadow
+checks an empty scope, two declarations with the same name, and independent
+element replacement and append. My verified Linux NanoVirt seed executes
+all 1,332 selected shadows. My seed-derived native compiler passes the
+original symbol-scoping and top-level-constant fixtures and rejects a
+reference to an exited binding with the same E0011 and prior output as the
+baseline compiler.
