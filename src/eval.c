@@ -819,8 +819,10 @@ static DynArray* eval_dyn_array_scalar_left(Value scalar, DynArray *a, TokenType
  * Print and Evaluation Helper Functions
  * ========================================================================== */
 
+static void print_record_value(Value value, Environment *env);
+
 /* Print a value (used by println and eval) */
-static void print_value(Value val) {
+static void print_value(Value val, Environment *env) {
     switch (val.type) {
         case VAL_INT:
             printf("%lld", (long long)val.as.int_val);
@@ -889,18 +891,10 @@ static void print_value(Value val) {
             printf("]");
             break;
         }
-        case VAL_STRUCT: {
-            /* Print struct as StructName { field1: value1, field2: value2 } */
-            StructValue *sv = val.as.struct_val;
-            printf("%s { ", sv->struct_name);
-            for (int i = 0; i < sv->field_count; i++) {
-                if (i > 0) printf(", ");
-                printf("%s: ", sv->field_names[i]);
-                print_value(sv->field_values[i]);
-            }
-            printf(" }");
+        case VAL_STRUCT:
+        case VAL_UNION:
+            print_record_value(val, env);
             break;
-        }
         case VAL_FUNCTION: {
             /* Print function value */
             printf("<function %s>", val.as.function_val.function_name);
@@ -911,25 +905,13 @@ static void print_value(Value val) {
             printf("<gc_struct>");
             break;
         }
-        case VAL_UNION: {
-            /* Print union value */
-            UnionValue *uv = val.as.union_val;
-            printf("%s.%s { ", uv->union_name, uv->variant_name);
-            for (int i = 0; i < uv->field_count; i++) {
-                if (i > 0) printf(", ");
-                printf("%s: ", uv->field_names[i]);
-                print_value(uv->field_values[i]);
-            }
-            printf(" }");
-            break;
-        }
         case VAL_TUPLE: {
             /* Print tuple value */
             TupleValue *tv = val.as.tuple_val;
             printf("(");
             for (int i = 0; i < tv->element_count; i++) {
                 if (i > 0) printf(", ");
-                print_value(tv->elements[i]);
+                print_value(tv->elements[i], env);
             }
             printf(")");
             break;
@@ -1073,7 +1055,28 @@ static void eval_sb_append_char(EvalSB *sb, char c) {
     sb->buf[sb->len] = '\0';
 }
 
-static void eval_sb_append_value(EvalSB *sb, Value val);
+static void eval_sb_append_value(EvalSB *sb, Value val, Environment *env);
+
+static void eval_sb_append_record_fields(EvalSB *sb, Environment *env, int count,
+                                         char **names, Value *values, char **declared) {
+    eval_sb_append_cstr(sb, count ? " { " : " {}");
+    for (int i = 0; i < count; ++i) {
+        if (i) eval_sb_append_cstr(sb, ", ");
+        int position = i;
+        if (declared) {
+            for (int j = 0; j < count; ++j) {
+                if (strcmp(declared[i], names[j]) == 0) {
+                    position = j;
+                    break;
+                }
+            }
+        }
+        eval_sb_append_cstr(sb, names[position]);
+        eval_sb_append_cstr(sb, ": ");
+        eval_sb_append_value(sb, values[position], env);
+    }
+    if (count) eval_sb_append_cstr(sb, " }");
+}
 
 static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
     eval_sb_append_char(sb, '[');
@@ -1113,7 +1116,7 @@ static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
     eval_sb_append_char(sb, ']');
 }
 
-static void eval_sb_append_value(EvalSB *sb, Value val) {
+static void eval_sb_append_value(EvalSB *sb, Value val, Environment *env) {
     switch (val.type) {
         case VAL_INT: {
             char tmp[64];
@@ -1123,18 +1126,7 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
         }
         case VAL_FLOAT: {
             char tmp[64];
-            nano_rt_f64_format(tmp, sizeof(tmp), val.as.float_val);
-            /* Ensure at least one decimal place for whole-number floats
-             * so 0.0 → "0.0" rather than "0" (matches Python/JS behaviour) */
-            if (strchr(tmp, '.') == NULL && strchr(tmp, 'e') == NULL
-                    && strchr(tmp, 'n') == NULL && strchr(tmp, 'i') == NULL) {
-                size_t len = strlen(tmp);
-                if (len + 2 < sizeof(tmp)) {
-                    tmp[len]     = '.';
-                    tmp[len + 1] = '0';
-                    tmp[len + 2] = '\0';
-                }
-            }
+            nano_rt_f64_display(tmp, sizeof(tmp), val.as.float_val);
             eval_sb_append_cstr(sb, tmp);
             break;
         }
@@ -1185,31 +1177,25 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
         }
         case VAL_STRUCT: {
             StructValue *sv = val.as.struct_val;
-            eval_sb_append_cstr(sb, sv->struct_name);
-            eval_sb_append_cstr(sb, " { ");
-            for (int i = 0; i < sv->field_count; i++) {
-                if (i > 0) eval_sb_append_cstr(sb, ", ");
-                eval_sb_append_cstr(sb, sv->field_names[i]);
-                eval_sb_append_cstr(sb, ": ");
-                eval_sb_append_value(sb, sv->field_values[i]);
-            }
-            eval_sb_append_cstr(sb, " }");
+            StructDef *def = env_get_struct(env, sv->struct_name);
+            eval_sb_append_cstr(sb, def && def->original_name ? def->original_name : sv->struct_name);
+            eval_sb_append_record_fields(sb, env, sv->field_count, sv->field_names, sv->field_values,
+                                         def && def->field_count == sv->field_count ? def->field_names : NULL);
             break;
         }
         case VAL_UNION: {
             UnionValue *uv = val.as.union_val;
-            eval_sb_append_cstr(sb, uv->union_name);
+            UnionDef *def = env_get_union(env, uv->union_name);
+            eval_sb_append_cstr(sb, def && def->original_name ? def->original_name : uv->union_name);
             eval_sb_append_char(sb, '.');
             eval_sb_append_cstr(sb, uv->variant_name);
             if (uv->field_count > 0) {
-                eval_sb_append_cstr(sb, " { ");
-                for (int i = 0; i < uv->field_count; i++) {
-                    if (i > 0) eval_sb_append_cstr(sb, ", ");
-                    eval_sb_append_cstr(sb, uv->field_names[i]);
-                    eval_sb_append_cstr(sb, ": ");
-                    eval_sb_append_value(sb, uv->field_values[i]);
-                }
-                eval_sb_append_cstr(sb, " }");
+                char **declared = NULL;
+                if (def && uv->variant_index >= 0 && uv->variant_index < def->variant_count &&
+                    def->variant_field_counts[uv->variant_index] == uv->field_count)
+                    declared = def->variant_field_names[uv->variant_index];
+                eval_sb_append_record_fields(sb, env, uv->field_count, uv->field_names,
+                                             uv->field_values, declared);
             }
             break;
         }
@@ -1218,7 +1204,7 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
             eval_sb_append_char(sb, '(');
             for (int i = 0; i < tv->element_count; i++) {
                 if (i > 0) eval_sb_append_cstr(sb, ", ");
-                eval_sb_append_value(sb, tv->elements[i]);
+                eval_sb_append_value(sb, tv->elements[i], env);
             }
             eval_sb_append_char(sb, ')');
             break;
@@ -1241,29 +1227,36 @@ static void eval_sb_append_value(EvalSB *sb, Value val) {
     }
 }
 
-static Value builtin_to_string(Value *args) {
+static void print_record_value(Value value, Environment *env) {
+    EvalSB sb = eval_sb_new(256);
+    eval_sb_append_value(&sb, value, env);
+    if (sb.buf) fputs(sb.buf, stdout);
+    free(sb.buf);
+}
+
+static Value builtin_to_string(Value *args, Environment *env) {
     Value arg = args[0];
     if (arg.type == VAL_STRING) return arg;
 
     EvalSB sb = eval_sb_new(256);
-    eval_sb_append_value(&sb, arg);
+    eval_sb_append_value(&sb, arg, env);
     const char *out = sb.buf ? sb.buf : "";
     Value v = create_string(out);
     free(sb.buf);
     return v;
 }
 
-static Value builtin_cast_string(Value *args) {
-    return builtin_to_string(args);
+static Value builtin_cast_string(Value *args, Environment *env) {
+    return builtin_to_string(args, env);
 }
 
-static Value builtin_print(Value *args) {
-    print_value(args[0]);
+static Value builtin_print(Value *args, Environment *env) {
+    print_value(args[0], env);
     return create_void();
 }
 
-static Value builtin_println(Value *args) {
-    print_value(args[0]);
+static Value builtin_println(Value *args, Environment *env) {
+    print_value(args[0], env);
     printf("\n");
     return create_void();
 }
@@ -4146,8 +4139,8 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     if (call_name == EVAL_CALL_abs) return builtin_abs(args);
     if (call_name == EVAL_CALL_min) return builtin_min(args);
     if (call_name == EVAL_CALL_max) return builtin_max(args);
-    if (call_name == EVAL_CALL_print) return builtin_print(args);
-    if (call_name == EVAL_CALL_println) return builtin_println(args);
+    if (call_name == EVAL_CALL_print) return builtin_print(args, env);
+    if (call_name == EVAL_CALL_println) return builtin_println(args, env);
     
     /* Advanced math functions */
     if (call_name == EVAL_CALL_sqrt) return builtin_sqrt(args);
@@ -4175,9 +4168,9 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
                     : create_int(nl_float_to_bits(args[0].as.float_val));
     }
     if (call_name == EVAL_CALL_cast_bool) return builtin_cast_bool(args);
-    if (call_name == EVAL_CALL_cast_string) return builtin_cast_string(args);
+    if (call_name == EVAL_CALL_cast_string) return builtin_cast_string(args, env);
     if (call_name == EVAL_CALL_null_opaque) return builtin_null_opaque(args);
-    if (call_name == EVAL_CALL_to_string) return builtin_to_string(args);
+    if (call_name == EVAL_CALL_to_string) return builtin_to_string(args, env);
 
     /* Additional type conversion functions */
     if (call_name == EVAL_CALL_float_to_string) {
@@ -4186,16 +4179,7 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         }
         double v = args[0].type == VAL_FLOAT ? args[0].as.float_val : (double)args[0].as.int_val;
         char buffer[64];
-        nano_rt_f64_format(buffer, sizeof(buffer), v);
-        if (strchr(buffer, '.') == NULL && strchr(buffer, 'e') == NULL
-                && strchr(buffer, 'n') == NULL && strchr(buffer, 'i') == NULL) {
-            size_t len = strlen(buffer);
-            if (len + 2 < sizeof(buffer)) {
-                buffer[len]     = '.';
-                buffer[len + 1] = '0';
-                buffer[len + 2] = '\0';
-            }
-        }
+        nano_rt_f64_display(buffer, sizeof(buffer), v);
         return create_string(buffer);
     }
     if (call_name == EVAL_CALL_bool_to_string) {
@@ -7160,7 +7144,7 @@ static Value eval_statement_with_string_return(ASTNode *stmt, Environment *env,
             Value value = eval_string_operand(stmt->as.print.expr, env, NULL, NULL, &frame,
                                               true, false);
             if (value.is_return) return eval_string_lease_close(&frame, value);
-            print_value(value);
+            print_value(value, env);
             if (stmt->as.print.is_println) printf("\n");
             return eval_string_lease_close(&frame, create_void());
         }
@@ -7864,8 +7848,8 @@ Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *
     return eval_statement_with_owners(node, env, owned_callable, NULL);
 }
 
-void repl_print_value(Value val) {
-    print_value(val);
+void repl_print_value(Value val, Environment *env) {
+    print_value(val, env);
 }
 
 Value call_function_value(Value callable, Value *args, int arg_count, Environment *env) {

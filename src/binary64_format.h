@@ -21,6 +21,11 @@ static inline int nano_rt_f64_format(char *out, size_t size, double value) { \
     const char *special = nano_rt_f64_nonfinite(value); \
     return special ? snprintf(out, size, "%s", special) : snprintf(out, size, "%g", value); \
 } \
+static inline void nano_rt_f64_display(char *out, size_t size, double value) { \
+    int length = nano_rt_f64_format(out, size, value); \
+    if (length > 0 && (size_t)length + 2 < size && !strpbrk(out, ".eni")) \
+        memcpy(out + length, ".0", 3); \
+} \
 static inline int nano_rt_f64_print(FILE *out, double value) { \
     const char *special = nano_rt_f64_nonfinite(value); \
     return special ? fprintf(out, "%s", special) : fprintf(out, "%g", value); \

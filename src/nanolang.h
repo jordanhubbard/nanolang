@@ -1050,7 +1050,7 @@ Value call_function_value(Value callable, Value *args, int arg_count, Environmen
 Value repl_eval_node(ASTNode *node, Environment *env);
 /* I identify fresh callable results that the display caller must release. */
 Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *owned_callable);
-void  repl_print_value(Value val);
+void  repl_print_value(Value val, Environment *env);
 
 /* C Transpiler */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file);
@@ -1146,7 +1146,7 @@ bool env_import_enum(Environment *env, const char *alias, const EnumDef *target)
 void env_register_list_instantiation(Environment *env, const char *element_type);
 void env_register_hashmap_instantiation(Environment *env, const char *key_type, const char *value_type);
 /* I return an owned recursive C specialization spelling. */
-char *typeinfo_to_generic_arg_name(TypeInfo *info);
+char *typeinfo_to_generic_arg_name(const TypeInfo *info);
 void env_register_union_instantiation(Environment *env, const char *union_name,
                                       const char **type_args, int type_arg_count);
 int env_get_enum_variant(Environment *env, const char *variant_name);

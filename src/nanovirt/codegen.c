@@ -22,6 +22,7 @@
 #include "resource_tracking.h"
 #include "nanoisa/isa.h"
 #include "nanoisa/nvm_format.h"
+#include "nanoisa/record_display.h"
 #include "nanovm/vm.h"
 #include "generated/compiler_schema.h"
 #include "checked_borrow_facts.h"
@@ -2749,6 +2750,64 @@ static bool restore_match_binding(CG *cg, ASTNode *match, int arm, const char *o
     binding->scope_end_column = match->as.match_expr.arm_bodies[arm]->scope_end_column;
     cg->locals[cg->local_binding_count - 1].struct_type = nominal;
     return true;
+}
+
+static void publish_record_display(CG *cg, uint32_t ordinal, const char *type,
+                                   const char *variant, uint16_t tag,
+                                   char **fields, int count) {
+    char key[64];
+    nvm_record_display_key(key, variant != NULL, ordinal, tag);
+    size_t type_length = strlen(type);
+    size_t variant_length = variant ? strlen(variant) : 0;
+    uint64_t length = (uint64_t)type_length + (variant ? variant_length + 1 : 0);
+    for (int i = 0; i < count; ++i) length += strlen(fields[i]) + 1;
+    char *labels = length < UINT32_MAX ? malloc((size_t)length + 1) : NULL;
+    if (!labels) {
+        cg_error(cg, 0, "I cannot retain source record labels");
+        return;
+    }
+
+    memcpy(labels, type, type_length);
+    char *end = labels + type_length;
+    if (variant) {
+        *end++ = '.';
+        memcpy(end, variant, variant_length);
+        end += variant_length;
+    }
+    for (int i = 0; i < count; ++i) {
+        *end++ = ' ';
+        size_t size = strlen(fields[i]);
+        memcpy(end, fields[i], size);
+        end += size;
+    }
+    *end = '\0';
+    uint32_t key_idx = nvm_add_string(cg->module, key, (uint32_t)strlen(key));
+    uint32_t value_idx = nvm_add_string(cg->module, labels, (uint32_t)length);
+    free(labels);
+    if (key_idx == UINT32_MAX || value_idx == UINT32_MAX ||
+        !nvm_add_metadata(cg->module, key_idx, value_idx))
+        cg_error(cg, 0, "I cannot retain source record labels");
+}
+
+static void publish_record_displays(CG *cg) {
+    for (int i = 0; i < cg->struct_count && !cg->had_error; ++i) {
+        const CgStructDef *def = &cg->structs[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.struct_def.original_name;
+        publish_record_display(cg, def->def_idx, source ? source : def->name,
+                               NULL, 0, def->field_names, def->field_count);
+    }
+    for (int i = 0; i < cg->union_count && !cg->had_error; ++i) {
+        const CgUnionDef *def = &cg->unions[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.union_def.original_name;
+        for (int j = 0; j < def->variant_count && !cg->had_error; ++j) {
+            int count = def->variant_field_counts[j];
+            publish_record_display(cg, def->def_idx, source ? source : def->name,
+                                   def->variant_names[j], (uint16_t)j,
+                                   count ? def->variant_field_names[j] : NULL, count);
+        }
+    }
 }
 
 /* I evaluate named payloads in source order, then pack declared positions. */
@@ -5821,6 +5880,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     while(authority_slots) {
         CgAuthoritySlot *next=authority_slots->next;free(authority_slots);authority_slots=next;
     }
+    if (!cg.had_error) publish_record_displays(&cg);
     publish_local_names(&cg);
     publish_passive(&cg);
     free(cg.code);
