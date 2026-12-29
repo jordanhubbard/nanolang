@@ -3046,6 +3046,22 @@ static const char *inline_variant_union(ASTNode *node, Environment *env) {
     return definition ? definition->name : NULL;
 }
 
+/* I compare a checked argument with the complete declared annotation. */
+static bool argument_annotation_matches(ASTNode *argument, Environment *env,
+                                        const TypeInfo *expected) {
+    TypeInfo *actual = try_get_expr_type_info(argument, env);
+    if (actual) return type_infos_equal(expected, actual);
+    if (expected->base_type == TYPE_STRUCT && expected->generic_name) {
+        const char *actual_name = get_struct_type_name(argument, env);
+        if (!actual_name) return false;
+        StructDef *wanted = env_get_struct(env, expected->generic_name);
+        StructDef *found = env_get_struct(env, actual_name);
+        if (wanted || found) return wanted && wanted == found;
+        return strcmp(expected->generic_name, actual_name) == 0;
+    }
+    return true;
+}
+
 /* I check literal leaves against the complete callback annotation. */
 static bool indirect_argument_matches(ASTNode *argument, Environment *env,
                                       const TypeInfo *expected, Type fallback,
@@ -3085,17 +3101,7 @@ static bool indirect_argument_matches(ASTNode *argument, Environment *env,
         }
         return true;
     }
-    TypeInfo *info = try_get_expr_type_info(argument, env);
-    if (info) return type_infos_equal(expected, info);
-    if (expected->base_type == TYPE_STRUCT && expected->generic_name) {
-        const char *actual_name = get_struct_type_name(argument, env);
-        if (!actual_name) return false;
-        StructDef *wanted = env_get_struct(env, expected->generic_name);
-        StructDef *found = env_get_struct(env, actual_name);
-        if (wanted || found) return wanted && wanted == found;
-        return strcmp(expected->generic_name, actual_name) == 0;
-    }
-    return true;
+    return argument_annotation_matches(argument, env, expected);
 }
 
 static Type check_indirect_call(ASTNode *call, Environment *env, FunctionSignature *sig) {
@@ -4957,15 +4963,22 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                             return TYPE_UNKNOWN;
                         }
                     } else {
+                        const Parameter *param = &func->params[i];
+                        bool has_record_name = param->type == TYPE_STRUCT && param->struct_type_name;
+                        bool named_opaque = has_record_name && env_get_opaque_type(env, param->struct_type_name);
+                        TypeInfo parameter_view;
+                        const TypeInfo *record_context = has_record_name && !named_opaque
+                            ? generic_parameter(param, &parameter_view) : NULL;
+
                         /* Handle anonymous struct literals: infer struct name from parameter type */
                         if (arg->type == AST_STRUCT_LITERAL && !arg->as.struct_literal.struct_name &&
-                            func->params[i].type == TYPE_STRUCT && func->params[i].struct_type_name) {
-                            arg->as.struct_literal.struct_name = strdup(func->params[i].struct_type_name);
+                            has_record_name) {
+                            arg->as.struct_literal.struct_name = strdup(param->struct_type_name);
                         }
                         
                         /* Regular argument type checking */
                         Type arg_type = check_expression_with_context(arg, env,
-                            func->params[i].type_info, 0);
+                            record_context ? record_context : param->type_info, 0);
                         if (func->params[i].type == TYPE_TUPLE &&
                             !check_tuple_contract(env,func->params[i].type_info,arg)) return TYPE_UNKNOWN;
                         if (arg->type == AST_ARRAY_LITERAL &&
@@ -4977,27 +4990,17 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                 return TYPE_UNKNOWN;
                         }
                         
-                        /* Check for opaque type parameters. I accept only the
-                         * literal integer zero as the source spelling of null;
-                         * arbitrary integers are not pointer values. */
-                        bool is_opaque_param = false;
-                        bool named_opaque =
-                            func->params[i].type == TYPE_STRUCT &&
-                            func->params[i].struct_type_name &&
-                            env_get_opaque_type(env, func->params[i].struct_type_name);
                         /* I preserve the declared record identity before a backend
                          * can flatten both arguments to the same value tag. */
-                        if (func->params[i].type == TYPE_STRUCT && !named_opaque &&
-                            func->params[i].struct_type_name && arg_type == TYPE_STRUCT) {
-                            TypeInfo parameter_view;
-                            const TypeInfo *expected = generic_parameter(&func->params[i], &parameter_view);
-                            if (!indirect_argument_matches(arg, env, expected, TYPE_STRUCT, 0)) {
-                                emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
-                                    "I require the declared nominal record argument.",
-                                    "Pass a value from the same record declaration and generic instance.");
-                                return TYPE_UNKNOWN;
-                            }
+                        if (record_context && arg_type == TYPE_STRUCT &&
+                            !argument_annotation_matches(arg, env, record_context)) {
+                            emit_context_error("E001 TYPE MISMATCH", arg->line, arg->column, 1,
+                                "I require the declared nominal record argument.",
+                                "Pass a value from the same record declaration and generic instance.");
+                            return TYPE_UNKNOWN;
                         }
+                        /* I accept the literal integer zero as the opaque null spelling. */
+                        bool is_opaque_param = false;
                         if (func->params[i].type == TYPE_OPAQUE || named_opaque) {
                                 const char *opaque_name = func->params[i].struct_type_name
                                     ? func->params[i].struct_type_name : "opaque";
