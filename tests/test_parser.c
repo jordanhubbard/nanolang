@@ -17,6 +17,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../src/native_type_key.h"
+#include "test_stream_redirect.h"
 
 #define TEST(name) printf("  Testing %s...", #name); test_##name(); printf(" ✓\n")
 #define ASSERT(cond) \
@@ -33,19 +34,6 @@ int g_argc = 0;
 char **g_argv = NULL;
 char g_project_root[4096] = ".";
 const char *get_project_root(void) { return g_project_root; }
-
-/* Suppress stderr during parse error tests */
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
 
 /* Helper: parse a nano program and return AST (NULL on failure) */
 static ASTNode *parse_ok(const char *src) {
@@ -110,12 +98,12 @@ void test_nested_generic_annotation_errors(void) {
         "fn broken(value: Box<Result<int,string> int>) -> int { return 0 }",
         "fn broken(value: Box<array<Result<int,string>>) -> int { return 0 }"
     };
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); ++i) {
         ASTNode *program = parse_ok(cases[i]);
         ASSERT_NULL(program);
     }
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
 }
 
 void test_parse_minimal(void) {
@@ -369,13 +357,13 @@ void test_parse_public_globals(void) {
         ASSERT_EQ(prog->as.program.items[i]->as.let.is_mut, i == 1);
     }
     free_ast(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     prog = parse_ok("fn main() -> int { pub let local: int = 1 return local }");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT_NULL(prog);
-    suppress_stderr();
+    saved_stderr = test_suppress_stream(stderr);
     prog = parse_ok("pub let (left, right) = (1, 2)");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT_NULL(prog);
 }
 
@@ -926,40 +914,40 @@ void test_parse_ascii_identifiers_only(void) {
     free_ast(ok);
 
     int count = 0;
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     Token *tokens = tokenize("fn caf\xc3\xa9() -> int { return 0 }", &count);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT_NULL(tokens);
 }
 
 void test_parse_err_unclosed_paren(void) {
     /* Use EOF-terminated input so error recovery exits cleanly */
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     ASTNode *prog = parse_ok("fn f() -> int { return (+ 1 2");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     /* Should either fail or produce partial AST; just shouldn't crash */
     if (prog) free_ast(prog);
 }
 
 void test_parse_err_missing_return_type(void) {
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     ASTNode *prog = parse_ok("fn f() { return 42 }");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     if (prog) free_ast(prog);
 }
 
 void test_parse_err_invalid_token(void) {
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     ASTNode *prog = parse_ok("fn main() -> int { return @ }");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     if (prog) free_ast(prog);
 }
 
 void test_parse_err_selective_import_dangling_as(void) {
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     ASTNode *prog = parse_ok(
         "from \"modules/std/collections/stringbuilder.nano\" import sb_join as");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT_NULL(prog);
 }
 

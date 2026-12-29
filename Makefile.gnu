@@ -2278,7 +2278,7 @@ test-path-normalize-limits: $(RUNTIME_OBJECTS) $(OBJ_DIR)/utf8.o
 	@rm -f tests/test_path_normalize_limits
 
 .PHONY: test-proptest-unit
-test-proptest-unit: stage1
+test-proptest-unit: stage1 $(OBJ_DIR)/proptest.o
 	@echo "Running proptest unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_proptest_unit tests/test_proptest.c $(COMMON_OBJECTS) $(OBJ_DIR)/proptest.o $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_proptest_unit

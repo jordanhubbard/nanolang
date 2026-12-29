@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5332,13 +5334,10 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:20:07Z] I record the hosted bootstrap dependency repair and sanitizer checkpoint results for #1050. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
-- [2026-12-27T06:31:05Z] I preserve the declaring record type of a qualified public global during C-seed field checking (task:01a274ef, by:Software Engineer/software_engineer)
-- [2026-12-27T07:30:38Z] I preserve typed imported-global storage and dependency-first initialization in my legacy C-seed native product (#986). (task:01a274ef, by:Software Engineer/software_engineer)
-- [2026-12-28T01:25:30Z] I run my C-seed native imported-global and evaluator gates alongside installed-stage checks in the reconciled Linux and Darwin workflow (#986). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
-- [2026-12-28T04:15:39Z] I preserve one native initializer and one storage identity for each imported module archive (#986). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:02Z] I restore my C test harnesses’ standard stream destinations after suppression and diagnostic capture (#1888). (task:01a2bb37, by:Software Engineer/software_engineer)
 - [2026-12-29T21:30:57Z] I record my v5.1.0 non-GA rebuild and keep installer re-verification out of Hub publication (#1699). (task:01a28a0f, by:Software Engineer/software_engineer)
 - [2026-12-29T21:52:47Z] I check callable return and empty static array teardown in my standalone interpreter (#1709). (task:01a28ca7, by:Software Engineer/software_engineer)
 - My C seed recognizes its built-in native array shims. The guide's
