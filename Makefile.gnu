@@ -7978,6 +7978,8 @@ test-union-field-native-target: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	RECORD_ARRAY_CC="$(CC)" RECORD_ARRAY_CFLAGS="$(CFLAGS)" RECORD_ARRAY_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" RECORD_ARRAY_LDFLAGS="$(LDFLAGS)" python3 -m unittest -v tests.test_union_field_native_target
 
 # I qualify #1322 owner-heap list reservation and compound list dispatch.
+$(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/nvm2c_list_runtime.inc src/list_intrinsic_contracts.h
+
 .PHONY: test-vm-list-intrinsics
 test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o $(OBJ_DIR)/nanovm/test_list_intrinsics \
@@ -7987,8 +7989,8 @@ test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) 
 	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/nanovm/test_list_intrinsics
 
 .PHONY: test-compound-list-dispatch
-test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
-	python3 -m unittest -v tests.test_compound_list_dispatch
+test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c
+	NANO_COMPOUND_NATIVE=1 NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
 

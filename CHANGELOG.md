@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -103,9 +105,6 @@ commitments approved under #1278 (delivery milestones M2–M4); they remain open
   distinct at the module boundary (#1682).
 - Broken links in the specification, debugging and namespace guides, and an
   evidence link to a receipt that is now only in history.
-- My C seed recognizes its built-in native array shims. The guide's
-  `std/fs.walkdir` call runs with ABI 2, and I still check the markers of
-  independently compiled foreign providers (#1769).
 
 ### Qualification and remaining work
 
@@ -118,11 +117,8 @@ commit I promote.
 
 In [examples run 50579559110](https://github.com/jordanhubbard/nanolang/actions/runs/50579559110)
 at the same commit I built 194 examples per leg with zero failures on the
-then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I also built all
-194 on each of those platforms and Windows ARM64 at `bd3e4c477517` and
-verified the aggregate receipt. I require another passing receipt at the
-landed release commit (#1750).
-[Four-platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139)
+then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I still need a
+passing four-leg examples receipt that includes Windows ARM64 (#1750).
 
 - I still need to qualify Windows ARM64 isolated FFI, my VM daemon and service
   shadows (#1716). I document my Linux build on Windows through WSL2 in
@@ -5341,9 +5337,15 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
-- [2026-12-29T21:28:15Z] I record my four-platform 5.2.0 examples receipt, restored guide snippets and current language and release-gate guidance (#1693). (task:01a288f7, by:Software Engineer/software_engineer)
-then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I still need a
-passing four-leg examples receipt that includes Windows ARM64 (#1750).
+- [2026-12-27T07:38:48Z] I translate both owner-heap list imports in nvm2c and preserve exact capacity through reservation and growth (#1605). (task:01a2783d, by:Software Engineer/software_engineer)
+- My C seed recognizes its built-in native array shims. The guide's
+  `std/fs.walkdir` call runs with ABI 2, and I still check the markers of
+  independently compiled foreign providers (#1769).
+then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I also built all
+194 on each of those platforms and Windows ARM64 at `bd3e4c477517` and
+verified the aggregate receipt. I require another passing receipt at the
+landed release commit (#1750).
+[Four-platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139)
 - [2026-12-29T21:45:56Z] I print structs and union variants with their source names across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-29T21:56:05Z] I keep source record names inside array fields across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
