@@ -6839,6 +6839,10 @@ test-cseed-imported-globals: nano_virt nano_vm nvm2c bin/nano_aot_runtime.o
 
 test-units: test-cseed-imported-globals
 
+.PHONY: test-cseed-native-imported-globals
+test-cseed-native-imported-globals: $(COMPILER_C)
+	NANO_IMPORTED_GLOBAL_ROUTE=native NANO_IMPORTED_GLOBAL_COMPILER=$(CURDIR)/bin/nanoc_c python3 -m unittest -v tests.test_imported_globals
+
 .PHONY: test-native-imported-constants
 test-native-imported-constants: bin/nanoc_c
 	python3 -m unittest -v tests.test_native_imported_constants

@@ -941,6 +941,7 @@ typedef struct {
     int module_capacity;
     bool emit_module_metadata;  /* Emit ___module_* metadata functions in transpiled C (disable for module objects) */
     bool emit_c_main;  /* Emit C main()/g_argc/g_argv wrapper in transpiled C (disable for module objects) */
+    bool defer_native_module_init; /* A linked module is initialized by its importing source. */
     bool current_module_is_unsafe;  /* Is the current module context unsafe? */
     /* Phase 3: Module safety warning flags */
     bool warn_unsafe_imports;  /* Warn when importing unsafe modules */
@@ -1239,6 +1240,7 @@ ModuleList *create_module_list(void);
 void free_module_list(ModuleList *list);
 void module_list_add(ModuleList *list, const char *module_path);
 const char *resolve_module_path(const char *module_path, const char *current_file);
+const char *resolve_module_source_path(const char *module_path, const char *current_file);
 bool register_declared_module_metadata(const ASTNode *declaration, Environment *env);
 char *find_module_in_paths(const char *module_name);
 char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t temp_dir_size);
@@ -1256,6 +1258,7 @@ bool process_imports_for_service(ASTNode *program, Environment *env, ModuleList 
 void clear_module_cache(void);
 int module_cache_count(void);
 ASTNode *module_cache_pop(void);
+bool module_is_ffi_only(const char *module_path);
 bool compile_module_to_object(const char *module_path,
                               const char *output_obj,
                               Environment *env,

@@ -1119,27 +1119,51 @@ bool g_trace_mode = false;            /* --trace: emit trace guard in next funct
 const char *g_trace_func_name = NULL; /* name of function being traced */
 
 #define TRANSPILER_INTERNAL_TYPES_DEFINED
-/* I expose a read of an immutable public callable without moving its storage. */
-static bool legacy_callable_export(const ASTNode *declaration) {
-    return declaration && declaration->type == AST_LET && declaration->as.let.is_pub &&
-        !declaration->as.let.is_mut && declaration->as.let.var_type == TYPE_FUNCTION &&
-        declaration->as.let.fn_sig;
-}
-
-static const char *legacy_callable_getter(Environment *env, const ASTNode *declaration) {
-    if (!legacy_callable_export(declaration)) return NULL;
+/* I lower access through the checked declaration, with local storage kept private. */
+static Symbol *native_imported_global(Environment *env, const ASTNode *declaration) {
+    if (!declaration || declaration->type != AST_LET || !declaration->as.let.is_pub)
+        return NULL;
     Symbol *binding = env_get_declared_global(env, declaration);
     if (!binding || !binding->def_file) return NULL;
-    char file[PATH_MAX];
-    const char *owner = realpath(binding->def_file, file) ? file : binding->def_file;
-    char local[PATH_MAX];
     const char *source = g_source_file_for_line_directives;
-    if (source && realpath(source, local)) source = local;
-    if (source && strcmp(owner, source) == 0) return NULL;
-    static _Thread_local char name[8192];
-    snprintf(name, sizeof(name), "__nl_callable_global_%s__%s",
-             module_symbol_suffix(owner), declaration->as.let.name);
-    return name;
+    if (!source) return NULL;
+    if (strcmp(source, binding->def_file) == 0) return NULL;
+    char local[PATH_MAX], owner[PATH_MAX];
+    if (realpath(source, local) && realpath(binding->def_file, owner) &&
+        strcmp(local, owner) == 0) return NULL;
+    return binding;
+}
+
+/* I encode the complete canonical path, including directory separators. */
+static char *native_source_suffix(const char *source) {
+    char *canonical = realpath(source, NULL);
+    const unsigned char *path = (const unsigned char *)(canonical ? canonical : source);
+    const char hex[] = "0123456789abcdef";
+    char *suffix = malloc(strlen((const char *)path) * 2 + 1);
+    if (!suffix) {
+        fprintf(stderr, "I cannot allocate a native source symbol.\n");
+        exit(1);
+    }
+    char *out = suffix;
+    for (; *path; ++path) {
+        *out++ = hex[*path >> 4];
+        *out++ = hex[*path & 15];
+    }
+    *out = '\0';
+    free(canonical);
+    return suffix;
+}
+
+static void emit_global_storage_signature(StringBuilder *sb, Environment *env,
+                                          ASTNode *declaration, const char *owner) {
+    TypeInfo function = {.base_type = TYPE_FUNCTION, .fn_sig = declaration->as.let.fn_sig};
+    TypeInfo *info = declaration->as.let.type_info;
+    if (!info && declaration->as.let.var_type == TYPE_FUNCTION) info = &function;
+    emit_signature_type(sb, env, declaration->as.let.var_type, declaration->as.let.type_name, info);
+    if (!declaration->as.let.is_mut) sb_append(sb, " const");
+    char *suffix = native_source_suffix(owner);
+    sb_appendf(sb, " *__nl_global_%s__%s(void)", suffix, declaration->as.let.name);
+    free(suffix);
 }
 
 #include "transpiler_iterative_v3_twopass.c"
@@ -3501,7 +3525,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         /* I use the same target-file identity as the module loader. */
@@ -4739,15 +4763,6 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
         }
         sb_append(sb, ";\n");
 
-        if (g_source_file_for_line_directives && legacy_callable_export(item)) {
-            char path[PATH_MAX];
-            const char *owner = realpath(g_source_file_for_line_directives, path)
-                ? path : g_source_file_for_line_directives;
-            const char *type = register_function_signature(g_function_registry, item->as.let.fn_sig);
-            sb_appendf(sb, "%s __nl_callable_global_%s__%s(void) { return %s; }\n",
-                       type, module_symbol_suffix(owner), item->as.let.name, item->as.let.name);
-        }
-
         if (!is_const_init) {
             if (runtime_init_count >= runtime_init_cap) {
                 int new_cap = runtime_init_cap == 0 ? 8 : runtime_init_cap * 2;
@@ -4765,24 +4780,58 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
 
     sb_append(sb, "\n");
 
-    if (runtime_init_count > 0) {
+    const char *source = g_source_file_for_line_directives;
+    StringBuilder *dependency_calls = sb_create();
+    if (source) {
+        for (int i = 0; i < program->as.program.count; ++i) {
+            ASTNode *item = program->as.program.items[i];
+            if (item->type != AST_IMPORT) continue;
+            const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, source);
+            if (!resolved) continue;
+            if (!module_is_ffi_only(resolved)) {
+                char *suffix = native_source_suffix(resolved);
+                sb_appendf(sb, "void __nl_module_init_%s(void);\n", suffix);
+                sb_appendf(dependency_calls, "    __nl_module_init_%s();\n", suffix);
+                free(suffix);
+            }
+            free((char *)resolved);
+        }
+    }
+
+    if (runtime_init_count || dependency_calls->length || env->defer_native_module_init) {
         sb_append(sb, "/* Top-level runtime initialization */\n");
-        sb_append(sb, "static bool nl_toplevel_initialized = false;\n");
-        sb_append(sb, "static void nl_init_toplevel(void) {\n");
-        sb_append(sb, "    if (nl_toplevel_initialized) return;\n");
-        sb_append(sb, "    nl_toplevel_initialized = true;\n");
+        if (env->defer_native_module_init) {
+            char *suffix = native_source_suffix(source);
+            sb_appendf(sb, "void __nl_module_init_%s(void) {\n", suffix);
+            free(suffix);
+            sb_append(sb, "    static bool initialized;\n");
+            sb_append(sb, "    if (initialized) return;\n");
+            sb_append(sb, "    initialized = true;\n");
+        } else {
+            sb_append(sb, "#if defined(__GNUC__) || defined(__clang__)\n");
+            sb_append(sb, "__attribute__((constructor))\n");
+            sb_append(sb, "#endif\n");
+            sb_append(sb, "static void nl_init_toplevel(void) {\n");
+        }
+        sb_append(sb, dependency_calls->buffer);
         for (int i = 0; i < runtime_init_count; i++) {
             ASTNode *item = runtime_inits[i];
             sb_appendf(sb, "    %s = ", item->as.let.name);
             transpile_expression(sb, item->as.let.value, env);
             sb_append(sb, ";\n");
         }
-        sb_append(sb, "}\n");
+        sb_append(sb, "}\n\n");
+    }
+    free(dependency_calls->buffer);
+    free(dependency_calls);
 
-        sb_append(sb, "#if defined(__GNUC__) || defined(__clang__)\n");
-        sb_append(sb, "__attribute__((constructor))\n");
-        sb_append(sb, "#endif\n");
-        sb_append(sb, "static void nl_init_toplevel_ctor(void) { nl_init_toplevel(); }\n\n");
+    if (source) {
+        for (int i = 0; i < program->as.program.count; ++i) {
+            ASTNode *item = program->as.program.items[i];
+            if (item->type != AST_LET || !item->as.let.is_pub) continue;
+            emit_global_storage_signature(sb, env, item, source);
+            sb_appendf(sb, " { return &%s; }\n", item->as.let.name);
+        }
     }
 
     free(runtime_inits);
@@ -4803,7 +4852,7 @@ static void collect_module_headers_from_imports(ASTNode *program, const char *so
              * fails when the compiler runs with CWD=/tmp and no module
              * headers are emitted, causing -Wimplicit-function-declaration
              * for every SDL/UI helper called in the generated C. */
-            const char *module_path = resolve_module_path(item->as.import_stmt.module_path, source_file);
+            const char *module_path = resolve_module_source_path(item->as.import_stmt.module_path, source_file);
             if (module_path) {
                 collect_headers_from_module(module_path);
                 free((char*)module_path);  /* Cast away const for free() */
@@ -4932,7 +4981,7 @@ static void collect_module_function_types(ASTNode *program, FunctionTypeRegistry
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         ASTNode *module_ast = get_cached_module_ast(resolved);
@@ -5553,9 +5602,13 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
                 free_payload_type_info(payload);
             }
     }
-    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
-        if (legacy_callable_getter(env, import->declaration))
-            register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
+    StringBuilder *global_storage_declarations = sb_create();
+    for (int i = 0; i < env->symbol_count; ++i) {
+        Symbol *symbol = &env->symbols[i];
+        ASTNode *declaration = symbol->global_declaration;
+        if (native_imported_global(env, declaration) != symbol) continue;
+        emit_global_storage_signature(global_storage_declarations, env, declaration, symbol->def_file);
+        sb_append(global_storage_declarations, ";\n");
     }
     close_native_type_dependencies(fn_registry, tuple_registry);
 
@@ -5593,13 +5646,9 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     /* Forward declare imported module functions */
     generate_module_function_declarations(sb, program, env, input_file, fn_registry);
     
-    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
-        const char *getter = legacy_callable_getter(env, import->declaration);
-        if (getter) {
-            const char *type = register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
-            sb_appendf(sb, "extern %s %s(void);\n", type, getter);
-        }
-    }
+    sb_append(sb, global_storage_declarations->buffer);
+    free(global_storage_declarations->buffer);
+    free(global_storage_declarations);
 
     /* I declare callable signatures before runtime global initializers use them. */
     generate_program_function_declarations(sb, program, env, fn_registry, tuple_registry);
