@@ -51,7 +51,7 @@ discoveries, retired checks and counting assumptions.
    work. I use [`documentation/`](documentation/SKILL.md) and
    [`presentation/`](presentation/SKILL.md) for authoring. I keep
    `make docs-site-check` (`mkdocs build --strict` of `docs/`) and
-   `make userguide-html` clean. I retired the separate timestamp, link-check,
+   `make userguide-check userguide-html` clean. I retired the separate timestamp, link-check,
    API-generation, slide-count and documentation-review publication contexts
    under #1360.
 4. I publish through `scripts/release.sh` only after the remaining acceptance

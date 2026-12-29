@@ -63,6 +63,10 @@ get a diagnostic before any executable output is published.
   after a guarded match arm selects a return and keeps union tags and
   payloads through array literals and iteration (#1689, #1690). My native
   record and union arrays support elements wider than 255 bytes (#1727).
+- **Native array ABI.** My C seed uses the caller's array layout for generated
+  OS shims such as `nl_os_walkdir`. I still check the ABI marker for
+  independently compiled providers. My original 40 user-guide snippets and
+  the native array ABI refusal tests pass with the fix (#1769).
 - **NanoISA borrows.** Both source producers lower the bounded acyclic
   borrow-call profile for my VM and `nvm2c` (#1691).
 
@@ -98,8 +102,8 @@ with the tree.
 
 - **literate-ai 1.5.2** is my pinned build and SDLC driver (#1687). The pin,
   plan and cycle are described in the
-  [contributor guide](https://github.com/jordanhubbard/nanolang/blob/main/CONTRIBUTING.md#my-build-and-sdlc-cycle-literate-ai-152)
-  and in `litai/docs/sdlc.md`. `make litai-sdlc` runs authority → build →
+  [contributor guide](../CONTRIBUTING.md#my-build-and-sdlc-cycle-literate-ai-152)
+  and in [my literate-ai project](../litai/docs/sdlc.md). `make litai-sdlc` runs authority → build →
   test → qualify → package and writes a receipt. `litai-sdlc.yml` runs it on all
   three required platforms; [run 50579559207](https://github.com/jordanhubbard/nanolang/actions/runs/50579559207)
   at `e28a755286` verified passing receipts and packages for `linux-amd64`,
@@ -118,6 +122,8 @@ with the tree.
   `pre-release-examples.yml` runs it on Linux x64, Linux ARM64, macOS ARM64
   and Windows ARM64. I classify failures as build, test or infrastructure
   and require a passing receipt for every leg at the commit I tag (#1750).
+  I passed all 194 examples on each leg at `bd3e4c477517` and accepted the
+  aggregate receipt. [Four-platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139)
 - **Local release test gate.** `scripts/release.sh` runs `make test-quick` and
   waits for the release PR's required checks (#1380). I run the full suite
   daily in `full-suite.yml`, with twelve unit shards, a parallel job for the
@@ -128,9 +134,6 @@ with the tree.
 
 ## What remains open
 
-- **User-guide snippet qualification** (#1769). My HTML guide validates in all
-  six editions. On Linux x86_64 my native snippet checker aborts at the
-  `std/fs.walkdir` array ABI check before executing any snippets.
 - **Windows ARM64 process isolation** (#1716). I still need to qualify my
   isolated FFI coprocess, VM daemon, and service shadows.
 - **The 20 primary 5.2 commitments** (#1278, milestones M2–M4 in the
