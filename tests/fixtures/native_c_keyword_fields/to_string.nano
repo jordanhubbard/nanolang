@@ -21,6 +21,8 @@ union Choice<T> { Some { item: T } }
 struct GenericHolder { choice: Choice<int> }
 union S { A { n: int }, Wrapped { point: P, shape: Shape } }
 struct Nested { point: P, wrapped: S, empty: Empty, measure: float }
+struct RecordArrays { points: array<P>, shapes: array<array<Shape>> }
+union RecordBatch { Items { records: array<Choice<int>> } }
 
 fn main() -> int {
     (println Box { default: 4, static: "hi", signed: true, double: 1.5 })
@@ -39,6 +41,15 @@ fn main() -> int {
     (print choice)
     (println "")
     (println GenericHolder { choice: choice })
+    let points: array<P> = [P { y: "d", x: 5 }, P { x: 6, y: "e" }]
+    let shapes: array<array<Shape>> = [[Shape.Empty {}, Shape.Small { volatile: 10 }]]
+    (println RecordArrays { points: points, shapes: shapes })
+    let empty_points: array<P> = []
+    let empty_shapes: array<array<Shape>> = []
+    (println RecordArrays { points: empty_points, shapes: empty_shapes })
+    let other_choice: Choice<int> = Choice.Some { item: 11 }
+    let choices: array<Choice<int>> = [choice, other_choice]
+    (println RecordBatch.Items { records: choices })
     return 0
 }
 

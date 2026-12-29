@@ -38,6 +38,10 @@ VM_PARITY = {
         'shape: Shape.Small { volatile: 9 } }, empty: Empty {}, measure: 2.0 }\n'
         'Choice.Some { item: 8 }\n'
         'GenericHolder { choice: Choice.Some { item: 8 } }\n'
+        'RecordArrays { points: [P { x: 5, y: d }, P { x: 6, y: e }], '
+        'shapes: [[Shape.Empty, Shape.Small { volatile: 10 }]] }\n'
+        'RecordArrays { points: [], shapes: [] }\n'
+        'RecordBatch.Items { records: [Choice.Some { item: 8 }, Choice.Some { item: 11 }] }\n'
     ),
 }
 KEYWORD_FIELDS = ('default', 'static', 'signed', 'volatile', 'register', 'unsigned',

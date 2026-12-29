@@ -725,6 +725,27 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "static const char* nl_to_string_bool(bool v) { return v ? \"true\" : \"false\"; }\n");
     sb_append(sb, "static const char* nl_to_string_string(const char* v) { return v ? v : \"\"; }\n\n");
 
+    sb_append(sb,
+        "static void nl_fmt_append_record_array(nl_fmt_sb_t* sb, DynArray* arr,\n"
+        "                                       unsigned depth, size_t width,\n"
+        "                                       const char* (*format)(const void*)) {\n"
+        "    int64_t len = arr ? dyn_array_length(arr) : 0;\n"
+        "    if (len && !dyn_array_has_storage(arr, depth > 1 ? ELEM_ARRAY : ELEM_STRUCT,\n"
+        "                                     depth > 1 ? sizeof(DynArray*) : width, 0)) {\n"
+        "        nl_fmt_sb_append_cstr(sb, \"?\");\n"
+        "        return;\n"
+        "    }\n"
+        "    nl_fmt_sb_append_char(sb, '[');\n"
+        "    for (int64_t i = 0; i < len; ++i) {\n"
+        "        if (i) nl_fmt_sb_append_cstr(sb, \", \");\n"
+        "        if (depth > 1)\n"
+        "            nl_fmt_append_record_array(sb, dyn_array_get_array(arr, i), depth - 1, width, format);\n"
+        "        else\n"
+        "            nl_fmt_sb_append_cstr(sb, format(dyn_array_get_struct(arr, i)));\n"
+        "    }\n"
+        "    nl_fmt_sb_append_char(sb, ']');\n"
+        "}\n\n");
+
     sb_append(sb, "static const char* nl_to_string_array(DynArray* arr) {\n");
     sb_append(sb, "    if (!arr) return \"[]\";\n");
     sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");

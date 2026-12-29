@@ -3202,6 +3202,48 @@ static void generate_module_metadata(Environment *env, StringBuilder *sb) {
     sb_append(sb, "/* ========== End Module Metadata ========== */\n\n");
 }
 
+/* I carry the declared leaf type through the erased DynArray storage. */
+static void generate_array_field_display(Environment *env, StringBuilder *sb, const TypeInfo *info,
+                                         const char *variant, const char *field) {
+    unsigned depth = 0;
+    while (info && info->base_type == TYPE_ARRAY) {
+        ++depth;
+        info = info->element_type;
+    }
+    const char *name = info ? info->generic_name : NULL;
+    StructDef *record = name ? env_get_struct(env, name) : NULL;
+    UnionDef *sum = name ? env_get_annotation_union(env, name) : NULL;
+    char *concrete = NULL;
+    if (sum && !sum->is_extern && info->type_param_count)
+        concrete = typeinfo_to_generic_arg_name(info);
+    else if ((record && !record->is_extern) || (sum && !sum->is_extern && !sum->generic_param_count))
+        concrete = strdup(name);
+
+    const char *indent = variant ? "            " : "    ";
+    if (concrete)
+        sb_appendf(sb, "%snl_fmt_append_record_array(&sb, ", indent);
+    else
+        sb_appendf(sb, "%snl_fmt_sb_append_cstr(&sb, nl_to_string_array(", indent);
+    if (variant) sb_appendf(sb, "u.data.%s.", variant);
+    else sb_append(sb, "v.");
+    sb_append(sb, nl_native_c_field_name(field));
+    if (concrete) {
+        sb_appendf(sb, ", %u, sizeof(%s), nl_fmt_record_slot_%s);\n",
+                   depth, get_prefixed_type_name(concrete), concrete);
+    } else {
+        sb_append(sb, "));\n");
+    }
+    free(concrete);
+}
+
+static void generate_record_display_declaration(StringBuilder *sb, const char *name) {
+    const char *type = get_prefixed_type_name(name);
+    sb_appendf(sb, "static const char* nl_to_string_%s(%s value);\n", name, type);
+    sb_appendf(sb, "static inline const char* nl_fmt_record_slot_%s(const void* slot) {\n"
+                   "    return nl_to_string_%s(*(const %s*)slot);\n"
+                   "}\n", name, name, type);
+}
+
 static void generate_union_display(Environment *env, StringBuilder *sb, UnionDef *def,
                                    const char *concrete, const TypeInfo *arguments) {
     const char *name = def->original_name ? def->original_name : def->name;
@@ -3233,7 +3275,10 @@ static void generate_union_display(Environment *env, StringBuilder *sb, UnionDef
                 case TYPE_FLOAT: formatter = "float"; break;
                 case TYPE_BOOL: formatter = "bool"; break;
                 case TYPE_STRING: formatter = "string"; break;
-                case TYPE_ARRAY: formatter = "array"; break;
+                case TYPE_ARRAY:
+                    generate_array_field_display(env, sb, info, variant, field_name);
+                    free_payload_type_info(info);
+                    continue;
                 case TYPE_ENUM: formatter = field_type ? field_type : "int"; break;
                 case TYPE_STRUCT: case TYPE_UNION: {
                     StructDef *record = field_type ? env_get_struct(env, field_type) : NULL;
@@ -3282,8 +3327,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         StructDef *sdef = &env->structs[i];
         if (!sdef || !sdef->name) continue;
         if (sdef->is_extern) continue;
-        const char *prefixed_struct = get_prefixed_type_name(sdef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s v);\n", sdef->name, prefixed_struct);
+        generate_record_display_declaration(sb, sdef->name);
     }
 
     for (int i = 0; i < env->union_count; i++) {
@@ -3291,8 +3335,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         if (!udef || !udef->name) continue;
         if (udef->generic_param_count > 0) continue;
         if (udef->is_extern) continue;
-        const char *prefixed_union = get_prefixed_type_name(udef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", udef->name, prefixed_union);
+        generate_record_display_declaration(sb, udef->name);
     }
 
     if (env && env->generic_instances) {
@@ -3312,8 +3355,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 continue;
             }
 
-            const char *prefixed_union = get_prefixed_type_name(monomorphized_name);
-            sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", monomorphized_name, prefixed_union);
+            generate_record_display_declaration(sb, monomorphized_name);
         }
     }
 
@@ -3368,7 +3410,8 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
             } else if (ft == TYPE_STRING) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ARRAY) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_array(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                const TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[j] : NULL;
+                generate_array_field_display(env, sb, info, NULL, sdef->field_names[j]);
             } else if (ft == TYPE_ENUM) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",

@@ -1078,7 +1078,7 @@ static void eval_sb_append_record_fields(EvalSB *sb, Environment *env, int count
     if (count) eval_sb_append_cstr(sb, " }");
 }
 
-static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
+static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr, Environment *env) {
     eval_sb_append_char(sb, '[');
     int64_t len = dyn_array_length(arr);
     ElementType elem_type = dyn_array_get_elem_type(arr);
@@ -1106,8 +1106,20 @@ static void eval_sb_append_dyn_array(EvalSB *sb, DynArray *arr) {
                 eval_sb_append_char(sb, '"');
                 break;
             case ELEM_ARRAY:
-                eval_sb_append_dyn_array(sb, dyn_array_get_array(arr, i));
+                eval_sb_append_dyn_array(sb, dyn_array_get_array(arr, i), env);
                 break;
+            case ELEM_STRUCT: {
+                StructValue *record = NULL;
+                if (dyn_array_has_storage(arr, ELEM_STRUCT, sizeof(record), 0))
+                    record = *(StructValue **)dyn_array_get_struct(arr, i);
+                if (record) {
+                    Value item = {.type = VAL_STRUCT, .as.struct_val = record};
+                    eval_sb_append_value(sb, item, env);
+                } else {
+                    eval_sb_append_cstr(sb, "?");
+                }
+                break;
+            }
             default:
                 eval_sb_append_cstr(sb, "?");
                 break;
@@ -1162,6 +1174,16 @@ static void eval_sb_append_value(EvalSB *sb, Value val, Environment *env) {
                         eval_sb_append_cstr(sb, ((char**)arr->data)[i]);
                         eval_sb_append_char(sb, '"');
                         break;
+                    case VAL_ARRAY:
+                    case VAL_UNION:
+                        eval_sb_append_value(sb, ((Value *)arr->data)[i], env);
+                        break;
+                    case VAL_STRUCT: {
+                        Value item = {.type = VAL_STRUCT,
+                                      .as.struct_val = ((StructValue **)arr->data)[i]};
+                        eval_sb_append_value(sb, item, env);
+                        break;
+                    }
                     default:
                         eval_sb_append_cstr(sb, "?");
                         break;
@@ -1172,7 +1194,7 @@ static void eval_sb_append_value(EvalSB *sb, Value val, Environment *env) {
         }
         case VAL_DYN_ARRAY: {
             DynArray *arr = val.as.dyn_array_val;
-            eval_sb_append_dyn_array(sb, arr);
+            eval_sb_append_dyn_array(sb, arr, env);
             break;
         }
         case VAL_STRUCT: {
