@@ -30,10 +30,10 @@ jobs:
 
       - name: Record host and compiler identity
         run: |
-          mkdir -p .test_output/1702
-          git rev-parse HEAD | tee .test_output/1702/revision.txt
-          uname -a | tee .test_output/1702/host.txt
-          cc --version | tee .test_output/1702/compiler.txt
+          mkdir -p "${RUNNER_TEMP}/1702"
+          git rev-parse HEAD | tee "${RUNNER_TEMP}/1702/revision.txt"
+          uname -a | tee "${RUNNER_TEMP}/1702/host.txt"
+          cc --version | tee "${RUNNER_TEMP}/1702/compiler.txt"
 
       - name: Build ASan+UBSan nanoc_c and run resource_effect_checker.nano shadow check
         run: |
@@ -42,27 +42,27 @@ jobs:
           make -f Makefile.gnu -j2 bin/nanoc_c \
             CFLAGS="-Wall -Wextra -std=c99 -g -O1 -fsanitize=address,undefined -fno-omit-frame-pointer -fPIC -Isrc" \
             LDFLAGS="-fsanitize=address,undefined" \
-            2>&1 | tee .test_output/1702/asan-build.log
+            2>&1 | tee "${RUNNER_TEMP}/1702/asan-build.log"
           ASAN_OPTIONS="detect_leaks=0:halt_on_error=1:print_stacktrace=1" \
           UBSAN_OPTIONS="print_stacktrace=1:halt_on_error=1" \
           NANO_SHADOW_TRACE=1 \
           NANO_SHADOW_TIMEOUT_SECONDS=300 \
-            bin/nanoc_c tests/resource_effect_checker.nano -o .test_output/1702/checker_asan_built \
-            2>&1 | tee .test_output/1702/asan-shadow.log
+            bin/nanoc_c tests/resource_effect_checker.nano -o "${RUNNER_TEMP}/1702/checker_asan_built" \
+            2>&1 | tee "${RUNNER_TEMP}/1702/asan-shadow.log"
 
       - name: Build release nanoc_c, nano_virt, nano_vm and verify parity
         run: |
           set -o pipefail
           make -f Makefile.gnu clean
           make -f Makefile.gnu -j2 bin/nanoc_c bin/nano_virt bin/nano_vm \
-            2>&1 | tee .test_output/1702/release-build.log
+            2>&1 | tee "${RUNNER_TEMP}/1702/release-build.log"
           NANO_SHADOW_TIMEOUT_SECONDS=300 \
             make -f Makefile.gnu test-resource-effect-checker-parity test-resource-effect-selfhost \
-            2>&1 | tee .test_output/1702/parity.log
+            2>&1 | tee "${RUNNER_TEMP}/1702/parity.log"
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: darwin-resource-effect-checker-1702-${{ github.run_id }}-${{ github.run_attempt }}
-          path: .test_output/1702
+          path: ${{ runner.temp }}/1702
           retention-days: 30
