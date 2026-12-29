@@ -5332,3 +5332,6 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:20:07Z] I record the hosted bootstrap dependency repair and sanitizer checkpoint results for #1050. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
+- [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
+- [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
+- [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
