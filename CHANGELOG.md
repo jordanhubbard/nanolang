@@ -5381,3 +5381,4 @@ landed release commit (#1750).
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
+- [2026-12-29T23:20:54Z] I preserve named opaque handle identity in local initializers and reassignments (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)

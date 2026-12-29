@@ -1532,7 +1532,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
-/* Two distinct opaque names and one other name suffice for every field
+/* Two distinct opaque names and one other name suffice for every named opaque
  * comparison. I retain these names for inferred bindings after their arms
  * leave scope. Unnamed values contribute no name. */
 typedef struct OpaqueFieldNames {
@@ -1592,8 +1592,8 @@ static void collect_opaque_field_names(Environment *env, ASTNode *value, OpaqueF
     add_opaque_field_name(env, names, get_struct_type_name(value, env));
 }
 
-/* I compare the declared field name with all continuing named values. */
-static const char *named_opaque_field_mismatch(Environment *env, const char *expected, ASTNode *value) {
+/* I compare the declared name with all continuing named values. */
+static const char *named_opaque_mismatch(Environment *env, const char *expected, ASTNode *value) {
     OpaqueFieldNames names = {0};
     collect_opaque_field_names(env, value, &names);
     if (!env_get_opaque_type(env, expected)) return names.opaque;
@@ -1606,7 +1606,7 @@ static const char *named_opaque_field_mismatch(Environment *env, const char *exp
 static bool check_named_opaque_field(Environment *env, const char *record, const char *field,
                                      const char *expected, ASTNode *value) {
     if (!expected) return true;
-    const char *actual = named_opaque_field_mismatch(env, expected, value);
+    const char *actual = named_opaque_mismatch(env, expected, value);
     if (!actual) return true;
     char message[384];
     snprintf(message, sizeof(message),
@@ -1616,6 +1616,20 @@ static bool check_named_opaque_field(Environment *env, const char *record, const
                        (int)safe_strlen(field), message,
                        "Use a handle with the field's declared type.");
     return false;
+}
+
+static void check_named_opaque_binding(TypeChecker *tc, const char *binding,
+                                       Type declared_type, const char *expected, ASTNode *value) {
+    if (declared_type != TYPE_STRUCT || !env_get_opaque_type(tc->env, expected)) return;
+    const char *actual = named_opaque_mismatch(tc->env, expected, value);
+    if (!actual) return;
+    char message[384];
+    snprintf(message, sizeof(message),
+             "I require binding '%s' to keep its named opaque type `%s`. I got distinct `%s`.",
+             binding, expected, actual);
+    emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1, message,
+                       "Supply a handle with the binding's declared type.");
+    tc->has_error = true;
 }
 
 static const OpaqueFieldNames *retain_inferred_opaque_field_names(Environment *env, ASTNode *value) {
@@ -7005,6 +7019,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             
             /* Now check the expression - the specialized functions are registered */
             Type value_type = check_binding_value(tc->env, stmt);
+            if (!stmt->as.let.inferred_record_binding)
+                check_named_opaque_binding(tc, stmt->as.let.name, declared_type,
+                    stmt->as.let.type_name, stmt->as.let.value);
             check_record_binding_identity(tc, stmt, value_type);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
@@ -7359,6 +7376,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->env, sym->type, sym->struct_type_name, sym->type_info, &set_nominal);
             Type value_type = check_expression_with_context(stmt->as.set.value, tc->env,
                 set_context, 0);
+            if (!sym->is_global)
+                check_named_opaque_binding(tc, stmt->as.set.name, sym->type,
+                    sym->struct_type_name, stmt->as.set.value);
             if (sym->type == TYPE_TUPLE && !check_tuple_contract(tc->env,sym->type_info,stmt->as.set.value))
                 tc->has_error = true;
             if(sym->is_global && sym->type==TYPE_UNION &&
