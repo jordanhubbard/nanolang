@@ -14,6 +14,9 @@ reports per-shadow time; it is diagnostic only and never replaces the gate.
 I write a JSON receipt with source/tool identities, every command, its exit
 status and wall time, and the suite's per-test results. I exit nonzero when
 any gate run or suite test fails.
+
+With --stage2, I write a separate #1715 receipt for the Stage 2 setup
+and run the default suite through both compilers.
 """
 import argparse
 import hashlib
@@ -26,6 +29,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
@@ -50,23 +54,46 @@ def gate_environment(tmpdir):
     return env
 
 
-def run(command, env, timeout, log):
+def run(command, env, timeout, log, observe_phases=False):
     start = time.monotonic()
     process = subprocess.Popen([str(c) for c in command], cwd=ROOT, env=env,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                text=True, start_new_session=True)
+    phases = []
+
+    def read_output():
+        with log.open("w") as handle, process.stdout:
+            for line in process.stdout:
+                handle.write(line)
+                if observe_phases and (line.startswith(("[", "  ✓", "'/", "I am testing shadow ",
+                                                        "I stopped", "I cannot"))
+                                       or " -std=c11 " in line):
+                    phases.append({"seconds": round(time.monotonic() - start, 3),
+                                   "message": line.rstrip()})
+
+    reader = threading.Thread(target=read_output)
+    reader.start()
     timed_out = False
     try:
-        output, _ = process.communicate(timeout=timeout)
+        process.wait(timeout=timeout)
+        reader.join(timeout=max(0, timeout - (time.monotonic() - start)))
+        timed_out = reader.is_alive()
     except subprocess.TimeoutExpired:
-        os.killpg(process.pid, signal.SIGKILL)
-        output, _ = process.communicate()
         timed_out = True
+    if timed_out:
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        process.wait()
+    reader.join()
     elapsed = time.monotonic() - start
-    log.write_text(output)
-    return {"command": [str(c) for c in command], "returncode": process.returncode,
-            "timed_out": timed_out, "wall_seconds": round(elapsed, 3), "log": log.name,
-            "shadow_deadline_message": "I stopped shadow execution after" in output}
+    result = {"command": [str(c) for c in command], "returncode": process.returncode,
+              "timed_out": timed_out, "wall_seconds": round(elapsed, 3), "log": log.name,
+              "shadow_deadline_message": "I stopped shadow execution after" in log.read_text()}
+    if observe_phases:
+        result["phases"] = phases
+    return result
 
 
 def traced_summary(log_text):
@@ -94,26 +121,31 @@ def suite_results(output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--out", default=".test_output/emitter-deadline")
-    parser.add_argument("--runs", type=int, default=3)
+    parser.add_argument("--out")
+    parser.add_argument("--runs", type=int)
+    parser.add_argument("--stage2", action="store_true")
     args = parser.parse_args()
+    if args.runs is None:
+        args.runs = 1 if args.stage2 else 3
     if args.runs < 1:
         parser.error("I require at least one gate run.")
-    out = (ROOT / args.out).resolve()
+    default_out = ".test_output/emitter-deadline-stage2" if args.stage2 else ".test_output/emitter-deadline"
+    out = (ROOT / (args.out or default_out)).resolve()
     out.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="emitter-deadline-", dir=out))
     env = gate_environment(tmp)
 
-    compiler = ROOT / "bin/nanoc_c"
-    tools = {name: sha256(ROOT / "bin" / name) for name in
-             ("nanoc_c", "nano_vm", "nanoisa", "nvm2c", "nano_aot_runtime.o")
-             if (ROOT / "bin" / name).is_file()}
+    compiler = ROOT / "bin" / ("nanoc_stage2" if args.stage2 else "nanoc_c")
+    tool_names = ("nanoc_c", "nano_vm", "nanoisa", "nvm2c", "nano_aot_runtime.o")
+    if args.stage2:
+        tool_names += ("nanoc_stage2", "nanoc_stage2.nvm", "nanoc_bootstrap.json")
+    tools = {name: sha256(ROOT / "bin" / name) for name in tool_names}
     revision = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
                               text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
                            capture_output=True, text=True).stdout.strip()
     receipt = {
-        "issue": 1298,
+        "issue": 1715 if args.stage2 else 1298,
         "revision": revision,
         "worktree_clean": not dirty,
         "host": {"system": platform.system(), "machine": platform.machine(),
@@ -130,12 +162,16 @@ def main():
     }
 
     passed = True
+    if args.stage2:
+        passed = not dirty and revision == os.environ.get("GITHUB_SHA", revision)
     for index in range(1, args.runs + 1):
         product = tmp / f"emitter-{index}"
         result = run([compiler, SOURCE, "-o", product], env, SETUP_BUDGET_SECONDS,
                      out / f"gate-{index}.log")
         result["passed"] = (result["returncode"] == 0 and not result["timed_out"]
-                            and product.is_file())
+                            and product.is_file() and os.access(product, os.X_OK))
+        if result["passed"] and args.stage2:
+            result["product_sha256"] = sha256(product)
         passed &= result["passed"]
         receipt["gate_runs"].append(result)
         print(f"gate run {index}: exit {result['returncode']} in {result['wall_seconds']}s"
@@ -143,16 +179,27 @@ def main():
 
     # Diagnostic only: the same command, same default limit, with tracing.
     trace_env = dict(env, NANO_SHADOW_TRACE="1")
-    trace = run([compiler, SOURCE, "-o", tmp / "emitter-traced"], trace_env,
-                SETUP_BUDGET_SECONDS, out / "traced.log")
-    trace.update(traced_summary((out / "traced.log").read_text()))
+    verbosity = ["--verbose"] if args.stage2 else []
+    trace = run([compiler, *verbosity, SOURCE, "-o", tmp / "emitter-traced"], trace_env,
+                SETUP_BUDGET_SECONDS, out / "traced.log", observe_phases=args.stage2)
+    trace_text = (out / "traced.log").read_text()
+    if args.stage2:
+        trace["started_shadows"] = sum(line.startswith("I am testing shadow ")
+                                       for line in trace_text.splitlines())
+        trace_summary = f"{trace['started_shadows']} shadow starts"
+    else:
+        trace.update(traced_summary(trace_text))
+        trace_summary = f"{trace['completed_shadows']} shadows, {trace['summed_body_seconds']}s summed body time"
     receipt["traced_diagnostic"] = trace
-    print(f"traced diagnostic: exit {trace['returncode']}, {trace['completed_shadows']} shadows,"
-          f" {trace['summed_body_seconds']}s summed body time", flush=True)
+    print(f"traced diagnostic: exit {trace['returncode']}, {trace_summary}", flush=True)
 
-    suite = run([sys.executable, "-m", "tests.test_native_shadow_emitter", "--c-seed-only", "-v"],
+    selection = [] if args.stage2 else ["--c-seed-only"]
+    suite = run([sys.executable, "-m", "tests.test_native_shadow_emitter", *selection, "-v"],
                 env, 3600, out / "test_suite.log")
-    suite["compiler"] = "nanoc_c"
+    if args.stage2:
+        suite["compilers"] = ["nanoc_c", "nanoc_stage2"]
+    else:
+        suite["compiler"] = "nanoc_c"
     suite["tests"], suite["summary"] = suite_results((out / "test_suite.log").read_text())
     suite["passed"] = (suite["returncode"] == 0 and not suite["timed_out"]
                        and len(suite["tests"]) == 12

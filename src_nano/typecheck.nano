@@ -1826,11 +1826,24 @@ shadow resource_check_global {
     assert (== (Diagnostics.diag_list_count accepted) 0)
 }
 
-fn resource_check_function(parser: Parser, func: ASTFunction, diags: List<CompilerDiagnostic>, file_name: string) -> int {
-    return (resource_check_function_context parser func diags file_name [])
+fn resource_has_declarations(parser: Parser) -> bool {
+    let count: int = (parser_get_struct_def_count parser)
+    for i in (range 0 count) {
+        if (parser_get_struct_def parser i).is_resource { return true }
+    }
+    return false
 }
 
-fn resource_check_function_context(parser: Parser, func: ASTFunction, diags: List<CompilerDiagnostic>, file_name: string, borrow_context: array<BorrowFactContext>) -> int {
+shadow resource_has_declarations {
+    assert (not (resource_has_declarations (resource_test_parser "struct Value { id: int }")))
+    assert (resource_has_declarations (resource_test_parser "struct Value { id: int } resource struct Owned { id: int }"))
+}
+
+fn resource_check_function(parser: Parser, func: ASTFunction, diags: List<CompilerDiagnostic>, file_name: string) -> int {
+    return (resource_check_function_context parser func diags file_name [] (resource_has_declarations parser))
+}
+
+fn resource_check_function_context(parser: Parser, func: ASTFunction, diags: List<CompilerDiagnostic>, file_name: string, borrow_context: array<BorrowFactContext>, has_resources: bool) -> int {
     # I invalidate every retained use before any checker skip or diagnostic.
     let fact_owner: array<int> = func.affine_owner
     let mut fact_epoch: int = 0
@@ -1844,18 +1857,11 @@ fn resource_check_function_context(parser: Parser, func: ASTFunction, diags: Lis
             set fact_epoch (at fact_owner 0)
         }
     }
+    if (not has_resources) { return 0 }
     let before: int = (Diagnostics.diag_list_count diags)
-    let mut any_resource: bool = false
-    let mut i: int = 0
-    while (< i (parser_get_struct_def_count parser)) {
-        let def: ASTStruct = (parser_get_struct_def parser i)
-        if def.is_resource { set any_resource true }
-        set i (+ i 1)
-    }
-    if (not any_resource) { return 0 }
     (resource_check_annotation parser func.return_type diags file_name func.line func.column)
     let mut states: array<ResourceState> = []
-    set i 0
+    let mut i: int = 0
     while (< i func.param_count) {
         let param: ASTLet = (parser_get_let parser (+ func.param_start i))
         (resource_check_annotation parser param.var_type diags file_name param.line param.column)
@@ -3983,21 +3989,19 @@ shadow typecheck_local_lets {
 
 /* Look up symbol by name */
 fn env_lookup(symbols: array<Symbol>, name: string) -> int {
-    /* Returns index of symbol, or -1 if not found */
-    let count: int = (array_length symbols)
-    let mut i: int = (- count 1)  /* Search backwards for most recent definition */
-    
+    let mut i: int = (- (array_length symbols) 1)
     while (>= i 0) {
-        let sym: Symbol = (at symbols i)
-        if (== sym.name name) {
-            return i
-        } else {
-            (print "")
-        }
+        if (== (at symbols i).name name) { return i }
         set i (- i 1)
     }
-    
     return -1
+}
+
+shadow env_lookup {
+    let first: Symbol = (symbol_new "local" (type_int) false false 0 [] (type_void))
+    let second: Symbol = (symbol_new "local" (type_bool) false false 0 [] (type_void))
+    assert (== (env_lookup [first, second] "local") 1)
+    assert (== (env_lookup [first, second] "Local") -1)
 }
 
 fn last_index_of_dot(s: string) -> int {
@@ -8923,13 +8927,14 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
     }
 
     /* Phase 2: NSType check each function body */
+    let has_resources: bool = (resource_has_declarations parser)
     set i 0
     while (< i func_count) {
         let func: ASTFunction = (parser_get_function parser i)
         # I check anonymous bodies at their creation expression with lexical bindings.
         if (== func.node_type ParseNodeType.PNODE_LAMBDA) { set i (+ i 1) continue }
         let valid: bool = (check_function parser func symbols env.diagnostics file_name)
-        (parser_set_function_affine parser i (resource_check_function_context parser func env.diagnostics file_name borrow_context))
+        (parser_set_function_affine parser i (resource_check_function_context parser func env.diagnostics file_name borrow_context has_resources))
         if (and func.is_pure (>= func.body 0)) {
             if (!= (purity_summary parser i symbols) 0) {
                 (Diagnostics.diag_list_add env.diagnostics (Diagnostics.diag_typecheck_error "E002" "I cannot prove a closed empty effect summary for this pure fn" (Diagnostics.diag_location file_name func.line func.column)))
@@ -8948,15 +8953,19 @@ fn typecheck_advisory_core(parser: Parser, file_name: string, initial_symbols: a
         (Diagnostics.diag_list_add env.diagnostics (Diagnostics.diag_typecheck_error "SH0001" "I cannot select this shadow range" (Diagnostics.diag_location file_name 0 0)))
         return (checked_advisory_empty (typecheck_output env.diagnostics (+ error_count 1) true))
     }
+    let shadow_targets: HashMap<string, int> = (map_new)
+    if (< first_shadow parser.shadows_count) {
+        # I keep the last declaration for each bound name, as in my linear lookup.
+        for fi in (range 0 func_count) {
+            (map_set shadow_targets (parser_get_function parser fi).name fi)
+        }
+    }
     set i first_shadow
     while (< i parser.shadows_count) {
         let sh: ASTShadow = (list_ASTShadow_get parser.shadows i)
         let mut target: int = -1
-        let mut fi: int = 0
-        while (< fi func_count) {
-            let func: ASTFunction = (parser_get_function parser fi)
-            if (== func.name sh.target_name) { set target fi }
-            set fi (+ fi 1)
+        if (map_has shadow_targets sh.target_name) {
+            set target (map_get shadow_targets sh.target_name)
         }
         if (< target 0) {
             (Diagnostics.diag_list_add env.diagnostics (Diagnostics.diag_typecheck_error "SH0002" (+ "I cannot find the shadow target: " sh.target_name) (Diagnostics.diag_location file_name sh.line sh.column)))
