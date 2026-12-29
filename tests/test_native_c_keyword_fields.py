@@ -114,6 +114,19 @@ class NativeCKeywordFields(unittest.TestCase):
                 vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
                 self.assertEqual(vm.stdout, native.stdout)
 
+    def test_target_c_keyword_bindings_and_fields_match_vm(self):
+        fixture = FIXTURES / 'c_source.nano'
+        source, binary, module = (self.work / name for name in
+                                  ('keyword.c', 'keyword', 'keyword.nvm'))
+        self.run_checked([ROOT / 'bin/nanoc_c', '--target', 'c', fixture, '-o', source])
+        self.run_checked([os.environ.get('CC', 'cc'), '-std=c11', '-pedantic-errors',
+                          source, '-o', binary, '-lm'])
+        self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
+        vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
+        native = self.run_checked([binary], timeout=10)
+        self.assertEqual(vm.stdout, '22\n8\n9\n9\n')
+        self.assertEqual(native.stdout, vm.stdout)
+
     def test_to_string_helpers_read_private_members_with_source_labels(self):
         for name, expected in NATIVE_ONLY.items():
             with self.subTest(fixture=name):
