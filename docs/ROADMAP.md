@@ -117,6 +117,7 @@ records the download, checksum, package metadata and Debian quickstart.
 - [x] Under #1695 I refresh my isolated rehearsal with 796 branches and 149 tags. I verify the rewrite map across 12,970 original commits, every ref target, and all 275 pinned PR patches outside the removed path. I record an empty patch for #1554. My fresh full rewritten clone passes connectivity and uses 220,752,544 object-store bytes. Both my current `main` and `vteam/nanolang-work` retain 1,551 fixture paths and 17,125,925 bytes each. My rewritten `main` release-binary smoke and `v5.1.0` Stage 1 compiler smoke pass on Linux x86-64.
 - [ ] Under #1695 I [repeat my rehearsal](REPOSITORY_HISTORY_REWRITE.md) with a complete heads-and-tags baseline, record both full object-store sizes, and keep the ref maps, PR comparisons, fork inventory and release smoke results together outside Git.
 - [ ] Under #1695 I resolve historical test access before moving release tags. My v5.1.0 C-seed generic suite reads four inputs under `docs/evidence`. I rehearsed restoring those four exact blobs and passed all 23 tests in that suite. I inventory the remaining test consumers across the affected tags and verify their inputs can be restored from the agreed archive.
+- [x] Under #1695 I remove my strict documentation build's dependency on the pre-cleanup Git tree. My historical citation page keeps the original paths and revisions available to readers. In a shallow checkout of rehearsed `main` with the documentation changes applied, my strict build passes without the old tree, and a deliberately unknown relative citation still fails it.
 - [ ] Under #1695 I verify archive custody for the evidence reintroduced after #1679, including my #1118 baseline, #1085 qualification bundle, and #1087/#1053 VM-runner captures on my integration branch. I migrate the site links that #1693 resolves against the pre-cleanup Git tree and the links to reintroduced evidence. I verify the replacement destinations and run `make docs-site-check` in a fresh shallow checkout after the rewrite rehearsal.
 - [ ] Under #1695 I separately review a historical evidence purge across `main`, my remaining branches and tags. I agree on PR and fork dispositions and record the owner's explicit authorization for the force-push.
 - [ ] Under #1695 I publish the authorized rewrite, verify the remote refs and fixture bytes in a fresh clone, and record the full clone sizes before and after cutover.
@@ -3331,8 +3332,8 @@ their individual acceptance evidence closes them.
       both original union-substitution and parsed callback lifecycles, with a
       fresh external binary and hash-verified f7c O0 ASan/UBSan providers.
       All 24 methods pass with unsuppressed leak detection. I preserve the
-      qualified tree and source/provider/tool maps in [my full-fixture
-      evidence](https://github.com/jordanhubbard/nanolang/blob/49e9f24abf90c28473c1c117110cdfb51d8bef7b/docs/evidence/checker-metadata-ownership.md#my-original-full-fixture-supplemental-acceptance).
+      qualified tree and source/provider/tool maps in
+      [my full-fixture evidence](https://github.com/jordanhubbard/nanolang/blob/49e9f24abf90c28473c1c117110cdfb51d8bef7b/docs/evidence/checker-metadata-ownership.md#my-original-full-fixture-supplemental-acceptance).
 
 - [x] I own checker-created function metadata and callback/array placeholders
       independently of borrowed AST/manual/builtin graphs and mutable slots.

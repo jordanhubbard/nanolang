@@ -38,36 +38,47 @@ git clone --mirror --no-local "$audit/before.git" "$audit/rewrite.git"
 git -C "$audit/rewrite.git" filter-repo --path docs/evidence --invert-paths \
     --prune-empty never --prune-degenerate never \
     --preserve-commit-hashes --preserve-commit-encoding
-git clone --bare --no-local "$audit/rewrite.git" "$audit/after.git"
-git -C "$audit/before.git" fsck --connectivity-only --no-reflogs
-git -C "$audit/after.git" fsck --connectivity-only --no-reflogs
+git clone --bare --no-local "$audit/before.git" "$audit/before-clone.git"
+git clone --bare --no-local "$audit/rewrite.git" "$audit/after-clone.git"
 
-# I count regular object files by logical bytes on both sides.
+# I compare complete, fresh clones using the same protocol and size metric.
 for side in before after; do
-    find "$audit/$side.git/objects" -type f -printf '%s\n' |
+    git -C "$audit/$side-clone.git" rev-list --objects --all --missing=error >/dev/null
+    git -C "$audit/$side-clone.git" fsck --connectivity-only --no-reflogs
+    find "$audit/$side-clone.git/objects" -type f -printf '%s\n' |
         awk '{total += $1} END {printf "%.0f\n", total}' > "$audit/$side.bytes"
 done
 python3 scripts/verify_evidence_rewrite.py "$audit/before.git" "$audit/rewrite.git" \
     "$audit/open-prs.jsonl" "$audit" | tee "$audit/verification.log"
 git -C "$audit/rewrite.git" for-each-ref --format='%(objectname)%09%(refname)' \
     refs/heads refs/tags | LC_ALL=C sort -k2 > "$audit/rewritten.tsv"
-git -C "$audit/after.git" for-each-ref --format='%(objectname)%09%(refname)' \
-    refs/heads refs/tags | LC_ALL=C sort -k2 > "$audit/cloned.tsv"
-cmp "$audit/rewritten.tsv" "$audit/cloned.tsv"
+for side in before after; do
+    git -C "$audit/$side-clone.git" for-each-ref --format='%(objectname)%09%(refname)' \
+        refs/heads refs/tags | LC_ALL=C sort -k2 > "$audit/$side-cloned.tsv"
+done
+cmp "$audit/fetched.tsv" "$audit/before-cloned.tsv"
+cmp "$audit/rewritten.tsv" "$audit/after-cloned.tsv"
 ```
 
 I take a new snapshot if branch or tag writes move refs during the fetch. The
-PR report keeps GitHub's API SHAs and compares patches using the base and head
+paired clones must contain the same ref inventory as their respective inputs.
+If the full network transfer stalls, I can fetch missing objects into a private
+copy of a complete, pinned blobless ref snapshot in bounded batches. With lazy
+fetch disabled, I require an empty missing-object list before removing the
+promisor configuration. Then I verify and measure fresh clones with the same
+commands above. I retain the original ref manifest and fetch receipts.
+
+The PR report keeps GitHub's API SHAs and compares patches using the base and head
 tips in the pinned ref manifest. If a PR's base or head is absent from that
 manifest, I record it for coordination. An empty patch needs a disposition even
 when the comparison passes.
 
 For `main` and the current release tips I check out the mapped commits from
-`after.git` and run the release platform gate's local build and hello smoke.
+`after-clone.git` and run the release platform gate's local build and hello smoke.
 This builds the current `main` release binaries on Linux x86-64.
 
 ```sh
-git clone --depth=1 --branch main "file://$audit/after.git" "$audit/smoke-main"
+git clone --depth=1 --branch main "file://$audit/after-clone.git" "$audit/smoke-main"
 tip=$(git -C "$audit/smoke-main" rev-parse HEAD)
 python3 scripts/release_platform_gate.py leg --platform linux-amd64 \
     --release main --commit "$tip" --root "$audit/smoke-main" \
@@ -78,7 +89,10 @@ python3 scripts/release_platform_gate.py leg --platform linux-amd64 \
 I use the corresponding build target for each release tag. I retain the source
 ref, mapped commit, host, build command, exit status and smoke receipt for each
 checkout. The historical fixture and documentation checks also run before
-cutover.
+cutover. My [historical citation page](HISTORICAL_EVIDENCE.md) keeps the original
+revision and path visible while the owner reviews archive custody. I run
+`make test-mkdocs-repo-links docs-site-check` in a fresh shallow checkout that
+lacks both the old Git tree and `docs/evidence`.
 
 ## My cutover review
 
