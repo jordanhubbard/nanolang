@@ -106,6 +106,12 @@ with the tree.
   `macos-arm64`, and `windows-arm64` ([receipt](release-gates/litai-sdlc-v5.2.0.json)).
   My release script updates every declared version mirror and checks the landed
   versions before tagging (#1694).
+
+  I requalified all three platforms after the Windows module-metadata repair at
+  `94db8c5ea1b2fe9b3ee35517c1824b79de28847d`. The aggregate receipt has SHA-256
+  `b4465098a86d061d26440f17f4e8996d2e1feaf185c731d3bcd86bfe75da05ac`.
+  [Post-repair run](https://github.com/jordanhubbard/nanolang/actions/runs/51694657023) ·
+  [Aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51694657023/artifacts/17822717803)
 - **Release platform matrix** (#1684). `release-platform-matrix.yml` and
   `scripts/release_platform_gate.py` refuse partial-platform promotion.
 - **`make examples` is a pre-release gate** (#1680), not a per-PR check.
