@@ -43,6 +43,7 @@
 #include <windows.h>
 #include <bcrypt.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <ctype.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
@@ -1231,21 +1232,69 @@ pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_cou
     return nl_win_reexec(role, share, share_count, job);
 }
 
+static JOBOBJECT_BASIC_PROCESS_ID_LIST *nl_win_job_processes(HANDLE job,
+                                                            ULONGLONG start,
+                                                            unsigned timeout_ms) {
+    const size_t offset = offsetof(JOBOBJECT_BASIC_PROCESS_ID_LIST, ProcessIdList);
+    const DWORD max_capacity = (MAXDWORD - offset) / sizeof(ULONG_PTR);
+    DWORD capacity = 8;
+    do {
+        if (capacity > max_capacity) break;
+        size_t size = offset + (size_t)capacity * sizeof(ULONG_PTR);
+        JOBOBJECT_BASIC_PROCESS_ID_LIST *members = calloc(1, size);
+        if (!members) break;
+        if (QueryInformationJobObject(job, JobObjectBasicProcessIdList,
+                                      members, (DWORD)size, NULL)) return members;
+        DWORD error = GetLastError();
+        DWORD assigned = members->NumberOfAssignedProcesses;
+        free(members);
+        if (error != ERROR_MORE_DATA || capacity > MAXDWORD / 2) break;
+        capacity = assigned > capacity ? assigned : capacity * 2;
+    } while (GetTickCount64() - start < timeout_ms);
+    return NULL;
+}
+
 int nl_win_stop_reexec_job(void *job, unsigned timeout_ms) {
-    /* My worker can exit while its descendants still hold its inherited handles. */
+    /* I retain process handles before termination so I can wait for inherited
+     * handles to close even after those processes disappear from job accounting. */
     ULONGLONG start = GetTickCount64();
+    JOBOBJECT_BASIC_PROCESS_ID_LIST *members = nl_win_job_processes(job, start, timeout_ms);
+    BOOL drained = members != NULL;
+    if (members) {
+        for (DWORD i = 0; i < members->NumberOfProcessIdsInList; ++i) {
+            DWORD pid = (DWORD)members->ProcessIdList[i];
+            members->ProcessIdList[i] = 0;
+            HANDLE process = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
+                                         FALSE, pid);
+            if (!process) {
+                if (GetLastError() != ERROR_INVALID_PARAMETER) drained = FALSE;
+                continue;
+            }
+            BOOL in_job = FALSE;
+            if (!IsProcessInJob(process, job, &in_job)) drained = FALSE;
+            if (in_job) members->ProcessIdList[i] = (ULONG_PTR)process;
+            else CloseHandle(process);
+        }
+    }
+    if (!TerminateJobObject(job, 128u + SIGKILL)) drained = FALSE;
+    if (members) {
+        for (DWORD i = 0; i < members->NumberOfProcessIdsInList; ++i) {
+            HANDLE process = (HANDLE)members->ProcessIdList[i];
+            if (!process) continue;
+            ULONGLONG elapsed = GetTickCount64() - start;
+            DWORD remaining = elapsed < timeout_ms ? timeout_ms - (DWORD)elapsed : 0;
+            if (WaitForSingleObject(process, remaining) != WAIT_OBJECT_0) drained = FALSE;
+            CloseHandle(process);
+        }
+        free(members);
+    }
     JOBOBJECT_BASIC_ACCOUNTING_INFORMATION info;
-    BOOL terminated = FALSE;
     int result = -1;
-    while (QueryInformationJobObject(job, JobObjectBasicAccountingInformation,
-                                     &info, sizeof info, NULL)) {
+    while (drained && QueryInformationJobObject(job, JobObjectBasicAccountingInformation,
+                                                &info, sizeof info, NULL)) {
         if (info.ActiveProcesses == 0) {
             result = 0;
             break;
-        }
-        if (!terminated) {
-            terminated = TerminateJobObject(job, 128u + SIGKILL);
-            if (!terminated) break;
         }
         if (GetTickCount64() - start >= timeout_ms) break;
         Sleep(1);
