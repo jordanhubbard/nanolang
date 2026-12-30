@@ -108,7 +108,7 @@ shadow mb_owner {
     assert (== (mb_owner 1) (- 0 1))
 }
 
-fn mb_binding_key(owner: int, name: string) -> string {
+pub fn mb_binding_key(owner: int, name: string) -> string {
     return (+ (int_to_string owner) (+ ":" name))
 }
 shadow mb_binding_key {
