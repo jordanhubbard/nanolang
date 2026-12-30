@@ -815,3 +815,41 @@ and the unchanged self-host integration fixture. Both verified
 modules and both published native programs exit zero. I retain the
 two C seed refusals for the archived filesystem input and require
 passing fresh-stage results on Linux and Darwin.
+
+## My Ubuntu replay on 88ab6c44
+
+I verify five bootstrap products, 17 bootstrap logs, four ordered
+237-case reports and four passing refusal counterpart reports at
+`88ab6c44ec23`. Each C route records 226 passes and 11 verified
+refusals. Both fresh stages pass the original filesystem fixture and
+record 232 passes, one verified refusal and four unexpected failures.
+I keep the original 120/60-second deadlines and zero skips. The three
+Python bridge cases and my resource checker remain unexpected failures
+in this archive. Darwin was queued when I verified the Ubuntu archive.
+
+My ZIP SHA-256 is
+`3a694e880656b4e751011457deb978e10e9f2e8bc29cf31946056a6c27399cd3`.
+[Ubuntu Source 869 archive](https://github.com/jordanhubbard/nanolang/actions/runs/52807740127/artifacts/18268855729)
+
+## My Python bridge smoke and full fixtures
+
+I bind ten exact extern signatures to my declaring Python bridge
+provider. I start the helper through the bound provider in place of
+checking a workspace-relative shared library filename. My VM and
+native translator snapshot each owned response before calling its
+provider's release function.
+
+My Linux x86-64 compiler seed runs 1,347 shadows and verifies in NanoVM
+at SHA-256 `73ad32d86ab2de82b7dc052510d2b3c52dc8010356b1a86b8675309723d9f46f`.
+Both unchanged fixtures execute through both C seed routes, my verified
+NanoVM route and my native publication route. I check live requests
+during the source shadows and application execution because the legacy
+fixtures can return early if initialization fails. My independent
+control reads the saved square-root and pi results after shutdown.
+A wrong provider or inexact declaration refuses and preserves a
+runnable module. Clang ASan/UBSan C AOT also runs the original full
+fixture with leak detection and a live helper.
+
+I require fresh Linux and Darwin reports for this change. My
+Matplotlib adapter and the resource checker deadline stay open under
+#1081.

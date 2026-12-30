@@ -37,8 +37,10 @@ static PyBridgeState g_pybridge = {0};
 
 static const char* pybridge_strdup_or_empty(const char* s) {
     if (!s) s = "";
-    char* out = strdup(s);
-    return out ? out : strdup("");
+    size_t size = strlen(s) + 1;
+    char *out = cJSON_malloc(size);
+    if (out) memcpy(out, s, size);
+    return out;
 }
 
 static void pybridge_log_line(const char* prefix, const char* payload) {
@@ -516,4 +518,24 @@ void nl_pybridge_shutdown(void) {
     g_pybridge.stdin_fd = -1;
     g_pybridge.stdout_fd = -1;
     g_pybridge.log_enabled = 0;
+}
+
+void nl_pybridge_call__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_get__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_ping__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_sysinfo__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_deps__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
 }

@@ -4376,7 +4376,28 @@ shadow nisa_readline_signature {
     assert (== (array_length (nisa_readline_signature "rl_append_history_wrapper" true)) 0)
 }
 
+fn nisa_pybridge_signature(name: string) -> array<string> {
+    if (== name "nl_pybridge_init") { return ["int", "string", "int"] }
+    if (== name "nl_pybridge_import") { return ["int", "string"] }
+    if (== name "nl_pybridge_call") { return ["string", "int", "string", "string", "string"] }
+    if (== name "nl_pybridge_get") { return ["string", "int", "string"] }
+    if (== name "nl_pybridge_set") { return ["int", "int", "string", "string"] }
+    if (== name "nl_pybridge_release") { return ["int", "int"] }
+    if (or (== name "nl_pybridge_ping")
+        (or (== name "nl_pybridge_sysinfo") (== name "nl_pybridge_deps"))) { return ["string"] }
+    if (== name "nl_pybridge_shutdown") { return ["void"] }
+    return []
+}
+shadow nisa_pybridge_signature {
+    assert (== (at (nisa_pybridge_signature "nl_pybridge_init") 2) "int")
+    assert (== (array_length (nisa_pybridge_signature "nl_pybridge_call")) 5)
+    assert (== (at (nisa_pybridge_signature "nl_pybridge_get") 0) "string")
+    assert (== (at (nisa_pybridge_signature "nl_pybridge_shutdown") 0) "void")
+    assert (== (array_length (nisa_pybridge_signature "nl_pybridge_request")) 0)
+}
+
 fn nisa_typed_artifact_signature(name: string) -> array<string> {
+    if (str_starts_with name "nl_pybridge_") { return (nisa_pybridge_signature name) }
     if (or (str_starts_with name "nl_os_process_") (str_starts_with name "nl_os_fd_")) {
         let process: array<string> = (nisa_process_signature name nisa_selected_shadow_mode)
         if (> (array_length process) 0) { return process }
@@ -4410,6 +4431,7 @@ fn nisa_typed_artifact_signature(name: string) -> array<string> {
     return (nisa_sqlite_signature name)
 }
 shadow nisa_typed_artifact_signature {
+    assert (== (at (nisa_typed_artifact_signature "nl_pybridge_init") 0) "int")
     assert (== (at (nisa_typed_artifact_signature "nl_peg_compile") 0) "NlPeg")
     assert (== (at (nisa_typed_artifact_signature "nl_peg_match") 1) "NlPeg")
     assert (== (at (nisa_typed_artifact_signature "nl_peg_captures") 0) "array<string>")
@@ -4613,6 +4635,16 @@ fn nisa_register_artifact(parser: Parser, function: ASTFunction) -> int {
         if (or (or (== source "") (== root ""))
             (or (== expected "") (!= (RegexFiles.canonical source) expected))) {
             let rejected: string = (nisa_fail "I require my std/process provider for this ABI")
+            return -1
+        }
+    }
+    if (str_starts_with function.name "nl_pybridge_") {
+        let source: string = (mb_source owner)
+        let root: string = (mb_tool_root)
+        let expected: string = (RegexFiles.canonical (+ root "/modules/pybridge/pybridge.nano"))
+        if (or (or (== source "") (== root ""))
+            (or (== expected "") (!= (RegexFiles.canonical source) expected))) {
+            let rejected: string = (nisa_fail "I require my Python bridge provider for this ABI")
             return -1
         }
     }

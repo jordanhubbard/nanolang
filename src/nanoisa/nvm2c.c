@@ -630,6 +630,16 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"nl_pybridge_init", "nhost_pybridge", 2, TAG_VOID, TAG_INT}, {TAG_STRING, TAG_INT}},
+    {{"nl_pybridge_import", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"nl_pybridge_call", "nhost_pybridge", 4, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING, TAG_STRING, TAG_STRING}},
+    {{"nl_pybridge_get", "nhost_pybridge", 2, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING}},
+    {{"nl_pybridge_set", "nhost_pybridge", 3, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING, TAG_STRING}},
+    {{"nl_pybridge_release", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
+    {{"nl_pybridge_ping", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_sysinfo", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_deps", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_shutdown", "nhost_pybridge", 0, TAG_VOID, TAG_VOID}, {TAG_VOID}},
     {{"nl_os_process_spawn", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"nl_os_process_is_running", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
     {{"nl_os_process_wait", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
@@ -763,6 +773,7 @@ static bool collection_artifact_adapter(const Nvm2cHost *host) {
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || peg_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
         (!strcmp(host->c_name, "nhost_launcher_process") || !strcmp(host->c_name, "nhost_readline_history") ||
+         !strcmp(host->c_name, "nhost_pybridge") ||
          !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
@@ -8522,7 +8533,8 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         const Nvm2cHost *host = import_host(mod, i);
         if (!typed_artifact_adapter(host) || host->result == TAG_ARRAY) continue;
         const bool owned_text = host->result == TAG_STRING &&
-            (context_artifact_adapter(host) || !strcmp(host->name, "nl_sb_to_string"));
+            (context_artifact_adapter(host) || !strcmp(host->name, "nl_sb_to_string") ||
+             !strcmp(host->c_name, "nhost_pybridge"));
         char parameters[192] = "", types[128] = "", arguments[192] = "";
         for (uint8_t p = 0; p < host->argc; ++p) {
             uint8_t tag = host_parameter(host, p);

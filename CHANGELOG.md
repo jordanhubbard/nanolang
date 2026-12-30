@@ -5390,3 +5390,4 @@ landed release commit (#1750).
 - [2026-12-30T13:49:30Z] I preserve sanitizer timing rankings and passing weights when a report exceeds my JSON decoder recursion limit (#1778). (task:01a2a79b, by:Software Engineer/software_engineer)
 - [2026-12-30T14:42:34Z] I retain runtime tag checks at string calls for global arrays projected through nested records (#1907). (task:01a2c75c, by:Software Engineer/software_engineer)
 - [2026-12-30T13:41:12Z] I scope a GCC switch-table workaround to my Linux ARM64 ASan NanoISA object and add an opt-in managed fixture replay. (task:01a2c645, by:Software Engineer/software_engineer)
+- [2026-12-30T18:53:02Z] I restore the original Python bridge smoke and full fixtures through my source driver and release owned response text after copying it. (task:01a274ef, by:Software Engineer/software_engineer)

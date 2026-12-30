@@ -120,6 +120,8 @@ on:
       - tests/test_symbol_scoping.nano
       - tests/unit/test_match_orpatterns.nano
       - tests/test_hashmap_set_advanced.nano
+      - tests/test_pybridge_source.py
+      - modules/pybridge/**
       - modules/std/env.nano
       - modules/std/fs.nano
       - modules/std/binary.nano
@@ -175,7 +177,7 @@ jobs:
       - name: Install Linux providers
         if: runner.os == 'Linux'
         run: |
-          ./scripts/ci-apt-install.sh clang build-essential valgrind pkg-config libssl-dev libffi-dev             libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev             libncurses-dev libreadline-dev libevent-dev libuv1-dev libbullet-dev libglfw3-dev             libglew-dev freeglut3-dev libutf8proc-dev gforth
+          ./scripts/ci-apt-install.sh clang build-essential valgrind pkg-config libssl-dev libffi-dev             libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev             libncurses-dev libreadline-dev libevent-dev libuv1-dev libbullet-dev libglfw3-dev             libglew-dev freeglut3-dev libutf8proc-dev gforth python3-venv
           echo 'CC=clang' >> "$GITHUB_ENV"
 
       - name: Install Darwin providers
@@ -379,6 +381,18 @@ jobs:
             NANO_PEG_COMPILER="$PWD/bin/nanoc_stage$stage" \
               python3 -m unittest -v tests.test_peg_source \
               2>&1 | tee ".test_output/collection-qualification/peg-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify my original Python bridge cases with a live helper
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          status=0
+          for stage in 1 2; do
+            NANO_PYBRIDGE_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_pybridge_source \
+              2>&1 | tee ".test_output/collection-qualification/pybridge-stage$stage.log" || status=1
           done
           exit "$status"
 
