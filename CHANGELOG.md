@@ -5363,3 +5363,4 @@ landed release commit (#1750).
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 - [2026-12-30T04:18:30Z] I avoid repeated lexical lookup scans and empty builtin output, and verify my paired Source 869 reports (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T05:49:27Z] I restore the source and C AOT process-capture routes used by my original JUnit fixtures. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T08:28:10Z] I restore open-row projection, contextual record spread and selected MAC process shadows for the original JUnit corpus. (task:01a274ef, by:Software Engineer/software_engineer)

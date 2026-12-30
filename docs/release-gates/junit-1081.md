@@ -571,3 +571,53 @@ Both original MAC fixtures advance to the `std/process.exec` dependency
 shadow and refuse `nl_os_system`. Both preserve prior verified output. I
 keep the selected shadows and track the next refusal under [#1901](https://github.com/jordanhubbard/nanolang/issues/1901).
 I require the complete paired installed-stage replay under #1081.
+
+## My paired replay on d2dea9978841
+
+I match the historical job log hash, the complete 34,925-byte JUnit step
+and its 64 diagnostic records. Both test steps and the job conclude
+success. The JUnit command exits 2 with 173 passes, 64 failures and zero
+skips. I keep the historical driver and selection details above.
+
+I match both ZIP digests, all five bootstrap products and 17 bootstrap
+log digests on each host, the compiler provider digests, all eight
+JUnit report digests and all eight passing refusal counterpart reports.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52689912875/artifacts/18217263813) | `376c03abd651261dbbed6a06865bf3e02c6177e4818d5d9cf5c0f8d01ebdaf1f` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52689912875/artifacts/18218932972) | `5fe90d78e66c768275736ae7c6063441f1b1dc91e7048d777f1655a68e1f8e1e` |
+
+My original `test_process` passes on all four routes on both hosts.
+Every replay retains 237 ordered identities with zero skips and the
+120-second compile and 60-second run limits. Each C route has 226
+passes and 11 verified refusals. Each fresh stage has 225 passes, the
+verified E009 refusal and the same 11 unexpected failures. Both corpus
+steps fail. The resource CLI reaches its original compile limit in
+the corpus and passes the extended-budget gate on both hosts.
+[Paired replay](https://github.com/jordanhubbard/nanolang/actions/runs/52689912875)
+
+## My integrated row and MAC checks
+
+I carry my row projection and contextual spread repair from
+[#1878](https://github.com/jordanhubbard/nanolang/commit/49e06a448467).
+I retain the caller's declared field types and project fields by name.
+My unchanged `tests/test_row_poly.nano` passes its selected shadows,
+NanoVM verification and execution, and native publication and
+execution. A wrong row field refuses with E0010 and a wrong inherited
+spread field refuses with E0001. Both preserve the prior verified
+module.
+
+I carry the [#1901 process-shadow repair](https://github.com/jordanhubbard/nanolang/commit/eb59987baaaf)
+over my existing capture adapter. My `nl_os_system` binding keeps raw
+POSIX wait status. My selected `std/process` shadows bind the seven
+stateful process and pipe calls to their declaring provider. I verify
+both unchanged MAC fixtures with their original dependency and root
+shadows, native and NanoVM execution, raw shell statuses, and capture
+through sanitized native C AOT. Inexact declarations, a forged
+provider and stateful application lowering refuse while preserving
+previous verified output.
+
+My seed runs 1,339 shadows on Linux arm64. I keep the original
+120-second fixture compile and 60-second execution deadlines and
+require fresh Stage 1 and Stage 2 reports on both hosted platforms.

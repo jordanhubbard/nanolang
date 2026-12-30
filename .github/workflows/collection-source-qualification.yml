@@ -15,6 +15,7 @@ on:
       - tests/fixtures/resource-checker/**
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
+      - tests/test_mac_process_shadows.py
       - tests/test_empty_record_array_contexts.py
       - tests/unit/test_native_generic_contexts.nano
       - tests/unit/test_selfhost_generic_contexts.nano
@@ -336,6 +337,19 @@ jobs:
           export NANO_NATIVE_TEST_CC="$CC"
           python3 -m unittest -v tests.test_collection_source_routes \
             2>&1 | tee .test_output/collection-qualification/focused.log
+
+      - name: Check the original MAC fixtures and process shadow host ABI
+        if: always() && steps.bootstrap.outcome == 'success'
+        timeout-minutes: 45
+        run: |
+          set -o pipefail
+          status=0
+          for stage in 1 2; do
+            NANO_MAC_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_mac_process_shadows \
+              2>&1 | tee ".test_output/collection-qualification/mac-stage$stage.log" || status=1
+          done
+          exit "$status"
 
       - name: Apply the source 869 acceptance contract through the four producer routes
         if: always() && steps.bootstrap.outcome == 'success'
