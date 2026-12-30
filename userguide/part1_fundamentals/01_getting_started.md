@@ -241,7 +241,9 @@ shadow my_function {
 Type error: Expected 'int' but got 'string'
 ```
 
-**Fix:** Check type annotations and function calls. NanoLang requires explicit types.
+**Fix:** Check the argument against the declared parameter type. I require
+types on function parameters and returns, and infer local types from their
+initializers when the type is unambiguous.
 
 #### Syntax Error
 
@@ -575,7 +577,10 @@ A: No. All infix operators have equal precedence and evaluate left-to-right. Use
 A: The compiler will show you which assertion failed. Fix your function or your test.
 
 **Q: Can I skip shadow tests?**  
-A: No. Shadow tests are mandatory (except for `extern` functions calling C code). They're a core design feature of NanoLang.
+A: My project policy requires a useful shadow for new or changed named
+functions, including `main` and foreign wrappers when they can be tested.
+My compiler warns about missing shadows and exempts functions such as
+`main` and `extern` declarations. [Testing and trust](../guide/05_testing_and_trust.md)
 
 **Q: How do I debug my program?**  
 A: Start with shadow tests to verify each function works correctly. Use `(println ...)` to print values. See [Chapter 13: log module](../part3_modules/13_text_processing/log.md) for structured logging.

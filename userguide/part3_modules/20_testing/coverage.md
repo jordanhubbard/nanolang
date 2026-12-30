@@ -89,7 +89,7 @@ For a module with thorough shadow tests you should expect:
 
 The lines most likely to be uncovered are:
 - Error handling paths (e.g. "this should never happen" branches)
-- Defensive `else` branches required by NanoLang syntax but never taken
+- Defensive branches whose conditions the existing tests never reach
 - Code that is only reachable from `main` or other I/O-driven paths
 
 ## Improving Coverage
@@ -220,7 +220,7 @@ Some coverage gaps are worth investigating rather than ignoring:
 
 Some gaps are acceptable:
 
-- No-op `else` branches required by the language
+- No-op branches retained in older code
 - `main` function bodies (often not meaningful to unit-test)
 - Logging and diagnostic output paths
 

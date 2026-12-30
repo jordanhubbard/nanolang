@@ -263,6 +263,16 @@ shadow prop_base_is_constant { assert (prop_base_is_constant) }
         self.assertEqual(proc.returncode, 0, proc.stderr)
         self.assertIn("PASS [prop_base_is_constant] (1 cases)", proc.stdout)
 
+    def test_main_releases_global_binding_fixture_temporaries(self):
+        # Under #1709 I check callable returns and the empty static array through main.
+        proc = self.run_nano(
+            str(ROOT / "tests/eval_global_bindings.nano"),
+            env={"ASAN_OPTIONS": "detect_leaks=1", "LSAN_OPTIONS": "",
+                 "UBSAN_OPTIONS": "halt_on_error=1"},
+        )
+        self.assertEqual(proc.stdout, "42\n", proc.stderr)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+
     def test_shadows_run_automatically(self):
         proc = self.run_nano("prog.nano", env={"NANO_SHADOW_TRACE": "1"})
         self.assertEqual(proc.stdout, "8\n", proc.stderr)
