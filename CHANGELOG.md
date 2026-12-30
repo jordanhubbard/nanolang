@@ -5385,3 +5385,4 @@ landed release commit (#1750).
 - [2026-12-30T14:34:24Z] I record my completed hosted GNU as 2.46 stock qualification and its reproduced native-debug provenance failure (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T16:43:40Z] I record the GNU as 2.46.1 instruction provenance failure after the upstream compile-unit naming fix (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T17:48:53Z] I verify that the private GNU as 2.46.1 include-state repair restores instruction provenance and publishes a local cold compiler-support library under #1157 (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T18:49:50Z] I enroll my hosted GCC 15 and source-fixed GNU as 2.46 qualification on the pinned draft revision (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
