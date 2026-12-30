@@ -7464,7 +7464,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 iter_info = env_own_checker_type_info(tc->env,
                     copy_generic_argument_info(range_expr, tc->env, 0));
             TypeInfo *element_info = iter_info && iter_info->base_type == TYPE_ARRAY
-                ? iter_info->element_type : NULL;
+                ? env_own_checker_type_info(tc->env,
+                    copy_payload_type_info(iter_info->element_type))
+                : NULL;
             Value val = create_void();
             env_define_var_with_type_info(tc->env, stmt->as.for_stmt.var_name,
                 loop_var_type, element_info && element_info->element_type
