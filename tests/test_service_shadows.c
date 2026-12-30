@@ -14,6 +14,11 @@
 #include <sys/stat.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <spawn.h>
+#include "self_exe.h"
+static char test_executable[PATH_MAX];
+#endif
 
 /* I isolate supervisor faults from bytecode semantics. The source lowerer
  * integration corpus separately executes the real File consumer. */
@@ -47,11 +52,24 @@ NvmFileIndirectExecutionReport nvm_file_execute_indirect_bytes(NvmFileHostGrant 
     case 1: report.runtime.status=NVM_FILE_RUNTIME_ASSERT; break;
     case 2: { struct timespec pause={0,600000000}; nanosleep(&pause,NULL); break; }
     case 3: _exit(0);
-    case 4: raise(SIGKILL); break;
+    case 4:
+#ifdef _WIN32
+        _exit(23);
+#else
+        raise(SIGKILL);
+        break;
+#endif
     case 5: report.runtime.cleanup.cleanup_failures=1; break;
     case 6: report.runtime.acquired=false; break;
     case 7: scalar->value=9; break;
     case 8: {
+#ifdef _WIN32
+        pid_t child;
+        char *marker = getenv("NL_TEST_SERVICE_DESCENDANT");
+        char *argv[] = {test_executable, "--descendant", marker, NULL};
+        assert(marker && posix_spawn(&child, test_executable, NULL, NULL, argv, NULL) == 0);
+        _exit(23);
+#else
         pid_t child=fork(); assert(child>=0);
         if (!child) {
             struct timespec pause={1,0};nanosleep(&pause,NULL);
@@ -60,7 +78,9 @@ NvmFileIndirectExecutionReport nvm_file_execute_indirect_bytes(NvmFileHostGrant 
             _exit(0);
         }
         raise(SIGKILL);break;
+#endif
     }
+#ifndef _WIN32
     case 13:
     case 14:
     case 15: {
@@ -83,6 +103,7 @@ NvmFileIndirectExecutionReport nvm_file_execute_indirect_bytes(NvmFileHostGrant 
         report.runtime.status = NVM_FILE_RUNTIME_ASSERT;
         break;
     }
+#endif
     }
     return report;
 }
@@ -188,28 +209,65 @@ static unsigned occurrences(const char *text,const char *needle) {
     unsigned count=0;const char *p=text;
     while((p=strstr(p,needle))) {++count;p+=strlen(needle);}return count;
 }
-int main(void) {
+static void select_fault(uint8_t code) {
+    fault = code;
+#ifdef _WIN32
+    char value[4];
+    snprintf(value, sizeof value, "%u", (unsigned)code);
+    assert(setenv("NL_TEST_SERVICE_FAULT", value, 1) == 0);
+#endif
+}
+
+int main(int argc, char **argv) {
+#ifdef _WIN32
+    if (argc == 3 && !strcmp(argv[1], "--descendant")) {
+        struct timespec pause = {1, 0};
+        nanosleep(&pause, NULL);
+        FILE *marker = fopen(argv[2], "w");
+        if (marker) fclose(marker);
+        return marker ? 0 : 1;
+    }
+    assert(nl_self_exe_path(argv[0], test_executable, sizeof test_executable));
+    const char *injected = getenv("NL_TEST_SERVICE_FAULT");
+    if (injected) fault = (uint8_t)atoi(injected);
+    int worker = nl_service_shadow_worker();
+    if (worker >= 0) return worker;
+    char directory[480];
+    const char *temp = getenv("TMPDIR");
+    assert(temp && snprintf(directory, sizeof directory, "%s/nano-service-supervisor-XXXXXX",
+                            temp) < (int)sizeof directory);
+#else
+    (void)argc;
+    (void)argv;
     char directory[]="/tmp/nano-service-supervisor-XXXXXX";
+#endif
     assert(mkdtemp(directory));
     char path[512];assert(snprintf(path,sizeof path,"%s/records",directory)<(int)sizeof path);
     assert(snprintf(descendant_marker,sizeof descendant_marker,"%s/escaped",directory)<(int)sizeof descendant_marker);
+#ifdef _WIN32
+    assert(setenv("NL_TEST_SERVICE_DESCENDANT", descendant_marker, 1) == 0);
+#endif
     uint8_t code=0;NlServiceShadow suite[2]={{&code,1,"root\norigin","temp"},{&code,1,"import","close"}};
     NlServiceShadowReport report=nl_service_run_shadows(suite,2,false,path);
     assert(report.status==NL_SERVICE_SHADOW_DENIED && access(path,F_OK)!=0);
     assert(setenv("NANO_SHADOW_TIMEOUT_SECONDS","1",1)==0);
     report=nl_service_run_shadows(suite,2,true,path);
     assert(report.status==NL_SERVICE_SHADOW_OK && report.completed==2);
+#ifndef _WIN32
     struct stat st;assert(stat(path,&st)==0 && (st.st_mode&0777)==0600);
+#endif
     FILE *file=fopen(path,"rb");assert(file);char log[2048]={0};
     assert(fread(log,1,sizeof log-1,file)>0 && fclose(file)==0);
     assert(occurrences(log,"SELECT ")==2 && occurrences(log,"START ")==2 && occurrences(log,"DONE ")==2);
     assert(strstr(log,"726f6f740a6f726967696e") && !strstr(log,"root\norigin"));
     report=nl_service_run_shadows(suite,2,true,path);
     assert(report.status==NL_SERVICE_SHADOW_SYSTEM);
+#ifndef _WIN32
     assert(stat(path,&st)==0 && st.st_size==(off_t)strlen(log));
+#endif
     assert(unlink(path)==0);
     for(code=1;code<=11;code++) {
-        fault=code;
+        select_fault(code);
         report=nl_service_run_shadows(suite,2,true,path);
         NlServiceShadowStatus expected=code==2?NL_SERVICE_SHADOW_TIMEOUT:
             (code==3||code==4||code==8)?NL_SERVICE_SHADOW_SYSTEM:NL_SERVICE_SHADOW_FAILED;
@@ -220,7 +278,8 @@ int main(void) {
         assert(occurrences(log,"DONE ")== (code==2?1u:0u));
         assert(unlink(path)==0);
     }
-    fault=0;
+    select_fault(0);
+#ifndef _WIN32
     /* A child that completes after the deadline while I am stopped is still late. */
     code=13;report=nl_service_run_shadows(suite,2,true,path);
     assert(report.status==NL_SERVICE_SHADOW_TIMEOUT && report.completed==0);
@@ -235,50 +294,57 @@ int main(void) {
     code=15;report=nl_service_run_shadows(suite,2,true,path);
     assert(report.status==NL_SERVICE_SHADOW_FAILED && report.completed==0);
     assert(unlink(path)==0);code=0;
+#endif
     struct timespec settle={1,200000000};nanosleep(&settle,NULL);
     assert(access(descendant_marker,F_OK)!=0);
     assert(setenv("NANO_SHADOW_TIMEOUT_SECONDS","0",1)==0);
     assert(nl_service_run_shadows(suite,2,true,path).status==NL_SERVICE_SHADOW_INVALID);
     assert(access(path,F_OK)!=0);assert(unsetenv("NANO_SHADOW_TIMEOUT_SECONDS")==0);
     assert(nl_service_run_shadows(NULL,1,true,path).status==NL_SERVICE_SHADOW_INVALID);
+#ifndef _WIN32
     assert(symlink("absent",path)==0);
     assert(nl_service_run_shadows(suite,2,true,path).status==NL_SERVICE_SHADOW_SYSTEM);
     assert(unlink(path)==0);
+#endif
     assert(nl_service_run_shadows(NULL,0,false,path).status==NL_SERVICE_SHADOW_OK);
     assert(unlink(path)==0);
     assert(nl_service_run_catalog_shadows(suite,2,2,false,path).status==NL_SERVICE_SHADOW_DENIED);
     assert(nl_service_run_catalog_shadows(suite,2,3,true,path).status==NL_SERVICE_SHADOW_INVALID);
     assert(setenv("NANO_SHADOW_TIMEOUT_SECONDS","1",1)==0);
     for(code=0;code<=11;code++) {
-        fault=code;
+        select_fault(code);
         report=nl_service_run_catalog_shadows(suite,2,2,true,path);
         NlServiceShadowStatus expected=code==0?NL_SERVICE_SHADOW_OK:code==2?NL_SERVICE_SHADOW_TIMEOUT:
             (code==3||code==4||code==8)?NL_SERVICE_SHADOW_SYSTEM:NL_SERVICE_SHADOW_FAILED;
         assert(report.status==expected && report.completed==(code==0?2u:0u));
         assert(unlink(path)==0);
     }
-    fault=0;code=0;
+    select_fault(0);code=0;
     assert(nl_service_run_mixed_shadows(suite,2,false,true,path).status==NL_SERVICE_SHADOW_DENIED);
     assert(nl_service_run_mixed_shadows(suite,2,true,false,path).status==NL_SERVICE_SHADOW_DENIED);
     assert(access(path,F_OK)!=0);
     code=12;assert(nl_service_run_mixed_shadows(suite,2,true,true,path).status==NL_SERVICE_SHADOW_INVALID);
     assert(access(path,F_OK)!=0);
     for(code=0;code<=11;code++) {
-        fault=code;report=nl_service_run_mixed_shadows(suite,2,true,true,path);
+        select_fault(code);report=nl_service_run_mixed_shadows(suite,2,true,true,path);
         NlServiceShadowStatus expected=code==0?NL_SERVICE_SHADOW_OK:code==2?NL_SERVICE_SHADOW_TIMEOUT:
             (code==3||code==4||code==8)?NL_SERVICE_SHADOW_SYSTEM:NL_SERVICE_SHADOW_FAILED;
         assert(report.status==expected && report.completed==(code==0?2u:0u));assert(unlink(path)==0);
     }
-    fault=0;code=0;
+    select_fault(0);code=0;
     NvmWebSocketHostPolicy websocket={1,false,false,2000,NULL};
     assert(nl_service_run_websocket_shadows(suite,2,NULL,path).status==NL_SERVICE_SHADOW_DENIED);
     assert(access(path,F_OK)!=0);
     for(code=0;code<=11;code++) {
-        fault=code;report=nl_service_run_websocket_shadows(suite,2,&websocket,path);
+        select_fault(code);report=nl_service_run_websocket_shadows(suite,2,&websocket,path);
         NlServiceShadowStatus expected=code==0?NL_SERVICE_SHADOW_OK:code==2?NL_SERVICE_SHADOW_TIMEOUT:
             (code==3||code==4||code==8)?NL_SERVICE_SHADOW_SYSTEM:NL_SERVICE_SHADOW_FAILED;
         assert(report.status==expected && report.completed==(code==0?2u:0u));assert(unlink(path)==0);
     }
+    select_fault(0);
+    code = 0;
+    assert(nl_service_run_websocket_shadows(suite,2,&websocket,path).completed==2);
+    assert(unlink(path)==0);
     assert(unsetenv("NANO_SHADOW_TIMEOUT_SECONDS")==0);
     assert(rmdir(directory)==0);
 
