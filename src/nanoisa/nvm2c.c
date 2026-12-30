@@ -507,6 +507,7 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_str_index_of", "nhost_str_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_join", "nhost_str_join", 2, TAG_ARRAY, TAG_STRING},
+    {"vm_process_run", "nhost_walk", 1, TAG_STRING, TAG_ARRAY},
 #define NANO_MATH_HOST(symbol, count) {#symbol, #symbol, count, TAG_FLOAT, TAG_FLOAT},
 #include "../math_host_contracts.def"
 #undef NANO_MATH_HOST
@@ -8679,9 +8680,18 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         }
         bool collection = collection_artifact_adapter(host);
         bool opaque = collection || json_artifact_adapter(host);
-        if (collection && !collection_emitted) {
+        bool process = !strcmp(host->name, "vm_process_run");
+        if ((collection || process) && !collection_emitted) {
             emit_collection_snapshot_copy(b);
             collection_emitted = true;
+        }
+        if (process) {
+            nvm2c_puts(b, "extern DynArray *nl_aot_process_run(const char *);\n"
+                "extern bool nl_aot_process_release(DynArray *);\n");
+            nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(const char *command) {\n"
+                "    return nhost_collection_snapshot(nl_aot_process_run(command), nl_aot_process_release);\n"
+                "}\n", i);
+            continue;
         }
         const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
         const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
