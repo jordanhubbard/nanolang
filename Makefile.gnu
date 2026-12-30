@@ -2078,7 +2078,7 @@ test-websocket-bindings: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_websocket_bindings
 
 .PHONY: test-websocket-artifacts
-test-websocket-artifacts: nvm2c nano_virt nano_vm $(BIN_DIR)/nanoisa
+test-websocket-artifacts: nvm2c nvm2c-runtime nano_virt nano_vm $(BIN_DIR)/nanoisa $(BIN_DIR)/nano-resolver
 	NANO_NATIVE_TEST_CC="$(CC)" LDFLAGS="$(LDFLAGS)" python3 -m unittest -v tests.test_websocket_artifacts.WebSocketArtifacts
 
 test-units: test-nsi-websocket-protocol test-websocket-client test-websocket-transport test-websocket-values test-websocket-bindings test-websocket-artifacts
