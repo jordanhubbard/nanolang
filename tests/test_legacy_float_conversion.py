@@ -11,7 +11,10 @@ extern fn get_argv(index: int) -> string
 fn convert(value: float) -> int { return (cast_int value) }
 shadow convert { assert (== (convert 2.5) 2) assert (== (convert -2.5) -2) }
 fn main() -> int {
- let text: string = (get_argv (- (get_argc) 1))
+ let mut text: string = ""
+ unsafe {
+  set text (get_argv (- (get_argc) 1))
+ }
  (println (convert (string_to_float text)))
  return 0
 }
