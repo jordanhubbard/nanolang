@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5350,4 +5352,10 @@ landed release commit (#1750).
 - [2026-12-29T21:45:56Z] I print structs and union variants with their source names across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-29T21:56:05Z] I keep source record names inside array fields across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
+- [2026-12-30T00:26:01Z] I restore strict Clang and GCC compile recipes for my GC shutdown and module generation probes (#1728). (task:01a28f56, by:Software Engineer/software_engineer)
+- [2026-12-29T23:30:41Z] I exercise Clang function-type instrumentation across the shared-provider boundary in my pinned image smoke (#1714). (task:01a28de7, by:Software Engineer/software_engineer)
+- [2026-12-29T23:21:48Z] I accept matching inline generic union constructors and typed bindings in array literals and reject incompatible instances (#1892). (task:01a2c407, by:Software Engineer/software_engineer)
+- [2026-12-30T01:12:17Z] I report missing retained source and producer results before restoring my sanitizer aggregate checkout. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 - [2026-12-30T00:06:21Z] I restore strict native compilation, pinned extern diagnostics, and record-map allocation refusal diagnostics for PR #1893. (task:01a2c43e, by:Software Engineer/software_engineer)

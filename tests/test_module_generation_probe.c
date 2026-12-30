@@ -74,7 +74,9 @@ static pid_t generation_test_waitpid(pid_t child, int *status, int options) {
     return result;
 }
 
+#ifdef __APPLE__
 static const char *generation_sync_event;
+#endif
 
 static void generation_test_event(const char *event) {
     const char *path = getenv("NANO_TEST_SYNC_EVENTS");
@@ -152,7 +154,9 @@ static int generation_test_fsync(int fd) {
         }
     }
     generation_test_event(event);
+#ifdef __APPLE__
     generation_sync_event = event;
+#endif
     const char *identities = getenv("NANO_TEST_SYNC_IDENTITIES");
     if (identities && S_ISDIR(st.st_mode)) {
         FILE *file = fopen(identities, "a");
