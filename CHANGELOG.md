@@ -1,5 +1,7 @@
 Auto packing the repository in background for optimum performance.
 See "git help gc" for manual housekeeping.
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5372,5 +5374,6 @@ landed release commit (#1750).
 - [2026-12-30T08:36:24Z] I remove the legacy bootstrap prerequisite from my executable-path unit fixture and verify the six-shard Make graph (task:01a29772, by:Software Engineer/software_engineer)
 - [2026-12-30T08:37:55Z] I bind my release PR sanitizer verdict and squash merge to the pushed release commit (#1755). (task:01a2981a, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
+- [2026-12-30T13:52:51Z] I verify my complete Darwin and Ubuntu compiler-contracts steps with the compiled-in vm_str_join ABI declaration (#1780). (task:01a2a7d3, by:Software Engineer/software_engineer)
 - [2026-12-30T15:25:36Z] I retain checked array-loop element TypeInfo under environment checker ownership so iterable field-access rechecks during C emission do not free active loop binding metadata (#1906). (task:01a2c75c, by:Software Engineer/software_engineer)
 - [2026-12-30T13:41:12Z] I scope a GCC switch-table workaround to my Linux ARM64 ASan NanoISA object and add an opt-in managed fixture replay. (task:01a2c645, by:Software Engineer/software_engineer)
