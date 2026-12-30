@@ -5352,3 +5352,4 @@ landed release commit (#1750).
 - [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
 - [2026-12-29T23:44:27Z] I reduce Stage 2 emitter setup work and add my paired deadline receipt for #1715. (task:01a28de7, by:Software Engineer/software_engineer)
 - [2026-12-30T00:35:23Z] I reduce repeated symbol copies and declaration lookups in my Stage 2 emitter setup (#1715). (task:01a28de7, by:Software Engineer/software_engineer)
+- [2026-12-30T04:47:47Z] I index shared checker bindings and copy only lexical bindings for new scopes (#1715). (task:01a28de7, by:Software Engineer/software_engineer)
