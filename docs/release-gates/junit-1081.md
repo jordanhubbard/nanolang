@@ -467,6 +467,9 @@ My seed-derived Clang 21 compiler emits a verified module for the valid
 ownership fixture. NanoVM returns 7. The compiler refuses the unconsumed
 resource fixture with E0036 and preserves that module byte for byte.
 Both the previous and corrected seed-derived Clang 21 `-O0` diagnostic
-drivers reach the 120-second deadline in NSType checking on the original
-CLI source and preserve prior output. I still require passing installed
-stages at the corpus deadline.
+drivers reach the 120-second deadline on the original CLI source and
+preserve prior output. Their last progress line precedes a combined
+checking and emission call. In a separate debugger run I sample both
+NSType checking and NanoISA emission in the corrected driver. I still
+require passing installed stages at the corpus deadline.
+[Paired replay of my compiler change](https://github.com/jordanhubbard/nanolang/actions/runs/52643128042)
