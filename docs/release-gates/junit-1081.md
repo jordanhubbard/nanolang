@@ -531,3 +531,43 @@ the archived resource CLI when emitting both NanoISA and a native
 executable. Both runs preserve the previous output. I keep the original
 corpus limit and require passing installed-stage reports under #1065
 and #1081.
+
+## My Ubuntu replay on 0e5c57926f7b
+
+I match the original job metadata and raw log digest again. The complete
+34,925-byte JUnit step and all 64 ordered failure records match my archive.
+I recover the same exit status 2 and successful GitHub job conclusion.
+
+I verify the Ubuntu archive SHA-256
+`3b4c66e0aafc5dbc889bbf090b34a778a19adfb2f8433d339636d25cd1e80be5`,
+member CRCs, the five bootstrap products, and all 17 bootstrap log digests.
+I match the provider hashes, report hashes, exact order and zero skips for
+all four 237-case reports. Each C route reports 226 passes and 11 verified
+refusals. Each fresh stage reports 224 passes, one verified refusal and the
+same 12 unexpected failures as at `e35c40772d82`. All four refusal
+counterpart reports pass. Both fresh stages reach the original 120-second
+compile limit on the resource checker. The Ubuntu corpus step fails.
+[Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52678134961/artifacts/18213718935)
+
+## My process-capture repair
+
+I carry the #1878 source and C AOT process-capture repair into my current
+compiler. I bind exact `process_run` and `nl_os_process_run` declarations to
+the existing `vm_process_run` import. My native adapter copies the owned
+result into a NanoISA string array and releases the provider result.
+
+On Linux x86-64 I execute and verify my 1,333 compiler shadows. My verified
+compiler seed has SHA-256
+`70596891c76269c1fe46d203105b03427df2ff4330e65db96ad96058bd3e0361`.
+My unchanged `tests/test_process.nano` matches Source 869 blob
+`eba86c5a9b8fa032832004772ca9758c7ece4bf3`. I pass its selected shadows and
+original program in NanoVM, Clang ASan/UBSan native execution and my driver's
+native publication path. My positive control checks `7`, `out` and `err`
+through both declarations. My wrong result type reaches the host ABI refusal
+and preserves the prior verified module. I keep the original 120-second
+compile and 60-second run limits for the positive and refusal controls.
+
+Both original MAC fixtures advance to the `std/process.exec` dependency
+shadow and refuse `nl_os_system`. Both preserve prior verified output. I
+keep the selected shadows and track the next refusal under [#1901](https://github.com/jordanhubbard/nanolang/issues/1901).
+I require the complete paired installed-stage replay under #1081.
