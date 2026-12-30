@@ -277,9 +277,17 @@ int nvm_shape_convert(NvmShapeGraph *g, NvmShapeId source, NvmShapeId target) {
     return 1;
 }
 
+enum { CHECKED_PAYLOAD = 1, PROJECT_ARRAY };
+
 int nvm_shape_checked_payload(NvmShapeGraph *g, NvmShapeId source, NvmShapeId target) {
     if (!nvm_shape_convert(g, source, target)) return 0;
-    g->conversions[g->conversion_count - 1].checked_payload = 1;
+    g->conversions[g->conversion_count - 1].checked_payload = CHECKED_PAYLOAD;
+    return 1;
+}
+
+int nvm_shape_project_array(NvmShapeGraph *g, NvmShapeId source, NvmShapeId target) {
+    if (!nvm_shape_convert(g, source, target)) return 0;
+    g->conversions[g->conversion_count - 1].checked_payload = PROJECT_ARRAY;
     return 1;
 }
 
@@ -428,7 +436,10 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
     FlowPair *queue = grow(g, NULL, &capacity, 1, sizeof *queue);
     if (!queue) return 0;
     NvmShapeId producer = conversion.source;
-    if (conversion.checked_payload) {
+    int extract = conversion.checked_payload == CHECKED_PAYLOAD ||
+        (conversion.checked_payload == PROJECT_ARRAY &&
+         nvm_shape_kind(g, conversion.target) == NVM_SHAPE_ARRAY);
+    if (extract) {
         /* I wait for producer storage; a later pass revisits this use. */
         NvmShapeKind kind = nvm_shape_kind(g, producer);
         if (kind == NVM_SHAPE_UNKNOWN) { free(queue); return !g->error; }
@@ -443,8 +454,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         }
         if (!producer) { free(queue); return 0; }
     }
-    queue[count++] = (FlowPair){producer, conversion.target,
-        conversion.checked_payload, conversion.alias_view, 0};
+    queue[count++] = (FlowPair){producer, conversion.target, extract, conversion.alias_view, 0};
     while (cursor < count && !g->error) {
         FlowPair pair = queue[cursor++];
         NvmShapeId source = nvm_shape_root(g, pair.source), target = nvm_shape_root(g, pair.target);

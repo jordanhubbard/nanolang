@@ -5387,3 +5387,6 @@ landed release commit (#1750).
 - [2026-12-30T14:43:08Z] I bind my PEG provider through the source driver and release native capture snapshots after copying them. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T16:45:52Z] I restored the original launcher capture fixture through my source and native routes. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T17:56:23Z] I restore my original filesystem and binary Result shadows through the source compiler. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T13:49:30Z] I preserve sanitizer timing rankings and passing weights when a report exceeds my JSON decoder recursion limit (#1778). (task:01a2a79b, by:Software Engineer/software_engineer)
+- [2026-12-30T14:42:34Z] I retain runtime tag checks at string calls for global arrays projected through nested records (#1907). (task:01a2c75c, by:Software Engineer/software_engineer)
+- [2026-12-30T13:41:12Z] I scope a GCC switch-table workaround to my Linux ARM64 ASan NanoISA object and add an opt-in managed fixture replay. (task:01a2c645, by:Software Engineer/software_engineer)

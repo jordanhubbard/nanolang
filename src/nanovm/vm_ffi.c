@@ -1028,6 +1028,61 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return ok;
     }
 
+    /* I release the buffer returned by my own byte-to-string converter after
+     * taking the VM snapshot. A provider with the same symbol keeps its own
+     * contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_string_from_bytes) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_ARRAY ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require byte-to-string conversion to take an array and return a string");
+            return false;
+        }
+        if (!marshal_args(args, arg_count, imp, param_types, arg_ptrs, &arrays,
+                          error_msg, error_msg_size))
+            goto ffi_array_failure;
+        char *text = vm_string_from_bytes((DynArray *)arg_ptrs[0]);
+        bool ok = finish_foreign_arrays(&arrays, (int64_t)(intptr_t)text, TAG_STRING,
+                                        result, error_msg, error_msg_size);
+        free(text);
+        return ok;
+    }
+
+    /* I release the buffer returned by my own temporary-path helpers after
+     * taking the VM snapshot. A provider with the same symbol keeps its own
+     * contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_tmp_dir) {
+        if (arg_count != 0 || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require tmp_dir to take no arguments and return a string");
+            return false;
+        }
+        char *text = vm_tmp_dir();
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my temporary directory path");
+        }
+        return copied;
+    }
+    if (imp->kind == NVM_IMPORT_FFI &&
+        (func_ptr == (void *)vm_mktemp || func_ptr == (void *)vm_mktemp_dir)) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_STRING ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require temporary path creation to take and return a string");
+            return false;
+        }
+        const char *prefix = args[0].tag == TAG_STRING && args[0].as.string
+            ? vmstring_cstr(args[0].as.string) : "";
+        char *text = ((char *(*)(const char *))func_ptr)(prefix);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my temporary path");
+        }
+        return copied;
+    }
+
     /* I call my character constructors through their declared C signature.
      * The resolved address distinguishes them from same-named providers. */
     if (imp->kind == NVM_IMPORT_FFI &&
