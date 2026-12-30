@@ -3444,7 +3444,7 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
              "I require an unsafe block or unsafe module for the call to extern function '%s'.", name);
     emit_context_error("E037 UNSAFE EXTERN CALL", call->line, call->column,
                        (int)safe_strlen(name), message,
-                       "Wrap the call in an unsafe block or declare the enclosing module unsafe.");
+                       "This call requires unsafe context. Wrap it in an unsafe block or declare the enclosing module unsafe.");
 }
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
