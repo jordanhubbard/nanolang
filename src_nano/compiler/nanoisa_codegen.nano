@@ -4341,6 +4341,36 @@ shadow nisa_process_shadow_signature {
     assert (== (array_length (nisa_process_shadow_signature "nl_os_system")) 0)
 }
 
+fn nisa_readline_signature(name: string, selected_shadow: bool) -> array<string> {
+    if (or (== name "rl_read_history_wrapper") (== name "rl_write_history_wrapper")) {
+        return ["int", "string"]
+    }
+    if (== name "rl_stifle_history_wrapper") { return ["void", "int"] }
+    if selected_shadow {
+        if (or (== name "rl_hit_eof_wrapper")
+            (or (== name "rl_history_length_wrapper") (== name "rl_initialize_wrapper"))) {
+            return ["int"]
+        }
+        if (or (== name "rl_clear_history_wrapper") (== name "rl_cleanup_wrapper")) {
+            return ["void"]
+        }
+        if (== name "rl_add_history_wrapper") { return ["void", "string"] }
+    }
+    return []
+}
+shadow nisa_readline_signature {
+    assert (== (at (nisa_readline_signature "rl_read_history_wrapper" false) 0) "int")
+    assert (== (at (nisa_readline_signature "rl_write_history_wrapper" false) 1) "string")
+    assert (== (at (nisa_readline_signature "rl_stifle_history_wrapper" false) 0) "void")
+    assert (== (at (nisa_readline_signature "rl_stifle_history_wrapper" false) 1) "int")
+    assert (== (at (nisa_readline_signature "rl_hit_eof_wrapper" true) 0) "int")
+    assert (== (at (nisa_readline_signature "rl_cleanup_wrapper" true) 0) "void")
+    assert (== (at (nisa_readline_signature "rl_add_history_wrapper" true) 1) "string")
+    assert (== (array_length (nisa_readline_signature "rl_hit_eof_wrapper" false)) 0)
+    assert (== (array_length (nisa_readline_signature "rl_readline_wrapper" true)) 0)
+    assert (== (array_length (nisa_readline_signature "rl_append_history_wrapper" true)) 0)
+}
+
 fn nisa_typed_artifact_signature(name: string) -> array<string> {
     if nisa_selected_shadow_mode {
         let process: array<string> = (nisa_process_shadow_signature name)
@@ -4348,6 +4378,10 @@ fn nisa_typed_artifact_signature(name: string) -> array<string> {
     }
     let collection: array<string> = (nisa_collection_signature name)
     if (> (array_length collection) 0) { return collection }
+    if (str_starts_with name "rl_") {
+        let readline: array<string> = (nisa_readline_signature name nisa_selected_shadow_mode)
+        if (> (array_length readline) 0) { return readline }
+    }
     if (== name "nl_file_source_catalog_string") { return ["string", "int", "int", "int", "int"] }
     if (== name "nl_file_source_catalog_number") { return ["int", "int", "int", "int", "int"] }
     if (== name "nl_service_source_catalog_id") { return ["int", "string"] }
@@ -4539,6 +4573,16 @@ fn nisa_register_artifact(parser: Parser, function: ASTFunction) -> int {
         set i (+ i 1)
     }
     let owner: int = (mb_owner function.line)
+    if (> (array_length (nisa_readline_signature function.name nisa_selected_shadow_mode)) 0) {
+        let source: string = (mb_source owner)
+        let root: string = (mb_tool_root)
+        let expected: string = (RegexFiles.canonical (+ root "/modules/readline/readline.nano"))
+        if (or (or (== source "") (== root ""))
+            (or (== expected "") (!= (RegexFiles.canonical source) expected))) {
+            let rejected: string = (nisa_fail "I require my readline provider for this ABI")
+            return -1
+        }
+    }
     if (and nisa_selected_shadow_mode (> (array_length (nisa_process_shadow_signature function.name)) 0)) {
         let source: string = (mb_source owner)
         let root: string = (mb_tool_root)

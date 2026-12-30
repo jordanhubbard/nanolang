@@ -640,3 +640,67 @@ root shadows in one process, so spawn, wait and pipe operations share the
 same child and descriptor tables. My program lowering still refuses
 these seven imports. I retain the launcher and complete corpus under
 #1081.
+
+## My paired replay on c7a9a09051f0
+
+I match the historical raw job log hash and retain the complete
+34,925-byte JUnit step with 64 named failure records. The original job
+and both test steps conclude successfully. The JUnit command exits 2
+with 173 passes, 64 compile failures and zero skips.
+
+I match both ZIP digests and member CRCs. I rehash five bootstrap
+products and 17 successful bootstrap logs per host, the compiler
+providers, all eight corpus reports and all eight passing refusal
+counterpart reports. The unchanged row fixture and both original MAC
+fixtures pass on all eight routes. Both focused MAC steps also pass,
+including NanoVM verification, native execution and the prior-output
+refusal controls.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52712124049/artifacts/18227424825) | `0a04f0d4a409946f33521d87570f47462e0d24a57430cc0655d3ece24cfc86ec` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52712124049/artifacts/18230276475) | `e0be73d2da23802d60ac1faada85f05db92eeb694015b0ffeaca0b3e2e8a3051` |
+
+All eight corpus reports retain the 237 archived case identities in
+order, zero skips and the original 120-second compile and 60-second
+run limits. Each C route records 226 passes and 11 verified refusals.
+Each fresh stage records 228 passes, one verified private-record
+refusal and the same eight unexpected failures.
+
+| Case | First reported failure |
+| --- | --- |
+| `test_pybridge_full` | Unsupported extern `nl_pybridge_init` |
+| `test_pybridge_matplotlib_smoke` | Unsupported extern `mpl_init` |
+| `test_pybridge_smoke` | Unsupported extern `nl_pybridge_init` |
+| `test_repl_history` | Unsupported extern `rl_stifle_history_wrapper` |
+| `test_resource_effect_checker` | Compile deadline |
+| `test_std_modules_env_process_fs_binary` | Bound artifact declaration required in `std_fs_walkdir_glob_normalize` |
+| `test_std_peg` | Unsupported extern `nl_peg_match` in `peg_literal_sequence` |
+| `test_launcher_capture` | Unsupported extern `nl_os_process_spawn` |
+
+Both corpus steps fail. My resource CLI passes the separate gate with
+its extended compile budget and reaches its original compile deadline
+in the corpus. [Paired run](https://github.com/jordanhubbard/nanolang/actions/runs/52712124049)
+
+## My readline history route
+
+I bind `rl_read_history_wrapper`, `rl_write_history_wrapper` and
+`rl_stifle_history_wrapper` to their exact signatures in the declaring
+readline artifact. I bind the six additional non-interactive operations
+called by my readline dependency shadows during selected shadow lowering.
+My application emitter refuses a call that requires one of those
+shadow-only bindings.
+
+On Linux x86-64 my verified compiler seed runs 1,340 shadows and has
+SHA-256 `bbf910b605dc59fa166c25ffb1f18055947bfbdc8d9af68dd2eb37b2d1fb0ffe`.
+I compile and execute the unchanged Source 869 history fixture through
+NanoVM and native publication within 120 and 60 seconds, respectively.
+I verify the readline dependency shadows and all five fixture shadows
+on both routes. My file round trip keeps the newest of two entries
+after stifling history to one entry. I also run that round trip through
+Clang ASan/UBSan C AOT with the same provider.
+
+My lookalike provider, inexact result, wrong operand and unsupported
+calls refuse while preserving verified NanoISA output. I keep the
+existing C-route archival refusal and counterpart checks. I require the
+fresh Linux and Darwin stages and the full corpus replay under #1081.

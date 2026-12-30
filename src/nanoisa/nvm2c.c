@@ -630,6 +630,9 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"rl_read_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_write_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_stifle_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_VOID}, {TAG_INT}},
     {{"nl_hm_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
     {{"nl_hm_put", "nhost_collection", 3, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING, TAG_STRING}},
     {{"nl_hm_has", "nhost_collection", 2, TAG_VOID, TAG_BOOL}, {TAG_OPAQUE, TAG_STRING}},
@@ -749,7 +752,8 @@ static bool collection_artifact_adapter(const Nvm2cHost *host) {
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
-        (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
+        (!strcmp(host->c_name, "nhost_readline_history") ||
+         !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
 /* I bind the nine declared std/regex runtime exports by exact signature only (#1187). */

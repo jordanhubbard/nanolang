@@ -16,6 +16,8 @@ on:
       - tests/test_qualify_collection_corpus.py
       - tests/test_collection_source_routes.py
       - tests/test_mac_process_shadows.py
+      - tests/test_readline_history_source.py
+      - modules/readline/**
       - tests/test_empty_record_array_contexts.py
       - tests/unit/test_native_generic_contexts.nano
       - tests/unit/test_selfhost_generic_contexts.nano
@@ -348,6 +350,18 @@ jobs:
             NANO_MAC_COMPILER="$PWD/bin/nanoc_stage$stage" \
               python3 -m unittest -v tests.test_mac_process_shadows \
               2>&1 | tee ".test_output/collection-qualification/mac-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify original readline history and provider refusals through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          status=0
+          for stage in 1 2; do
+            NANO_READLINE_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_readline_history_source \
+              2>&1 | tee ".test_output/collection-qualification/readline-stage$stage.log" || status=1
           done
           exit "$status"
 
