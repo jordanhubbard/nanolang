@@ -43,7 +43,6 @@ static int mode;
 static int calls;
 static int order[MAX_OWNERS * 2];
 static int finalized[MAX_OWNERS];
-static int inner_shutdowns;
 
 static int owner_id(void *owner) {
     for (int i = 0; i < owner_count; ++i)
@@ -105,7 +104,6 @@ static void on_finalize(void *owner) {
 
     /* Recursive shutdown is a no-op. */
     gc_shutdown();
-    ++inner_shutdowns;
     CHECK(gc_state.initialized && gc_is_managed(owner));
     same_stats(before, gc_get_stats());
 
@@ -149,7 +147,6 @@ static void shutdown_case(int which, const int *expected, int expected_calls) {
     mode = which;
     owner_count = (mode == 1) ? 4 : (mode == 3) ? 2 : 3;
     calls = 0;
-    inner_shutdowns = 0;
     memset(owners, 0, sizeof owners);
     memset(finalized, 0, sizeof finalized);
     memset(order, -1, sizeof order);
