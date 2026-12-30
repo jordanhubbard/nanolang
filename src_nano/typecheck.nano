@@ -3104,13 +3104,31 @@ fn tc_record_equality_operand(parser: Parser, value: NSType) -> bool {
         if (== (parser_get_struct_def parser i).name value.name) { return true }
         set i (+ i 1)
     }
+    # I represent a matched payload by its declared union and selected variant.
+    let dot: int = (last_index_of_dot value.name)
+    if (< dot 0) { return false }
+    let union_name: string = (str_substring value.name 0 dot)
+    let variant_name: string = (module_qualified_suffix value.name)
+    let mut ui: int = 0
+    while (< ui (parser_get_union_count parser)) {
+        let definition: ASTUnion = (parser_get_union parser ui)
+        if (and (== definition.name union_name) (resource_name_in definition.variant_names variant_name)) {
+            return true
+        }
+        set ui (+ ui 1)
+    }
     return false
 }
 
 shadow tc_record_equality_operand {
-    let parser: Parser = (resource_test_parser "opaque type Custom\nstruct Entry { value: int }\nunion Choice { Some { value: int } }")
+    let parser: Parser = (resource_test_parser "opaque type Custom\nstruct Entry { value: int }\nunion Choice { Some { value: int } }\nunion Outcome<T> { Value { value: T } }")
     assert (tc_record_equality_operand parser (type_from_string_with_parser parser "Entry"))
     assert (tc_record_equality_operand parser (type_from_string_with_parser parser "Choice"))
+    assert (tc_record_equality_operand parser (type_from_string "Choice.Some"))
+    let generic: NSType = NSType { kind: TypeKind.TYPE_STRUCT, name: "Outcome.Value",
+        element_type_kind: TypeKind.TYPE_UNKNOWN, element_type_name: "Outcome<int>" }
+    assert (tc_record_equality_operand parser generic)
+    assert (not (tc_record_equality_operand parser (type_from_string "Choice.Missing")))
     assert (not (tc_record_equality_operand parser (type_from_string_with_parser parser "Custom")))
     assert (not (tc_record_equality_operand parser (type_int)))
 }

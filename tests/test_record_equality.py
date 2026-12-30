@@ -1,5 +1,6 @@
 """I refuse record equality before publishing a program (#1705)."""
 
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -90,3 +91,61 @@ shadow main { assert (== (main) 0) }
             ):
                 result = run(*command)
                 self.assertEqual(result.returncode, 0, (command, result.stdout, result.stderr))
+
+
+class SelfHostedRecordEquality(unittest.TestCase):
+    def test_matched_payloads_are_rejected(self):
+        vm = BIN / "nano_vm"
+        seed = Path(os.environ.get("NANOLANG_RECORD_EQUALITY_SEED", BIN / "nanoc_seed.nvm"))
+        verified = run(vm, "--verify-only", seed)
+        self.assertEqual(verified.returncode, 0, verified.stdout + verified.stderr)
+
+        with tempfile.TemporaryDirectory(prefix="nano-payload-equality-") as directory:
+            source = Path(directory) / "program.nano"
+            output = Path(directory) / "program.nvm"
+            compile_source = (vm, seed, "--", source, "--emit-nvm", "-o", output)
+            opaque = ROOT / "tests/selfhost/test_opaque_null_argument.nano"
+            for command in ((vm, seed, "--", opaque, "--emit-nvm", "-o", output), (vm, output)):
+                result = run(*command)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+            for (kind, value), variant, field in (
+                (OPERANDS[1], "Some", "volatile"),
+                (OPERANDS[2], "Value", "auto"),
+            ):
+                matches = f"""\
+    let x: {kind} = {value}
+    let y: {kind} = {value}
+    match x {{
+        {variant}(left) => {{
+            match y {{
+                {variant}(right) => {{ (println %s) }}
+            }}
+        }}
+    }}
+"""
+                main = "fn main() -> int {{\n{body}    return 0\n}}\n"
+                shadow = "shadow main {{\n{body}    assert true\n}}\n"
+
+                body = matches % f"(== left.{field} right.{field})"
+                source.write_text(DECLARATIONS + main.format(body=body) + shadow.format(body=""))
+                compiled = run(*compile_source)
+                self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                executed = run(vm, output)
+                self.assertEqual(executed.returncode, 0, executed.stdout + executed.stderr)
+                self.assertEqual(executed.stdout, b"true\n")
+                prior = output.read_bytes()
+
+                for expression in ("(== left right)", "left != right"):
+                    body = matches % expression
+                    for in_shadow in (False, True):
+                        with self.subTest(kind=kind, expression=expression, shadow=in_shadow):
+                            source.write_text(
+                                DECLARATIONS
+                                + main.format(body="" if in_shadow else body)
+                                + shadow.format(body=body if in_shadow else "")
+                            )
+                            result = run(*compile_source)
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertIn(DIAGNOSTIC, result.stdout + result.stderr)
+                            self.assertEqual(output.read_bytes(), prior)

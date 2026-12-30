@@ -8012,9 +8012,13 @@ test-units: test-native-c-keyword-fields
 
 .PHONY: test-record-equality
 test-record-equality: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
-	python3 -m unittest -v tests.test_record_equality
+	python3 -m unittest -v tests.test_record_equality.RecordEquality
 
-test-units: test-record-equality
+.PHONY: test-selfhost-record-equality
+test-selfhost-record-equality: bootstrap1
+	NANOLANG_RECORD_EQUALITY_SEED=$(abspath $(BIN_DIR)/nanoc_seed.nvm) python3 -m unittest -v tests.test_record_equality.SelfHostedRecordEquality
+
+test-units: test-record-equality test-selfhost-record-equality
 
 .PHONY: test-native-result-string-equality
 test-native-result-string-equality: $(COMPILER_C) nano_virt nano_vm

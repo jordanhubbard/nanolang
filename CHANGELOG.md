@@ -5359,3 +5359,4 @@ landed release commit (#1750).
 - [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 - [2026-12-29T21:39:08Z] I reject equality and inequality on structs and tagged unions during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-30T05:52:41Z] I reject self-hosted equality and inequality on matched union payloads during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)

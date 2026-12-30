@@ -485,7 +485,8 @@ not flag             # Logical negation
 You can mix these notations. I recommend prefix operators for dense expressions
 and explicit grouping when using infix operators.
 
-I reject `==` and `!=` when either operand is a struct or a tagged union.
+I reject `==` and `!=` when either operand is a struct, a tagged union, or a
+variant payload bound by `match`.
 Compare individual fields to define which values your program considers
 equal. Use `match` to select the union variant and access its payload.
 

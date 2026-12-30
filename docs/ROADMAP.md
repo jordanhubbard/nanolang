@@ -18844,6 +18844,7 @@ I retain both original gate failures, artifact identities, commands and scoped l
 - [x] Under [#1705](https://github.com/jordanhubbard/nanolang/issues/1705) I specify that comparing a struct or tagged union with `==` or `!=` is a type error.
   - [x] I enforce the rule in my C and self-hosted typecheckers. Scalar field comparisons and opaque handle null checks pass.
   - [x] My `make test-record-equality` checks prefix and infix rejection in ordinary code and shadows through the C seed, interpreter, and NanoVirt. I preserve prior native and NanoISA outputs. My self-hosted checker shadows also check the diagnostic for structs and both ordinary and generic unions.
+  - [x] I recognize a union variant's payload as a record in my self-hosted checker. My `make test-selfhost-record-equality` checks comparisons between matched ordinary and generic payloads in function bodies and shadows. I refuse them before publishing NanoISA, preserve prior output, and still allow scalar payload fields and opaque null checks.
 - [ ] Under [#1891](https://github.com/jordanhubbard/nanolang/issues/1891) I preserve both field projections in an infix comparison such as `x.value != y.value`. My C frontend currently diagnoses the right-hand dot as a field access on a boolean.
 - [ ] The `--target c` backend (`src/c_backend.c`) still emits C-keyword locals, parameters and fields raw (#1706, found under #1632).
 - [ ] Postfix `?` on a generic `Result` fails natively (`unknown type name nl_Result`) and in NanoVirt (`unsupported unary operator 77`) (#1707, found under #1632).
