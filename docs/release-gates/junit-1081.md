@@ -731,3 +731,45 @@ replacing a previously verified module.
 
 I require both fresh stages and the full Source 869 reports on Linux and
 Darwin at the original 120-second compile and 60-second run limits.
+
+## My Ubuntu replay on 0189c4cdb8f0
+
+I verify my Ubuntu 24.04 Source 869 archive at
+`0189c4cdb8f028f3e58a36edc349be8ebc8a5761`. Its SHA-256 is
+`f7151ad5c33cdb07e0751d40f7ed869534332f1f562af6e79bd59a9d804060a1`.
+I verify all five bootstrap product digests, 17 bootstrap step logs,
+four ordered 237-case reports and four refusal counterpart reports.
+All routes retain zero skips and the 120-second compile and 60-second
+run limits. [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52772821474/artifacts/18254776140)
+
+Both C routes record 226 passes and 11 verified refusals. Both fresh
+stages record 230 passes, one verified private-record refusal and six
+unexpected failures. The original readline and PEG cases and their
+focused controls pass both fresh stages. I still reach the resource
+checker compile deadline and refuse the launcher, all three Python
+bridge cases and the original filesystem fixture. The corpus step
+fails. My separate resource CLI replay passes at the extended
+1,800-second compile limit. [Ubuntu job](https://github.com/jordanhubbard/nanolang/actions/runs/52772821474/job/163341689664)
+
+My Darwin job is cancelled before its first step and has no archive
+for this revision. [Darwin job](https://github.com/jordanhubbard/nanolang/actions/runs/52772821474/job/163341690047)
+
+## My launcher process route
+
+I reproduce the application refusal `unsupported extern result or symbol
+nl_os_process_spawn` with my verified Linux x86-64 seed before the
+repair. I bind spawn, poll and reap from their canonical std/process
+declarations and translate those three scalar signatures through my
+existing typed C AOT artifact adapter. My pipe, descriptor and process
+group operations retain their selected-shadow contracts.
+
+I replay the exact Source 869 launcher fixture, SHA-256
+`2b8d2a5a2cc138d2c4d4c42b466d4bbe59ac67379622de823be10e2bf5d19280`.
+My Clang 18 Linux x86-64 seed passes 1,340 compiler shadows. The launcher
+passes its 67 selected dependency and root shadows, VM verification and
+execution, and native execution. My separate Clang ASan/UBSan C AOT
+run with leak detection emits the same `launcher capture OK` line as
+NanoVM and leaves stderr empty. Both C seed routes pass the archived
+fixture. My lookalike provider, inexact result and application call to a
+shadow-only descriptor operation refuse and preserve runnable prior
+output. I require the paired fresh stages and complete corpus replay.

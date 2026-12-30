@@ -630,6 +630,9 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"nl_os_process_spawn", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"nl_os_process_is_running", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
+    {{"nl_os_process_wait", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
     {{"rl_read_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"rl_write_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"rl_stifle_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_VOID}, {TAG_INT}},
@@ -759,7 +762,7 @@ static bool collection_artifact_adapter(const Nvm2cHost *host) {
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
     return json_artifact_adapter(host) || peg_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
-        (!strcmp(host->c_name, "nhost_readline_history") ||
+        (!strcmp(host->c_name, "nhost_launcher_process") || !strcmp(host->c_name, "nhost_readline_history") ||
          !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }

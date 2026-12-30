@@ -4322,24 +4322,28 @@ shadow nisa_collection_handle {
     assert (== (nisa_collection_handle "unknown") "")
 }
 
-# My VM runs selected process shadows in one child, with the same provider
-# owning each spawned process and pipe across calls.
-fn nisa_process_shadow_signature(name: string) -> array<string> {
+# I bind spawn, poll and reap for application calls. My selected shadows
+# also use process groups and pipes in one VM child.
+fn nisa_process_signature(name: string, selected_shadow: bool) -> array<string> {
     if (== name "nl_os_process_spawn") { return ["int", "string"] }
-    if (or (== name "nl_os_process_is_running")
-        (or (== name "nl_os_process_wait") (== name "nl_os_fd_close"))) { return ["int", "int"] }
+    if (or (== name "nl_os_process_is_running") (== name "nl_os_process_wait")) { return ["int", "int"] }
+    if (not selected_shadow) { return [] }
+    if (== name "nl_os_fd_close") { return ["int", "int"] }
     if (== name "nl_os_process_kill_group") { return ["int", "int", "int"] }
     if (== name "nl_os_process_spawn_with_pipes") { return ["array<string>", "string"] }
     if (== name "nl_os_fd_read_available") { return ["string", "int"] }
     return []
 }
-shadow nisa_process_shadow_signature {
-    assert (== (at (nisa_process_shadow_signature "nl_os_process_spawn") 1) "string")
-    assert (== (at (nisa_process_shadow_signature "nl_os_process_wait") 1) "int")
-    assert (== (array_length (nisa_process_shadow_signature "nl_os_process_kill_group")) 3)
-    assert (== (at (nisa_process_shadow_signature "nl_os_process_spawn_with_pipes") 0) "array<string>")
-    assert (== (at (nisa_process_shadow_signature "nl_os_fd_read_available") 0) "string")
-    assert (== (array_length (nisa_process_shadow_signature "nl_os_system")) 0)
+shadow nisa_process_signature {
+    assert (== (at (nisa_process_signature "nl_os_process_spawn" false) 1) "string")
+    assert (== (at (nisa_process_signature "nl_os_process_is_running" false) 0) "int")
+    assert (== (at (nisa_process_signature "nl_os_process_wait" false) 1) "int")
+    assert (== (array_length (nisa_process_signature "nl_os_process_kill_group" true)) 3)
+    assert (== (at (nisa_process_signature "nl_os_process_spawn_with_pipes" true) 0) "array<string>")
+    assert (== (at (nisa_process_signature "nl_os_fd_read_available" true) 0) "string")
+    assert (== (array_length (nisa_process_signature "nl_os_fd_close" true)) 2)
+    assert (== (array_length (nisa_process_signature "nl_os_process_spawn_with_pipes" false)) 0)
+    assert (== (array_length (nisa_process_signature "nl_os_system" true)) 0)
 }
 
 fn nisa_readline_signature(name: string, selected_shadow: bool) -> array<string> {
@@ -4373,8 +4377,8 @@ shadow nisa_readline_signature {
 }
 
 fn nisa_typed_artifact_signature(name: string) -> array<string> {
-    if nisa_selected_shadow_mode {
-        let process: array<string> = (nisa_process_shadow_signature name)
+    if (or (str_starts_with name "nl_os_process_") (str_starts_with name "nl_os_fd_")) {
+        let process: array<string> = (nisa_process_signature name nisa_selected_shadow_mode)
         if (> (array_length process) 0) { return process }
     }
     let collection: array<string> = (nisa_collection_signature name)
@@ -4412,9 +4416,10 @@ shadow nisa_typed_artifact_signature {
     assert (== (at (nisa_typed_artifact_signature "nl_peg_free") 0) "void")
     assert (== (array_length (nisa_typed_artifact_signature "nl_peg_unknown")) 0)
     let _: int = (nisa_reset)
-    assert (== (array_length (nisa_typed_artifact_signature "nl_os_process_wait")) 0)
-    set nisa_selected_shadow_mode true
     assert (== (at (nisa_typed_artifact_signature "nl_os_process_wait") 1) "int")
+    assert (== (array_length (nisa_typed_artifact_signature "nl_os_process_kill_group")) 0)
+    set nisa_selected_shadow_mode true
+    assert (== (array_length (nisa_typed_artifact_signature "nl_os_process_kill_group")) 3)
     set nisa_selected_shadow_mode false
     assert (== (array_length (nisa_typed_artifact_signature "nl_file_source_catalog_string")) 5)
     assert (== (at (nisa_typed_artifact_signature "nl_file_source_catalog_number") 4) "int")
@@ -4601,13 +4606,13 @@ fn nisa_register_artifact(parser: Parser, function: ASTFunction) -> int {
             return -1
         }
     }
-    if (and nisa_selected_shadow_mode (> (array_length (nisa_process_shadow_signature function.name)) 0)) {
+    if (> (array_length (nisa_process_signature function.name nisa_selected_shadow_mode)) 0) {
         let source: string = (mb_source owner)
         let root: string = (mb_tool_root)
         let expected: string = (RegexFiles.canonical (+ root "/modules/std/process.nano"))
         if (or (or (== source "") (== root ""))
             (or (== expected "") (!= (RegexFiles.canonical source) expected))) {
-            let rejected: string = (nisa_fail "I require my std/process provider for this shadow ABI")
+            let rejected: string = (nisa_fail "I require my std/process provider for this ABI")
             return -1
         }
     }

@@ -343,7 +343,7 @@ jobs:
           python3 -m unittest -v tests.test_collection_source_routes \
             2>&1 | tee .test_output/collection-qualification/focused.log
 
-      - name: Check the original MAC fixtures and process shadow host ABI
+      - name: Check the original MAC and launcher fixtures and process ABI
         if: always() && steps.bootstrap.outcome == 'success'
         timeout-minutes: 45
         run: |
