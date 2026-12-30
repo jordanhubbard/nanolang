@@ -4839,7 +4839,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     int terminated = 0;
     int previous_false_push = 0;
     int previous_void_push = 0;
-    int projected_local = -1;
+    int immediate_record_local = -1;
     /* A decoded self-tail instruction may be unreachable. Keep its label
      * syntactically referenced without executing an extra jump. */
     nvm2c_puts(b, "    if (0) goto L_return;\n");
@@ -5183,12 +5183,13 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             } else if (fn_local_kind(b, kinds, idx, slot) == NVM2C_VK_SARR) {
                 stack_push_sarr(b, &st, rhs);
             } else if (fn_local_kind(b, kinds, idx, slot) == NVM2C_VK_REC) {
-                /* I read a local directly only when the next instruction
-                 * consumes it without a call, write, or incoming edge. */
+                /* I consume a local directly at a projection or by-value return
+                 * with no intervening instruction or incoming edge. */
                 DecodedInstruction next;
                 if (pc < remaining && !is_target[pc] &&
-                    isa_decode(code + pc, remaining - pc, &next) && next.opcode == OP_AGG_GET) {
-                    projected_local = slot;
+                    isa_decode(code + pc, remaining - pc, &next) &&
+                    (next.opcode == OP_AGG_GET || (next.opcode == OP_RET && record_result))) {
+                    immediate_record_local = slot;
                     break;
                 }
                 int r = stack_push_rec(b, &st, rhs);
@@ -6522,10 +6523,10 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             }
             char operand[32];
             const uint8_t *fields;
-            if (projected_local >= 0) {
-                local_operand(operand, b, kinds, idx, (uint16_t)projected_local);
-                fields = fn_rec_k_const(b, rec_fields, idx, (uint16_t)projected_local);
-                projected_local = -1;
+            if (immediate_record_local >= 0) {
+                local_operand(operand, b, kinds, idx, (uint16_t)immediate_record_local);
+                fields = fn_rec_k_const(b, rec_fields, idx, (uint16_t)immediate_record_local);
+                immediate_record_local = -1;
             } else {
                 int rec = stack_pop_expect(b, &st, NVM2C_VK_REC, "AGG_GET");
                 if (b->failed) goto done;
@@ -6876,15 +6877,22 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                     goto done;
                 }
                 nvm2c_printf(b, "    nresult = %s[%d];\n    goto L_return;\n", stack_array_name(b->array_results[idx]), a);
-            } else if (fn->result_count == 1 && aggregate_value_tag(fn->result_tag)) {
-                int record = stack_pop_expect(b, &st, NVM2C_VK_REC, "RET");
-                if (b->failed) goto done;
+            } else if (record_result) {
+                char operand[32];
+                if (immediate_record_local >= 0) {
+                    local_operand(operand, b, kinds, idx, (uint16_t)immediate_record_local);
+                    immediate_record_local = -1;
+                } else {
+                    int record = stack_pop_expect(b, &st, NVM2C_VK_REC, "RET");
+                    if (b->failed) goto done;
+                    snprintf(operand, sizeof operand, "r[%d]", record);
+                }
                 if (st.sp != 0) {
                     nvm2c_fail(b, "I cannot return an aggregate with extra stack values");
                     goto done;
                 }
-                nvm2c_printf(b, "    if (r[%d].kind != %u) NVM2C_ABORT();\n    *nresult = r[%d];\n    goto L_return;\n",
-                             record, aggregate_kind_for_tag(fn->result_tag), record);
+                nvm2c_printf(b, "    if (%s.kind != %u) NVM2C_ABORT();\n    *nresult = %s;\n    goto L_return;\n",
+                             operand, aggregate_kind_for_tag(fn->result_tag), operand);
             } else {
                 if (st.sp != 0) {
                     nvm2c_fail(b, "function %u: void RET leaves extra stack values", idx);
