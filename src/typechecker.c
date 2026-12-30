@@ -2929,6 +2929,27 @@ static bool reduce_expression_matches(ASTNode *expression, const TypeInfo *expec
     return reduce_types_exact(&view, expected, env, depth + 1);
 }
 
+static bool record_equality_operand(Type type, ASTNode *operand, Environment *env) {
+    if (type == TYPE_UNION || type == TYPE_OPEN_RECORD) return true;
+    if (type != TYPE_STRUCT) return false;
+
+    const char *name = get_struct_type_name(operand, env);
+    if (!env_get_opaque_type(env, name)) return true;
+
+    /* I keep a declared struct or matched payload distinct from an opaque
+     * handle even when its name matches the opaque lookup's suffix. */
+    const char *dot = strrchr(name, '.');
+    StructDef *record = canonical_record(env, name);
+    if (record && (dot || strcmp(record->name, name) == 0)) return true;
+    if (!dot) return false;
+
+    char *owner = strndup(name, (size_t)(dot - name));
+    if (!owner) return true;
+    bool is_payload = env_get_union_variant_index(env, owner, dot + 1) >= 0;
+    free(owner);
+    return is_payload;
+}
+
 /* I preserve the complete input and result identities of unary array callbacks. */
 static Type check_unary_array_call(ASTNode *call, Environment *env, bool filter) {
     if (call->as.call.arg_count != 2) {
@@ -3828,11 +3849,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 Type left = check_expression(left_expr, env);
                 Type right = check_expression(right_expr, env);
 
-                /* I also represent named opaque handles as TYPE_STRUCT. */
-                if (left == TYPE_UNION || right == TYPE_UNION ||
-                    left == TYPE_OPEN_RECORD || right == TYPE_OPEN_RECORD ||
-                    (left == TYPE_STRUCT && !env_get_opaque_type(env, get_struct_type_name(left_expr, env))) ||
-                    (right == TYPE_STRUCT && !env_get_opaque_type(env, get_struct_type_name(right_expr, env)))) {
+                if (record_equality_operand(left, left_expr, env) ||
+                    record_equality_operand(right, right_expr, env)) {
                     emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                                        "I do not support == or != on structs or tagged unions.",
                                        "Compare fields explicitly. Use match to inspect union variants.");

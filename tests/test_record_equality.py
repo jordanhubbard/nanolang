@@ -21,16 +21,55 @@ OPERANDS = (
     ("Choice", "Choice.Some { volatile: 1 }"),
     ("Outcome<int>", "Outcome<int>.Value { auto: 1 }"),
 )
+MATCHED_PAYLOADS = (
+    (OPERANDS[1], "Some", "volatile"),
+    (OPERANDS[2], "Value", "auto"),
+)
 
 
 def run(*command):
     return subprocess.run(command, cwd=ROOT, capture_output=True, timeout=60)
 
 
+def matched_payload_program(kind, value, variant, expression, in_shadow):
+    body = f"""\
+    let x: {kind} = {value}
+    let y: {kind} = {value}
+    match x {{
+        {variant}(left) => {{
+            match y {{
+                {variant}(right) => {{ (println {expression}) }}
+            }}
+        }}
+    }}
+"""
+    main = f"fn main() -> int {{\n{'' if in_shadow else body}    return 0\n}}\n"
+    shadow = f"shadow main {{\n{body if in_shadow else ''}    assert true\n}}\n"
+    return f"opaque type {variant}\n" + DECLARATIONS + main + shadow
+
+
 class RecordEquality(unittest.TestCase):
+    def assert_record_refusal(self, source, directory):
+        for compiler, output in (
+            (BIN / "nanoc_c", directory / "native"),
+            (BIN / "nano_virt", directory / "program.nvm"),
+            (BIN / "nano", None),
+        ):
+            with self.subTest(compiler=compiler.name):
+                options = []
+                if output is not None:
+                    output.write_bytes(PRIOR)
+                    options = ["-o", output]
+                result = run(compiler, source, *options)
+                self.assertIn(DIAGNOSTIC, result.stdout + result.stderr)
+                self.assertNotEqual(result.returncode, 0)
+                if output is not None:
+                    self.assertEqual(output.read_bytes(), PRIOR)
+
     def test_record_operands_are_rejected(self):
         with tempfile.TemporaryDirectory(prefix="nano-record-equality-") as directory:
-            source = Path(directory) / "program.nano"
+            directory = Path(directory)
+            source = directory / "program.nano"
             for kind, value in OPERANDS:
                 bindings = f"let x: {kind} = {value}\nlet y: {kind} = {value}\n"
                 for expression in ("(== x y)", "x != y", "(== x 0)", "0 != y"):
@@ -43,28 +82,24 @@ class RecordEquality(unittest.TestCase):
                         else:
                             main = f"fn main() -> int {{\n{body}return 0\n}}\n"
                         source.write_text(DECLARATIONS + main + shadow)
-                        routes = [
-                            (BIN / "nanoc_c", Path(directory) / "native"),
-                            (BIN / "nano_virt", Path(directory) / "program.nvm"),
-                            (BIN / "nano", None),
-                        ]
-                        for compiler, output in routes:
-                            with self.subTest(kind=kind, expression=expression,
-                                              shadow=in_shadow, compiler=compiler.name):
-                                options = []
-                                if output is not None:
-                                    output.write_bytes(PRIOR)
-                                    options = ["-o", output]
-                                result = run(compiler, source, *options)
-                                self.assertNotEqual(result.returncode, 0)
-                                self.assertIn(DIAGNOSTIC, result.stdout + result.stderr)
-                                if output is not None:
-                                    self.assertEqual(output.read_bytes(), PRIOR)
+                        with self.subTest(kind=kind, expression=expression, shadow=in_shadow):
+                            self.assert_record_refusal(source, directory)
+
+    def test_opaque_name_does_not_hide_matched_payloads(self):
+        with tempfile.TemporaryDirectory(prefix="nano-opaque-payload-equality-") as directory:
+            directory = Path(directory)
+            source = directory / "program.nano"
+            for (kind, value), variant, _ in MATCHED_PAYLOADS:
+                for expression in ("(== left right)", "left != right"):
+                    for in_shadow in (False, True):
+                        with self.subTest(kind=kind, expression=expression, shadow=in_shadow):
+                            source.write_text(matched_payload_program(kind, value, variant, expression, in_shadow))
+                            self.assert_record_refusal(source, directory)
 
     def test_field_equality_and_opaque_null_checks(self):
         with tempfile.TemporaryDirectory(prefix="nano-record-fields-") as directory:
             source = Path(directory) / "program.nano"
-            source.write_text(DECLARATIONS + """\
+            source.write_text("opaque type Some\n" + DECLARATIONS + """\
 fn main() -> int {
     let x: Box = Box { default: 1 }
     let y: Box = Box { default: 1 }
@@ -109,26 +144,9 @@ class SelfHostedRecordEquality(unittest.TestCase):
                 result = run(*command)
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-            for (kind, value), variant, field in (
-                (OPERANDS[1], "Some", "volatile"),
-                (OPERANDS[2], "Value", "auto"),
-            ):
-                matches = f"""\
-    let x: {kind} = {value}
-    let y: {kind} = {value}
-    match x {{
-        {variant}(left) => {{
-            match y {{
-                {variant}(right) => {{ (println %s) }}
-            }}
-        }}
-    }}
-"""
-                main = "fn main() -> int {{\n{body}    return 0\n}}\n"
-                shadow = "shadow main {{\n{body}    assert true\n}}\n"
-
-                body = matches % f"(== left.{field} right.{field})"
-                source.write_text(DECLARATIONS + main.format(body=body) + shadow.format(body=""))
+            for (kind, value), variant, field in MATCHED_PAYLOADS:
+                expression = f"(== left.{field} right.{field})"
+                source.write_text(matched_payload_program(kind, value, variant, expression, False))
                 compiled = run(*compile_source)
                 self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
                 executed = run(vm, output)
@@ -137,14 +155,9 @@ class SelfHostedRecordEquality(unittest.TestCase):
                 prior = output.read_bytes()
 
                 for expression in ("(== left right)", "left != right"):
-                    body = matches % expression
                     for in_shadow in (False, True):
                         with self.subTest(kind=kind, expression=expression, shadow=in_shadow):
-                            source.write_text(
-                                DECLARATIONS
-                                + main.format(body="" if in_shadow else body)
-                                + shadow.format(body=body if in_shadow else "")
-                            )
+                            source.write_text(matched_payload_program(kind, value, variant, expression, in_shadow))
                             result = run(*compile_source)
                             self.assertNotEqual(result.returncode, 0)
                             self.assertIn(DIAGNOSTIC, result.stdout + result.stderr)
