@@ -5361,3 +5361,4 @@ landed release commit (#1750).
 - [2026-12-30T05:59:47Z] I stop my Memory Sanitizers aggregate when its workflow is canceled and continue checking sanitizer evidence in active runs. (task:01a2c584, by:Software Engineer/software_engineer)
 - [2026-12-30T06:15:00Z] I retain the native Stage2 shadow and emitter qualification receipts for #1738. (task:01a2940d, by:Software Engineer/software_engineer)
 - [2026-12-30T09:04:50Z] I carry the #1715 Stage2 emitter optimizations into my #1738 driver qualification and retain the original deadline receipts. (task:01a2940d, by:Software Engineer/software_engineer)
+- [2026-12-30T14:22:47Z] I clone checked array-loop element TypeInfo into environment checker ownership so transpiler field-access rechecks do not free active loop binding metadata (#1738). (task:01a2940d, by:Software Engineer/software_engineer)
