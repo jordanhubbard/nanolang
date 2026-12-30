@@ -507,6 +507,7 @@ static const Nvm2cHost host_adapters[] = {
     {"vm_str_index_of", "nhost_str_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_last_index_of", "nhost_str_last_index_of", 2, TAG_STRING, TAG_INT},
     {"vm_str_join", "nhost_str_join", 2, TAG_ARRAY, TAG_STRING},
+    {"vm_process_run", "nhost_walk", 1, TAG_STRING, TAG_ARRAY},
 #define NANO_MATH_HOST(symbol, count) {#symbol, #symbol, count, TAG_FLOAT, TAG_FLOAT},
 #include "../math_host_contracts.def"
 #undef NANO_MATH_HOST
@@ -3203,16 +3204,21 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             uint16_t record_tags = (1u << TAG_STRUCT) | (1u << TAG_UNION) | (1u << TAG_TUPLE);
             int proved_record = tags && !(tags & ~record_tags) &&
                 (variant_field(fk) || fk == NVM2C_VK_UNK || fk == NVM2C_VK_VALUE);
+            int proved_array = tags == (1u << TAG_ARRAY) && fk == NVM2C_VK_UNK;
             Nvm2cSimSlot field = {0};
             field.kind = proved_record ? NVM2C_VK_REC : variant_field(fk) ? NVM2C_VK_VALUE : fk;
             NvmShapeId output = shape_variable(b, b->shape_current);
             NvmShapeId storage = shape_child(b, rec.shape, fi);
             if (proved_record) {
-                /* I retain an exact selected-arm record view without merging
-                 * its schema into the shared tagged payload carrier. */
+                /* I constrain the checked projection without rewriting the
+                 * carrier of the field it reads. */
                 if (!shape_type(b, output, NVM_SHAPE_RECORD) ||
                     (b->track_shapes && (!nvm_shape_checked_payload(&b->shapes, storage, output) ||
                                          !shape_ok(b)))) return 0;
+                field.shape = output;
+            } else if (proved_array) {
+                if (b->track_shapes && (!nvm_shape_project_array(&b->shapes, storage, output) ||
+                                         !shape_ok(b))) return 0;
                 field.shape = output;
             } else if (!shape_equal(b, output, storage)) return 0;
             if (variant_field(fk)) {
@@ -3666,6 +3672,7 @@ static int classify_function(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
         }
     }
 done:
+    if (!ok) shape_ok(b);
     while (b->field_blocks) {
         Nvm2cFieldBlock *next = b->field_blocks->next;
         free(b->field_blocks);
@@ -6538,13 +6545,25 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             nvm2c_printf(b, "    { const nrec_t *projected = &%s; const unsigned field = %u;\n",
                          operand, (unsigned)fi);
             nvm2c_puts(b, "    if (field >= projected->n) NVM2C_ABORT();\n");
-            if (resolved == NVM2C_VK_UNK &&
-                nvm_shape_kind(&b->shapes, b->shape_outputs[idx][start]) == NVM_SHAPE_ARRAY) {
+            int array_projection = nvm_shape_kind(&b->shapes, b->shape_outputs[idx][start]) == NVM_SHAPE_ARRAY;
+            int checked_array = array_projection && ins.opcode == OP_AGG_GET &&
+                nvm_callable_projection_tags(&b->callables, idx, (uint32_t)start) == (1u << TAG_ARRAY);
+            if (checked_array) {
+                /* I check the boxed array carrier before using its storage kind or handle. */
+                nvm2c_printf(b, "    const int boxed_array = projected->k[field] == %u;\n"
+                    "    if (boxed_array && (projected->vk[field] != %u || !projected->s[field])) NVM2C_ABORT();\n"
+                    "    const int64_t storage_kind = boxed_array ? projected->f[field] : projected->k[field];\n",
+                    NVM2C_VK_VALUE, TAG_ARRAY);
+            }
+            if (resolved == NVM2C_VK_UNK && array_projection) {
                 /* I retain the record's runtime array storage tag instead of
                  * defaulting an unresolved element shape to integer storage. */
-                nvm2c_puts(b, "    if (projected->k[field] != 3 && projected->k[field] != 10 && projected->k[field] != 12 && projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16 && projected->k[field] != 5 && projected->k[field] != 6) NVM2C_ABORT();\n");
-                stack_push_value(b, &st,
-                         "(nmap_value){7, projected->k[field], (char *)(projected->k[field] == 5 ? (void *)projected->sa[field] : projected->k[field] == 6 ? (void *)projected->ra[field] : (void *)projected->a[field])}");
+                if (!checked_array)
+                    nvm2c_puts(b, "    const int64_t storage_kind = projected->k[field];\n");
+                nvm2c_puts(b, "    if (storage_kind != 3 && storage_kind != 10 && storage_kind != 12 && storage_kind != 14 && storage_kind != 15 && storage_kind != 16 && storage_kind != 5 && storage_kind != 6) NVM2C_ABORT();\n");
+                nvm2c_printf(b, "    char *handle = %s(char *)(storage_kind == 5 ? (void *)projected->sa[field] : storage_kind == 6 ? (void *)projected->ra[field] : (void *)projected->a[field]);\n",
+                             checked_array ? "boxed_array ? (char *)projected->s[field] : " : "");
+                stack_push_value(b, &st, "(nmap_value){7, storage_kind, handle}");
                 nvm2c_puts(b, "    }\n");
                 break;
             }
@@ -6564,7 +6583,9 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
             int boxed_rarr = resolved == NVM2C_VK_VALUE && b->boxed_record_rarr &&
                 resolved_shape_kind(b, nvm_shape_lookup(&b->shapes, b->shape_outputs[idx][start], 0)) == NVM2C_VK_RARR;
             if (!shape_ok(b)) goto done;
-            if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays)
+            if (checked_array && boxable_record_array(field_kind))
+                nvm2c_printf(b, "    if (storage_kind != %u) NVM2C_ABORT();\n", field_kind);
+            else if (field_kind == NVM2C_VK_VALUE && b->boxed_record_arrays)
                 nvm2c_printf(b, "    if (projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && projected->k[field] != %u && "
                                 "projected->k[field] != 3 && projected->k[field] != 5 && projected->k[field] != 10 && projected->k[field] != 12 && "
                                 "projected->k[field] != 14 && projected->k[field] != 15 && projected->k[field] != 16%s) NVM2C_ABORT();\n",
@@ -6629,11 +6650,17 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                         if (!shape_ok(b)) goto done;
                     }
                 } else if (word_array_storage(field_kind)) {
-                    stack_push_iarray(b, &st, "projected->a[field]", field_kind);
+                    stack_push_iarray(b, &st, checked_array ?
+                        "(boxed_array ? (narr_t)projected->s[field] : projected->a[field])" :
+                        "projected->a[field]", field_kind);
                 } else if (field_kind == NVM2C_VK_SARR) {
-                    stack_push_sarr(b, &st, "projected->sa[field]");
+                    stack_push_sarr(b, &st, checked_array ?
+                        "(boxed_array ? (nsarr_t)projected->s[field] : projected->sa[field])" :
+                        "projected->sa[field]");
                 } else if (field_kind == NVM2C_VK_RARR) {
-                    int array = stack_push_rarr(b, &st, "projected->ra[field]");
+                    int array = stack_push_rarr(b, &st, checked_array ?
+                        "(boxed_array ? (nrarr_t)projected->s[field] : projected->ra[field])" :
+                        "projected->ra[field]");
                     if (array >= 0) {
                         NvmShapeId element = nvm_shape_lookup(&b->shapes, b->shape_outputs[idx][start], 0);
                         for (size_t f = 0; f < b->record_width; ++f) {
@@ -8678,9 +8705,18 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         }
         bool collection = collection_artifact_adapter(host);
         bool opaque = collection || json_artifact_adapter(host);
-        if (collection && !collection_emitted) {
+        bool process = !strcmp(host->name, "vm_process_run");
+        if ((collection || process) && !collection_emitted) {
             emit_collection_snapshot_copy(b);
             collection_emitted = true;
+        }
+        if (process) {
+            nvm2c_puts(b, "extern DynArray *nl_aot_process_run(const char *);\n"
+                "extern bool nl_aot_process_release(DynArray *);\n");
+            nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(const char *command) {\n"
+                "    return nhost_collection_snapshot(nl_aot_process_run(command), nl_aot_process_release);\n"
+                "}\n", i);
+            continue;
         }
         const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
         const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
@@ -10162,7 +10198,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             nvm2c_puts(&b, "    (void)nparse_binary64;\n");
         if (module_has_opcode(mod, OP_PRINT) || module_has_opcode(mod, OP_PRINTLN) ||
             module_has_opcode(mod, OP_CAST_STRING))
-            nvm2c_puts(&b, "    (void)nano_rt_f64_format; (void)nano_rt_f64_print;\n");
+            nvm2c_puts(&b, "    (void)nano_rt_f64_format; (void)nano_rt_f64_display; (void)nano_rt_f64_print;\n");
         if (b.has_float_arithmetic) nvm2c_puts(&b,
             "    (void)nano_rt_f64_add; (void)nano_rt_f64_sub; (void)nano_rt_f64_mul; (void)nano_rt_f64_div;\n");
         if (module_has_opcode(mod, OP_F64_FROM_BITS) || module_has_opcode(mod, OP_F64_TO_BITS))

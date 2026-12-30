@@ -43,6 +43,7 @@
 #include <windows.h>
 #include <bcrypt.h>
 #include <stdarg.h>
+#include <stddef.h>
 #include <ctype.h>
 #include <sys/socket.h>
 #include <sys/wait.h>
@@ -919,6 +920,19 @@ int nl_win_spawn_pty(pid_t *pid, const char *file, char *const argv[],
     return result;
 }
 
+/* I assign a suspended child before it can start descendants. */
+static HANDLE nl_win_start_job(const PROCESS_INFORMATION *info) {
+    HANDLE job = CreateJobObjectA(NULL, NULL);
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
+    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    if (job && SetInformationJobObject(job, JobObjectExtendedLimitInformation,
+                                        &limits, sizeof limits) &&
+        AssignProcessToJobObject(job, info->hProcess) &&
+        ResumeThread(info->hThread) != (DWORD)-1) return job;
+    if (job) CloseHandle(job);
+    return NULL;
+}
+
 static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
                         const posix_spawn_file_actions_t *actions,
                         char *const argv[], char *const envp[], int grouped) {
@@ -1022,16 +1036,8 @@ static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
             result = error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? ENOENT :
                      error == ERROR_ACCESS_DENIED ? EACCES : ENOEXEC;
         } else {
-            HANDLE job = NULL;
-            if (grouped) {
-                job = CreateJobObjectA(NULL, NULL);
-                JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
-                limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-                if (!job || !SetInformationJobObject(job, JobObjectExtendedLimitInformation,
-                                                    &limits, sizeof(limits)) ||
-                    !AssignProcessToJobObject(job, info.hProcess) || ResumeThread(info.hThread) == (DWORD)-1)
-                    result = EACCES;
-            }
+            HANDLE job = grouped ? nl_win_start_job(&info) : NULL;
+            if (grouped && !job) result = EACCES;
             if (!result && !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, job))
                 result = EAGAIN;
             if (result) {
@@ -1106,14 +1112,14 @@ int nl_win_is_reexec_role(const char *role) {
     return role && *role && current && strcmp(current, role) == 0;
 }
 
-pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
+static pid_t nl_win_reexec(const char *role, const int *share, int share_count, void **owned_job) {
     if (!role || !*role || share_count < 0 || share_count > 16) { errno = EINVAL; return -1; }
     const char *current = getenv(NL_WIN_REEXEC_ROLE);
     if (current && strcmp(current, role) == 0) {
         nl_win_reexec_adopt();
         return 0;
     }
-    static WCHAR module[32768];
+    WCHAR module[32768];
     DWORD module_length = GetModuleFileNameW(NULL, module, 32768);
     if (module_length == 0 || module_length >= 32768) { errno = ENOEXEC; return -1; }
     const WCHAR *original = GetCommandLineW();
@@ -1178,30 +1184,35 @@ pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
         SIZE_T attribute_size = 0;
         InitializeProcThreadAttributeList(NULL, 1, 0, &attribute_size);
         LPPROC_THREAD_ATTRIBUTE_LIST attributes = (LPPROC_THREAD_ATTRIBUTE_LIST)malloc(attribute_size);
-        BOOL have_list = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size) &&
+        BOOL initialized = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size);
+        BOOL have_list = initialized &&
             UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST, inherited,
                                       (SIZE_T)inherited_count * sizeof(HANDLE), NULL, NULL);
         if (have_list) extended.lpAttributeList = attributes;
         PROCESS_INFORMATION info;
         memset(&info, 0, sizeof(info));
         fflush(NULL);
-        BOOL created = CreateProcessW(module, command_line, NULL, NULL, TRUE,
-                                      have_list ? EXTENDED_STARTUPINFO_PRESENT : 0, NULL,
-                                      nl_win_initial_directory[0] ? nl_win_initial_directory : NULL,
+        BOOL created = have_list && CreateProcessW(module, command_line, NULL, NULL, TRUE,
+                                      EXTENDED_STARTUPINFO_PRESENT | (owned_job ? CREATE_SUSPENDED : 0),
+                                      NULL, nl_win_initial_directory[0] ? nl_win_initial_directory : NULL,
                                       &extended.StartupInfo, &info);
         DWORD error = GetLastError();
-        if (have_list) DeleteProcThreadAttributeList(attributes);
+        if (initialized) DeleteProcThreadAttributeList(attributes);
         free(attributes);
         _putenv_s(NL_WIN_REEXEC_ROLE, "");
         _putenv_s(NL_WIN_REEXEC_FDS, "");
         if (!created) {
             result = error == ERROR_ACCESS_DENIED ? EACCES : ENOEXEC;
         } else {
+            HANDLE job = owned_job ? nl_win_start_job(&info) : NULL;
             CloseHandle(info.hThread);
-            if (!nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, NULL)) {
+            if ((owned_job && !job) || !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, NULL)) {
                 TerminateProcess(info.hProcess, 127);
                 CloseHandle(info.hProcess);
+                if (job) CloseHandle(job);
                 result = EAGAIN;
+            } else if (owned_job) {
+                *owned_job = job;
             }
             pid = (pid_t)info.dwProcessId;
         }
@@ -1210,6 +1221,93 @@ pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
     free(command_line);
     if (result) { errno = result; return -1; }
     return pid;
+}
+
+pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
+    return nl_win_reexec(role, share, share_count, NULL);
+}
+
+pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count, void **job) {
+    *job = NULL;
+    return nl_win_reexec(role, share, share_count, job);
+}
+
+static JOBOBJECT_BASIC_PROCESS_ID_LIST *nl_win_job_processes(HANDLE job,
+                                                            ULONGLONG start,
+                                                            unsigned timeout_ms) {
+    const size_t offset = offsetof(JOBOBJECT_BASIC_PROCESS_ID_LIST, ProcessIdList);
+    const DWORD max_capacity = (MAXDWORD - offset) / sizeof(ULONG_PTR);
+    DWORD capacity = 8;
+    do {
+        if (capacity > max_capacity) break;
+        size_t size = offset + (size_t)capacity * sizeof(ULONG_PTR);
+        JOBOBJECT_BASIC_PROCESS_ID_LIST *members = calloc(1, size);
+        if (!members) break;
+        if (QueryInformationJobObject(job, JobObjectBasicProcessIdList,
+                                      members, (DWORD)size, NULL)) return members;
+        DWORD error = GetLastError();
+        DWORD assigned = members->NumberOfAssignedProcesses;
+        free(members);
+        if (error != ERROR_MORE_DATA || capacity > MAXDWORD / 2) break;
+        capacity = assigned > capacity ? assigned : capacity * 2;
+    } while (GetTickCount64() - start < timeout_ms);
+    return NULL;
+}
+
+int nl_win_stop_reexec_group(void *job, pid_t child, pid_t *waited, int *status,
+                             unsigned timeout_ms) {
+    /* I retain process handles before termination so I can wait for inherited
+     * handles to close even after those processes disappear from job accounting. */
+    ULONGLONG start = GetTickCount64();
+    JOBOBJECT_BASIC_PROCESS_ID_LIST *members = nl_win_job_processes(job, start, timeout_ms);
+    BOOL drained = members != NULL;
+    if (members) {
+        for (DWORD i = 0; i < members->NumberOfProcessIdsInList; ++i) {
+            DWORD pid = (DWORD)members->ProcessIdList[i];
+            members->ProcessIdList[i] = 0;
+            HANDLE process = OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
+                                         FALSE, pid);
+            if (!process) {
+                if (GetLastError() != ERROR_INVALID_PARAMETER) drained = FALSE;
+                continue;
+            }
+            BOOL in_job = FALSE;
+            if (!IsProcessInJob(process, job, &in_job)) drained = FALSE;
+            if (in_job) members->ProcessIdList[i] = (ULONG_PTR)process;
+            else CloseHandle(process);
+        }
+    }
+    if (!TerminateJobObject(job, 128u + SIGKILL)) drained = FALSE;
+    if (members) {
+        for (DWORD i = 0; i < members->NumberOfProcessIdsInList; ++i) {
+            HANDLE process = (HANDLE)members->ProcessIdList[i];
+            if (!process) continue;
+            ULONGLONG elapsed = GetTickCount64() - start;
+            DWORD remaining = elapsed < timeout_ms ? timeout_ms - (DWORD)elapsed : 0;
+            if (WaitForSingleObject(process, remaining) != WAIT_OBJECT_0) drained = FALSE;
+            CloseHandle(process);
+        }
+        free(members);
+    }
+    JOBOBJECT_BASIC_ACCOUNTING_INFORMATION info;
+    int result = -1;
+    while (drained && QueryInformationJobObject(job, JobObjectBasicAccountingInformation,
+                                                &info, sizeof info, NULL)) {
+        if (info.ActiveProcesses == 0) {
+            result = 0;
+            break;
+        }
+        if (GetTickCount64() - start >= timeout_ms) break;
+        Sleep(1);
+    }
+    if (!CloseHandle(job)) result = -1;
+    /* I use only the time left after draining the job to reap the worker. */
+    while (*waited == 0) {
+        *waited = waitpid(child, status, WNOHANG);
+        if (*waited != 0 || GetTickCount64() - start >= timeout_ms) break;
+        Sleep(1);
+    }
+    return result;
 }
 
 pid_t nl_win_spawn_shell_group(const char *command, int stdout_fd, int stderr_fd, int grouped) {

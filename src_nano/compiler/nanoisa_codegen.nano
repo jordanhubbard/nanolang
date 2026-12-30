@@ -267,6 +267,7 @@ let mut nisa_native_source: string = ""
 let mut nisa_artifact_owners: array<int> = []
 let mut nisa_artifact_paths: array<string> = []
 let mut nisa_program_mode: bool = false
+let mut nisa_selected_shadow_mode: bool = false
 let mut nisa_function_queue: array<int> = []
 let mut nisa_function_indices: HashMap<string, int> = (map_new)
 let mut nisa_function_indices_ready: bool = false
@@ -1098,6 +1099,7 @@ fn nisa_reset() -> int {
     set nisa_artifact_owners []
     set nisa_artifact_paths []
     set nisa_program_mode false
+    set nisa_selected_shadow_mode false
     set nisa_function_queue []
     set nisa_function_indices_ready false
     set nisa_global_names []
@@ -3828,6 +3830,7 @@ fn nisa_host_result(name: string) -> string {
     let character: string = (nisa_character_host_result name)
     if (!= character "") { return character }
     if (== name "vm_array_sort") { return "array" }
+    if (== name "vm_process_run") { return "array<string>" }
     if (or (== name "nl_os_setenv") (== name "nl_os_unsetenv")) { return "int" }
     if (== name "getenv") { return "string" }
     if (!= (nisa_regex_result name) "") { return (nisa_regex_result name) }
@@ -3868,6 +3871,7 @@ shadow nisa_host_result {
     assert (== (nisa_host_result "vm_bytes_from_string") "array<u8>")
     assert (== (nisa_host_result "vm_string_from_bytes") "string")
     assert (== (nisa_host_result "vm_array_sort") "array")
+    assert (== (nisa_host_result "vm_process_run") "array<string>")
     assert (== (nisa_host_result "nl_os_setenv") "int")
     assert (== (nisa_host_result "nl_os_unsetenv") "int")
     assert (== (nisa_host_result "getenv") "string")
@@ -4015,6 +4019,19 @@ shadow nisa_builtin_host_symbol {
     assert (== (nisa_builtin_host_symbol "get_argc") "")
 }
 
+# I reuse the existing shell and capture imports for the same POSIX ABIs.
+fn nisa_process_host_alias(name: string) -> string {
+    if (or (== name "process_run") (== name "nl_os_process_run")) { return "vm_process_run" }
+    if (== name "nl_os_system") { return "nl_exec_shell" }
+    return name
+}
+shadow nisa_process_host_alias {
+    assert (== (nisa_process_host_alias "process_run") "vm_process_run")
+    assert (== (nisa_process_host_alias "nl_os_process_run") "vm_process_run")
+    assert (== (nisa_process_host_alias "nl_os_system") "nl_exec_shell")
+    assert (== (nisa_process_host_alias "system") "system")
+}
+
 fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
     if (== name "vm_array_sort") { return "" }
     let index: int = (nisa_fn_index parser name -1)
@@ -4025,6 +4042,8 @@ fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
         if (or (== name "array_sort") (>= (string_stdlib_arity name) 0)) { return "" }
         # I preserve the identity of an explicit foreign declaration.
         if (!= (character_builtin_result name) "") { return "" }
+        let process: string = (nisa_process_host_alias name)
+        if (!= process name) { return process }
         if (== name "getenv") { return name }
     }
     let builtin: string = (nisa_builtin_host_symbol name)
@@ -4050,6 +4069,14 @@ shadow nisa_call_host_symbol {
     let raw_parser: Parser = (parse_program raw_tokens (list_LexerToken_length raw_tokens) "env.nano")
     assert (== (nisa_call_host_symbol raw_parser "getenv") "getenv")
     assert (== (nisa_call_host_symbol raw_parser "file_exists") "vm_file_exists")
+    let process_tokens: List<LexerToken> = (tokenize_string "extern fn process_run(command:string)->array<string>" "process.nano" (diag_list_new))
+    let process_parser: Parser = (parse_program process_tokens (list_LexerToken_length process_tokens) "process.nano")
+    assert (== (nisa_call_host_symbol process_parser "process_run") "vm_process_run")
+    assert (== (nisa_call_host_symbol raw_parser "process_run") "")
+    let shell_tokens: List<LexerToken> = (tokenize_string "extern fn nl_os_system(command:string)->int" "process.nano" (diag_list_new))
+    let shell_parser: Parser = (parse_program shell_tokens (list_LexerToken_length shell_tokens) "process.nano")
+    assert (== (nisa_call_host_symbol shell_parser "nl_os_system") "nl_exec_shell")
+    assert (== (nisa_call_host_symbol raw_parser "nl_os_system") "")
 }
 
 fn nisa_import_find(symbol: string) -> int {
@@ -4311,7 +4338,31 @@ shadow nisa_collection_handle {
     assert (== (nisa_collection_handle "unknown") "")
 }
 
+# My VM runs selected process shadows in one child, with the same provider
+# owning each spawned process and pipe across calls.
+fn nisa_process_shadow_signature(name: string) -> array<string> {
+    if (== name "nl_os_process_spawn") { return ["int", "string"] }
+    if (or (== name "nl_os_process_is_running")
+        (or (== name "nl_os_process_wait") (== name "nl_os_fd_close"))) { return ["int", "int"] }
+    if (== name "nl_os_process_kill_group") { return ["int", "int", "int"] }
+    if (== name "nl_os_process_spawn_with_pipes") { return ["array<string>", "string"] }
+    if (== name "nl_os_fd_read_available") { return ["string", "int"] }
+    return []
+}
+shadow nisa_process_shadow_signature {
+    assert (== (at (nisa_process_shadow_signature "nl_os_process_spawn") 1) "string")
+    assert (== (at (nisa_process_shadow_signature "nl_os_process_wait") 1) "int")
+    assert (== (array_length (nisa_process_shadow_signature "nl_os_process_kill_group")) 3)
+    assert (== (at (nisa_process_shadow_signature "nl_os_process_spawn_with_pipes") 0) "array<string>")
+    assert (== (at (nisa_process_shadow_signature "nl_os_fd_read_available") 0) "string")
+    assert (== (array_length (nisa_process_shadow_signature "nl_os_system")) 0)
+}
+
 fn nisa_typed_artifact_signature(name: string) -> array<string> {
+    if nisa_selected_shadow_mode {
+        let process: array<string> = (nisa_process_shadow_signature name)
+        if (> (array_length process) 0) { return process }
+    }
     let collection: array<string> = (nisa_collection_signature name)
     if (> (array_length collection) 0) { return collection }
     if (== name "nl_file_source_catalog_string") { return ["string", "int", "int", "int", "int"] }
@@ -4331,6 +4382,11 @@ fn nisa_typed_artifact_signature(name: string) -> array<string> {
     return (nisa_sqlite_signature name)
 }
 shadow nisa_typed_artifact_signature {
+    let _: int = (nisa_reset)
+    assert (== (array_length (nisa_typed_artifact_signature "nl_os_process_wait")) 0)
+    set nisa_selected_shadow_mode true
+    assert (== (at (nisa_typed_artifact_signature "nl_os_process_wait") 1) "int")
+    set nisa_selected_shadow_mode false
     assert (== (array_length (nisa_typed_artifact_signature "nl_file_source_catalog_string")) 5)
     assert (== (at (nisa_typed_artifact_signature "nl_file_source_catalog_number") 4) "int")
     assert (== (array_length (nisa_typed_artifact_signature "nl_service_source_catalog_string")) 6)
@@ -4500,6 +4556,16 @@ fn nisa_register_artifact(parser: Parser, function: ASTFunction) -> int {
         set i (+ i 1)
     }
     let owner: int = (mb_owner function.line)
+    if (and nisa_selected_shadow_mode (> (array_length (nisa_process_shadow_signature function.name)) 0)) {
+        let source: string = (mb_source owner)
+        let root: string = (mb_tool_root)
+        let expected: string = (RegexFiles.canonical (+ root "/modules/std/process.nano"))
+        if (or (or (== source "") (== root ""))
+            (or (== expected "") (!= (RegexFiles.canonical source) expected))) {
+            let rejected: string = (nisa_fail "I require my std/process provider for this shadow ABI")
+            return -1
+        }
+    }
     let key: string = (+ "#artifact:" (+ (int_to_string owner) (+ ":" function.name)))
     let existing: int = (nisa_import_find key)
     if (>= existing 0) { return existing }
@@ -4773,7 +4839,7 @@ shadow nisa_native_identifier {
 fn nisa_native_eligible(parser: Parser, function: ASTFunction) -> bool {
     if (or (< nisa_native_owner 0) (!= (mb_owner function.line) nisa_native_owner)) { return false }
     if (or (!= (nisa_module_result function.name) "")
-        (or (>= (nisa_artifact_arity function.name) 0) (!= (nisa_host_result function.name) ""))) { return false }
+        (or (>= (nisa_artifact_arity function.name) 0) (!= (nisa_host_result (nisa_process_host_alias function.name)) ""))) { return false }
     if (or (not (nisa_native_identifier function.name))
         (or (> function.param_count 8) (== (nisa_native_ctype function.return_type) ""))) { return false }
     for index in (range 0 function.param_count) {
@@ -4868,20 +4934,21 @@ fn nisa_register_extern(parser: Parser, function: ASTFunction) -> int {
         let rejected: string = (nisa_fail "I require the declared Regex opaque type for its runtime ABI")
         return -1
     }
-    let result: string = (nisa_host_result function.name)
+    let host_name: string = (nisa_process_host_alias function.name)
+    let result: string = (nisa_host_result host_name)
     if (and (== result "") (nisa_native_eligible parser function)) { return (nisa_register_native parser function) }
     if (or (== result "") (!= result function.return_type)) {
         let rejected: string = (nisa_fail (+ "unsupported extern result or symbol " function.name))
         return -1
     }
-    if (!= function.param_count (nisa_host_arity function.name)) {
+    if (!= function.param_count (nisa_host_arity host_name)) {
         let rejected: string = (nisa_fail (+ "extern arity does not match my host ABI: " function.name))
         return -1
     }
     let mut i: int = 0
     while (< i function.param_count) {
         let parameter: ASTLet = (parser_get_let parser (+ function.param_start i))
-        if (!= parameter.var_type (nisa_host_parameter_at function.name i)) {
+        if (!= parameter.var_type (nisa_host_parameter_at host_name i)) {
             let rejected: string = (nisa_fail (+ "extern parameter does not match my host ABI: " function.name))
             return -1
         }
@@ -4890,11 +4957,11 @@ fn nisa_register_extern(parser: Parser, function: ASTFunction) -> int {
     if (or (>= (nisa_regex_arity function.name) 0) (>= (nisa_math_arity function.name) 0)) {
         return (nisa_register_host_provider function)
     }
-    if (!= (nisa_character_host_result function.name) "") {
-        let existing: int = (nisa_import_find function.name)
+    if (or (!= host_name function.name) (!= (nisa_character_host_result host_name) "")) {
+        let existing: int = (nisa_import_find host_name)
         if (>= existing 0) { return existing }
     }
-    return (nisa_import_add function.name)
+    return (nisa_import_add host_name)
 }
 shadow nisa_register_extern {
     let reset_wrong: int = (nisa_reset)
@@ -4964,6 +5031,13 @@ fn nisa_emit_host_call(parser: Parser, call: ASTCall, symbol: string) -> string 
             if (< index 0) { return "" }
         }
     }
+    if (or (== symbol "vm_process_run")
+        (and (== symbol "nl_exec_shell") (== (nisa_call_name parser call) "nl_os_system"))) {
+        let declaration: int = (nisa_call_index parser call)
+        if (< declaration 0) { return (nisa_fail "I require a bound declaration for this process call") }
+        set index (nisa_register_extern parser (parser_get_function parser declaration))
+        if (< index 0) { return "" }
+    }
     if (>= (nisa_regex_arity symbol) 0) {
         let declaration: int = (nisa_call_index parser call)
         if (< declaration 0) { return (nisa_fail "I require a bound declaration for this regex call") }
@@ -5019,6 +5093,18 @@ shadow nisa_emit_host_call {
     assert (str_contains decoded ".import \"\" \"vm_string_from_bytes\" string array")
     assert (str_contains decoded "ARR_LITERAL 2 0")
     assert (== (nanoisa_emit_nasm "fn main()->string{return (string_from_bytes [1])}") "")
+    let captured: string = (nanoisa_emit_nasm "extern fn process_run(command:string)->array<string> fn main()->int{unsafe {return (array_length (process_run \"true\"))}}")
+    assert (str_contains captured ".import \"\" \"vm_process_run\" array string")
+    assert (str_contains captured "CALL_EXTERN 0")
+    let standard: string = (nanoisa_emit_nasm "extern fn nl_os_process_run(command:string)->array<string> fn main()->int{unsafe {return (array_length (nl_os_process_run \"true\"))}}")
+    assert (str_contains standard ".import \"\" \"vm_process_run\" array string")
+    assert (str_contains standard "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "extern fn process_run(command:string)->array<int> fn main()->int{unsafe {return (array_length (process_run \"true\"))}}") "")
+    assert (== (nanoisa_emit_nasm "extern fn nl_os_process_run(command:int)->array<string> fn main()->int{unsafe {return (array_length (nl_os_process_run 1))}}") "")
+    let shell: string = (nanoisa_emit_nasm "extern fn nl_os_system(command:string)->int fn main()->int{unsafe {return (nl_os_system \"exit 3\")}}")
+    assert (str_contains shell ".import \"\" \"nl_exec_shell\" int string")
+    assert (str_contains shell "CALL_EXTERN 0")
+    assert (== (nanoisa_emit_nasm "extern fn nl_os_system(command:string)->float fn main()->float{unsafe {return (nl_os_system \"true\")}}") "")
     let _: int = (nisa_reset)
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
     let source: string = (+ "f" "n main() -> string { return (getenv \"TEST\") }")
@@ -10291,6 +10377,7 @@ shadow nisa_emit_shadows_context {
 }
 fn nisa_emit_shadows_native(parser: Parser, first_shadow: int, bound: bool, context: array<CheckedAdvisoryOutput>, native_owner: int, native_artifact: string) -> string {
     let output: string = (nisa_emit_shadows_native_inner parser first_shadow bound context native_owner native_artifact)
+    set nisa_selected_shadow_mode false
     set nisa_native_owner -1
     set nisa_native_artifact ""
     set nisa_function_indices_ready false
@@ -10302,10 +10389,12 @@ shadow nisa_emit_shadows_native {
     assert (!= (nisa_emit_shadows_native parser 0 false [] -1 "") "")
     assert (== nisa_native_owner -1)
     assert (not nisa_function_indices_ready)
+    assert (not nisa_selected_shadow_mode)
 }
 fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool, context: array<CheckedAdvisoryOutput>, native_owner: int, native_artifact: string) -> string {
     if (> parser.services_count 0) { return (nisa_fail "I have not resolved File service declarations for this consumer.") }
     let _: int = (nisa_reset)
+    set nisa_selected_shadow_mode true
     set nisa_native_owner native_owner
     set nisa_native_artifact native_artifact
     if (not (nisa_module_declarations_valid parser bound)) { return "" }

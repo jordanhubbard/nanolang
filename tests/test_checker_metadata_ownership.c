@@ -85,6 +85,40 @@ static void checker_borrowed_control(void) {
     ASSERT(signature.param_type_info[0]==&integer);
 }
 
+static void checker_for_field_access_recheck_control(void) {
+    const char *source =
+        "struct Item { value: int } "
+        "struct Holder { items: array<Item> } "
+        "fn sum(h: Holder) -> int { "
+        "  let mut total: int = 0 "
+        "  for item in h.items { set total (+ total item.value) } "
+        "  return total "
+        "} "
+        "fn main() -> int { return 0 }";
+    int count = 0;
+    Token *tokens = tokenize(source, &count);
+    ASSERT_NOT_NULL(tokens);
+    ASTNode *program = parse_program(tokens, count);
+    ASSERT_NOT_NULL(program);
+    Environment *env = create_environment();
+    env->suppress_shadow_warnings = true;
+    typecheck_set_current_file("<checker-for-field-recheck>");
+    ASSERT(type_check_module(program, env));
+    Symbol *item = env_get_var(env, "item");
+    ASSERT_NOT_NULL(item);
+    ASSERT_NOT_NULL(item->type_info);
+    /* Re-checking the iterable field access frees and replaces its AST
+     * resolved_type_info; the loop binding's TypeInfo must remain valid. */
+    ASTNode *sum_fn = program->as.program.items[2];
+    ASTNode *for_stmt = sum_fn->as.function.body->as.block.statements[1];
+    ASSERT(check_expression(for_stmt->as.for_stmt.range_expr, env) == TYPE_ARRAY);
+    ASSERT_NOT_NULL(item->type_info->generic_name);
+    ASSERT(strcmp(item->type_info->generic_name, "Item") == 0);
+    free_ast(program);
+    free_tokens(tokens, count);
+    free_environment(env);
+}
+
 int main(void) {
     TEST(function_metadata_lifetime);
     for(int module=0;module<2;module++)
@@ -92,6 +126,7 @@ int main(void) {
             for(int discard=0;discard<2;discard++)
                 checker_orders(module!=0,ast_first!=0,discard!=0);
     checker_borrowed_control();
-    puts("Checker ownership: original parsed lifecycle, eight orders/slot controls, borrowed metadata and environment-owned runtime aliases PASS");
+    checker_for_field_access_recheck_control();
+    puts("Checker ownership: original parsed lifecycle, eight orders/slot controls, borrowed metadata, loop field-access recheck and environment-owned runtime aliases PASS");
     return 0;
 }

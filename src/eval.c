@@ -6646,31 +6646,31 @@ static Value eval_expression_with_string_owner(ASTNode *expr, Environment *env,
         }
 
         case AST_TRY_OP: {
-            /* Desugar expr? in the interpreter:
-             * evaluate operand; if Err variant, propagate as return; else return Ok's first field. */
             Value inner = eval_expression(expr->as.try_op.operand, env);
-            if (inner.is_return) return inner;
+            if (inner.is_return || inner.is_break || inner.is_continue) return inner;
             if (inner.type != VAL_UNION || !inner.as.union_val) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator requires a union value\n",
-                        expr->line, expr->column);
+                fprintf(stderr, "I require a result union value for '?'.\n");
                 return create_void();
             }
             UnionValue *uv = inner.as.union_val;
             if (strcmp(uv->variant_name, "Err") == 0) {
-                /* Propagate the Err as a return value */
                 inner.is_return = true;
                 inner.return_target = g_eval_return_target;
-                inner.is_break = false;
-                inner.is_continue = false;
                 return inner;
             }
-            /* Ok variant: return the first field value */
-            if (uv->field_count == 0) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator: Ok variant has no fields\n",
-                        expr->line, expr->column);
-                return create_void();
+
+            /* I select the declared field even when a constructor lists it last. */
+            for (int i = 0; i < uv->field_count; ++i) {
+                if (strcmp(uv->field_names[i], expr->as.try_op.ok_field_name) != 0) continue;
+                Value field = uv->field_values[i];
+                if (field.type == VAL_STRING) {
+                    if (owned_string) *owned_string = true;
+                    return create_string(field.as.string_val);
+                }
+                return field;
             }
-            return uv->field_values[0];
+            fprintf(stderr, "I cannot find the checked Ok field for '?'.\n");
+            return create_void();
         }
         case AST_AWAIT: {
             /*

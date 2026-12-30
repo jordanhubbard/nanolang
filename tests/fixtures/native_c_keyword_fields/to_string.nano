@@ -47,9 +47,10 @@ fn main() -> int {
     let empty_points: array<P> = []
     let empty_shapes: array<array<Shape>> = []
     (println RecordArrays { points: empty_points, shapes: empty_shapes })
-    let other_choice: Choice<int> = Choice.Some { item: 11 }
-    let choices: array<Choice<int>> = [choice, other_choice]
+    let choices: array<Choice<int>> = [choice, Choice.Some { item: 11 }]
     (println RecordBatch.Items { records: choices })
+    let reversed: array<Choice<int>> = [Choice.Some { item: 11 }, choice]
+    (println RecordBatch.Items { records: reversed })
     return 0
 }
 

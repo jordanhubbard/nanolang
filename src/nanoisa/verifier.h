@@ -23,6 +23,13 @@ typedef struct {
     char error_msg[NVM_VERIFY_ERROR_SIZE];
 } NvmVerifyResult;
 
+/* Measure compiler-generated code after its operands and branch targets are
+ * resolved. On success the caller owns one height per decoded instruction,
+ * with -1 for unreachable instructions. */
+NvmVerifyResult nvm_compiler_stack_heights(const NvmModule *mod, uint32_t fn_idx,
+                                            const VmDecodedFunction *decoded,
+                                            int32_t **out_heights);
+
 /* Validate a deserialized NVM module for safe execution.
  * Checks:
  *   - Function code_offset/code_length within code section bounds

@@ -17,10 +17,15 @@
 #include <unistd.h>
 #include <errno.h>
 #include <fcntl.h>
+#ifdef _WIN32
+#include "../self_exe.h"
+#include "vmd_windows.h"
+#else
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <sys/file.h>
 #include <sys/wait.h>
+#endif
 
 /* ========================================================================
  * Client handle
@@ -34,6 +39,49 @@ struct VmdClient {
  * Connection
  * ======================================================================== */
 
+#ifdef _WIN32
+static int try_connect(const char *name) {
+    HANDLE pipe = CreateFileA(name, GENERIC_READ | GENERIC_WRITE, 0, NULL,
+                              OPEN_EXISTING, SECURITY_SQOS_PRESENT |
+                              SECURITY_IDENTIFICATION, NULL);
+    if (pipe == INVALID_HANDLE_VALUE) {
+        errno = GetLastError() == ERROR_PIPE_BUSY ? EBUSY : ENOENT;
+        return -1;
+    }
+    /* A pipe name alone tells me nothing about who created the server. */
+    ULONG pid;
+    HANDLE process = GetNamedPipeServerProcessId(pipe, &pid)
+        ? OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid) : NULL;
+    char *peer = process ? nl_win_user_sid(process) : NULL;
+    char *self = nl_win_user_sid(GetCurrentProcess());
+    bool same_user = peer && self && strcmp(peer, self) == 0;
+    if (peer) LocalFree(peer);
+    if (self) LocalFree(self);
+    if (process) CloseHandle(process);
+    int fd = same_user ? _open_osfhandle((intptr_t)pipe, _O_BINARY | _O_NOINHERIT) : -1;
+    if (fd < 0) {
+        CloseHandle(pipe);
+        errno = EACCES;
+    }
+    return fd;
+}
+
+static bool launch_daemon(void) {
+    char daemon[PATH_MAX];
+    if (!nl_self_exe_path(NULL, daemon, sizeof daemon)) return false;
+    char *name = strrchr(daemon, '/');
+    if (!name || (size_t)(name + 1 - daemon) + sizeof "nano_vmd.exe" > sizeof daemon)
+        return false;
+    strcpy(name + 1, "nano_vmd.exe");
+    STARTUPINFOA startup = {.cb = sizeof startup};
+    PROCESS_INFORMATION process;
+    if (!CreateProcessA(daemon, NULL, NULL, NULL, FALSE, DETACHED_PROCESS,
+                        NULL, NULL, &startup, &process)) return false;
+    CloseHandle(process.hThread);
+    CloseHandle(process.hProcess);
+    return true;
+}
+#else
 static int try_connect(const char *sock_path) {
     int fd = socket(AF_UNIX, SOCK_STREAM, 0);
     if (fd < 0) return -1;
@@ -151,8 +199,20 @@ static bool launch_daemon(const char *pid_path) {
     return true;
 }
 
+#endif
+
 VmdClient *vmd_connect(int timeout_ms) {
-    char sock_path[256], pid_path[256];
+    char sock_path[256];
+#ifdef _WIN32
+    char *sid = nl_win_user_sid(GetCurrentProcess());
+    bool have_name = sid && vmd_windows_name(sock_path, sizeof sock_path, "\\\\.\\pipe\\", sid);
+    if (sid) LocalFree(sid);
+    if (!have_name) {
+        fprintf(stderr, "[vmd-client] I cannot name my local daemon pipe.\n");
+        return NULL;
+    }
+#else
+    char pid_path[256];
     vmd_socket_path(sock_path, sizeof(sock_path));
     vmd_pid_path(pid_path, sizeof(pid_path));
 
@@ -161,6 +221,8 @@ VmdClient *vmd_connect(int timeout_ms) {
         fprintf(stderr, "[vmd-client] I cannot represent this daemon socket path.\n");
         return NULL;
     }
+
+#endif
 
     /* Try connecting first */
     int fd = try_connect(sock_path);
@@ -173,8 +235,12 @@ VmdClient *vmd_connect(int timeout_ms) {
         return NULL;
     }
 
-    /* Launch daemon and poll for socket */
+    /* Launch daemon and poll for its endpoint. */
+#ifdef _WIN32
+    if (errno != EBUSY && !launch_daemon()) {
+#else
     if (!launch_daemon(pid_path)) {
+#endif
         fprintf(stderr, "[vmd-client] Failed to launch daemon\n");
         return NULL;
     }
