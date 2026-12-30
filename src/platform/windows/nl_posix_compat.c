@@ -919,6 +919,19 @@ int nl_win_spawn_pty(pid_t *pid, const char *file, char *const argv[],
     return result;
 }
 
+/* I assign a suspended child before it can start descendants. */
+static HANDLE nl_win_start_job(const PROCESS_INFORMATION *info) {
+    HANDLE job = CreateJobObjectA(NULL, NULL);
+    JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
+    limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
+    if (job && SetInformationJobObject(job, JobObjectExtendedLimitInformation,
+                                        &limits, sizeof limits) &&
+        AssignProcessToJobObject(job, info->hProcess) &&
+        ResumeThread(info->hThread) != (DWORD)-1) return job;
+    if (job) CloseHandle(job);
+    return NULL;
+}
+
 static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
                         const posix_spawn_file_actions_t *actions,
                         char *const argv[], char *const envp[], int grouped) {
@@ -1022,16 +1035,8 @@ static int nl_win_spawn(pid_t *pid, const char *file, int search_path,
             result = error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND ? ENOENT :
                      error == ERROR_ACCESS_DENIED ? EACCES : ENOEXEC;
         } else {
-            HANDLE job = NULL;
-            if (grouped) {
-                job = CreateJobObjectA(NULL, NULL);
-                JOBOBJECT_EXTENDED_LIMIT_INFORMATION limits = {0};
-                limits.BasicLimitInformation.LimitFlags = JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE;
-                if (!job || !SetInformationJobObject(job, JobObjectExtendedLimitInformation,
-                                                    &limits, sizeof(limits)) ||
-                    !AssignProcessToJobObject(job, info.hProcess) || ResumeThread(info.hThread) == (DWORD)-1)
-                    result = EACCES;
-            }
+            HANDLE job = grouped ? nl_win_start_job(&info) : NULL;
+            if (grouped && !job) result = EACCES;
             if (!result && !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, job))
                 result = EAGAIN;
             if (result) {
@@ -1106,14 +1111,14 @@ int nl_win_is_reexec_role(const char *role) {
     return role && *role && current && strcmp(current, role) == 0;
 }
 
-pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
+static pid_t nl_win_reexec(const char *role, const int *share, int share_count, int grouped) {
     if (!role || !*role || share_count < 0 || share_count > 16) { errno = EINVAL; return -1; }
     const char *current = getenv(NL_WIN_REEXEC_ROLE);
     if (current && strcmp(current, role) == 0) {
         nl_win_reexec_adopt();
         return 0;
     }
-    static WCHAR module[32768];
+    WCHAR module[32768];
     DWORD module_length = GetModuleFileNameW(NULL, module, 32768);
     if (module_length == 0 || module_length >= 32768) { errno = ENOEXEC; return -1; }
     const WCHAR *original = GetCommandLineW();
@@ -1178,29 +1183,32 @@ pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
         SIZE_T attribute_size = 0;
         InitializeProcThreadAttributeList(NULL, 1, 0, &attribute_size);
         LPPROC_THREAD_ATTRIBUTE_LIST attributes = (LPPROC_THREAD_ATTRIBUTE_LIST)malloc(attribute_size);
-        BOOL have_list = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size) &&
+        BOOL initialized = attributes && InitializeProcThreadAttributeList(attributes, 1, 0, &attribute_size);
+        BOOL have_list = initialized &&
             UpdateProcThreadAttribute(attributes, 0, PROC_THREAD_ATTRIBUTE_HANDLE_LIST, inherited,
                                       (SIZE_T)inherited_count * sizeof(HANDLE), NULL, NULL);
         if (have_list) extended.lpAttributeList = attributes;
         PROCESS_INFORMATION info;
         memset(&info, 0, sizeof(info));
         fflush(NULL);
-        BOOL created = CreateProcessW(module, command_line, NULL, NULL, TRUE,
-                                      have_list ? EXTENDED_STARTUPINFO_PRESENT : 0, NULL,
-                                      nl_win_initial_directory[0] ? nl_win_initial_directory : NULL,
+        BOOL created = have_list && CreateProcessW(module, command_line, NULL, NULL, TRUE,
+                                      EXTENDED_STARTUPINFO_PRESENT | (grouped ? CREATE_SUSPENDED : 0),
+                                      NULL, nl_win_initial_directory[0] ? nl_win_initial_directory : NULL,
                                       &extended.StartupInfo, &info);
         DWORD error = GetLastError();
-        if (have_list) DeleteProcThreadAttributeList(attributes);
+        if (initialized) DeleteProcThreadAttributeList(attributes);
         free(attributes);
         _putenv_s(NL_WIN_REEXEC_ROLE, "");
         _putenv_s(NL_WIN_REEXEC_FDS, "");
         if (!created) {
             result = error == ERROR_ACCESS_DENIED ? EACCES : ENOEXEC;
         } else {
+            HANDLE job = grouped ? nl_win_start_job(&info) : NULL;
             CloseHandle(info.hThread);
-            if (!nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, NULL)) {
+            if ((grouped && !job) || !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, job)) {
                 TerminateProcess(info.hProcess, 127);
                 CloseHandle(info.hProcess);
+                if (job) CloseHandle(job);
                 result = EAGAIN;
             }
             pid = (pid_t)info.dwProcessId;
@@ -1210,6 +1218,14 @@ pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
     free(command_line);
     if (result) { errno = result; return -1; }
     return pid;
+}
+
+pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
+    return nl_win_reexec(role, share, share_count, 0);
+}
+
+pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count) {
+    return nl_win_reexec(role, share, share_count, 1);
 }
 
 pid_t nl_win_spawn_shell_group(const char *command, int stdout_fd, int stderr_fd, int grouped) {

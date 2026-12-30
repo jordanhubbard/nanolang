@@ -589,6 +589,7 @@ void vm_init(VmState *vm, const NvmModule *module) {
 static void vm_clear_reference_activations(VmState *vm);
 
 void vm_destroy(VmState *vm) {
+    if (vm->cop_pid > 0) vm_ffi_cop_stop(vm);
     vm_clear_reference_activations(vm);
     if (vm->callbacks && vm_callback_shutdown(vm) != NANO_CALLBACK_OK) {
         /* I cannot free roots beneath a running callback or on another thread. */

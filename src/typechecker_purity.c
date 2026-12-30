@@ -140,6 +140,7 @@ static unsigned purity_node(PurityWalk *p, ASTNode *node) {
     switch(node->type) {
     case AST_NUMBER: case AST_FLOAT: case AST_STRING: case AST_BOOL: break;
     case AST_IDENTIFIER: result|=purity_identifier(p,node->as.identifier); break;
+    case AST_TRY_OP: CHILD(node->as.try_op.operand); break;
     case AST_PREFIX_OP: MANY(node->as.prefix_op.args,node->as.prefix_op.arg_count); break;
     case AST_CALL:
         result|=node->as.call.func_expr ? PURE_UNKNOWN : purity_call(p,node->as.call.name);

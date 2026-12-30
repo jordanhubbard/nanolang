@@ -21,6 +21,9 @@
 #include <signal.h>
 #include <pthread.h>
 #include <limits.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 /* MAP_ANON compat */
 #ifndef MAP_ANON
@@ -399,6 +402,36 @@ int64_t cop_now_ms(void) {
     return (int64_t)now.tv_sec * 1000 + now.tv_nsec / 1000000;
 }
 
+#ifdef _WIN32
+/* Only the parent ends of my COP pipes use overlapped I/O. The worker uses
+ * ordinary binary descriptors. A single deadline covers the whole exchange. */
+static bool deadline_io(int fd, uint8_t *bytes, size_t size, bool writing,
+                        int64_t deadline, HANDLE event) {
+    HANDLE pipe = (HANDLE)_get_osfhandle(fd);
+    while (size) {
+        int64_t now = cop_now_ms();
+        if (now < 0 || now >= deadline) return false;
+        OVERLAPPED operation = {.hEvent = event};
+        ResetEvent(event);
+        DWORD count = 0;
+        BOOL complete = writing ? WriteFile(pipe, bytes, (DWORD)size, &count, &operation)
+                                : ReadFile(pipe, bytes, (DWORD)size, &count, &operation);
+        if (!complete && GetLastError() == ERROR_IO_PENDING) {
+            if (WaitForSingleObject(event, (DWORD)(deadline - now)) != WAIT_OBJECT_0) {
+                CancelIoEx(pipe, &operation);
+                /* Windows owns this buffer until cancellation completes. */
+                GetOverlappedResult(pipe, &operation, &count, TRUE);
+                return false;
+            }
+            complete = GetOverlappedResult(pipe, &operation, &count, FALSE);
+        }
+        if (!complete || !count) return false;
+        bytes += count;
+        size -= count;
+    }
+    return true;
+}
+#else
 static bool deadline_io(int fd, uint8_t *bytes, size_t size, bool writing,
                          int64_t deadline, bool *broken_pipe) {
     while (size) {
@@ -421,8 +454,11 @@ static bool deadline_io(int fd, uint8_t *bytes, size_t size, bool writing,
     return true;
 }
 
-bool cop_exchange(int send_fd, int recv_fd, const uint8_t *request, uint32_t size,
-                   int timeout_ms, CopMsgType *type, uint8_t **reply, uint32_t *reply_size) {
+#endif
+
+static bool exchange(int send_fd, int recv_fd, CopMsgType request_type,
+                     const uint8_t *request, uint32_t size, int timeout_ms,
+                     CopMsgType *type, uint8_t **reply, uint32_t *reply_size) {
     *reply = NULL; *reply_size = 0;
     bool receive_only = send_fd == -1;
     if (receive_only) send_fd = recv_fd;
@@ -430,32 +466,46 @@ bool cop_exchange(int send_fd, int recv_fd, const uint8_t *request, uint32_t siz
     int64_t now = cop_now_ms();
     if (now < 0) return false;
     int64_t deadline = now + timeout_ms;
+#ifdef _WIN32
+    HANDLE io_state = CreateEventW(NULL, TRUE, FALSE, NULL);
+    if (!io_state) return false;
+#else
     int send_flags = fcntl(send_fd, F_GETFL), recv_flags = fcntl(recv_fd, F_GETFL);
     if (send_flags < 0 || recv_flags < 0) return false;
     sigset_t blocked, previous, pending;
     sigemptyset(&blocked); sigaddset(&blocked, SIGPIPE);
     if (pthread_sigmask(SIG_BLOCK, &blocked, &previous)) return false;
     bool had_pending = sigpending(&pending) == 0 && sigismember(&pending, SIGPIPE);
-    bool broken_pipe = false, ok = false;
+    bool broken_pipe = false;
+    bool *io_state = &broken_pipe;
+#endif
+    bool ok = false;
     uint8_t *body = NULL;
+#ifndef _WIN32
     if (fcntl(send_fd, F_SETFL, send_flags | O_NONBLOCK) < 0 ||
         fcntl(recv_fd, F_SETFL, recv_flags | O_NONBLOCK) < 0) goto done;
-    uint8_t header[COP_HEADER_SIZE] = {COP_PROTO_VERSION, COP_MSG_FFI_REQ, 0, 0};
+#endif
+    uint8_t header[COP_HEADER_SIZE] = {COP_PROTO_VERSION, request_type, 0, 0};
     cop_put_u32(header + 4, size);
     if (!receive_only &&
-        (!deadline_io(send_fd, header, sizeof header, true, deadline, &broken_pipe) ||
-         !deadline_io(send_fd, (uint8_t *)request, size, true, deadline, &broken_pipe))) goto done;
-    if (!deadline_io(recv_fd, header, sizeof header, false, deadline, &broken_pipe)) goto done;
+        (!deadline_io(send_fd, header, sizeof header, true, deadline, io_state) ||
+         !deadline_io(send_fd, (uint8_t *)request, size, true, deadline, io_state))) goto done;
+    if (!deadline_io(recv_fd, header, sizeof header, false, deadline, io_state)) goto done;
     uint32_t length = cop_get_u32(header + 4);
+    bool expected = request_type == COP_MSG_INIT
+        ? header[1] == COP_MSG_READY && length == 0
+        : header[1] == COP_MSG_FFI_RESULT || header[1] == COP_MSG_FFI_ERROR;
     if (header[0] != COP_PROTO_VERSION || cop_get_u16(header + 2) ||
-        length > COP_MAX_PAYLOAD ||
-        (header[1] != COP_MSG_FFI_RESULT && header[1] != COP_MSG_FFI_ERROR)) goto done;
+        length > COP_MAX_PAYLOAD || !expected) goto done;
     body = malloc(length ? length : 1);
-    if (!body || !deadline_io(recv_fd, body, length, false, deadline, &broken_pipe)) goto done;
+    if (!body || !deadline_io(recv_fd, body, length, false, deadline, io_state)) goto done;
     *type = (CopMsgType)header[1];
     *reply = body; *reply_size = length; body = NULL; ok = true;
 done:
     free(body);
+#ifdef _WIN32
+    CloseHandle(io_state);
+#else
     fcntl(send_fd, F_SETFL, send_flags);
     fcntl(recv_fd, F_SETFL, recv_flags);
     /* Consume only the SIGPIPE raised by this exchange, not one already
@@ -466,8 +516,27 @@ done:
         sigwait(&blocked, &signal_number);
     }
     pthread_sigmask(SIG_SETMASK, &previous, NULL);
+#endif
     return ok;
 }
+
+bool cop_exchange(int send_fd, int recv_fd, const uint8_t *request, uint32_t size,
+                  int timeout_ms, CopMsgType *type, uint8_t **reply, uint32_t *reply_size) {
+    return exchange(send_fd, recv_fd, COP_MSG_FFI_REQ, request, size, timeout_ms,
+                    type, reply, reply_size);
+}
+
+#ifdef _WIN32
+bool cop_init_worker(int send_fd, int recv_fd, const uint8_t *module, uint32_t size) {
+    CopMsgType type;
+    uint8_t *reply;
+    uint32_t reply_size;
+    bool ok = exchange(send_fd, recv_fd, COP_MSG_INIT, module, size, 5000,
+                       &type, &reply, &reply_size);
+    free(reply);
+    return ok;
+}
+#endif
 
 static bool write_all(int fd, const void *buf, size_t len) {
     const uint8_t *p = buf;
@@ -477,6 +546,7 @@ static bool write_all(int fd, const void *buf, size_t len) {
             if (errno == EINTR) continue;
             return false;
         }
+        if (!n) return false;
         p += n;
         len -= (size_t)n;
     }

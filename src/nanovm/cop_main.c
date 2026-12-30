@@ -24,6 +24,10 @@
 #include <string.h>
 #include <unistd.h>
 #include <poll.h>
+#include <fcntl.h>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -34,9 +38,11 @@ static VmHeap g_heap;
 
 /* The module whose import table we serve */
 static NvmModule *g_module = NULL;
+static int protocol_out = STDOUT_FILENO;
 
 static bool handle_init(int in_fd, uint32_t payload_len) {
     /* Receive serialized .nvm module blob */
+    if (g_module || !payload_len) return false;
     uint8_t *blob = malloc(payload_len);
     if (!blob) return false;
     if (!cop_recv_payload(in_fd, blob, payload_len)) {
@@ -52,10 +58,7 @@ static bool handle_init(int in_fd, uint32_t payload_len) {
     /* Initialize FFI and load all referenced modules */
     vm_ffi_init();
     for (uint32_t i = 0; i < g_module->import_count; i++) {
-        const char *mod_name = nvm_get_string(g_module, g_module->imports[i].module_name_idx);
-        if (mod_name && mod_name[0]) {
-            vm_ffi_load_module(mod_name);
-        }
+        vm_ffi_load_import(g_module, i);
     }
 
     /* For imports with empty module names (bare extern fn declarations),
@@ -89,8 +92,7 @@ static bool handle_init(int in_fd, uint32_t payload_len) {
     }
 
     /* Signal ready */
-    cop_send_simple(STDOUT_FILENO, COP_MSG_READY);
-    return true;
+    return cop_send_simple(protocol_out, COP_MSG_READY);
 }
 
 static bool handle_ffi_req(int in_fd, uint32_t payload_len) {
@@ -107,13 +109,22 @@ static bool handle_ffi_req(int in_fd, uint32_t payload_len) {
     bool ok = cop_execute_request(payload, payload_len, g_module, &g_heap,
                                   &reply, &reply_size, error, sizeof error);
     free(payload);
-    bool sent = ok ? cop_send(STDOUT_FILENO, COP_MSG_FFI_RESULT, reply, reply_size)
-                   : cop_send(STDOUT_FILENO, COP_MSG_FFI_ERROR, error, (uint32_t)strlen(error));
+    bool sent = ok ? cop_send(protocol_out, COP_MSG_FFI_RESULT, reply, reply_size)
+                   : cop_send(protocol_out, COP_MSG_FFI_ERROR, error, (uint32_t)strlen(error));
     free(reply);
     return sent;
 }
 
 int main(void) {
+#ifdef _WIN32
+    /* Preserve the reply channel when a foreign routine writes to stdout. */
+    if (_setmode(STDIN_FILENO, _O_BINARY) < 0 ||
+        _setmode(STDOUT_FILENO, _O_BINARY) < 0) return 1;
+    protocol_out = dup(STDOUT_FILENO);
+    if (protocol_out < 0 || fcntl(protocol_out, F_SETFD, FD_CLOEXEC) < 0 ||
+        dup2(STDERR_FILENO, STDOUT_FILENO) < 0) return 1;
+    SetStdHandle(STD_OUTPUT_HANDLE, (HANDLE)_get_osfhandle(STDOUT_FILENO));
+#endif
     /* Co-process reads from stdin, writes to stdout */
     vm_heap_init(&g_heap);
 
@@ -132,7 +143,7 @@ int main(void) {
             break;
 
         case COP_MSG_FFI_REQ:
-            if (!handle_ffi_req(STDIN_FILENO, hdr.payload_len)) {
+            if (!g_module || !handle_ffi_req(STDIN_FILENO, hdr.payload_len)) {
                 goto cleanup;
             }
             break;
