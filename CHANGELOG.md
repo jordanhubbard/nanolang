@@ -5380,3 +5380,4 @@ landed release commit (#1750).
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T05:41:45Z] I carry forward the GNU assembler qualification receipts and record the stock 2.46 user-guide build refusal (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T08:29:19Z] I record the original GNU assembler debug provenance loss in the Ubuntu 2.46-3ubuntu2.2 update (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
