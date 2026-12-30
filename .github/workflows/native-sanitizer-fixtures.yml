@@ -87,8 +87,8 @@ jobs:
 
       - name: Install my fixture dependencies
         run: |
-          ./scripts/ci-apt-install.sh build-essential gcc-13 clang-18 llvm-18 libclang-rt-18-dev \
-            pkg-config libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev \
+          ./scripts/ci-apt-install.sh build-essential gcc-13 clang-18 llvm-18 lld-18 libclang-rt-18-dev \
+            pkg-config python3-yaml libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev \
             libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
           python3 .github/containers/instrumented/install_wasmtime.py --prefix "$RUNNER_TEMP/nanolang-tools"
           printf '%s\n' /usr/lib/llvm-18/bin "$RUNNER_TEMP/nanolang-tools/bin" >> "$GITHUB_PATH"
@@ -101,6 +101,7 @@ jobs:
           cc --version
           clang --version
           opt --version
+          wasm-ld --version
           llvm-symbolizer --version
           wasmtime --version
 
