@@ -5368,3 +5368,4 @@ landed release commit (#1750).
 - [2026-12-30T06:33:29Z] I preserve my Windows service-shadow timeout after terminating the worker's Job Object. (task:01a28e1e, by:Software Engineer/software_engineer)
 - [2026-12-29T23:21:29Z] I bind both field projections to their infix operands in my C and self-hosted parsers (#1891). (task:01a2c3cc, by:Software Engineer/software_engineer)
 - [2026-12-30T06:10:09Z] I carry the NanoVM opaque foreign-argument guard into PR #1168 and check direct, isolated, and C AOT boundary behavior (#1744). (task:01a29605, by:Software Engineer/software_engineer)
+- [2026-12-30T08:31:37Z] I wait for Windows service-shadow descendants to release their handles before returning (task:01a2c60c, by:Software Engineer/software_engineer)
