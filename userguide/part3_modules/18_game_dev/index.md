@@ -113,8 +113,6 @@ fn game_tick(base: int) -> void {
     # 5. Exit after 300 frames (5 seconds at 60 fps)
     if (>= frame_count 300) {
         (nl_event_base_loopbreak base)
-    } else {
-        (print "")   # no-op else branch required by language
     }
 }
 

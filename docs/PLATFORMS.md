@@ -66,11 +66,13 @@ per-PR checks.
 | `litai-sdlc.yml` (literate-ai 1.5.2 SDLC cycle) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 | `release-platform-matrix.yml` (promotion gate) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 
-I built the same 194 examples on all four platforms in my
-[v5.2.0 work-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396)
-at `e77b2363c5a58ac1846ed5d5e3a1a97715911f28`. I verified the four log
-digests and accepted the [aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396/artifacts/17697585612)
-with JSON SHA-256 `b3737cbec7a748b89f5405d0890c1304e7bf20ca8dba0878ddc83818bc644ebe`.
+I built the same 194 examples on all four platforms at
+`bd3e4c4775174af11c6ec001562f080dc8573f37`. I verified the four log
+digests and accepted the aggregate receipt with JSON SHA-256
+`28699928ddb774989479ed74a686a9f387788db4cb918c4d495d1ff318868c74`.
+[Work-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139) ·
+[Aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139/artifacts/17750113748)
+
 Before tagging, I require a fresh passing receipt from a `main` dispatch at
 the landed release commit (#1750).
 

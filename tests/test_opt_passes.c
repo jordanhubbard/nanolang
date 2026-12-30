@@ -16,6 +16,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "test_stream_redirect.h"
 
 #define TEST(name) printf("  Testing %s...", #name); test_##name(); printf(" ✓\n")
 #define ASSERT(cond) \
@@ -31,19 +32,6 @@
 /* Required by runtime/cli.c (extern in eval.c) */
 int g_argc = 0;
 char **g_argv = NULL;
-
-/* Helper: suppress stderr during expected-error paths */
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
 
 /* Helper: parse a nano program string, return AST (caller frees) */
 static ASTNode *parse_nano(const char *src) {
@@ -114,9 +102,9 @@ void test_dce_verbose_flag(void) {
         "}\n"
     );
     ASSERT_NOT_NULL(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int elim = dce_pass(prog, true);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(elim >= 0);
     free_ast(prog);
 }
@@ -188,9 +176,9 @@ void test_fold_verbose_flag(void) {
         "fn main() -> int { return (+ 1 2) }\n"
     );
     ASSERT_NOT_NULL(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int folds = fold_constants(prog, true);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(folds >= 0);
     free_ast(prog);
 }
@@ -290,9 +278,9 @@ void test_par_let_dependent_bindings(void) {
         "}\n"
     );
     ASSERT_NOT_NULL(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int result = par_let_pass(prog);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(result >= 0); /* may return warnings but should not crash */
     free_ast(prog);
 }
@@ -309,9 +297,9 @@ void test_par_let_single_binding(void) {
         "}\n"
     );
     ASSERT_NOT_NULL(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int result = par_let_pass(prog);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(result >= 0);
     free_ast(prog);
 }
@@ -340,9 +328,9 @@ void test_par_let_three_bindings(void) {
  * ============================================================================ */
 
 void test_pgo_load_null_path(void) {
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     PGOProfile *prof = pgo_load_profile("/nonexistent/path/profile.nano.prof");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(prof == NULL);
 }
 
@@ -364,9 +352,9 @@ void test_pgo_apply_empty_profile(void) {
 
 void test_pgo_print_report_null(void) {
     /* pgo_print_report with NULL should not crash */
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     pgo_print_report(NULL);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
 }
 
 /* ============================================================================
@@ -436,9 +424,9 @@ void test_tco_verbose_flag(void) {
         "fn main() -> int { return (sum 5 0) }\n"
     );
     ASSERT_NOT_NULL(prog);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int result = tco_pass_run(prog, true);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(result >= 0);
     free_ast(prog);
 }
@@ -770,17 +758,17 @@ void test_cps_visits_match_guards(void) {
     program.as.program.items = items;
     program.as.program.count = 1;
 
-    FILE *saved = stderr;
     FILE *captured = tmpfile();
     ASSERT_NOT_NULL(captured);
-    stderr = captured;
-    ASSERT_EQ(cps_pass(&program), 0);
-    fflush(stderr);
-    ASSERT_EQ(fseek(captured, 0, SEEK_SET), 0);
+    int capture_fd = test_check_stream_call(fileno(captured), "I could not get the capture descriptor");
+    int saved_stderr = test_redirect_stream(stderr, capture_fd);
+    int result = cps_pass(&program);
+    test_restore_stream(stderr, saved_stderr);
+    ASSERT_EQ(result, 0);
+    ASSERT(fseek(captured, 0, SEEK_SET) == 0);
     char message[256] = {0};
     ASSERT_NOT_NULL(fgets(message, sizeof(message), captured));
-    stderr = saved;
-    fclose(captured);
+    ASSERT(fclose(captured) == 0);
     ASSERT(strstr(message, "await' outside async function") != NULL);
 }
 

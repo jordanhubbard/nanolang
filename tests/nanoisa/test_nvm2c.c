@@ -294,6 +294,38 @@ static void test_store_load_local(void) {
     nvm_module_free(m);
 }
 
+static void test_list_imports_require_exact_abi(void) {
+    NvmModule *module = assemble_ok(
+        ".import \"\" \"vm_list_reserve_empty\" void array int\n"
+        ".import \"\" \"vm_list_capacity\" int array\n"
+        ".entry 0\n.function main 0 0 0 int 1\nPUSH_I64 0\nRET\n.end\n",
+        "owner-heap list contracts");
+    if (!module) return;
+    char error[256];
+    char *source = nvm2c_emit(module, error, sizeof error);
+    CHECK(source != NULL, "I accept the canonical list contracts");
+    free(source);
+
+    const uint32_t foreign = nvm_add_string(module, "foreign", 7);
+    for (uint32_t i = 0; i < 2; ++i) {
+        NvmImportEntry original = module->imports[i];
+        uint8_t *parameters = module->import_param_types[i];
+        for (unsigned mismatch = 0; mismatch < 5; ++mismatch) {
+            if (mismatch == 0) module->imports[i].module_name_idx = foreign;
+            if (mismatch == 1) module->imports[i].kind = NVM_IMPORT_ARTIFACT;
+            if (mismatch == 2) module->imports[i].return_type = TAG_BOOL;
+            if (mismatch == 3) module->imports[i].param_count = 0;
+            if (mismatch == 4) parameters[original.param_count - 1] = TAG_BOOL;
+            source = nvm2c_emit(module, error, sizeof error);
+            CHECK(source == NULL, "I refuse a list import with a different ABI or namespace");
+            free(source);
+            module->imports[i] = original;
+            parameters[original.param_count - 1] = i == 0 ? TAG_INT : TAG_ARRAY;
+        }
+    }
+    nvm_module_free(module);
+}
+
 static void test_artifact_array_import_is_not_a_builtin(void) {
     NvmModule *module = assemble_ok(
         ".import \"\" \"fs_walkdir\" array string\n"
@@ -6930,6 +6962,7 @@ int main(int argc, char **argv) {
     test_builtin_from_char();
     test_builtin_temp_directory();
     test_tagged_record_array();
+    test_list_imports_require_exact_abi();
     test_artifact_array_import_is_not_a_builtin();
     test_websocket_product_artifact_signature();
     test_owned_artifact_execution();

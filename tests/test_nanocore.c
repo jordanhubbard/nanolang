@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "test_stream_redirect.h"
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -84,19 +85,6 @@ static ASTNode *get_return_val(ASTNode *func) {
     ASTNode *stmt = stmts[0];
     if (!stmt || stmt->type != AST_RETURN) return NULL;
     return stmt->as.return_stmt.value;
-}
-
-/* Suppress/restore stdout for emit_typed_ast_json calls */
-static FILE *s_saved_stdout = NULL;
-static void suppress_stdout(void) {
-    fflush(stdout);
-    s_saved_stdout = stdout;
-    stdout = fopen("/dev/null", "w");
-}
-static void restore_stdout(void) {
-    if (stdout && stdout != s_saved_stdout) fclose(stdout);
-    stdout = s_saved_stdout;
-    s_saved_stdout = NULL;
 }
 
 /* ============================================================================
@@ -410,52 +398,52 @@ static void test_guarded_match_is_not_exported(void) {
  * ============================================================================ */
 
 static void test_emit_null_program(void) {
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     Environment *env = create_environment();
     emit_typed_ast_json("test.nano", NULL, env);
     free_environment(env);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
     /* Must not crash */
 }
 
 static void test_emit_empty_function(void) {
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano("fn main() -> int { return 0 }");
     ASSERT(prog != NULL);
     Environment *env = create_environment();
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_float_return_type(void) {
     /* Exercises type_str(TYPE_FLOAT, ...) */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano("fn f() -> float { return 3.14 }");
     ASSERT(prog != NULL);
     Environment *env = create_environment();
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_void_return_type(void) {
     /* Exercises type_str(TYPE_VOID, ...) */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano("fn f() -> void { }");
     ASSERT(prog != NULL);
     Environment *env = create_environment();
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_let_statement(void) {
     /* Exercises emit_stmt AST_LET branch */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f() -> int {\n"
         "    let x: int = 42\n"
@@ -467,12 +455,12 @@ static void test_emit_let_statement(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_set_statement(void) {
     /* Exercises emit_stmt AST_SET branch */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f() -> int {\n"
         "    let x: int = 1\n"
@@ -485,12 +473,12 @@ static void test_emit_set_statement(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_if_statement(void) {
     /* Exercises emit_stmt AST_IF branch */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f(x: int) -> int {\n"
         "    if (> x 0) { return 1 } else { return 0 }\n"
@@ -501,12 +489,12 @@ static void test_emit_if_statement(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_while_statement(void) {
     /* Exercises emit_stmt AST_WHILE branch */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f() -> int {\n"
         "    let x: int = 0\n"
@@ -519,12 +507,12 @@ static void test_emit_while_statement(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_for_statement(void) {
     /* Exercises emit_stmt AST_FOR branch */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f() -> int {\n"
         "    let s: int = 0\n"
@@ -537,12 +525,12 @@ static void test_emit_for_statement(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_multi_type_params(void) {
     /* Exercises type_str for int, bool, string params; also float return */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f(a: int, b: bool, c: string) -> void { }\n"
     );
@@ -551,12 +539,12 @@ static void test_emit_multi_type_params(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 static void test_emit_let_float_type(void) {
     /* Exercises type_str(TYPE_FLOAT) in emit_stmt AST_LET fallback path */
-    suppress_stdout();
+    int saved_stdout = test_suppress_stream(stdout);
     ASTNode *prog = parse_nano(
         "fn f() -> float {\n"
         "    let x: float = 1.5\n"
@@ -568,7 +556,7 @@ static void test_emit_let_float_type(void) {
     emit_typed_ast_json("test.nano", prog, env);
     free_environment(env);
     free_ast(prog);
-    restore_stdout();
+    test_restore_stream(stdout, saved_stdout);
 }
 
 /* ============================================================================

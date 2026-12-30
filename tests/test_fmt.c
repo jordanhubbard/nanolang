@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdbool.h>
 #include <unistd.h>
+#include "test_stream_redirect.h"
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -24,18 +25,6 @@ static int g_pass = 0, g_fail = 0;
 #define ASSERT(cond, msg) do { if (!(cond)) { FAIL(test_name, (msg)); return; } } while(0)
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
-
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
 
 /* Write content to a temp file and return a static path */
 static const char *write_temp_file(const char *content) {
@@ -172,9 +161,9 @@ static void test_fmt_source_multiple_fns(void) {
 
 static void test_fmt_file_nonexistent(void) {
     const char *test_name = "fmt_file: nonexistent file returns error";
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = fmt_file("/tmp/does_not_exist_nano_fmt.nano", NULL);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc != 0, "fmt_file should return error for nonexistent file");
     PASS(test_name);
 }
