@@ -9,6 +9,7 @@
 #if FLT_RADIX != 2 || DBL_MANT_DIG != 53 || DBL_MAX_EXP != 1024 || DBL_MIN_EXP != -1021
 #error "I require binary64 formatting storage."
 #endif
+/* I preserve the strpbrk function call when I stringify these helpers for C99 output. */
 #define NL_BINARY64_FORMAT_HELPERS \
 typedef char nano_rt_f64_format_storage[(sizeof(double) == 8 && sizeof(uint64_t) == 8) ? 1 : -1]; \
 static inline const char *nano_rt_f64_nonfinite(double value) { \
@@ -20,6 +21,11 @@ static inline const char *nano_rt_f64_nonfinite(double value) { \
 static inline int nano_rt_f64_format(char *out, size_t size, double value) { \
     const char *special = nano_rt_f64_nonfinite(value); \
     return special ? snprintf(out, size, "%s", special) : snprintf(out, size, "%g", value); \
+} \
+static inline void nano_rt_f64_display(char *out, size_t size, double value) { \
+    int length = nano_rt_f64_format(out, size, value); \
+    if (length > 0 && (size_t)length + 2 < size && !(strpbrk)(out, ".eni")) \
+        memcpy(out + length, ".0", 3); \
 } \
 static inline int nano_rt_f64_print(FILE *out, double value) { \
     const char *special = nano_rt_f64_nonfinite(value); \

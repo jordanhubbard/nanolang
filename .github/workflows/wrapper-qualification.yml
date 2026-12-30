@@ -1,0 +1,46 @@
+name: NanoVirt wrapper qualification
+
+on:
+  push:
+    branches: [main, vteam/nanolang-work, 'vteam/nanolang-work-*']
+    paths:
+      - '.github/workflows/wrapper-qualification.yml'
+      - 'src/nanovirt/wrapper_gen.c'
+      - 'tests/test_native_effect_execution.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  wrapper:
+    name: NanoVirt wrapper (${{ matrix.runner }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, macos-26]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev
+      - name: Install Darwin dependencies
+        if: runner.os == 'macOS'
+        run: ./scripts/ci-brew-install.sh pkg-config openssl libffi
+      - name: Build my wrapper tools
+        run: |
+          uname -sm
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            test "$(uname -m)" = arm64
+          fi
+          git rev-parse HEAD
+          make -f Makefile.gnu -j2 stage1 nano_virt nano_vm
+      - name: Verify my wrapper exports native effect state to foreign modules
+        run: >-
+          python3 -m unittest -v
+          tests.test_native_effect_execution.NativeEffectExecution.test_wrapper_exports_native_effect_state_to_foreign_modules

@@ -58,6 +58,27 @@ static const char *ROOT_WITH_DECL =
     "fn main() -> int { return 0 }\n"
     "shadow main { assert (== (main) 0) }\n";
 
+/* Under #1700 I copy the outer payload's nominal name when each arm binds
+ * the same name. Both match forms must release that copy when replacing it. */
+static const char *ROOT_WITH_MATCH_BINDINGS =
+    "module root_ctx\n"
+    "struct Box { value: int }\n"
+    "union Choice { Some { number: int }, None {} }\n"
+    "fn main() -> int {\n"
+    "    let payload: Box = Box { value: 1 }\n"
+    "    let choice: Choice = Choice.Some { number: 42 }\n"
+    "    match choice {\n"
+    "        Some(payload) => { assert (== payload.number 42) }\n"
+    "        None(_) => { assert false }\n"
+    "    }\n"
+    "    let number: int = match choice {\n"
+    "        Some(payload) => payload.number\n"
+    "        None(_) => 0\n"
+    "    }\n"
+    "    return (- number (+ payload.value 41))\n"
+    "}\n"
+    "shadow main { assert (== (main) 0) }\n";
+
 /* modules/std/env.nano declares `module std_env`, so its check replaces the
  * path-derived context name mid-module. */
 static const char *ROOT_IMPORTING_DECLARED_MODULE =
@@ -88,6 +109,7 @@ static void write_file(const char *path, const char *text) {
 int main(void) {
     CHECK(check_source(ROOT_WITH_DECL, "root_ctx.nano", false));
     CHECK(check_source(ROOT_WITH_DECL, "root_ctx.nano", true));
+    CHECK(check_source(ROOT_WITH_MATCH_BINDINGS, "root_ctx.nano", false));
     CHECK(check_source(ROOT_IMPORTING_DECLARED_MODULE, "root_ctx.nano", false));
 
     char dir[] = "/tmp/nl1638.XXXXXX";

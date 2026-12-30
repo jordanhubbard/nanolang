@@ -78,14 +78,13 @@ class EvalGlobalBindings(unittest.TestCase):
                          f'{shlex.join(map(str, command))}\n{result.stdout}{result.stderr}')
         return result.stdout
 
-    def routes(self, source, directory, seed_native=True):
+    def routes(self, source, directory):
         """I yield (route, stdout) for every producer/runtime pair I qualify."""
-        if seed_native:
-            # The C seed runs every shadow in the C interpreter before publication.
-            product = directory/'seed-native'
-            product.write_bytes(b'prior')
-            self.checked([BIN/'nanoc_c', source, '-o', product])
-            yield 'c-interpreter+seed-native', self.checked([product])
+        # I run every shadow in the C interpreter before publishing the C-seed product.
+        product = directory/'seed-native'
+        product.write_bytes(b'prior')
+        self.checked([BIN/'nanoc_c', source, '-o', product])
+        yield 'c-interpreter+seed-native', self.checked([product])
         module = directory/'main.nvm'
         self.checked([BIN/'nano_virt', source, '--emit-nvm', '-o', module])
         yield 'nanoisa-vm', self.checked([BIN/'nano_vm', module])
@@ -159,26 +158,17 @@ shadow main { assert (== initial.value 7) assert (== inherited.value 7) }
             (directory/'owner.nano').write_text(OWNER)
             source = directory/'main.nano'
             source.write_text(MODULE_MAIN)
-            for route, output in self.routes(source, directory, seed_native=False):
+            for route, output in self.routes(source, directory):
                 with self.subTest(route=route):
                     self.assertEqual(output, '42\n')
-            # The C interpreter runs every shadow before legacy AST-to-C emission.
-            # That emission still refuses qualified globals under #986; I keep the
-            # refusal explicit and prove the shadows themselves passed.
             product = directory/'seed-native'
-            product.write_bytes(b'prior')
-            result = run([BIN/'nanoc_c', source, '-o', product])
-            self.assertNotEqual(result.returncode, 0)
-            self.assertNotIn('Shadow tests failed', result.stderr)
-            self.assertNotIn('Runtime Error', result.stderr)
-            self.assertIn('C compilation failed', result.stderr)
-            self.assertEqual(product.read_bytes(), b'prior')
-            # Control: a caller-local assertion change is observed by the interpreter.
+            previous = product.read_bytes()
+            # I retain the published product when a caller-local assertion fails.
             source.write_text(MODULE_MAIN.replace('(== count -7)', '(== count -8)'))
             result = run([BIN/'nanoc_c', source, '-o', product])
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('Shadow tests failed', result.stderr)
-            self.assertEqual(product.read_bytes(), b'prior')
+            self.assertEqual(product.read_bytes(), previous)
 
 if __name__ == '__main__':
     unittest.main()
