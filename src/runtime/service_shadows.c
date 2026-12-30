@@ -175,7 +175,8 @@ int nl_service_shadow_worker(void) {
 
 static pid_t start_windows_worker(const NlServiceShadow *suite, size_t count,
                                   unsigned catalog, bool files, bool tcp,
-                                  const NvmWebSocketHostPolicy *websocket, FILE *log, int completion) {
+                                  const NvmWebSocketHostPolicy *websocket, FILE *log, int completion,
+                                  void **job) {
     const char *helper = websocket ? websocket->resolver_helper : NULL;
     size_t length = helper ? strnlen(helper, 4096) : 0;
     if (helper && (!length || length >= 4096)) { errno = EINVAL; return -1; }
@@ -204,7 +205,7 @@ static pid_t start_windows_worker(const NlServiceShadow *suite, size_t count,
     pid_t child = -1;
     if (ready && fflush(input) == 0 && fseek(input, 0, SEEK_SET) == 0 &&
         _putenv_s(worker_fds, spec) == 0) {
-        child = nl_win_fork_reexec_group(worker_role, fds, 3);
+        child = nl_win_fork_reexec_group(worker_role, fds, 3, job);
         _putenv_s(worker_fds, "");
     }
     int saved = errno;
@@ -254,7 +255,8 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     }
     fflush(NULL);
 #ifdef _WIN32
-    pid_t child = start_windows_worker(suite, count, catalog, files, tcp, websocket, log, channel[1]);
+    void *job = NULL;
+    pid_t child = start_windows_worker(suite, count, catalog, files, tcp, websocket, log, channel[1], &job);
     int fork_error = errno;
 #else
     pid_t child = fork();
@@ -295,15 +297,12 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     bool reaped_late = waited == child && WIFEXITED(status) && WEXITSTATUS(status) == 0 &&
         elapsed(start, (unsigned)seconds, &clock_failed);
     /* I remove descendants on successful completion as well as failure. */
+#ifdef _WIN32
+    bool kill_failed = nl_win_stop_reexec_group(job, child, &waited, &status, 1000) != 0;
+#else
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {
-#ifdef _WIN32
-        /* My job includes the worker. TerminateProcess can report access
-         * denied once TerminateJobObject has terminated it. */
-        if (kill_failed) (void)kill(child, SIGKILL);
-#else
         if (kill(child, SIGKILL) && errno != ESRCH) kill_failed = true;
-#endif
         struct timespec cleanup;
         if (clock_gettime(CLOCK_MONOTONIC, &cleanup)) clock_failed = true;
         else for (;;) {
@@ -314,6 +313,7 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
             nanosleep(&pause, NULL);
         }
     }
+#endif
     NlServiceShadowReport received = {NL_SERVICE_SHADOW_SYSTEM, 0};
     ssize_t got = -1;
 #ifdef _WIN32
