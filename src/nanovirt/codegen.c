@@ -22,6 +22,7 @@
 #include "resource_tracking.h"
 #include "nanoisa/isa.h"
 #include "nanoisa/nvm_format.h"
+#include "nanoisa/record_display.h"
 #include "nanovm/vm.h"
 #include "generated/compiler_schema.h"
 #include "checked_borrow_facts.h"
@@ -2751,6 +2752,64 @@ static bool restore_match_binding(CG *cg, ASTNode *match, int arm, const char *o
     return true;
 }
 
+static void publish_record_display(CG *cg, uint32_t ordinal, const char *type,
+                                   const char *variant, uint16_t tag,
+                                   char **fields, int count) {
+    char key[64];
+    nvm_record_display_key(key, variant != NULL, ordinal, tag);
+    size_t type_length = strlen(type);
+    size_t variant_length = variant ? strlen(variant) : 0;
+    uint64_t length = (uint64_t)type_length + (variant ? variant_length + 1 : 0);
+    for (int i = 0; i < count; ++i) length += strlen(fields[i]) + 1;
+    char *labels = length < UINT32_MAX ? malloc((size_t)length + 1) : NULL;
+    if (!labels) {
+        cg_error(cg, 0, "I cannot retain source record labels");
+        return;
+    }
+
+    memcpy(labels, type, type_length);
+    char *end = labels + type_length;
+    if (variant) {
+        *end++ = '.';
+        memcpy(end, variant, variant_length);
+        end += variant_length;
+    }
+    for (int i = 0; i < count; ++i) {
+        *end++ = ' ';
+        size_t size = strlen(fields[i]);
+        memcpy(end, fields[i], size);
+        end += size;
+    }
+    *end = '\0';
+    uint32_t key_idx = nvm_add_string(cg->module, key, (uint32_t)strlen(key));
+    uint32_t value_idx = nvm_add_string(cg->module, labels, (uint32_t)length);
+    free(labels);
+    if (key_idx == UINT32_MAX || value_idx == UINT32_MAX ||
+        !nvm_add_metadata(cg->module, key_idx, value_idx))
+        cg_error(cg, 0, "I cannot retain source record labels");
+}
+
+static void publish_record_displays(CG *cg) {
+    for (int i = 0; i < cg->struct_count && !cg->had_error; ++i) {
+        const CgStructDef *def = &cg->structs[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.struct_def.original_name;
+        publish_record_display(cg, def->def_idx, source ? source : def->name,
+                               NULL, 0, def->field_names, def->field_count);
+    }
+    for (int i = 0; i < cg->union_count && !cg->had_error; ++i) {
+        const CgUnionDef *def = &cg->unions[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.union_def.original_name;
+        for (int j = 0; j < def->variant_count && !cg->had_error; ++j) {
+            int count = def->variant_field_counts[j];
+            publish_record_display(cg, def->def_idx, source ? source : def->name,
+                                   def->variant_names[j], (uint16_t)j,
+                                   count ? def->variant_field_names[j] : NULL, count);
+        }
+    }
+}
+
 /* I evaluate named payloads in source order, then pack declared positions. */
 static void compile_union_fields(CG *cg, CgUnionDef *definition, int variant,
                                  char **names, ASTNode **values, int count, int line) {
@@ -2833,6 +2892,68 @@ static int32_t qualified_source_target(CG *cg, const char *qualified, const char
     if (declaration && declaration->is_extern) return -1;
     int32_t target = fn_find(cg, qualified);
     return target >= 0 ? target : fn_find(cg, short_name);
+}
+
+static bool record_operand_may_exit(const ASTNode *node);
+
+static bool record_operands_may_exit(ASTNode *const *nodes, int count) {
+    for (int i = 0; nodes && i < count; ++i)
+        if (record_operand_may_exit(nodes[i])) return true;
+    return false;
+}
+
+/* I keep stack packing for expressions known to evaluate within the field.
+ * A call can exit while evaluating its operands. Its callee has its own frame. */
+static bool record_operand_may_exit(const ASTNode *node) {
+    if (!node) return false;
+    switch (node->type) {
+    case AST_NUMBER:
+    case AST_FLOAT:
+    case AST_BOOL:
+    case AST_STRING:
+    case AST_IDENTIFIER:
+        return false;
+    case AST_FIELD_ACCESS:
+        return record_operand_may_exit(node->as.field_access.object);
+    case AST_PREFIX_OP:
+        return record_operands_may_exit(node->as.prefix_op.args, node->as.prefix_op.arg_count);
+    case AST_CALL:
+        return record_operand_may_exit(node->as.call.func_expr)
+            || record_operands_may_exit(node->as.call.args, node->as.call.arg_count);
+    case AST_MODULE_QUALIFIED_CALL:
+        return record_operands_may_exit(node->as.module_qualified_call.args,
+                                       node->as.module_qualified_call.arg_count);
+    case AST_ARRAY_LITERAL:
+        return record_operands_may_exit(node->as.array_literal.elements,
+                                       node->as.array_literal.element_count);
+    case AST_STRUCT_LITERAL:
+        return record_operand_may_exit(node->as.struct_literal.spread_source)
+            || record_operands_may_exit(node->as.struct_literal.field_values,
+                                       node->as.struct_literal.field_count);
+    case AST_UNION_CONSTRUCT:
+        return record_operands_may_exit(node->as.union_construct.field_values,
+                                       node->as.union_construct.field_count);
+    case AST_IF:
+        return record_operand_may_exit(node->as.if_stmt.condition)
+            || record_operand_may_exit(node->as.if_stmt.then_branch)
+            || record_operand_may_exit(node->as.if_stmt.else_branch);
+    case AST_MATCH:
+        return record_operand_may_exit(node->as.match_expr.expr)
+            || record_operands_may_exit(node->as.match_expr.guard_exprs, node->as.match_expr.arm_count)
+            || record_operands_may_exit(node->as.match_expr.arm_bodies, node->as.match_expr.arm_count);
+    case AST_COND:
+        return record_operands_may_exit(node->as.cond_expr.conditions, node->as.cond_expr.clause_count)
+            || record_operands_may_exit(node->as.cond_expr.values, node->as.cond_expr.clause_count)
+            || record_operand_may_exit(node->as.cond_expr.else_value);
+    case AST_BLOCK:
+        return record_operands_may_exit(node->as.block.statements, node->as.block.count);
+    case AST_LET:
+        return record_operand_may_exit(node->as.let.value);
+    case AST_ASSERT:
+        return record_operand_may_exit(node->as.assert.condition);
+    default:
+        return true;
+    }
 }
 
 static void compile_expr(CG *cg, ASTNode *node) {
@@ -3438,8 +3559,24 @@ static void compile_expr(CG *cg, ASTNode *node) {
             }
         }
         if (cg->had_error) { free(override_slots); break; }
-        /* Push field values in definition order */
-        for (int i = 0; i < sd->field_count; i++) {
+        /* I stage ordinary records only when an expression after the first
+         * field may escape, and keep evaluating in declaration order. */
+        bool stage_fields = false;
+        if (!spread && !byte_fields && sd->field_count > 1) {
+            for (int j = 0; j < node->as.struct_literal.field_count; ++j) {
+                if (strcmp(node->as.struct_literal.field_names[j], sd->field_names[0]) != 0
+                    && record_operand_may_exit(node->as.struct_literal.field_values[j])) {
+                    stage_fields = true;
+                    break;
+                }
+            }
+        }
+        uint16_t first_slot = cg->local_count;
+        if (stage_fields) {
+            for (int i = 0; i < sd->field_count && !cg->had_error; ++i)
+                local_add(cg, "", node->line);
+        }
+        for (int i = 0; i < sd->field_count && !cg->had_error; i++) {
             /* Find matching field in the literal */
             bool found = false;
             for (int j = 0; j < node->as.struct_literal.field_count; j++) {
@@ -3464,8 +3601,14 @@ static void compile_expr(CG *cg, ASTNode *node) {
                     emit_op(cg, OP_PUSH_VOID);
                 }
             }
+            if (stage_fields) emit_op(cg, OP_STORE_LOCAL, (int)first_slot + i);
         }
         free(override_slots);
+        if (cg->had_error) break;
+        if (stage_fields) {
+            for (int i = 0; i < sd->field_count; ++i)
+                emit_op(cg, OP_LOAD_LOCAL, (int)first_slot + i);
+        }
         emit_op(cg, OP_AGG_PACK, AGG_RECORD, sd->def_idx, 0,
                 sd->field_count);
         break;
@@ -5821,6 +5964,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     while(authority_slots) {
         CgAuthoritySlot *next=authority_slots->next;free(authority_slots);authority_slots=next;
     }
+    if (!cg.had_error) publish_record_displays(&cg);
     publish_local_names(&cg);
     publish_passive(&cg);
     free(cg.code);
