@@ -298,14 +298,11 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         elapsed(start, (unsigned)seconds, &clock_failed);
     /* I remove descendants on successful completion as well as failure. */
 #ifdef _WIN32
-    bool kill_failed = nl_win_stop_reexec_job(job, 1000) != 0;
+    bool kill_failed = nl_win_stop_reexec_group(job, child, &waited, &status, 1000) != 0;
 #else
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
-#endif
     if (waited != child && waited >= 0) {
-#ifndef _WIN32
         if (kill(child, SIGKILL) && errno != ESRCH) kill_failed = true;
-#endif
         struct timespec cleanup;
         if (clock_gettime(CLOCK_MONOTONIC, &cleanup)) clock_failed = true;
         else for (;;) {
@@ -316,6 +313,7 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
             nanosleep(&pause, NULL);
         }
     }
+#endif
     NlServiceShadowReport received = {NL_SERVICE_SHADOW_SYSTEM, 0};
     ssize_t got = -1;
 #ifdef _WIN32

@@ -1254,7 +1254,8 @@ static JOBOBJECT_BASIC_PROCESS_ID_LIST *nl_win_job_processes(HANDLE job,
     return NULL;
 }
 
-int nl_win_stop_reexec_job(void *job, unsigned timeout_ms) {
+int nl_win_stop_reexec_group(void *job, pid_t child, pid_t *waited, int *status,
+                             unsigned timeout_ms) {
     /* I retain process handles before termination so I can wait for inherited
      * handles to close even after those processes disappear from job accounting. */
     ULONGLONG start = GetTickCount64();
@@ -1300,6 +1301,12 @@ int nl_win_stop_reexec_job(void *job, unsigned timeout_ms) {
         Sleep(1);
     }
     if (!CloseHandle(job)) result = -1;
+    /* I use only the time left after draining the job to reap the worker. */
+    while (*waited == 0) {
+        *waited = waitpid(child, status, WNOHANG);
+        if (*waited != 0 || GetTickCount64() - start >= timeout_ms) break;
+        Sleep(1);
+    }
     return result;
 }
 
