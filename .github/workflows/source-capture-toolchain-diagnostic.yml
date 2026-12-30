@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       promoted_cold:
-        description: Check cold capture on the dispatched revision with production admission
+        description: Check cold capture and source snapshots on the dispatched revision with production admission
         type: boolean
         default: false
   push:
@@ -186,6 +186,54 @@ jobs:
           test -s "${libraries[0]}"
           cp "${libraries[0]}" "$PROOF/libcompiler_support.so"
           sha256sum "$PROOF/libcompiler_support.so" | tee "$PROOF/library.sha256"
+      - name: Run the original source cohort with production admission
+        if: inputs.promoted_cold
+        run: |
+          set -euo pipefail
+          export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
+          test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$DRAFT_REVISION"
+          git show "$DRAFT_REVISION:tests/test_source_snapshots.py" > "$PROOF/draft-source-snapshots.py"
+          sha256sum src/module_builder.c tests/test_module_generation_probe.c tests/test_source_snapshots.py \
+            obj/test_module_generation_probe bin/nano_as_capture.so > "$PROOF/production-sources.sha256"
+          timeout 1500s python3 -u - <<'PY' 2>&1 | tee "$PROOF/source-snapshots.log"
+          import ast
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import unittest
+
+          from tests.test_source_snapshots import SourceSnapshots
+
+          proof = Path(os.environ['PROOF'])
+          draft = ast.parse((proof / 'draft-source-snapshots.py').read_text())
+          original_class, = (node for node in draft.body
+                             if isinstance(node, ast.ClassDef) and node.name == 'SourceSnapshots')
+          original = {node.name for node in original_class.body
+                      if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')}
+          loader = unittest.defaultTestLoader
+          methods = set(loader.getTestCaseNames(SourceSnapshots))
+          assert len(original) == 128 and original <= methods, (len(original), original - methods)
+          (proof / 'original-methods.json').write_text(json.dumps(sorted(original), indent=2) + '\n')
+
+          result = unittest.TextTestRunner(verbosity=2).run(loader.loadTestsFromTestCase(SourceSnapshots))
+          skipped = {case.id().rsplit('.', 1)[-1]: reason for case, reason in result.skipped}
+          required = {
+              'test_assembler_instruction_and_location_provenance',
+              'test_equals_path_native_debug_identity',
+              'test_gcc_macro_argument_replays_captured_reads',
+              'test_supported_assembler_version_line',
+              'test_response_grammar_follows_each_real_driver',
+              'test_response_unclassified_driver_keeps_the_original_path',
+          }
+          report = dict(original=len(original), added=sorted(methods - original), discovered=len(methods),
+                        ran=result.testsRun, errors=len(result.errors),
+                        failures=len(result.failures), skipped=skipped)
+          (proof / 'source-snapshots.json').write_text(json.dumps(report, indent=2) + '\n')
+          sys.exit(0 if result.wasSuccessful() and result.testsRun == len(methods)
+                   and required <= methods and required.isdisjoint(skipped) else 1)
+          PY
       - name: Fetch the pinned response-grammar candidate
         if: '!inputs.promoted_cold'
         run: |
@@ -337,6 +385,7 @@ jobs:
           set -euo pipefail
           git diff --exit-code HEAD
           if test -f "$PROOF/inputs.sha256"; then sha256sum -c "$PROOF/inputs.sha256"; fi
+          if test -f "$PROOF/production-sources.sha256"; then sha256sum -c "$PROOF/production-sources.sha256"; fi
       - name: Archive evidence
         if: always()
         run: |

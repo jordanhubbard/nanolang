@@ -5388,3 +5388,5 @@ landed release commit (#1750).
 - [2026-12-30T18:49:50Z] I enroll my hosted GCC 15 and source-fixed GNU as 2.46 qualification on the pinned draft revision (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T19:53:38Z] I record hosted GNU as 2.46-r1 provenance and cold publication and prepare my original cohort for a hosted replay with the pinned #1158 correction. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:59Z] I admit the exact source-fixed GNU assembler 2.46-r1 banner after hosted retained-read and cold publication qualification (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
+- [2026-12-30T23:29:49Z] I run the original source-snapshot cohort with production GNU as 2.46-r1 admission in my hosted diagnostic (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
