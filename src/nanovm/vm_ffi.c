@@ -533,6 +533,9 @@ static const NvmCallDescriptor *vm_ffi_resolve_descriptor(
             const uint8_t *types = desc->param_types;
             supported = supported || (types && desc->param_count == 2 &&
                 !strcmp(func_name, "nl_pybridge_get") && types[0] == TAG_INT && types[1] == TAG_STRING);
+            supported = supported || (types && desc->param_count == 2 &&
+                !strcmp(func_name, "nl_pybridge_mpl_render_png") &&
+                types[0] == TAG_STRING && types[1] == TAG_INT);
             supported = supported || (types && desc->param_count == 4 &&
                 !strcmp(func_name, "nl_pybridge_call") && types[0] == TAG_INT &&
                 types[1] == TAG_STRING && types[2] == TAG_STRING && types[3] == TAG_STRING);

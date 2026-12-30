@@ -634,6 +634,7 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
     {{"nl_pybridge_import", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"nl_pybridge_call", "nhost_pybridge", 4, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING, TAG_STRING, TAG_STRING}},
     {{"nl_pybridge_get", "nhost_pybridge", 2, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING}},
+    {{"nl_pybridge_mpl_render_png", "nhost_pybridge", 2, TAG_VOID, TAG_STRING}, {TAG_STRING, TAG_INT}},
     {{"nl_pybridge_set", "nhost_pybridge", 3, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING, TAG_STRING}},
     {{"nl_pybridge_release", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
     {{"nl_pybridge_ping", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},

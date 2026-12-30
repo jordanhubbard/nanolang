@@ -4381,6 +4381,7 @@ fn nisa_pybridge_signature(name: string) -> array<string> {
     if (== name "nl_pybridge_import") { return ["int", "string"] }
     if (== name "nl_pybridge_call") { return ["string", "int", "string", "string", "string"] }
     if (== name "nl_pybridge_get") { return ["string", "int", "string"] }
+    if (== name "nl_pybridge_mpl_render_png") { return ["string", "string", "int"] }
     if (== name "nl_pybridge_set") { return ["int", "int", "string", "string"] }
     if (== name "nl_pybridge_release") { return ["int", "int"] }
     if (or (== name "nl_pybridge_ping")
@@ -4392,6 +4393,7 @@ shadow nisa_pybridge_signature {
     assert (== (at (nisa_pybridge_signature "nl_pybridge_init") 2) "int")
     assert (== (array_length (nisa_pybridge_signature "nl_pybridge_call")) 5)
     assert (== (at (nisa_pybridge_signature "nl_pybridge_get") 0) "string")
+    assert (== (at (nisa_pybridge_signature "nl_pybridge_mpl_render_png") 2) "int")
     assert (== (at (nisa_pybridge_signature "nl_pybridge_shutdown") 0) "void")
     assert (== (array_length (nisa_pybridge_signature "nl_pybridge_request")) 0)
 }

@@ -10,6 +10,17 @@ extern fn nl_pybridge_ping() -> string
 extern fn nl_pybridge_sysinfo() -> string
 extern fn nl_pybridge_deps() -> string
 extern fn nl_pybridge_shutdown() -> void
+extern fn nl_pybridge_mpl_render_png(_spec_json: string, _inline_base64: int) -> string
+
+pub fn pybridge_render_matplotlib_png(spec_json: string, inline_base64: int) -> string {
+    unsafe {
+        return (nl_pybridge_mpl_render_png spec_json inline_base64)
+    }
+}
+shadow pybridge_render_matplotlib_png {
+    (pybridge_shutdown)
+    assert (>= (str_index_of (pybridge_render_matplotlib_png "{}" 1) "pybridge not initialized") 0)
+}
 
 pub fn pybridge_init(requirements: array<string>, privileged: bool) -> bool {
     let arr: Json = (new_array)

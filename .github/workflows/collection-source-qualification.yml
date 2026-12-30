@@ -122,6 +122,8 @@ on:
       - tests/test_hashmap_set_advanced.nano
       - tests/test_pybridge_source.py
       - modules/pybridge/**
+      - modules/pybridge_matplotlib/**
+      - tests/test_pybridge_matplotlib_smoke.nano
       - modules/std/env.nano
       - modules/std/fs.nano
       - modules/std/binary.nano

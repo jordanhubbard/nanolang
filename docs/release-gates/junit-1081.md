@@ -853,3 +853,34 @@ fixture with leak detection and a live helper.
 I require fresh Linux and Darwin reports for this change. My
 Matplotlib adapter and the resource checker deadline stay open under
 #1081.
+
+## My Ubuntu replay on 9e912357d001
+
+I verify the [Source 869 archive](https://github.com/jordanhubbard/nanolang/actions/runs/52817564222/artifacts/18272491369)
+against SHA-256 `92ca4cf702a5fe05ee1a18d2a78ccf7e7e257e6c87f8b5de5a2f956a1441a243`.
+I rehash five bootstrap products and 17 bootstrap logs. My four
+reports retain 237 ordered cases each, zero skips and the original
+120-second compile and 60-second execution deadlines. Both C routes
+pass 226 cases and match 11 refusals. Both fresh stages pass 234
+cases and match one refusal. My original Python bridge smoke and full
+cases and their live-helper controls pass on both fresh stages. My
+Matplotlib case still refuses `mpl_init` during lowering. My resource
+checker reaches the compile deadline on both installed routes.
+
+## My Matplotlib adapter through the Python bridge
+
+I keep the original Matplotlib fixture at SHA-256
+`1a67c5d15814831e0d2241c9ea543125277dfb555a2d4e25ee94ea394c74f840`.
+I implement its existing three entry points through the declaring
+Python provider, which owns helper state and response storage. I bind
+only the fixed render operation and require its exact signature.
+NanoVM and native translation copy its reply before invoking the
+provider's release function.
+
+My focused gate checks for a render request during the selected
+shadows, validates decoded PNG signatures at execution, and reads
+the inline reply after helper shutdown. I also refuse a declaration
+outside the provider and verify that the previous module remains runnable.
+My verified Linux seed passes all four Python bridge methods through
+NanoVM and native publication. My Clang ASan/UBSan native run of the
+original fixture passes with leak detection and a live helper.
