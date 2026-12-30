@@ -202,52 +202,45 @@ static bool conflicts_with_runtime(const char *name) {
 static _Thread_local uint32_t native_declared_letters;
 static _Thread_local Environment *native_type_environment;
 
-typedef struct NativeLocalAlias {
-    struct NativeLocalAlias *next;
+typedef struct NativeBindingAlias {
+    struct NativeBindingAlias *next;
+    bool global;
     char spelling[];
-} NativeLocalAlias;
+} NativeBindingAlias;
 
 typedef struct {
-    NativeLocalAlias *aliases;
+    NativeBindingAlias *aliases;
     size_t prefix_length;
-} NativeLocalNames;
+} NativeBindingNames;
 
-static _Thread_local NativeLocalNames *native_local_names;
+static _Thread_local NativeBindingNames *native_binding_names;
 
 /* I place generated locals beyond prefixes used by globals and foreign functions. */
-static void reserve_native_local_prefix(const char *name) {
+static void reserve_native_binding_prefix(const char *name) {
     const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
     size_t length = 0;
     while (name && strncmp(name + length, NL_NATIVE_KEYWORD_PREFIX, width) == 0) {
         length += width;
     }
-    if (length >= native_local_names->prefix_length) {
-        native_local_names->prefix_length = length + width;
+    if (length >= native_binding_names->prefix_length) {
+        native_binding_names->prefix_length = length + width;
     }
 }
 
-/* I prepend the same prefix to keywords and to any source local that starts
- * with it. Both groups then have distinct spellings, including when a source
- * name repeats the prefix. I own the uncommon allocated names until emission
- * finishes, so declarations, references, captures and cleanup can borrow them.
- */
-static const char *nl_native_c_local_name(const char *name) {
+/* I keep my generated storage names alive until this emission finishes. */
+static const char *native_binding_alias(const char *name, bool global) {
     const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
-    const char *keyword = nl_native_c_keyword_name(name);
-    if (keyword == name &&
-        (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0)) {
-        return name;
-    }
+    const char global_marker[] = "global_";
+    size_t marker_length = global ? sizeof(global_marker) - 1 : 0;
+    size_t prefix_length = native_binding_names->prefix_length + marker_length;
 
-    size_t prefix_length = native_local_names->prefix_length;
-    if (keyword != name && prefix_length == width) return keyword;
-
-    for (NativeLocalAlias *alias = native_local_names->aliases; alias; alias = alias->next) {
-        if (strcmp(alias->spelling + prefix_length, name) == 0) return alias->spelling;
+    for (NativeBindingAlias *alias = native_binding_names->aliases; alias; alias = alias->next) {
+        if (alias->global == global && strcmp(alias->spelling + prefix_length, name) == 0)
+            return alias->spelling;
     }
 
     size_t length = strlen(name) + 1;
-    NativeLocalAlias *alias = NULL;
+    NativeBindingAlias *alias = NULL;
     if (length <= SIZE_MAX - sizeof(*alias) - prefix_length) {
         alias = malloc(sizeof(*alias) + prefix_length + length);
     }
@@ -255,13 +248,30 @@ static const char *nl_native_c_local_name(const char *name) {
         fprintf(stderr, "I cannot allocate a native binding name.\n");
         exit(1);
     }
-    for (size_t offset = 0; offset < prefix_length; offset += width) {
+    alias->global = global;
+    for (size_t offset = 0; offset < native_binding_names->prefix_length; offset += width) {
         memcpy(alias->spelling + offset, NL_NATIVE_KEYWORD_PREFIX, width);
     }
+    memcpy(alias->spelling + native_binding_names->prefix_length, global_marker, marker_length);
     memcpy(alias->spelling + prefix_length, name, length);
-    alias->next = native_local_names->aliases;
-    native_local_names->aliases = alias;
+    alias->next = native_binding_names->aliases;
+    native_binding_names->aliases = alias;
     return alias->spelling;
+}
+
+/* I escape keywords and source locals that start with my generated prefix. */
+static const char *nl_native_c_local_name(const char *name) {
+    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
+    const char *keyword = nl_native_c_keyword_name(name);
+    if (keyword == name && (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0))
+        return name;
+    if (keyword != name && native_binding_names->prefix_length == width) return keyword;
+    return native_binding_alias(name, false);
+}
+
+/* I keep NanoLang globals in private C storage so headers can keep their own names. */
+static const char *native_global_name(const char *name) {
+    return native_binding_alias(name, true);
 }
 
 /* Get prefixed type name for user-defined types */
@@ -4696,6 +4706,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
         if (sym && sym->from_c_header) {
             continue;
         }
+        const char *name = native_global_name(item->as.let.name);
 
         bool is_const_init = is_c_constant_initializer(item->as.let.value);
 
@@ -4724,7 +4735,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
             } else if (item->as.let.var_type != TYPE_STRING) {
                 sb_append(sb, type_to_c(item->as.let.var_type));
             }
-            sb_appendf(sb, " %s = ", item->as.let.name);
+            sb_appendf(sb, " %s = ", name);
             transpile_expression(sb, item->as.let.value, env);
             sb_append(sb, ";\n");
             continue;
@@ -4756,7 +4767,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
                 item->as.let.type_info ? item->as.let.type_info :
                     item->as.let.var_type == TYPE_FUNCTION ? &function : NULL);
         }
-        sb_appendf(sb, " %s", item->as.let.name);
+        sb_appendf(sb, " %s", name);
         if (is_const_init) {
             sb_append(sb, " = ");
             transpile_expression(sb, item->as.let.value, env);
@@ -4816,7 +4827,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
         sb_append(sb, dependency_calls->buffer);
         for (int i = 0; i < runtime_init_count; i++) {
             ASTNode *item = runtime_inits[i];
-            sb_appendf(sb, "    %s = ", item->as.let.name);
+            sb_appendf(sb, "    %s = ", native_global_name(item->as.let.name));
             transpile_expression(sb, item->as.let.value, env);
             sb_append(sb, ";\n");
         }
@@ -4830,7 +4841,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
             ASTNode *item = program->as.program.items[i];
             if (item->type != AST_LET || !item->as.let.is_pub) continue;
             emit_global_storage_signature(sb, env, item, source);
-            sb_appendf(sb, " { return &%s; }\n", item->as.let.name);
+            sb_appendf(sb, " { return &%s; }\n", native_global_name(item->as.let.name));
         }
     }
 
@@ -5432,18 +5443,18 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     for (int i = 0; i < env->symbol_count; i++) {
         const Symbol *symbol = &env->symbols[i];
         if (symbol->is_global || symbol->from_c_header) {
-            reserve_native_local_prefix(symbol->name);
+            reserve_native_binding_prefix(symbol->name);
         }
     }
     for (int i = 0; i < env->function_count; i++) {
         const Function *function = &env->functions[i];
         if (!function->is_extern) continue;
-        reserve_native_local_prefix(function->name);
-        reserve_native_local_prefix(function->alias_of);
+        reserve_native_binding_prefix(function->name);
+        reserve_native_binding_prefix(function->alias_of);
     }
     for (int i = 0; i < program->as.program.count; i++) {
         const ASTNode *item = program->as.program.items[i];
-        if (item->type == AST_LET) reserve_native_local_prefix(item->as.let.name);
+        if (item->type == AST_LET) reserve_native_binding_prefix(item->as.let.name);
     }
 
     bool has_closures = false;
@@ -5697,9 +5708,9 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
 
 /* I retain no borrowed declaration pointer and restore context on every exit. */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file) {
-    NativeLocalNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
-    NativeLocalNames *previous_names = native_local_names;
-    native_local_names = &names;
+    NativeBindingNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
+    NativeBindingNames *previous_names = native_binding_names;
+    native_binding_names = &names;
     Environment *previous_environment = native_type_environment;
     native_type_environment = env;
     uint32_t previous = native_declared_letters;
@@ -5716,11 +5727,11 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
     }
     char *result = transpile_to_c_impl(program, env, input_file);
     while (names.aliases) {
-        NativeLocalAlias *alias = names.aliases;
+        NativeBindingAlias *alias = names.aliases;
         names.aliases = alias->next;
         free(alias);
     }
-    native_local_names = previous_names;
+    native_binding_names = previous_names;
     native_declared_letters = previous;
     native_type_environment = previous_environment;
     return result;

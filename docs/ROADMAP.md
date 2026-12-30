@@ -114,6 +114,7 @@ record the artifact identities and the GA Debian quickstart.
 - [x] I report private native record-map allocation refusals and verify cleanup and retry at all 203 compiler allocation positions on Linux x64.
 - [x] I pass the full pinned NanoVirt extern qualification in the normal, ASan/UBSan, and O3 profiles on Linux x64.
 - [ ] I verify the hosted NanoVirt extern, Darwin emitter and record-map qualification on the integrated PR head. I track the intermittent original emitter shadow deadline under #1298. My Linux replays also record deadline refusals alongside passing strict Clang assertions.
+- [x] Under [#1896](https://github.com/jordanhubbard/nanolang/issues/1896) I keep my generated C global storage clear of SDL header macros and enum names. I reproduce the three SDL compile refusals from my [Strict examples job](https://github.com/jordanhubbard/nanolang/actions/runs/52655778536/job/162951745996) and reproduce both name collisions with a small native module fixture. I retain the headers and verify initialization, reads, writes and qualified imports. All six strict example compiles and both Pi runtime checks pass locally at their original limits with GCC 13 and GNU as 2.42.
 - [ ] I verify the required x64 build and strict examples and confirm that PR #1893 merges.
 
 ## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
