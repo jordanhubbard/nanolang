@@ -258,8 +258,8 @@ wait_for_release_pr_checks() {
     local pr_url=$1
     local required_contexts=${2:-}
     local default_wait=1800
-    # The #1053 producer can take 730 minutes before the verdict is
-    # created: classifier (5), image (35), two bootstrap stages (270
+    # The #1053 producer can take 745 minutes before the verdict is
+    # created: classifier (20), image (35), two bootstrap stages (270
     # each), and parallel unit shards (150). Allow queue time as well.
     if grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
         default_wait=50400
@@ -303,15 +303,25 @@ wait_for_release_pr_checks() {
 # GitHub accepts a skipped required check for merge. I require the CI
 # sanitizer verdict to finish successfully when it is a live requirement.
 verify_required_sanitizer_verdict() {
-    local pr_url=$1 required_contexts=$2 verdict
+    local pr_url=$1 required_contexts=$2 release_head=$3 verdict
     if ! grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
         return 0
     fi
-    verdict=$(gh pr view "$pr_url" --json statusCheckRollup --jq '
-        .statusCheckRollup
-        | map(select(.name == "Memory Sanitizers" and .workflowName == "CI"))
-        | .[].conclusion') || return 1
-    [[ "$verdict" == SUCCESS ]]
+    verdict=$(gh pr view "$pr_url" --json headRefOid,statusCheckRollup --jq '
+        .headRefOid,
+        (.statusCheckRollup[]
+         | select(.name == "Memory Sanitizers" and .workflowName == "CI")
+         | [.status, .conclusion] | join(" "))') || return 1
+    [[ "$verdict" == "$release_head"$'\nCOMPLETED SUCCESS' ]]
+}
+
+merge_checked_release_pr() {
+    local pr_url=$1 required_contexts=$2 release_head=$3
+    verify_required_sanitizer_verdict "$pr_url" "$required_contexts" "$release_head" \
+        || error "I require a successful Memory Sanitizers verdict from CI for $release_head on $pr_url."
+
+    info "Merging release PR..."
+    gh pr merge "$pr_url" --squash --delete-branch --match-head-commit "$release_head"
 }
 
 # The local release test gate. I default to `test-quick`: the same suite CI
@@ -328,29 +338,39 @@ stage_release_metadata() {
     } | git --literal-pathspecs add --pathspec-from-file=- --pathspec-file-nul
 }
 
-qualify_release_examples() (
-    local version=$1 candidate=$2 repo run_id run_url receipt_dir
+qualify_release_workflow() (
+    local version=$1 candidate=$2 workflow=$3 artifact=$4 verifier=$5 receipt=$6
+    local repo run_id run_url receipt_dir
     repo=$(gh repo view --json nameWithOwner -q .nameWithOwner) || return 1
     run_id=$(gh api --method POST \
         -H 'X-GitHub-Api-Version: 2026-03-10' \
-        "repos/$repo/actions/workflows/pre-release-examples.yml/dispatches" \
+        "repos/$repo/actions/workflows/$workflow/dispatches" \
         -f ref=main -f "inputs[release]=v$version" --jq .workflow_run_id) || return 1
-    [[ "$run_id" =~ ^[0-9]+$ ]] || error "I require the hosted examples workflow run ID."
+    [[ "$run_id" =~ ^[0-9]+$ ]] || error "I require the hosted run ID for $workflow."
     run_url=$(gh api "repos/$repo/actions/runs/$run_id" --jq "
-        select(.path == \".github/workflows/pre-release-examples.yml\"
+        select(.path == \".github/workflows/$workflow\"
             and .event == \"workflow_dispatch\" and .head_branch == \"main\"
             and .head_sha == \"$candidate\") | .html_url") || return 1
-    [[ -n "$run_url" ]] || error "I require a main examples dispatch for $candidate (run $run_id)."
-    info "I am qualifying examples at $candidate. See $run_url."
-    gh run watch "$run_id" --repo "$repo" --exit-status || error "My examples workflow failed. See $run_url."
+    [[ -n "$run_url" ]] || error "I require a main dispatch of $workflow for $candidate (run $run_id)."
+    info "I am running $workflow at $candidate. See $run_url."
+    gh run watch "$run_id" --repo "$repo" --exit-status || error "My $workflow run failed. See $run_url."
     receipt_dir=$(mktemp -d) || return 1
     trap 'rm -rf -- "$receipt_dir"' EXIT
-    gh run download "$run_id" --repo "$repo" --name examples-qualification-receipt \
+    gh run download "$run_id" --repo "$repo" --name "$artifact" \
         --dir "$receipt_dir" || return 1
-    python3 scripts/examples_qualification.py verify \
-        --receipt "$receipt_dir/examples-qualification-v$version.json" \
+    python3 "$verifier" verify --receipt "$receipt_dir/$receipt" \
         --release "v$version" --commit "$candidate" --run-url "$run_url"
 )
+
+qualify_release_examples() {
+    qualify_release_workflow "$1" "$2" pre-release-examples.yml examples-qualification-receipt \
+        scripts/examples_qualification.py "examples-qualification-v$1.json"
+}
+
+qualify_release_platforms() {
+    qualify_release_workflow "$1" "$2" release-platform-matrix.yml release-platform-receipt \
+        scripts/release_platform_gate.py "release-platform-v$1.json"
+}
 
 # Create git tag and release notes
 create_release() {
@@ -412,6 +432,8 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     info "Syncing with origin before creating the release PR..."
     git pull --rebase origin main
     git switch -c "$release_branch"
+    local release_head
+    release_head=$(git rev-parse HEAD)
 
     info "Pushing $release_branch..."
     git push --set-upstream origin "$release_branch"
@@ -440,11 +462,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     else
         gh pr checks "$pr_url" --watch --fail-fast
     fi
-    verify_required_sanitizer_verdict "$pr_url" "$required_contexts" \
-        || error "I require a successful Memory Sanitizers verdict from CI on $pr_url."
-
-    info "Merging release PR..."
-    gh pr merge "$pr_url" --squash --delete-branch
+    merge_checked_release_pr "$pr_url" "$required_contexts" "$release_head"
 
     # I qualify and tag the exact commit GitHub landed for this release PR.
     local candidate
@@ -456,6 +474,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     git reset --hard origin/main
     python3 scripts/litai_sdlc.py check-release-version "$version"
     qualify_release_examples "$version" "$candidate" || error "I require a passing examples receipt before tagging."
+    qualify_release_platforms "$version" "$candidate" || error "I require a passing platform matrix receipt before tagging."
     info "Creating git tag v$version..."
     git tag -a "v$version" "$candidate" -m "Release v$version"
     git push origin "v$version"

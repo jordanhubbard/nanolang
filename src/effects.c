@@ -498,6 +498,9 @@ static void walk_node(EffectCtx *ctx, ASTNode *node, Environment *env) {
             for (int i = 0; i < node->as.call.arg_count; i++)
                 walk_node(ctx, node->as.call.args[i], env);
             return;
+        case AST_TRY_OP:
+            walk_node(ctx, node->as.try_op.operand, env);
+            return;
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++)
                 walk_node(ctx, node->as.prefix_op.args[i], env);

@@ -191,6 +191,8 @@ static bool ast_references_name(ASTNode *node, const char *name) {
     switch (node->type) {
         case AST_IDENTIFIER:
             return strcmp(node->as.identifier, name) == 0;
+        case AST_TRY_OP:
+            return ast_references_name(node->as.try_op.operand, name);
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++)
                 if (ast_references_name(node->as.prefix_op.args[i], name)) return true;
@@ -397,6 +399,7 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr->type == AST_HANDLE_EXPR) return try_get_expr_type_info(expr->as.handle_expr.body, env);
     if (expr->type == AST_BLOCK && expr->as.block.count)
         return try_get_expr_type_info(expr->as.block.statements[expr->as.block.count - 1], env);
+    if (expr->type == AST_TRY_OP) return expr->as.try_op.ok_type_info;
     if (expr->type == AST_UNION_CONSTRUCT) return expr->as.union_construct.type_info;
     if (expr->type == AST_TUPLE_LITERAL) return expr->as.tuple_literal.type_info;
     if (expr->type == AST_TUPLE_INDEX) {
@@ -614,6 +617,8 @@ static bool contains_extern_calls(ASTNode *node, Environment *env) {
         case AST_RETURN:
             if (node->as.return_stmt.value && contains_extern_calls(node->as.return_stmt.value, env)) return true;
             return false;
+        case AST_TRY_OP:
+            return contains_extern_calls(node->as.try_op.operand, env);
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++) {
                 if (contains_extern_calls(node->as.prefix_op.args[i], env)) return true;
@@ -1256,7 +1261,13 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
     }
 }
 
-/* Helper: Get the struct type name from an expression (returns NULL if not a struct) */
+/* I resolve the source spelling in the list operation's own module before
+ * considering an earlier module's registration of the same name. */
+static StructDef *list_operation_record(Environment *env, const char *element) {
+    StructDef *local = env_get_struct_owned(env, element, env->current_module);
+    return local ? local : env_get_struct(env, element);
+}
+
 /* I name the declared element of a selected list_<Element>_new or
  * list_<Element>_with_capacity builtin call, borrowing the registered name. */
 static const char *inferred_list_constructor_element(ASTNode *expr, Environment *env) {
@@ -1268,7 +1279,7 @@ static const char *inferred_list_constructor_element(ASTNode *expr, Environment 
     if (env_get_function_at(env, name, expr->line, expr->column)) return NULL;
     char *element = strndup(name + 5, (size_t)(suffix - name - 5));
     if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
-    StructDef *sdef = env_get_struct(env, element);
+    StructDef *sdef = list_operation_record(env, element);
     EnumDef *edef = sdef ? NULL : env_get_enum(env, element);
     free(element);
     return sdef ? sdef->name : edef ? edef->name : NULL;
@@ -1310,6 +1321,10 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                 if (name) return name;
             }
             return NULL;
+        case AST_TRY_OP: {
+            const TypeInfo *info = expr->as.try_op.ok_type_info;
+            return info ? info->generic_name : NULL;
+        }
         case AST_UNION_CONSTRUCT: {
             TypeInfo *info = expr->as.union_construct.type_info;
             if (info && info->generic_name && info->type_param_count > 0) {
@@ -1396,7 +1411,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                         type_name[type_name_len] = '\0';
                         
                         /* Check if this type name exists as a struct */
-                        StructDef *sdef = env_get_struct(env, type_name);
+                        StructDef *sdef = list_operation_record(env, type_name);
                         if (sdef) {
                             /* I borrow the registered identity like other resolver paths. */
                             free(type_name);
@@ -3893,38 +3908,6 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 return TYPE_BOOL;
             }
 
-            if (op == TOKEN_QUESTION) {
-                /* ? try-propagate operator: expr? returns the Ok value type */
-                if (arg_count != 1) {
-                    emit_context_error("E008 SYNTAX ERROR", expr->line, expr->column, 1,
-                        "? operator requires exactly 1 operand",
-                        "Use 'expr?' — the ? operator is a postfix unary operator");
-                    return TYPE_UNKNOWN;
-                }
-                Type inner_type = check_expression(expr->as.prefix_op.args[0], env);
-                if (inner_type != TYPE_UNION) {
-                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
-                        "? operator requires a Result union type",
-                        "Declare your union with Ok and Err variants: 'union Result { Ok { val: T }, Err { msg: string } }'");
-                    return TYPE_UNKNOWN;
-                }
-                /* Look up the union definition to find the Ok variant's first field type */
-                const char *union_name = get_struct_type_name(expr->as.prefix_op.args[0], env);
-                if (union_name) {
-                    UnionDef *udef = env_get_union(env, union_name);
-                    if (udef) {
-                        for (int vi = 0; vi < udef->variant_count; vi++) {
-                            if (strcmp(udef->variant_names[vi], "Ok") == 0) {
-                                if (udef->variant_field_counts[vi] > 0) {
-                                    return udef->variant_field_types[vi][0];
-                                }
-                            }
-                        }
-                    }
-                }
-                return TYPE_UNKNOWN;
-            }
-
             return TYPE_UNKNOWN;
         }
 
@@ -4690,10 +4673,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                             type_name[type_name_len] = '\0';
                             
                             /* Check if this type name exists as a struct or enum */
-                            StructDef *sdef = env_get_struct(env, type_name);
+                            StructDef *sdef = list_operation_record(env, type_name);
                             EnumDef *edef = env_get_annotation_enum(env, type_name);
                             
                             if (sdef || edef) {
+                                const char *element_name = edef ? edef->name : sdef->name;
                                 /* Type check based on the operation */
                                 const char *operation = func_suffix + 1;  /* Skip the '_' */
                                 
@@ -4712,7 +4696,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                     char *element = receiver ? compound_list_receiver_element(expr->as.call.args[i], env) : NULL;
                                     bool foreign = element && (edef
                                         ? env_get_annotation_enum(env, element) != edef
-                                        : strcmp(element, type_name) != 0);
+                                        : strcmp(element, element_name) != 0);
                                     free(element);
                                     if ((constructor && actual != TYPE_INT) ||
                                         (receiver && (actual != TYPE_LIST_GENERIC || foreign))) {
@@ -4724,34 +4708,29 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                     }
                                 }
                                 
-                                /* I use the same bound enum name for list declarations,
+                                /* I use the same bound element name for list declarations,
                                  * generated helpers and the operations that call them. */
-                                if (edef && strcmp(type_name, edef->name)) {
-                                    size_t size = 5 + strlen(edef->name) + strlen(func_suffix) + 1;
+                                if (strcmp(type_name, element_name)) {
+                                    size_t size = 5 + strlen(element_name) + strlen(func_suffix) + 1;
                                     char *bound = malloc(size);
                                     if (!bound) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
-                                    snprintf(bound, size, "list_%s%s", edef->name, func_suffix);
+                                    snprintf(bound, size, "list_%s%s", element_name, func_suffix);
                                     free(expr->as.call.name);
                                     expr->as.call.name = bound;
-                                    operation = bound + 6 + strlen(edef->name);
+                                    operation = bound + 6 + strlen(element_name);
                                 }
 
                                 /* Return appropriate type based on operation */
                                 if (strcmp(operation, "new") == 0 || strcmp(operation, "with_capacity") == 0) {
                                     /* Register this instantiation for code generation */
-                                    env_register_list_instantiation(env, edef ? edef->name : type_name);
+                                    env_register_list_instantiation(env, element_name);
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
                                 } else if (strcmp(operation, "get") == 0 || strcmp(operation, "pop") == 0) {
                                     char **result_name = &expr->as.call.return_struct_type_name;
-                                    if (edef && (!*result_name || strcmp(*result_name, edef->name))) {
+                                    if (!*result_name || strcmp(*result_name, element_name)) {
                                         free(*result_name);
-                                        *result_name = strdup(edef->name);
-                                    } else if (!edef && strcmp(operation, "get") == 0 &&
-                                               (!*result_name || strcmp(*result_name, type_name))) {
-                                        free(*result_name);
-                                        *result_name = type_name;
-                                        type_name = NULL;
+                                        *result_name = strdup(element_name);
                                     }
                                     free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
@@ -6449,66 +6428,62 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
         }
 
         case AST_TRY_OP: {
-            /* Postfix ? try operator: expr?
-             * The operand must be a union type with Ok and Err variants.
-             * Returns the type of the first field of the Ok variant. */
-            Type inner_type = check_expression(expr->as.try_op.operand, env);
-            if (inner_type != TYPE_UNION) {
+            ASTNode *operand = expr->as.try_op.operand;
+            if (check_expression(operand, env) != TYPE_UNION) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
-                                   "I require a union value for the '?' operator.", NULL);
+                    "I require a result union for '?'.", NULL);
+                return TYPE_UNKNOWN;
+            }
+            TypeInfo *info = try_get_expr_type_info(operand, env);
+            const char *name = info && info->generic_name
+                ? info->generic_name : get_struct_type_name(operand, env);
+            UnionDef *def = env_get_union(env, name);
+            int ok = def ? env_get_union_variant_index(env, def->name, "Ok") : -1;
+            int err = def ? env_get_union_variant_index(env, def->name, "Err") : -1;
+            if (ok < 0 || err < 0 || def->variant_count != 2 || !def->variant_field_counts[ok]) {
+                emit_context_error("E005 UNKNOWN VARIANT", expr->line, expr->column, 1,
+                    "I require exactly Ok and Err variants and at least one Ok field for '?'.", NULL);
                 return TYPE_UNKNOWN;
             }
 
-            /* Resolve the union type name from the inner expression */
-            const char *union_name = NULL;
-            ASTNode *inner = expr->as.try_op.operand;
-            if (inner->type == AST_IDENTIFIER) {
-                Symbol *sym = env_get_var_visible_at(env, inner->as.identifier, inner->line, inner->column);
-                if (sym && sym->struct_type_name) union_name = sym->struct_type_name;
-            } else if (inner->type == AST_CALL) {
-                Function *func = env_get_function(env, inner->as.call.name);
-                if (func && func->return_struct_type_name) union_name = func->return_struct_type_name;
-            } else if (inner->type == AST_UNION_CONSTRUCT) {
-                union_name = inner->as.union_construct.union_name;
-            }
-
-            if (!union_name) {
+            int argc = info ? info->type_param_count : 0;
+            if (argc != def->generic_param_count) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
-                                   "I cannot determine the operand's union type for '?'.", NULL);
+                    "I require concrete type arguments for the operand of '?'.", NULL);
                 return TYPE_UNKNOWN;
             }
-
-            /* Look up union def to find Ok variant and its first field */
-            UnionDef *udef = env_get_union(env, union_name);
-            if (!udef) {
-                char message[256];
-                snprintf(message, sizeof(message), "I cannot find union '%s' for the '?' operator.", union_name);
-                emit_context_error("E025 UNDEFINED SYMBOL", expr->line, expr->column, 1, message, NULL);
-                return TYPE_UNKNOWN;
-            }
-
-            /* Find Ok variant */
-            int ok_idx = -1;
-            for (int i = 0; i < udef->variant_count; i++) {
-                if (strcmp(udef->variant_names[i], "Ok") == 0) {
-                    ok_idx = i;
-                    break;
+            if (active_statement_checker) {
+                TypeChecker *tc = active_statement_checker;
+                const TypeInfo *result = tc->current_function_return_info;
+                const char *result_name = result && result->generic_name
+                    ? result->generic_name : tc->current_function_return_struct_name;
+                bool compatible = tc->current_function_return_type == TYPE_UNION &&
+                    env_get_union(env, result_name) == def &&
+                    argc == (result ? result->type_param_count : 0);
+                for (int i = 0; compatible && i < argc; ++i)
+                    compatible = type_infos_equal(info->type_params[i], result->type_params[i]);
+                if (!compatible) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require the enclosing function to return the same concrete union as the operand of '?'.", NULL);
+                    return TYPE_UNKNOWN;
                 }
             }
-            if (ok_idx < 0 || udef->variant_field_counts[ok_idx] == 0) {
-                emit_context_error("E005 UNKNOWN VARIANT", expr->line, expr->column, 1,
-                                   "I require an Ok variant with fields for the '?' operator.", NULL);
-                return TYPE_UNKNOWN;
-            }
 
-            /* Store metadata in node for the transpiler */
-            if (expr->as.try_op.union_type_name) free(expr->as.try_op.union_type_name);
-            if (expr->as.try_op.ok_field_name) free(expr->as.try_op.ok_field_name);
-            expr->as.try_op.union_type_name = strdup(union_name);
-            expr->as.try_op.ok_field_name = strdup(udef->variant_field_names[ok_idx][0]);
+            TypeInfo *payload = resolve_union_payload_type_info(def, ok, 0, info);
+            TypeInfo concrete = {0};
+            if (info) concrete = *info;
+            concrete.generic_name = def->name;
 
-            /* Return type is the Ok variant's first field type */
-            return udef->variant_field_types[ok_idx][0];
+            char *union_name = typeinfo_to_monomorphized_generic_name(&concrete);
+            char *field_name = strdup(def->variant_field_names[ok][0]);
+            free(expr->as.try_op.union_type_name);
+            free(expr->as.try_op.ok_field_name);
+            free_payload_type_info(expr->as.try_op.ok_type_info);
+            expr->as.try_op.union_type_name = union_name;
+            expr->as.try_op.ok_field_name = field_name;
+            expr->as.try_op.ok_type_info = payload;
+            expr->as.try_op.err_variant_index = err;
+            return payload ? payload->base_type : def->variant_field_types[ok][0];
         }
 
         case AST_HANDLE_EXPR: {
@@ -7489,7 +7464,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 iter_info = env_own_checker_type_info(tc->env,
                     copy_generic_argument_info(range_expr, tc->env, 0));
             TypeInfo *element_info = iter_info && iter_info->base_type == TYPE_ARRAY
-                ? iter_info->element_type : NULL;
+                ? env_own_checker_type_info(tc->env,
+                    copy_payload_type_info(iter_info->element_type))
+                : NULL;
             Value val = create_void();
             env_define_var_with_type_info(tc->env, stmt->as.for_stmt.var_name,
                 loop_var_type, element_info && element_info->element_type
