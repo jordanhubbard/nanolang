@@ -5364,3 +5364,4 @@ landed release commit (#1750).
 - [2026-12-30T01:12:17Z] I report missing retained source and producer results before restoring my sanitizer aggregate checkout. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
+- [2026-12-30T04:14:38Z] I record the hosted merge-gate failures through #1893 and pin the new main qualification runs for #1051. (task:01a274ef, by:Software Engineer/software_engineer)
