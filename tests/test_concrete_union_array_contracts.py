@@ -13,6 +13,42 @@ union Envelope<T> { Some { item: Box<T> } }
 END = '\nshadow main { assert (== (main) 0) }\n'
 
 class ConcreteUnionArrays(unittest.TestCase):
+    def test_mixed_union_elements_require_one_instance(self):
+        declarations = '''union Choice<T> { Some { item: T }, Empty {} }
+union Other<T> { Some { item: T }, Empty {} }
+
+fn main() -> int {
+    let first: Choice<int> = Choice.Some { item: 8 }
+'''
+        cases = (
+            ('let values: array<Choice<int>> = [first, Other.Some { item: 11 }]',
+             'I require the declared union identity for this constructor.'),
+            ('''let second: Other<int> = Other.Some { item: 11 }
+    let values = [first, second]''',
+             'I require the same nominal union type for every array element.'),
+            ('let values: array<Choice<int>> = [first, Choice<string>.Empty {}]',
+             "I require the constructor's explicit generic arguments to match"),
+            ('let values: array<Choice<int>> = [first, Choice.Some { item: "wrong" }]',
+             'I require the concrete union payload type declared by this instance.'),
+            ('''let second: Choice<string> = Choice.Empty {}
+    let values = [first, second]''',
+             'I require the same nominal union type for every array element.'),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / 'case.nano'
+            output = Path(directory) / 'result'
+            for binding, diagnostic in cases:
+                source.write_text(declarations + '    ' + binding + '\n    return 0\n}\n' + END)
+                for compiler in ('nanoc_c', 'nano_virt'):
+                    with self.subTest(binding=binding, compiler=compiler):
+                        output.write_bytes(b'prior artifact')
+                        result = subprocess.run([ROOT / 'bin' / compiler, source, '-o', output],
+                                                cwd=ROOT, capture_output=True, text=True, timeout=120)
+                        self.assertNotEqual(result.returncode, 0)
+                        self.assertIn('E001', result.stderr)
+                        self.assertIn(diagnostic, result.stderr)
+                        self.assertEqual(output.read_bytes(), b'prior artifact')
+
     def test_wrong_concrete_contexts(self):
         programs = [
             'fn main() -> int { let rows: array<array<Other>> = [[Other { value: 7 }]] let value: Box<array<Plain>> = Box.Some { values: rows } return 0 }',

@@ -30,7 +30,10 @@ checksummed packages at `e28a75528620213aba668d171bdc30faf01f3d54` in
 I record the Windows results in `windows-arm64-test-suite.json` in the
 `release-platform-windows-arm64` artifact. I publish the candidate ZIP and
 `SHA256SUMS` together in `release-artifacts`.
-I require fresh evidence at the commit I promote.
+After my release PR lands, I dispatch the matrix on `main` and wait for it to
+pass. Before I tag, I verify that `release-platform-receipt` records a pass
+for every required platform and matches my release version, landed commit,
+and GitHub Actions run.
 
 ### Windows on ARM64
 
@@ -63,11 +66,13 @@ per-PR checks.
 | `litai-sdlc.yml` (literate-ai 1.5.2 SDLC cycle) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 | `release-platform-matrix.yml` (promotion gate) | `ubuntu-24.04` | not run | `xcode-27` | `windows-11-arm` |
 
-I built the same 194 examples on all four platforms in my
-[v5.2.0 work-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396)
-at `e77b2363c5a58ac1846ed5d5e3a1a97715911f28`. I verified the four log
-digests and accepted the [aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51409060396/artifacts/17697585612)
-with JSON SHA-256 `b3737cbec7a748b89f5405d0890c1304e7bf20ca8dba0878ddc83818bc644ebe`.
+I built the same 194 examples on all four platforms at
+`bd3e4c4775174af11c6ec001562f080dc8573f37`. I verified the four log
+digests and accepted the aggregate receipt with JSON SHA-256
+`28699928ddb774989479ed74a686a9f387788db4cb918c4d495d1ff318868c74`.
+[Work-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139) ·
+[Aggregate receipt](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139/artifacts/17750113748)
+
 Before tagging, I require a fresh passing receipt from a `main` dispatch at
 the landed release commit (#1750).
 

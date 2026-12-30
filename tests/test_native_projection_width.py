@@ -123,6 +123,58 @@ int main(int argc, char **argv) {
         self.compile(probe,self.work/'high-probe')
         self.checked([self.work/'high-probe'])
 
+    def test_checked_array_projection_preserves_alias_and_rejects_wrong_tags(self):
+        source, module, output = [self.work / ('array-field' + suffix)
+                                  for suffix in ['.nano', '.nvm', '.c']]
+        source.write_text('''struct Owner { values: array<int> }
+
+fn write(owner: Owner) -> int {
+    (array_set owner.values 0 23)
+    return (at owner.values 0)
+}
+
+shadow write {
+    let values: array<int> = [5]
+    assert (== (write Owner { values: values }) 23)
+    assert (== (at values 0) 23)
+}
+
+fn main() -> int {
+    let values: array<int> = [5]
+    assert (== (write Owner { values: values }) 23)
+    assert (== (at values 0) 23)
+    return 0
+}
+''')
+        self.checked([ROOT/'bin/nano_virt', source, '--emit-nvm', '-o', module])
+        self.checked([ROOT/'bin/nano_vm', module])
+        self.checked([ROOT/'bin/nvm2c', module, '-o', output])
+        probe = self.work/'array-field-probe.c'
+        probe.write_text('''#define main original_main
+#include "array-field.c"
+#undef main
+#include <assert.h>
+int main(int argc, char **argv) {
+    int64_t item = 5;
+    narr_s values = {.len = 1, .data = &item};
+    nrec_t owner = {.n = 1, .k = {8}, .vk = {7}, .f = {3}, .s = {(char *)&values}};
+    if (argc == 2 && !strcmp(argv[1], "tag")) owner.vk[0] = 5;
+    if (argc == 2 && !strcmp(argv[1], "storage")) owner.f[0] = 5;
+    if (argc == 2 && !strcmp(argv[1], "null")) owner.s[0] = NULL;
+    assert(nl_write(&owner) == 23);
+    assert(item == 23);
+    return original_main();
+}
+''')
+        binary = self.work/'array-field-probe'
+        self.compile(probe, binary)
+        self.checked([binary])
+        for fault in ['tag', 'storage', 'null']:
+            with self.subTest(fault=fault):
+                result = self.checked([binary, fault], expected=None)
+                self.assertEqual(result.returncode, -signal.SIGABRT, result.stderr)
+                self.assertIn('native invariant', result.stderr)
+
     def test_unrepresentable_field_preserves_prior_output(self):
         source, module, output = [self.work/('too-wide'+suffix) for suffix in ['.nasm','.nvm','.c']]
         source.write_text('.entry main\n.types 1 0 0\n'

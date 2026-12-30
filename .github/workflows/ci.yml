@@ -807,14 +807,28 @@ jobs:
   sanitizers:
     name: Memory Sanitizers
     needs: [changes, sanitizers-stage1, sanitizers-stage2, sanitizers-units]
-    # I report dependency failures even if a producer prevents the shards from starting.
-    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false')
+    # I report dependency failures in active runs and stop when the workflow is canceled.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
 
     steps:
+      - name: Require retained sanitizer source
+        id: require-source
+        env:
+          SOURCE_ARTIFACT: ${{ needs.sanitizers-stage1.outputs.source-artifact }}
+          STAGE1: ${{ needs.sanitizers-stage1.result }}
+          STAGE2: ${{ needs.sanitizers-stage2.result }}
+          UNITS: ${{ needs.sanitizers-units.result }}
+        run: |
+          if [ -z "$SOURCE_ARTIFACT" ]; then
+            printf 'I have no retained sanitizer source (Stage 1: %s, Stage 2: %s, units: %s).\n' \
+              "$STAGE1" "$STAGE2" "$UNITS" >&2
+            exit 1
+          fi
+
       - *download_sanitizer_source
       - *restore_sanitizer_source
 
@@ -843,7 +857,7 @@ jobs:
             --weights-out "$RUNNER_TEMP/measured-weights.json" "${reports[@]}"
 
       - name: Retain refreshed shard weights
-        if: always()
+        if: ${{ !cancelled() && steps.require-source.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: sanitizer-units-weights-${{ github.run_attempt }}
@@ -852,7 +866,7 @@ jobs:
           retention-days: 14
 
       - name: Require successful sanitizer jobs and the Stage 2 receipt
-        if: always()
+        if: ${{ !cancelled() && steps.require-source.outcome == 'success' }}
         env:
           CLASSIFICATION: ${{ needs.changes.result }}
           CODE_CHANGED: ${{ needs.changes.outputs.code }}

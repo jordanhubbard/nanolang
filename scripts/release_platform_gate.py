@@ -17,6 +17,7 @@ Subcommands:
   leg        Run one platform leg (build, smoke, native test suite, package,
              SHA256SUMS) and write its receipt.
   aggregate  Join leg receipts from a matrix run into one release receipt.
+  verify     Require a passing aggregate receipt for this release, commit and run.
   ci-status  Decide promotion from the hub's live CI status
              (`GET /v1/projects/<id>/ci/status`), read from a file, stdin or URL.
 
@@ -467,6 +468,33 @@ def run_aggregate(args) -> int:
     return 0 if result["promotion"] == "allowed" else 1
 
 
+def run_verify(args) -> int:
+    decl = load_declaration(Path(args.declaration))
+    expected = {p["id"]: "pass" for p in required_platforms(decl)}
+    try:
+        receipt = json.loads(Path(args.receipt).read_text())
+    except (OSError, ValueError) as error:
+        print(f"I could not read my platform matrix receipt ({error}).", file=sys.stderr)
+        return 1
+    if (
+        not expected
+        or not isinstance(receipt, dict)
+        or receipt.get("schema") != SCHEMA_RELEASE
+        or receipt.get("release") != args.release
+        or receipt.get("commit") != args.commit
+        or receipt.get("run_url") != args.run_url
+        or receipt.get("promotion") != "allowed"
+        or receipt.get("partial_platform_promotion") is not False
+        or receipt.get("blocked_platforms") != []
+        or receipt.get("platforms") != expected
+    ):
+        print("I require every declared platform to pass for this release, commit and run.",
+              file=sys.stderr)
+        return 1
+    print(f"I verified my platform matrix receipt for {args.release} at {args.commit}.")
+    return 0
+
+
 # --------------------------------------------------------------------------- ci-status
 
 def decide_from_ci_status(status: dict, decl: dict, head_sha: str | None = None,
@@ -602,6 +630,14 @@ def main(argv: list[str] | None = None) -> int:
     ag.add_argument("--output", required=True)
     ag.add_argument("--sha256sums", default="", help="also write a release-wide SHA256SUMS here")
     ag.set_defaults(func=run_aggregate)
+
+    verify = sub.add_parser("verify")
+    verify.add_argument("--declaration", default=str(DECLARATION))
+    verify.add_argument("--receipt", required=True)
+    verify.add_argument("--release", required=True)
+    verify.add_argument("--commit", required=True)
+    verify.add_argument("--run-url", required=True)
+    verify.set_defaults(func=run_verify)
 
     cs = sub.add_parser("ci-status")
     cs.add_argument("--status", required=True, help="file, '-' for stdin, or hub URL")

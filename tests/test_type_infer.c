@@ -11,6 +11,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "test_stream_redirect.h"
 
 #define TEST(name) printf("  Testing %s...", #name); test_##name(); printf(" ✓\n")
 #define ASSERT(cond) \
@@ -32,19 +33,6 @@
 /* Required by runtime/cli.c (extern in eval.c) */
 int g_argc = 0;
 char **g_argv = NULL;
-
-/* Suppress stderr for expected-error tests */
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
 
 /* Global error count — reset between tests */
 
@@ -199,9 +187,9 @@ void test_unify_mismatch_errors(void) {
     InferCtx *ctx = hm_ctx_new("test.nano");
     HMType *t_int  = hm_con_type(ctx, "int");
     HMType *t_bool = hm_con_type(ctx, "bool");
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool ok = hm_unify(ctx, t_int, t_bool, 5, 3);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(!ok);
     ASSERT(ctx->has_error);
     hm_ctx_free(ctx);
@@ -227,9 +215,9 @@ void test_unify_arrow_param_mismatch(void) {
     HMType *str_t  = hm_con_type(ctx, "string");
     HMType *a1 = hm_arrow_type(ctx, int_t,  bool_t);
     HMType *a2 = hm_arrow_type(ctx, str_t, bool_t);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool ok = hm_unify(ctx, a1, a2, 1, 1);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(!ok);
     hm_ctx_free(ctx);
 
@@ -366,9 +354,9 @@ void test_record_field_lookup_missing_closed(void) {
     HMType *t_int = hm_con_type(ctx, "int");
     HMType *types[] = {t_int};
     HMType *rec = hm_record_closed(ctx, names, types, 1);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     HMType *missing = hm_record_field_type(ctx, rec, "z", 1, 1);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     /* Missing field in closed record: returns a fresh type var and sets has_error */
     ASSERT_NOT_NULL(missing);
     ASSERT(ctx->has_error);
@@ -459,9 +447,9 @@ void test_infer_match_guard_requires_bool(void) {
     match.as.match_expr.guard_exprs = guards;
     match.as.match_expr.arm_bodies = bodies;
 
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool ok = hm_infer_program(&match, "match-guard.nano");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(!ok);
 
     guard.type = AST_BOOL;
@@ -503,9 +491,9 @@ void test_infer_match_guard_uses_arm_binding_scope(void) {
     function.as.function.return_type = TYPE_INT;
     function.as.function.body = &match;
 
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool ok = hm_infer_program(&function, "match-binding-guard.nano");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(!ok);
 
     bindings[0] = "arm_payload";
