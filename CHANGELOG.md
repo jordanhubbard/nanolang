@@ -5386,3 +5386,4 @@ landed release commit (#1750).
 - [2026-12-30T06:14:29Z] I reduce Stage 2 emitter setup work by dispatching expression checks before allocating their temporaries, splitting source lines in bulk, and indexing and joining NanoISA text (task:01a28de7, by:Software Engineer/software_engineer)
 - [2026-12-30T19:03:51Z] I carry my Stage 2 emitter setup repair onto the current integration branch and retain both shadow cleanup checks (#1715). (task:01a28de7, by:Software Engineer/software_engineer)
 - [2026-12-30T21:01:01Z] I carry my Stage 2 emitter setup repair onto the current integration tip and retain my record equality diagnostics and shadows (#1715). (task:01a28de7, by:Software Engineer/software_engineer)
+- [2026-12-30T22:27:17Z] I skip record checks for scalar equality and preserve my emitter receipt when traced subprocess cleanup fails (#1715). (task:01a28de7, by:Software Engineer/software_engineer)

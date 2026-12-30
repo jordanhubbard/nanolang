@@ -4088,24 +4088,14 @@ shadow env_lookup {
 }
 
 fn last_index_of_dot(s: string) -> int {
-    let mut i: int = 0
-    let mut last: int = (- 0 1)
-    let n: int = (str_length s)
-    while (< i n) {
-        if (== (char_at s i) 46) {
-            set last i
-        } else {
-            (print "")
-        }
-        set i (+ i 1)
-    }
-    return last
+    return (str_last_index_of s ".")
 }
 
 shadow last_index_of_dot {
     assert (== (last_index_of_dot "abc") (- 0 1))
     assert (== (last_index_of_dot "A.B") 1)
     assert (== (last_index_of_dot "A.B.C") 3)
+    assert (== (last_index_of_dot "A.") 1)
 }
 
 fn module_qualified_suffix(name: string) -> string {
@@ -6204,12 +6194,15 @@ fn check_binary_expression(parser: Parser, node_id: int, symbols: SymbolScope, d
     }
     let left_t: NSType = (check_expr_node parser binop.left binop.left_type symbols diags file_name)
     let right_t: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
-    let op_str: string = (op_token_to_string binop.op)
-    if (and (or (== op_str "==") (== op_str "!="))
-            (or (tc_record_equality_operand parser left_t) (tc_record_equality_operand parser right_t))) {
-        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I do not support == or != on structs or tagged unions." (Diagnostics.diag_location file_name binop.line binop.column)))
+    if (or (== binop.op LexerTokenType.TOKEN_EQ) (== binop.op LexerTokenType.TOKEN_NE)) {
+        if (or (or (== left_t.kind TypeKind.TYPE_UNION) (== right_t.kind TypeKind.TYPE_UNION))
+                (or (and (== left_t.kind TypeKind.TYPE_STRUCT) (tc_record_equality_operand parser left_t))
+                    (and (== right_t.kind TypeKind.TYPE_STRUCT) (tc_record_equality_operand parser right_t)))) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I do not support == or != on structs or tagged unions." (Diagnostics.diag_location file_name binop.line binop.column)))
+        }
         return (type_bool)
     }
+    let op_str: string = (op_token_to_string binop.op)
     let result: NSType = (check_binary_op op_str left_t right_t)
     if (== result.kind TypeKind.TYPE_UNKNOWN) {
         if (array_string_addition_selected op_str left_t right_t) {
@@ -6221,6 +6214,11 @@ fn check_binary_expression(parser: Parser, node_id: int, symbols: SymbolScope, d
         }
     }
     return result
+}
+
+shadow check_binary_expression {
+    let source: string = "fn equal(a: string, b: string) -> bool { return (== a b) } fn different(a: int, b: int) -> bool { return (!= a b) } fn sum(a: int, b: int) -> int { return (+ a b) }"
+    assert (not (typecheck_phase (resource_test_parser source) "binary-expressions.nano").had_error)
 }
 
 fn check_call_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {

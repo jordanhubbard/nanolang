@@ -29,7 +29,6 @@ import signal
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 from pathlib import Path
 
@@ -56,43 +55,48 @@ def gate_environment(tmpdir):
 
 def run(command, env, timeout, log, observe_phases=False):
     start = time.monotonic()
-    process = subprocess.Popen([str(c) for c in command], cwd=ROOT, env=env,
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                               text=True, start_new_session=True)
     phases = []
-
-    def read_output():
-        with log.open("w") as handle, process.stdout:
-            for line in process.stdout:
-                handle.write(line)
-                if observe_phases and (line.startswith(("[", "  ✓", "'/", "I am testing shadow ",
-                                                        "I stopped", "I cannot"))
-                                       or " -std=c11 " in line):
-                    phases.append({"seconds": round(time.monotonic() - start, 3),
-                                   "message": line.rstrip()})
-
-    reader = threading.Thread(target=read_output)
-    reader.start()
-    timed_out = False
-    try:
-        process.wait(timeout=timeout)
-        reader.join(timeout=max(0, timeout - (time.monotonic() - start)))
-        timed_out = reader.is_alive()
-    except subprocess.TimeoutExpired:
-        timed_out = True
-    if timed_out:
-        try:
-            os.killpg(process.pid, signal.SIGKILL)
-        except ProcessLookupError:
-            pass
-        process.wait()
-    reader.join()
+    cleanup_error = None
+    pending = b""
+    # I measure the command's exit even if a descendant retains its output descriptor.
+    with log.open("wb") as output, log.open("rb") as trace:
+        process = subprocess.Popen([str(c) for c in command], cwd=ROOT, env=env,
+                                   stdout=output, stderr=subprocess.STDOUT,
+                                   start_new_session=True)
+        while True:
+            remaining = max(0, start + timeout - time.monotonic())
+            try:
+                process.wait(timeout=min(remaining, 0.05) if observe_phases else remaining)
+            except subprocess.TimeoutExpired:
+                pass
+            if observe_phases:
+                *lines, pending = (pending + trace.read()).split(b"\n")
+                seconds = round(time.monotonic() - start, 3)
+                for raw in lines:
+                    line = raw.decode("utf-8", errors="replace").rstrip()
+                    if (line.startswith(("[", "  ✓", "'/", "I am testing shadow ", "I stopped", "I cannot"))
+                            or " -std=c11 " in line):
+                        phases.append({"seconds": seconds, "message": line})
+            if process.returncode is not None or time.monotonic() >= start + timeout:
+                break
+        timed_out = process.returncode is None
+        if timed_out:
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError as exc:
+                cleanup_error = str(exc)
+                process.kill()
+            process.wait()
     elapsed = time.monotonic() - start
     result = {"command": [str(c) for c in command], "returncode": process.returncode,
               "timed_out": timed_out, "wall_seconds": round(elapsed, 3), "log": log.name,
               "shadow_deadline_message": "I stopped shadow execution after" in log.read_text()}
     if observe_phases:
         result["phases"] = phases
+    if cleanup_error is not None:
+        result["process_group_cleanup_error"] = cleanup_error
     return result
 
 
