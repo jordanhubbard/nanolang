@@ -5350,3 +5350,4 @@ landed release commit (#1750).
 - [2026-12-29T21:45:56Z] I print structs and union variants with their source names across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-29T21:56:05Z] I keep source record names inside array fields across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
+- [2026-12-30T00:26:01Z] I restore strict Clang and GCC compile recipes for my GC shutdown and module generation probes (#1728). (task:01a28f56, by:Software Engineer/software_engineer)
