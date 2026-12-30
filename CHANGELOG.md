@@ -5366,3 +5366,4 @@ landed release commit (#1750).
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 - [2026-12-30T04:14:38Z] I record the hosted merge-gate failures through #1893 and pin the new main qualification runs for #1051. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T05:42:53Z] I track the #1051 record-map publication driver, Darwin libffi header lookup, and terminal sanitizer verdict against their hosted jobs. (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T08:25:52Z] I record completed merge-gate failures and the next main qualification runs for #1051 (task:01a274ef, by:Software Engineer/software_engineer)
