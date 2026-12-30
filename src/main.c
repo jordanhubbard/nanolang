@@ -642,6 +642,34 @@ done:
     return result;
 }
 
+#ifdef _WIN32
+/* I keep my fixed runtime sources in driver order without sending their paths
+ * through the Windows shell's command-length boundary. My project root uses
+ * forward slashes, and Windows file names cannot contain double quotes. */
+static bool write_windows_runtime_response(char *path, size_t capacity,
+                                           const char *const *sources) {
+    char *directory = realpath(get_tmp_dir(), NULL);
+    if (!directory) return false;
+    int length = snprintf(path, capacity, "%s/nano-runtime-XXXXXX", directory);
+    free(directory);
+    int fd = length >= 0 && (size_t)length < capacity ? mkstemp(path) : -1;
+    if (fd < 0) {
+        path[0] = '\0';
+        return false;
+    }
+    FILE *file = fdopen(fd, "wb");
+    if (!file) {
+        close(fd);
+        return false;
+    }
+    bool written = true;
+    for (size_t i = 0; written && sources[i]; i++) {
+        written = fprintf(file, "\"%s/src/%s\"\n", get_project_root(), sources[i]) >= 0;
+    }
+    return fclose(file) == 0 && written;
+}
+#endif
+
 /* Compile nanolang source to executable */
 static int compile_file(const char *input_file, const char *output_file, CompilerOptions *opts) {
     List_CompilerDiagnostic *diags = nl_list_CompilerDiagnostic_new();
@@ -1782,6 +1810,14 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     };
     char runtime_files[65536];
     runtime_files[0] = '\0';
+#ifdef _WIN32
+    char runtime_response[PATH_MAX] = "";
+    bool have_runtime_arguments = write_windows_runtime_response(runtime_response, sizeof(runtime_response),
+                                                                 runtime_basenames) &&
+        module_append_path_flag(runtime_files, sizeof(runtime_files), "@", runtime_response);
+    if (!have_runtime_arguments) fprintf(stderr, "I could not prepare my native runtime response file.\n");
+    include_paths_valid = include_paths_valid && have_runtime_arguments;
+#else
     for (int i = 0; runtime_basenames[i]; i++) {
         char entry[8192];
         int entry_length = snprintf(entry, sizeof(entry), "%s/src/%s",
@@ -1789,6 +1825,7 @@ static int compile_file(const char *input_file, const char *output_file, Compile
         if (entry_length < 0 || (size_t)entry_length >= sizeof(entry)) include_paths_valid = false;
         include_paths_valid = module_append_path_flag(runtime_files, sizeof(runtime_files), "", entry) && include_paths_valid;
     }
+#endif
     if (strlen(generated_lists) >= sizeof(runtime_files) - strlen(runtime_files)) include_paths_valid = false;
     else strcat(runtime_files, generated_lists);
 
@@ -1889,6 +1926,9 @@ static int compile_file(const char *input_file, const char *output_file, Compile
     free(quoted_temp_source);
     
     if (!include_paths_valid || cmd_len < 0 || cmd_len >= (int)sizeof(compile_cmd)) {
+#ifdef _WIN32
+        if (runtime_response[0]) unlink(runtime_response);
+#endif
         free_native_module_objects(&module_objects);
         if (have_link_directory) rmdir(link_directory);
         human_diag(NL_DIAG_CC_CMD);
@@ -1914,6 +1954,9 @@ static int compile_file(const char *input_file, const char *output_file, Compile
 
     if (opts->verbose) printf("Compiling C code: %s\n", compile_cmd);
     int result = system(compile_cmd);
+#ifdef _WIN32
+    unlink(runtime_response);
+#endif
     free_native_module_objects(&module_objects);
 
     const char *published_output = output_file;

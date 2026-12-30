@@ -1261,7 +1261,13 @@ static void check_concrete_union_arrays(Environment *env, const TypeInfo *expect
     }
 }
 
-/* Helper: Get the struct type name from an expression (returns NULL if not a struct) */
+/* I resolve the source spelling in the list operation's own module before
+ * considering an earlier module's registration of the same name. */
+static StructDef *list_operation_record(Environment *env, const char *element) {
+    StructDef *local = env_get_struct_owned(env, element, env->current_module);
+    return local ? local : env_get_struct(env, element);
+}
+
 /* I name the declared element of a selected list_<Element>_new or
  * list_<Element>_with_capacity builtin call, borrowing the registered name. */
 static const char *inferred_list_constructor_element(ASTNode *expr, Environment *env) {
@@ -1273,7 +1279,7 @@ static const char *inferred_list_constructor_element(ASTNode *expr, Environment 
     if (env_get_function_at(env, name, expr->line, expr->column)) return NULL;
     char *element = strndup(name + 5, (size_t)(suffix - name - 5));
     if (!element) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
-    StructDef *sdef = env_get_struct(env, element);
+    StructDef *sdef = list_operation_record(env, element);
     EnumDef *edef = sdef ? NULL : env_get_enum(env, element);
     free(element);
     return sdef ? sdef->name : edef ? edef->name : NULL;
@@ -1405,7 +1411,7 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
                         type_name[type_name_len] = '\0';
                         
                         /* Check if this type name exists as a struct */
-                        StructDef *sdef = env_get_struct(env, type_name);
+                        StructDef *sdef = list_operation_record(env, type_name);
                         if (sdef) {
                             /* I borrow the registered identity like other resolver paths. */
                             free(type_name);
@@ -4667,10 +4673,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                             type_name[type_name_len] = '\0';
                             
                             /* Check if this type name exists as a struct or enum */
-                            StructDef *sdef = env_get_struct(env, type_name);
+                            StructDef *sdef = list_operation_record(env, type_name);
                             EnumDef *edef = env_get_annotation_enum(env, type_name);
                             
                             if (sdef || edef) {
+                                const char *element_name = edef ? edef->name : sdef->name;
                                 /* Type check based on the operation */
                                 const char *operation = func_suffix + 1;  /* Skip the '_' */
                                 
@@ -4689,7 +4696,7 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                     char *element = receiver ? compound_list_receiver_element(expr->as.call.args[i], env) : NULL;
                                     bool foreign = element && (edef
                                         ? env_get_annotation_enum(env, element) != edef
-                                        : strcmp(element, type_name) != 0);
+                                        : strcmp(element, element_name) != 0);
                                     free(element);
                                     if ((constructor && actual != TYPE_INT) ||
                                         (receiver && (actual != TYPE_LIST_GENERIC || foreign))) {
@@ -4701,34 +4708,29 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                                     }
                                 }
                                 
-                                /* I use the same bound enum name for list declarations,
+                                /* I use the same bound element name for list declarations,
                                  * generated helpers and the operations that call them. */
-                                if (edef && strcmp(type_name, edef->name)) {
-                                    size_t size = 5 + strlen(edef->name) + strlen(func_suffix) + 1;
+                                if (strcmp(type_name, element_name)) {
+                                    size_t size = 5 + strlen(element_name) + strlen(func_suffix) + 1;
                                     char *bound = malloc(size);
                                     if (!bound) { fputs("I cannot retain my list element identity.\n", stderr); exit(1); }
-                                    snprintf(bound, size, "list_%s%s", edef->name, func_suffix);
+                                    snprintf(bound, size, "list_%s%s", element_name, func_suffix);
                                     free(expr->as.call.name);
                                     expr->as.call.name = bound;
-                                    operation = bound + 6 + strlen(edef->name);
+                                    operation = bound + 6 + strlen(element_name);
                                 }
 
                                 /* Return appropriate type based on operation */
                                 if (strcmp(operation, "new") == 0 || strcmp(operation, "with_capacity") == 0) {
                                     /* Register this instantiation for code generation */
-                                    env_register_list_instantiation(env, edef ? edef->name : type_name);
+                                    env_register_list_instantiation(env, element_name);
                                     free(type_name);
                                     return TYPE_LIST_GENERIC;  /* Returns List<Type> */
                                 } else if (strcmp(operation, "get") == 0 || strcmp(operation, "pop") == 0) {
                                     char **result_name = &expr->as.call.return_struct_type_name;
-                                    if (edef && (!*result_name || strcmp(*result_name, edef->name))) {
+                                    if (!*result_name || strcmp(*result_name, element_name)) {
                                         free(*result_name);
-                                        *result_name = strdup(edef->name);
-                                    } else if (!edef && strcmp(operation, "get") == 0 &&
-                                               (!*result_name || strcmp(*result_name, type_name))) {
-                                        free(*result_name);
-                                        *result_name = type_name;
-                                        type_name = NULL;
+                                        *result_name = strdup(element_name);
                                     }
                                     free(type_name);
                                     return edef ? TYPE_ENUM : TYPE_STRUCT;  /* Returns element type */
