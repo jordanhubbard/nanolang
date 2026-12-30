@@ -5383,3 +5383,4 @@ landed release commit (#1750).
 - [2026-12-29T21:39:08Z] I reject equality and inequality on structs and tagged unions during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-30T05:52:41Z] I reject self-hosted equality and inequality on matched union payloads during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)
 - [2026-12-30T21:56:49Z] I reject matched record equality when a variant shares an opaque name and restore both #1705 changelog entries. (task:01a2c8e2, by:Software Engineer/software_engineer)
+- [2026-12-30T22:16:13Z] I retain inferred nested array element types when checking equality on indexed scalar values. (task:01a2c8e2, by:Software Engineer/software_engineer)
