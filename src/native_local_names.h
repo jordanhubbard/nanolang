@@ -1,6 +1,7 @@
 #ifndef NANOLANG_NATIVE_LOCAL_NAMES_H
 #define NANOLANG_NATIVE_LOCAL_NAMES_H
 
+#include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -80,6 +81,7 @@ static inline const char *nl_native_c_keyword_name(const char *name) {
 
 typedef struct NativeLocalAlias {
     struct NativeLocalAlias *next;
+    bool global;
     char spelling[];
 } NativeLocalAlias;
 
@@ -100,24 +102,17 @@ static inline void nl_native_c_reserve_local_prefix(NativeLocalNames *names, con
     }
 }
 
-/* I prepend the same prefix to keywords and to any source local that starts
- * with it. Both groups then have distinct spellings, including when a source
- * name repeats the prefix. I own the uncommon allocated names until emission
- * finishes, so declarations, references, captures and cleanup can borrow them.
- */
-static inline const char *nl_native_c_local_name(NativeLocalNames *names, const char *name) {
+/* I keep allocated binding names alive until emission finishes. */
+static inline const char *nl_native_c_binding_alias(NativeLocalNames *names, const char *name,
+                                                    bool global) {
     const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
-    const char *keyword = nl_native_c_keyword_name(name);
-    if (keyword == name &&
-        (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0)) {
-        return name;
-    }
-
-    size_t prefix_length = names->prefix_length;
-    if (keyword != name && prefix_length == width) return keyword;
+    const char global_marker[] = "global_";
+    size_t marker_length = global ? sizeof(global_marker) - 1 : 0;
+    size_t prefix_length = names->prefix_length + marker_length;
 
     for (NativeLocalAlias *alias = names->aliases; alias; alias = alias->next) {
-        if (strcmp(alias->spelling + prefix_length, name) == 0) return alias->spelling;
+        if (alias->global == global && strcmp(alias->spelling + prefix_length, name) == 0)
+            return alias->spelling;
     }
 
     size_t length = strlen(name) + 1;
@@ -126,13 +121,29 @@ static inline const char *nl_native_c_local_name(NativeLocalNames *names, const 
         alias = malloc(sizeof(*alias) + prefix_length + length);
     }
     if (!alias) return NULL;
-    for (size_t offset = 0; offset < prefix_length; offset += width) {
+    alias->global = global;
+    for (size_t offset = 0; offset < names->prefix_length; offset += width) {
         memcpy(alias->spelling + offset, NL_NATIVE_KEYWORD_PREFIX, width);
     }
+    memcpy(alias->spelling + names->prefix_length, global_marker, marker_length);
     memcpy(alias->spelling + prefix_length, name, length);
     alias->next = names->aliases;
     names->aliases = alias;
     return alias->spelling;
+}
+
+/* I prepend the same prefix to keywords and to any source local that starts
+ * with it. Both groups have distinct spellings, even if the prefix repeats.
+ */
+static inline const char *nl_native_c_local_name(NativeLocalNames *names, const char *name) {
+    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
+    const char *keyword = nl_native_c_keyword_name(name);
+    if (keyword == name &&
+        (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0)) {
+        return name;
+    }
+    if (keyword != name && names->prefix_length == width) return keyword;
+    return nl_native_c_binding_alias(names, name, false);
 }
 
 static inline void nl_native_c_free_local_names(NativeLocalNames *names) {

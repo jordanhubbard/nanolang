@@ -11,6 +11,7 @@
 #include "nanoisa/isa.h"
 #include "nanoisa/nvm_format.h"
 #include "nanoisa/nvm_v2_sections.h"
+#include "nanoisa/verifier.h"
 #include "nanovm/vm.h"
 #include "nanovm/value.h"
 
@@ -1316,6 +1317,62 @@ static void test_struct_field_access(void) {
     fprintf(stderr, " ok\n");
 }
 
+static void test_struct_field_early_return(void) {
+    fprintf(stderr, "  test_struct_field_early_return...");
+    TestResult tr = compile_and_run(
+        "struct Pair { first: int, second: int }\n"
+        "let mut evaluations: int = 0\n"
+        "fn first_field() -> int {\n"
+        "  set evaluations (+ evaluations 1)\n"
+        "  return 1\n"
+        "}\n"
+        "shadow first_field { assert (== (first_field) 1) }\n"
+        "fn select_if(flag: bool) -> Pair {\n"
+        "  return Pair { first: (first_field), second: if flag {\n"
+        "    assert (> evaluations 0)\n"
+        "    return Pair { first: 2, second: 3 }\n"
+        "  } else { 4 } }\n"
+        "}\n"
+        "shadow select_if {\n"
+        "  let exited: Pair = (select_if true)\n"
+        "  let continued: Pair = (select_if false)\n"
+        "  assert (and (== exited.first 2) (== exited.second 3))\n"
+        "  assert (and (== continued.first 1) (== continued.second 4))\n"
+        "}\n"
+        "fn select_match(flag: int) -> Pair {\n"
+        "  return Pair { first: (first_field), second: match flag {\n"
+        "    1 => { return Pair { first: 5, second: 6 } }, _ => 7\n"
+        "  } }\n"
+        "}\n"
+        "shadow select_match {\n"
+        "  let exited: Pair = (select_match 1)\n"
+        "  let continued: Pair = (select_match 0)\n"
+        "  assert (and (== exited.first 5) (== exited.second 6))\n"
+        "  assert (and (== continued.first 1) (== continued.second 7))\n"
+        "}\n"
+        "fn main() -> int {\n"
+        "  set evaluations 0\n"
+        "  let a: Pair = (select_if true)\n"
+        "  let b: Pair = (select_if false)\n"
+        "  let c: Pair = (select_match 1)\n"
+        "  let d: Pair = (select_match 0)\n"
+        "  assert (and (== a.first 2) (== a.second 3))\n"
+        "  assert (and (== b.first 1) (== b.second 4))\n"
+        "  assert (and (== c.first 5) (== c.second 6))\n"
+        "  assert (and (== d.first 1) (== d.second 7))\n"
+        "  return evaluations\n"
+        "}\n"
+        "shadow main { assert (== (main) 4) }\n");
+    ASSERT(tr.ok, tr.error);
+    NvmVerifyResult verified = nvm_verify(tr.module);
+    ASSERT(verified.ok, verified.error_msg);
+    ASSERT(tr.vm_result == VM_OK, "I execute both record value arms");
+    ASSERT_INT(tr.result.as.i64, 4);
+    free_test_result(&tr);
+    TEST_PASS();
+    fprintf(stderr, " ok\n");
+}
+
 static void test_tuple_literal(void) {
     fprintf(stderr, "  test_tuple_literal...");
     TestResult tr = compile_and_run(
@@ -2322,6 +2379,7 @@ int main(void) {
     fprintf(stderr, "\nComplex Types - Structs:\n");
     test_struct_literal();
     test_struct_field_access();
+    test_struct_field_early_return();
 
     fprintf(stderr, "\nComplex Types - Tuples:\n");
     test_tuple_literal();

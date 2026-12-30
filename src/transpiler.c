@@ -213,6 +213,16 @@ static const char *transpiler_local_name(const char *name) {
     return spelling;
 }
 
+/* I keep NanoLang globals in private C storage so headers can keep their own names. */
+static const char *native_global_name(const char *name) {
+    const char *spelling = nl_native_c_binding_alias(native_local_names, name, true);
+    if (!spelling) {
+        fprintf(stderr, "I cannot allocate a native binding name.\n");
+        exit(1);
+    }
+    return spelling;
+}
+
 /* Get prefixed type name for user-defined types */
 /* WARNING: Returns pointer to thread-local static storage. Valid until next call. */
 static const char *get_prefixed_type_name(const char *name) {
@@ -1068,27 +1078,51 @@ bool g_trace_mode = false;            /* --trace: emit trace guard in next funct
 const char *g_trace_func_name = NULL; /* name of function being traced */
 
 #define TRANSPILER_INTERNAL_TYPES_DEFINED
-/* I expose a read of an immutable public callable without moving its storage. */
-static bool legacy_callable_export(const ASTNode *declaration) {
-    return declaration && declaration->type == AST_LET && declaration->as.let.is_pub &&
-        !declaration->as.let.is_mut && declaration->as.let.var_type == TYPE_FUNCTION &&
-        declaration->as.let.fn_sig;
-}
-
-static const char *legacy_callable_getter(Environment *env, const ASTNode *declaration) {
-    if (!legacy_callable_export(declaration)) return NULL;
+/* I lower access through the checked declaration, with local storage kept private. */
+static Symbol *native_imported_global(Environment *env, const ASTNode *declaration) {
+    if (!declaration || declaration->type != AST_LET || !declaration->as.let.is_pub)
+        return NULL;
     Symbol *binding = env_get_declared_global(env, declaration);
     if (!binding || !binding->def_file) return NULL;
-    char file[PATH_MAX];
-    const char *owner = realpath(binding->def_file, file) ? file : binding->def_file;
-    char local[PATH_MAX];
     const char *source = g_source_file_for_line_directives;
-    if (source && realpath(source, local)) source = local;
-    if (source && strcmp(owner, source) == 0) return NULL;
-    static _Thread_local char name[8192];
-    snprintf(name, sizeof(name), "__nl_callable_global_%s__%s",
-             module_symbol_suffix(owner), declaration->as.let.name);
-    return name;
+    if (!source) return NULL;
+    if (strcmp(source, binding->def_file) == 0) return NULL;
+    char local[PATH_MAX], owner[PATH_MAX];
+    if (realpath(source, local) && realpath(binding->def_file, owner) &&
+        strcmp(local, owner) == 0) return NULL;
+    return binding;
+}
+
+/* I encode the complete canonical path, including directory separators. */
+static char *native_source_suffix(const char *source) {
+    char *canonical = realpath(source, NULL);
+    const unsigned char *path = (const unsigned char *)(canonical ? canonical : source);
+    const char hex[] = "0123456789abcdef";
+    char *suffix = malloc(strlen((const char *)path) * 2 + 1);
+    if (!suffix) {
+        fprintf(stderr, "I cannot allocate a native source symbol.\n");
+        exit(1);
+    }
+    char *out = suffix;
+    for (; *path; ++path) {
+        *out++ = hex[*path >> 4];
+        *out++ = hex[*path & 15];
+    }
+    *out = '\0';
+    free(canonical);
+    return suffix;
+}
+
+static void emit_global_storage_signature(StringBuilder *sb, Environment *env,
+                                          ASTNode *declaration, const char *owner) {
+    TypeInfo function = {.base_type = TYPE_FUNCTION, .fn_sig = declaration->as.let.fn_sig};
+    TypeInfo *info = declaration->as.let.type_info;
+    if (!info && declaration->as.let.var_type == TYPE_FUNCTION) info = &function;
+    emit_signature_type(sb, env, declaration->as.let.var_type, declaration->as.let.type_name, info);
+    if (!declaration->as.let.is_mut) sb_append(sb, " const");
+    char *suffix = native_source_suffix(owner);
+    sb_appendf(sb, " *__nl_global_%s__%s(void)", suffix, declaration->as.let.name);
+    free(suffix);
 }
 
 #include "transpiler_iterative_v3_twopass.c"
@@ -3151,6 +3185,113 @@ static void generate_module_metadata(Environment *env, StringBuilder *sb) {
     sb_append(sb, "/* ========== End Module Metadata ========== */\n\n");
 }
 
+/* I carry the declared leaf type through the erased DynArray storage. */
+static void generate_array_field_display(Environment *env, StringBuilder *sb, const TypeInfo *info,
+                                         const char *variant, const char *field) {
+    unsigned depth = 0;
+    while (info && info->base_type == TYPE_ARRAY) {
+        ++depth;
+        info = info->element_type;
+    }
+    const char *name = info ? info->generic_name : NULL;
+    StructDef *record = name ? env_get_struct(env, name) : NULL;
+    UnionDef *sum = name ? env_get_annotation_union(env, name) : NULL;
+    char *concrete = NULL;
+    if (sum && !sum->is_extern && info->type_param_count)
+        concrete = typeinfo_to_generic_arg_name(info);
+    else if ((record && !record->is_extern) || (sum && !sum->is_extern && !sum->generic_param_count))
+        concrete = strdup(name);
+
+    const char *indent = variant ? "            " : "    ";
+    if (concrete)
+        sb_appendf(sb, "%snl_fmt_append_record_array(&sb, ", indent);
+    else
+        sb_appendf(sb, "%snl_fmt_sb_append_cstr(&sb, nl_to_string_array(", indent);
+    if (variant) sb_appendf(sb, "u.data.%s.", variant);
+    else sb_append(sb, "v.");
+    sb_append(sb, nl_native_c_field_name(field));
+    if (concrete) {
+        sb_appendf(sb, ", %u, sizeof(%s), nl_fmt_record_slot_%s);\n",
+                   depth, get_prefixed_type_name(concrete), concrete);
+    } else {
+        sb_append(sb, "));\n");
+    }
+    free(concrete);
+}
+
+static void generate_record_display_declaration(StringBuilder *sb, const char *name) {
+    const char *type = get_prefixed_type_name(name);
+    sb_appendf(sb, "static const char* nl_to_string_%s(%s value);\n", name, type);
+    sb_appendf(sb, "static inline const char* nl_fmt_record_slot_%s(const void* slot) {\n"
+                   "    return nl_to_string_%s(*(const %s*)slot);\n"
+                   "}\n", name, name, type);
+}
+
+static void generate_union_display(Environment *env, StringBuilder *sb, UnionDef *def,
+                                   const char *concrete, const TypeInfo *arguments) {
+    const char *name = def->original_name ? def->original_name : def->name;
+    sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n",
+               concrete, get_prefixed_type_name(concrete));
+    sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
+    sb_append(sb, "    switch (u.tag) {\n");
+    for (int arm = 0; arm < def->variant_count; ++arm) {
+        const char *variant = def->variant_names[arm];
+        sb_appendf(sb, "        case %s: {\n", get_prefixed_tag_name(concrete, variant));
+        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s.%s\");\n", name, variant);
+        int count = def->variant_field_counts[arm];
+        if (count) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" { \");\n");
+        for (int field = 0; field < count; ++field) {
+            const char *field_name = def->variant_field_names[arm][field];
+            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s%s: \");\n",
+                       field ? ", " : "", field_name);
+
+            TypeInfo *info = resolve_union_payload_type_info(def, arm, field, arguments);
+            Type type = info ? info->base_type : def->variant_field_types[arm][field];
+            const char *field_type = info ? info->generic_name : NULL;
+            if (!field_type && def->variant_field_type_names && def->variant_field_type_names[arm])
+                field_type = def->variant_field_type_names[arm][field];
+            char *monomorphized = NULL;
+            const char *formatter = NULL;
+            const char *fallback = "?";
+            switch (type) {
+                case TYPE_INT: case TYPE_U8: formatter = "int"; break;
+                case TYPE_FLOAT: formatter = "float"; break;
+                case TYPE_BOOL: formatter = "bool"; break;
+                case TYPE_STRING: formatter = "string"; break;
+                case TYPE_ARRAY:
+                    generate_array_field_display(env, sb, info, variant, field_name);
+                    free_payload_type_info(info);
+                    continue;
+                case TYPE_ENUM: formatter = field_type ? field_type : "int"; break;
+                case TYPE_STRUCT: case TYPE_UNION: {
+                    StructDef *record = field_type ? env_get_struct(env, field_type) : NULL;
+                    UnionDef *sum = field_type ? env_get_annotation_union(env, field_type) : NULL;
+                    if (field_type && env_get_opaque_type(env, field_type)) fallback = "<opaque>";
+                    else if ((record && record->is_extern) || (sum && sum->is_extern)) fallback = "<extern>";
+                    else if (sum && info && info->type_param_count) {
+                        monomorphized = typeinfo_to_generic_arg_name(info);
+                        formatter = monomorphized;
+                    } else if (field_type) formatter = field_type;
+                    else fallback = "<struct>";
+                    break;
+                }
+                default: break;
+            }
+            if (formatter)
+                sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
+                           formatter, variant, nl_native_c_field_name(field_name));
+            else
+                sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s\");\n", fallback);
+            free(monomorphized);
+            free_payload_type_info(info);
+        }
+        if (count) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" }\");\n");
+        sb_append(sb, "            break;\n        }\n");
+    }
+    sb_append(sb, "        default: nl_fmt_sb_append_cstr(&sb, \"<union>\");\n");
+    sb_append(sb, "    }\n    return nl_fmt_sb_build(&sb);\n}\n\n");
+}
+
 static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
     sb_append(sb, "/* ========== To-String Helpers ========== */\n\n");
 
@@ -3169,8 +3310,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         StructDef *sdef = &env->structs[i];
         if (!sdef || !sdef->name) continue;
         if (sdef->is_extern) continue;
-        const char *prefixed_struct = get_prefixed_type_name(sdef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s v);\n", sdef->name, prefixed_struct);
+        generate_record_display_declaration(sb, sdef->name);
     }
 
     for (int i = 0; i < env->union_count; i++) {
@@ -3178,8 +3318,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         if (!udef || !udef->name) continue;
         if (udef->generic_param_count > 0) continue;
         if (udef->is_extern) continue;
-        const char *prefixed_union = get_prefixed_type_name(udef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", udef->name, prefixed_union);
+        generate_record_display_declaration(sb, udef->name);
     }
 
     if (env && env->generic_instances) {
@@ -3199,8 +3338,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 continue;
             }
 
-            const char *prefixed_union = get_prefixed_type_name(monomorphized_name);
-            sb_appendf(sb, "static const char* nl_to_string_%s(%s u);\n", monomorphized_name, prefixed_union);
+            generate_record_display_declaration(sb, monomorphized_name);
         }
     }
 
@@ -3234,7 +3372,9 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
         const char *prefixed_struct = get_prefixed_type_name(sdef->name);
         sb_appendf(sb, "static const char* nl_to_string_%s(%s v) {\n", sdef->name, prefixed_struct);
         sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
-        sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s { \");\n", sdef->original_name ? sdef->original_name : sdef->name);
+        sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s%s\");\n",
+                   sdef->original_name ? sdef->original_name : sdef->name,
+                   sdef->field_count ? " { " : " {}");
 
         for (int j = 0; j < sdef->field_count; j++) {
             if (j > 0) {
@@ -3244,7 +3384,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, \"%s: \");\n", sdef->field_names[j]);
 
             Type ft = sdef->field_types[j];
-            if (ft == TYPE_INT) {
+            if (ft == TYPE_INT || ft == TYPE_U8) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_FLOAT) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
@@ -3253,7 +3393,8 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
             } else if (ft == TYPE_STRING) {
                 sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ARRAY) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_array(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                const TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[j] : NULL;
+                generate_array_field_display(env, sb, info, NULL, sdef->field_names[j]);
             } else if (ft == TYPE_ENUM) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
@@ -3261,122 +3402,43 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 } else {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
                 }
-            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
-                if (sdef->field_type_names && sdef->field_type_names[j]) {
-                    OpaqueTypeDef *opaque = env_get_opaque_type(env, sdef->field_type_names[j]);
+            } else if (ft == TYPE_STRUCT || ft == TYPE_UNION || ft == TYPE_GENERIC) {
+                char *field_type = native_record_field_name(env, sdef, j);
+                if (field_type) {
+                    OpaqueTypeDef *opaque = env_get_opaque_type(env, field_type);
                     if (opaque) {
                         sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
                     } else {
-                        StructDef *field_sdef = env_get_struct(env, sdef->field_type_names[j]);
-                        UnionDef *field_udef = env_get_annotation_union(env, sdef->field_type_names[j]);
+                        StructDef *field_sdef = env_get_struct(env, field_type);
+                        UnionDef *field_udef = env_get_annotation_union(env, field_type);
                         if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
                             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                                       sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
+                                       field_type, nl_native_c_field_name(sdef->field_names[j]));
                         }
                     }
                 } else {
                     sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<struct>\");\n");
                 }
+                free(field_type);
             } else {
                 sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"?\");\n");
             }
         }
 
-        sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \" }\");\n");
+        if (sdef->field_count) sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \" }\");\n");
         sb_append(sb, "    return nl_fmt_sb_build(&sb);\n");
         sb_append(sb, "}\n\n");
     }
 
-    /* Unions (non-generic) */
-    for (int i = 0; i < env->union_count; i++) {
-        UnionDef *udef = &env->unions[i];
-        if (!udef || !udef->name) continue;
-        if (udef->generic_param_count > 0) continue;
-        if (udef->is_extern) continue;
-
-        const char *prefixed_union = get_prefixed_type_name(udef->name);
-        sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n", udef->name, prefixed_union);
-        sb_append(sb, "    nl_fmt_sb_t sb = nl_fmt_sb_new(256);\n");
-        sb_append(sb, "    switch (u.tag) {\n");
-
-        for (int j = 0; j < udef->variant_count; j++) {
-            const char *prefixed_tag = get_prefixed_tag_name(udef->name, udef->variant_names[j]);
-            sb_appendf(sb, "        case %s: {\n", prefixed_tag);
-            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s.%s\");\n", udef->name, udef->variant_names[j]);
-            if (udef->variant_field_counts[j] > 0) {
-                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" { \");\n");
-                for (int k = 0; k < udef->variant_field_counts[j]; k++) {
-                    if (k > 0) sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \", \");\n");
-                    sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s: \");\n",
-                               udef->variant_field_names[j][k]);
-
-                    Type ft = udef->variant_field_types[j][k];
-                    if (ft == TYPE_INT) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_FLOAT) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_float(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_BOOL) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_STRING) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_string(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_ARRAY) {
-                        sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_array(u.data.%s.%s));\n",
-                                   udef->variant_names[j], nl_native_c_field_name(udef->variant_field_names[j][k]));
-                    } else if (ft == TYPE_ENUM) {
-                        if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
-                            udef->variant_field_type_names[j][k]) {
-                            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
-                                       udef->variant_field_type_names[j][k],
-                                       udef->variant_names[j],
-                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
-                        } else {
-                            sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_int(u.data.%s.%s));\n",
-                                       udef->variant_names[j],
-                                       nl_native_c_field_name(udef->variant_field_names[j][k]));
-                        }
-                    } else if (ft == TYPE_STRUCT || ft == TYPE_UNION) {
-                        if (udef->variant_field_type_names && udef->variant_field_type_names[j] &&
-                            udef->variant_field_type_names[j][k]) {
-                            OpaqueTypeDef *opaque = env_get_opaque_type(env, udef->variant_field_type_names[j][k]);
-                            if (opaque) {
-                                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<opaque>\");\n");
-                            } else {
-                                StructDef *field_sdef = env_get_struct(env, udef->variant_field_type_names[j][k]);
-                                UnionDef *field_udef = env_get_annotation_union(env, udef->variant_field_type_names[j][k]);
-                                if ((field_sdef && field_sdef->is_extern) || (field_udef && field_udef->is_extern)) {
-                                    sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
-                                } else {
-                                    sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
-                                               udef->variant_field_type_names[j][k],
-                                               udef->variant_names[j],
-                                               nl_native_c_field_name(udef->variant_field_names[j][k]));
-                                }
-                            }
-                        } else {
-                            sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"<struct>\");\n");
-                        }
-                    } else {
-                        sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \"?\");\n");
-                    }
-                }
-                sb_append(sb, "            nl_fmt_sb_append_cstr(&sb, \" }\");\n");
-            }
-            sb_append(sb, "            break;\n");
-            sb_append(sb, "        }\n");
-        }
-        sb_append(sb, "        default: nl_fmt_sb_append_cstr(&sb, \"<union>\");\n");
-        sb_append(sb, "    }\n");
-        sb_append(sb, "    return nl_fmt_sb_build(&sb);\n");
-        sb_append(sb, "}\n\n");
+    for (int i = 0; i < env->union_count; ++i) {
+        UnionDef *def = &env->unions[i];
+        if (def->name && !def->generic_param_count && !def->is_extern)
+            generate_union_display(env, sb, def, def->name, NULL);
     }
 
-    /* Generic union instantiations (tag-only) */
+    /* Generic union instantiations */
     if (env && env->generic_instances) {
         for (int i = 0; i < env->generic_instance_count && i < 1000; i++) {
             GenericInstantiation *inst = &env->generic_instances[i];
@@ -3394,19 +3456,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                 continue;
             }
 
-            const char *prefixed_union = get_prefixed_type_name(monomorphized_name);
-            sb_appendf(sb, "static const char* nl_to_string_%s(%s u) {\n", monomorphized_name, prefixed_union);
-            sb_append(sb, "    switch (u.tag) {\n");
-            for (int j = 0; j < udef->variant_count; j++) {
-                sb_appendf(sb, "        case nl_%s_TAG_%s: return \"%s.%s\";\n",
-                           monomorphized_name,
-                           udef->variant_names[j],
-                           inst->generic_name,
-                           udef->variant_names[j]);
-            }
-            sb_appendf(sb, "        default: return \"%s.<unknown>\";\n", inst->generic_name);
-            sb_append(sb, "    }\n");
-            sb_append(sb, "}\n\n");
+            generate_union_display(env, sb, udef, monomorphized_name, inst->type_info);
         }
     }
 
@@ -3434,7 +3484,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         /* I use the same target-file identity as the module loader. */
@@ -4605,6 +4655,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
         if (sym && sym->from_c_header) {
             continue;
         }
+        const char *name = native_global_name(item->as.let.name);
 
         bool is_const_init = is_c_constant_initializer(item->as.let.value);
 
@@ -4633,7 +4684,7 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
             } else if (item->as.let.var_type != TYPE_STRING) {
                 sb_append(sb, type_to_c(item->as.let.var_type));
             }
-            sb_appendf(sb, " %s = ", item->as.let.name);
+            sb_appendf(sb, " %s = ", name);
             transpile_expression(sb, item->as.let.value, env);
             sb_append(sb, ";\n");
             continue;
@@ -4665,21 +4716,12 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
                 item->as.let.type_info ? item->as.let.type_info :
                     item->as.let.var_type == TYPE_FUNCTION ? &function : NULL);
         }
-        sb_appendf(sb, " %s", item->as.let.name);
+        sb_appendf(sb, " %s", name);
         if (is_const_init) {
             sb_append(sb, " = ");
             transpile_expression(sb, item->as.let.value, env);
         }
         sb_append(sb, ";\n");
-
-        if (g_source_file_for_line_directives && legacy_callable_export(item)) {
-            char path[PATH_MAX];
-            const char *owner = realpath(g_source_file_for_line_directives, path)
-                ? path : g_source_file_for_line_directives;
-            const char *type = register_function_signature(g_function_registry, item->as.let.fn_sig);
-            sb_appendf(sb, "%s __nl_callable_global_%s__%s(void) { return %s; }\n",
-                       type, module_symbol_suffix(owner), item->as.let.name, item->as.let.name);
-        }
 
         if (!is_const_init) {
             if (runtime_init_count >= runtime_init_cap) {
@@ -4698,24 +4740,58 @@ static void generate_toplevel_globals(StringBuilder *sb, ASTNode *program, Envir
 
     sb_append(sb, "\n");
 
-    if (runtime_init_count > 0) {
+    const char *source = g_source_file_for_line_directives;
+    StringBuilder *dependency_calls = sb_create();
+    if (source) {
+        for (int i = 0; i < program->as.program.count; ++i) {
+            ASTNode *item = program->as.program.items[i];
+            if (item->type != AST_IMPORT) continue;
+            const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, source);
+            if (!resolved) continue;
+            if (!module_is_ffi_only(resolved)) {
+                char *suffix = native_source_suffix(resolved);
+                sb_appendf(sb, "void __nl_module_init_%s(void);\n", suffix);
+                sb_appendf(dependency_calls, "    __nl_module_init_%s();\n", suffix);
+                free(suffix);
+            }
+            free((char *)resolved);
+        }
+    }
+
+    if (runtime_init_count || dependency_calls->length || env->defer_native_module_init) {
         sb_append(sb, "/* Top-level runtime initialization */\n");
-        sb_append(sb, "static bool nl_toplevel_initialized = false;\n");
-        sb_append(sb, "static void nl_init_toplevel(void) {\n");
-        sb_append(sb, "    if (nl_toplevel_initialized) return;\n");
-        sb_append(sb, "    nl_toplevel_initialized = true;\n");
+        if (env->defer_native_module_init) {
+            char *suffix = native_source_suffix(source);
+            sb_appendf(sb, "void __nl_module_init_%s(void) {\n", suffix);
+            free(suffix);
+            sb_append(sb, "    static bool initialized;\n");
+            sb_append(sb, "    if (initialized) return;\n");
+            sb_append(sb, "    initialized = true;\n");
+        } else {
+            sb_append(sb, "#if defined(__GNUC__) || defined(__clang__)\n");
+            sb_append(sb, "__attribute__((constructor))\n");
+            sb_append(sb, "#endif\n");
+            sb_append(sb, "static void nl_init_toplevel(void) {\n");
+        }
+        sb_append(sb, dependency_calls->buffer);
         for (int i = 0; i < runtime_init_count; i++) {
             ASTNode *item = runtime_inits[i];
-            sb_appendf(sb, "    %s = ", item->as.let.name);
+            sb_appendf(sb, "    %s = ", native_global_name(item->as.let.name));
             transpile_expression(sb, item->as.let.value, env);
             sb_append(sb, ";\n");
         }
-        sb_append(sb, "}\n");
+        sb_append(sb, "}\n\n");
+    }
+    free(dependency_calls->buffer);
+    free(dependency_calls);
 
-        sb_append(sb, "#if defined(__GNUC__) || defined(__clang__)\n");
-        sb_append(sb, "__attribute__((constructor))\n");
-        sb_append(sb, "#endif\n");
-        sb_append(sb, "static void nl_init_toplevel_ctor(void) { nl_init_toplevel(); }\n\n");
+    if (source) {
+        for (int i = 0; i < program->as.program.count; ++i) {
+            ASTNode *item = program->as.program.items[i];
+            if (item->type != AST_LET || !item->as.let.is_pub) continue;
+            emit_global_storage_signature(sb, env, item, source);
+            sb_appendf(sb, " { return &%s; }\n", native_global_name(item->as.let.name));
+        }
     }
 
     free(runtime_inits);
@@ -4736,7 +4812,7 @@ static void collect_module_headers_from_imports(ASTNode *program, const char *so
              * fails when the compiler runs with CWD=/tmp and no module
              * headers are emitted, causing -Wimplicit-function-declaration
              * for every SDL/UI helper called in the generated C. */
-            const char *module_path = resolve_module_path(item->as.import_stmt.module_path, source_file);
+            const char *module_path = resolve_module_source_path(item->as.import_stmt.module_path, source_file);
             if (module_path) {
                 collect_headers_from_module(module_path);
                 free((char*)module_path);  /* Cast away const for free() */
@@ -4865,7 +4941,7 @@ static void collect_module_function_types(ASTNode *program, FunctionTypeRegistry
         ASTNode *item = program->as.program.items[i];
         if (!item || item->type != AST_IMPORT) continue;
 
-        const char *resolved = resolve_module_path(item->as.import_stmt.module_path, current_file);
+        const char *resolved = resolve_module_source_path(item->as.import_stmt.module_path, current_file);
         if (!resolved) continue;
 
         ASTNode *module_ast = get_cached_module_ast(resolved);
@@ -5486,9 +5562,13 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
                 free_payload_type_info(payload);
             }
     }
-    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
-        if (legacy_callable_getter(env, import->declaration))
-            register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
+    StringBuilder *global_storage_declarations = sb_create();
+    for (int i = 0; i < env->symbol_count; ++i) {
+        Symbol *symbol = &env->symbols[i];
+        ASTNode *declaration = symbol->global_declaration;
+        if (native_imported_global(env, declaration) != symbol) continue;
+        emit_global_storage_signature(global_storage_declarations, env, declaration, symbol->def_file);
+        sb_append(global_storage_declarations, ";\n");
     }
     close_native_type_dependencies(fn_registry, tuple_registry);
 
@@ -5526,13 +5606,9 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     /* Forward declare imported module functions */
     generate_module_function_declarations(sb, program, env, input_file, fn_registry);
     
-    for (const GlobalImport *import = env->global_imports; import; import = import->next) {
-        const char *getter = legacy_callable_getter(env, import->declaration);
-        if (getter) {
-            const char *type = register_function_signature(fn_registry, import->declaration->as.let.fn_sig);
-            sb_appendf(sb, "extern %s %s(void);\n", type, getter);
-        }
-    }
+    sb_append(sb, global_storage_declarations->buffer);
+    free(global_storage_declarations->buffer);
+    free(global_storage_declarations);
 
     /* I declare callable signatures before runtime global initializers use them. */
     generate_program_function_declarations(sb, program, env, fn_registry, tuple_registry);

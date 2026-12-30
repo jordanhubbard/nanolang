@@ -8,10 +8,9 @@ locals. Member declarations, constructors, field reads and `set` writes,
 spread, destructuring, match payloads, generic unions and the generated
 to-string helpers all use it; labels and source names stay unchanged.
 
-Every fixture that NanoVirt can lower must print exactly what the native
-program prints. The to-string fixture is checked natively against its source
-labels, because NanoVirt prints records in its own positional form for every
-field name (#1704).
+I compare my native and NanoVirt/VM outputs for every fixture. I also compare
+the exact record output with my interpreter, including nested and empty
+records and fields written out of declaration order (#1704).
 """
 import os
 from pathlib import Path
@@ -28,11 +27,23 @@ VM_PARITY = {
     # main asserts every keyword field and NanoVirt's borrow profile (#1691)
     # admits only straight-line scalar main, so the exit status is the check.
     'resource_fields.nano': '',
-}
-NATIVE_ONLY = {
-    'to_string.nano': ('Box { default: 4, static: hi, signed: true, double: 1.5 }\n'
-                       '__nano_root_union__Shape.Small { volatile: 7 }\n'
-                       '__nano_root_union__Shape.Big { register: q, unsigned: false }\n'),
+    'to_string.nano': (
+        'Box { default: 4, static: hi, signed: true, double: 1.5 }\n'
+        'Shape.Small { volatile: 7 }\n'
+        'Shape.Big { register: q, unsigned: false }\n'
+        'Shape.Empty\n'
+        'P { x: 1, y: a }\n'
+        'S.A { n: 2 }\n'
+        'Nested { point: P { x: 4, y: c }, wrapped: S.Wrapped { point: P { x: 3, y: b }, '
+        'shape: Shape.Small { volatile: 9 } }, empty: Empty {}, measure: 2.0 }\n'
+        'Choice.Some { item: 8 }\n'
+        'GenericHolder { choice: Choice.Some { item: 8 } }\n'
+        'RecordArrays { points: [P { x: 5, y: d }, P { x: 6, y: e }], '
+        'shapes: [[Shape.Empty, Shape.Small { volatile: 10 }]] }\n'
+        'RecordArrays { points: [], shapes: [] }\n'
+        'RecordBatch.Items { records: [Choice.Some { item: 8 }, Choice.Some { item: 11 }] }\n'
+        'RecordBatch.Items { records: [Choice.Some { item: 11 }, Choice.Some { item: 8 }] }\n'
+    ),
 }
 KEYWORD_FIELDS = ('default', 'static', 'signed', 'volatile', 'register', 'unsigned',
                   'char', 'typedef', 'NULL', 'auto', 'goto', 'double')
@@ -113,6 +124,13 @@ class NativeCKeywordFields(unittest.TestCase):
                 self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
                 vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
                 self.assertEqual(vm.stdout, native.stdout)
+                if name == 'to_string.nano':
+                    interpreted = self.run_checked([ROOT / 'bin/nano', fixture], timeout=10)
+                    self.assertEqual(interpreted.stdout, expected)
+                    text = Path(str(stem) + '.c').read_text()
+                    self.assertIn('v.__nl_kw_default', text)
+                    self.assertIn('u.data.Small.__nl_kw_volatile', text)
+                    self.assertIn('"default: "', text)
 
     def test_target_c_keyword_bindings_and_fields_match_vm(self):
         fixture = FIXTURES / 'c_source.nano'
@@ -126,16 +144,6 @@ class NativeCKeywordFields(unittest.TestCase):
         native = self.run_checked([binary], timeout=10)
         self.assertEqual(vm.stdout, '22\n8\n9\n9\n')
         self.assertEqual(native.stdout, vm.stdout)
-
-    def test_to_string_helpers_read_private_members_with_source_labels(self):
-        for name, expected in NATIVE_ONLY.items():
-            with self.subTest(fixture=name):
-                _, stem = self.build_native(name)
-                self.assertEqual(self.run_checked([stem], timeout=10).stdout, expected)
-                text = Path(str(stem) + '.c').read_text()
-                self.assertIn('v.__nl_kw_default', text)
-                self.assertIn('u.data.Small.__nl_kw_volatile', text)
-                self.assertIn('"default: "', text)
 
 
 if __name__ == '__main__':
