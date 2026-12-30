@@ -806,7 +806,7 @@ test-reconstruction-binary64-facts: nvm2hl nanoisa_dump
 test-units: test-reconstruction-binary64-facts
 
 # #1611: run by bare name from PATH through a symlink, I still find my root.
-test-self-exe-path: build
+test-self-exe-path: $(COMPILER) $(INTERPRETER) modules-index
 	@bash tests/test_self_exe_path.sh
 
 test-units: test-self-exe-path
