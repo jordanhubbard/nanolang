@@ -1111,7 +1111,7 @@ int nl_win_is_reexec_role(const char *role) {
     return role && *role && current && strcmp(current, role) == 0;
 }
 
-static pid_t nl_win_reexec(const char *role, const int *share, int share_count, int grouped) {
+static pid_t nl_win_reexec(const char *role, const int *share, int share_count, void **owned_job) {
     if (!role || !*role || share_count < 0 || share_count > 16) { errno = EINVAL; return -1; }
     const char *current = getenv(NL_WIN_REEXEC_ROLE);
     if (current && strcmp(current, role) == 0) {
@@ -1192,7 +1192,7 @@ static pid_t nl_win_reexec(const char *role, const int *share, int share_count, 
         memset(&info, 0, sizeof(info));
         fflush(NULL);
         BOOL created = have_list && CreateProcessW(module, command_line, NULL, NULL, TRUE,
-                                      EXTENDED_STARTUPINFO_PRESENT | (grouped ? CREATE_SUSPENDED : 0),
+                                      EXTENDED_STARTUPINFO_PRESENT | (owned_job ? CREATE_SUSPENDED : 0),
                                       NULL, nl_win_initial_directory[0] ? nl_win_initial_directory : NULL,
                                       &extended.StartupInfo, &info);
         DWORD error = GetLastError();
@@ -1203,13 +1203,15 @@ static pid_t nl_win_reexec(const char *role, const int *share, int share_count, 
         if (!created) {
             result = error == ERROR_ACCESS_DENIED ? EACCES : ENOEXEC;
         } else {
-            HANDLE job = grouped ? nl_win_start_job(&info) : NULL;
+            HANDLE job = owned_job ? nl_win_start_job(&info) : NULL;
             CloseHandle(info.hThread);
-            if ((grouped && !job) || !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, job)) {
+            if ((owned_job && !job) || !nl_win_track_child((pid_t)info.dwProcessId, info.hProcess, NULL)) {
                 TerminateProcess(info.hProcess, 127);
                 CloseHandle(info.hProcess);
                 if (job) CloseHandle(job);
                 result = EAGAIN;
+            } else if (owned_job) {
+                *owned_job = job;
             }
             pid = (pid_t)info.dwProcessId;
         }
@@ -1221,11 +1223,35 @@ static pid_t nl_win_reexec(const char *role, const int *share, int share_count, 
 }
 
 pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count) {
-    return nl_win_reexec(role, share, share_count, 0);
+    return nl_win_reexec(role, share, share_count, NULL);
 }
 
-pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count) {
-    return nl_win_reexec(role, share, share_count, 1);
+pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count, void **job) {
+    *job = NULL;
+    return nl_win_reexec(role, share, share_count, job);
+}
+
+int nl_win_stop_reexec_job(void *job, unsigned timeout_ms) {
+    /* My worker can exit while its descendants still hold its inherited handles. */
+    ULONGLONG start = GetTickCount64();
+    JOBOBJECT_BASIC_ACCOUNTING_INFORMATION info;
+    BOOL terminated = FALSE;
+    int result = -1;
+    while (QueryInformationJobObject(job, JobObjectBasicAccountingInformation,
+                                     &info, sizeof info, NULL)) {
+        if (info.ActiveProcesses == 0) {
+            result = 0;
+            break;
+        }
+        if (!terminated) {
+            terminated = TerminateJobObject(job, 128u + SIGKILL);
+            if (!terminated) break;
+        }
+        if (GetTickCount64() - start >= timeout_ms) break;
+        Sleep(1);
+    }
+    if (!CloseHandle(job)) result = -1;
+    return result;
 }
 
 pid_t nl_win_spawn_shell_group(const char *command, int stdout_fd, int stderr_fd, int grouped) {
