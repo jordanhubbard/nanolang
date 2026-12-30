@@ -1,0 +1,12 @@
+fn main() -> int {
+    let floats: array<array<float>> = (array_new 2 [1.5])
+    let integers: array<array<int>> = (array_new 2 [7])
+    assert (== (array_length floats) 2)
+    assert (== (array_length integers) 2)
+    assert (== (at (at floats 0) 0) 1.5)
+    assert (== (at (at floats 1) 0) 1.5)
+    assert (== (at (at integers 0) 0) 7)
+    assert (== (at (at integers 1) 0) 7)
+    return 0
+}
+shadow main { assert (== (main) 0) }

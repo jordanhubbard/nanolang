@@ -2776,6 +2776,9 @@ their individual acceptance evidence closes them.
 
 ## Active Execution Queue
 
+- [x] Under [#1912](https://github.com/jordanhubbard/nanolang/issues/1912) I retain array-valued `array_new` fills in my C interpreter. My `test-nano-cli-tracing` gate indexes both float and int fills and checks that the main shadow finishes.
+- [ ] Under [#1705](https://github.com/jordanhubbard/nanolang/issues/1705) I verify `tests/nanoisa/fixtures/nested_array_contexts.nano` after the recursive metadata repair lands. My C interpreter at `276ae4ee` rejects the inferred nested float array assertion at type checking. With the checker from `40d7dd8` and the #1912 evaluator fix, all five fixture shadows pass locally.
+
 - [x] Under [#1859](https://github.com/jordanhubbard/nanolang/issues/1859) I require a completed `make bootstrap3` before `make install` writes to a prefix. I name the prerequisite in my refusal and document it in my quick reference.
 - [x] Under #1859 I verify that serial and parallel pre-bootstrap installs leave fresh prefixes absent. On Linux x86-64 I finish `bootstrap3` with GCC 13.3 and GNU assembler 2.42, then compile and run my original hello example from a neutral directory with the post-bootstrap prefix and the bootstrap cache available.
 - [x] Under #1859 I restore my Linux archive staging after the `make install` guard. My tagged and candidate shell controls pass. On Linux arm64 I stage my real C seed and tracked runtime closure from a detached 5.2.0 control with matching version mirrors. I compile and run my original hello example from the extracted archive and verify both archive checksums.
