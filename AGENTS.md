@@ -30,6 +30,16 @@ Read `docs/PERSONA.md` in full before producing any user-facing text for this pr
 
 I keep execution logs, report snapshots, captures, and generated evidence outside Git, in temporary workspaces or CI artifacts. I do not force-add `docs/evidence/`. I keep only inputs required by active tests under `tests/fixtures/legacy-evidence/`; new fixtures belong under `tests/fixtures/` and must be small. Historical roadmap links into `docs/evidence/` refer to pre-cleanup commits, not files in my current tree.
 
+## Installer Re-verification
+
+When I re-verify an already-promoted version, I select the installer from its
+promoted Hub release by artifact ID and use that release's SHA-256 for the
+matching platform and architecture. If the task requires a rebuild, I keep it
+outside `$VTEAM_ARTIFACTS_DIR` and compare it to the promoted digest. A match
+confirms byte identity. A mismatch is verification evidence. In either case I
+keep the rebuild out of the upload directory, which vteam-node auto-publishes.
+I follow my [release verification procedure](skills/releasing/SKILL.md#my-promoted-installer-verification).
+
 ## Infrastructure Reliability
 
 I expect infrastructure to fail occasionally. I preserve failure evidence,

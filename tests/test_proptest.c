@@ -11,6 +11,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdbool.h>
+#include "test_stream_redirect.h"
 
 /* Required by runtime/cli.c */
 int g_argc = 0;
@@ -24,18 +25,6 @@ static int g_pass = 0, g_fail = 0;
 #define ASSERT(cond, msg) do { if (!(cond)) { FAIL(test_name, (msg)); return; } } while(0)
 
 /* ── Helpers ─────────────────────────────────────────────────────────────── */
-
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
 
 static ASTNode *parse_nano(const char *src) {
     int n = 0;
@@ -60,9 +49,9 @@ static void test_no_properties(void) {
     ASSERT(prog != NULL, "parse should succeed");
 
     Environment *env = create_environment();
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 1, "should return 1 when no property functions found");
 
     free_environment(env);
@@ -81,9 +70,9 @@ static void test_passing_property_commutative(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 0, "commutative add property should pass");
 
     free_environment(env);
@@ -102,9 +91,9 @@ static void test_failing_property(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 1, "always-false property should fail");
 
     free_environment(env);
@@ -123,9 +112,9 @@ static void test_passing_property_identity(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 0, "identity property should pass");
 
     free_environment(env);
@@ -147,9 +136,9 @@ static void test_multiple_properties_all_pass(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 0, "all passing properties should return 0");
 
     free_environment(env);
@@ -171,9 +160,9 @@ static void test_mixed_pass_fail(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 1, "mixed pass/fail should return 1");
 
     free_environment(env);
@@ -193,9 +182,9 @@ static void test_verbose_mode(void) {
     PropTestOptions opts = { .n_runs = 3, .verbose = true, .seed = 1 };
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &opts, "verbose_test.nano");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(rc == 0, "verbose property should still pass");
 
     free_environment(env);
@@ -214,9 +203,9 @@ static void test_no_args_property(void) {
 
     Environment *env = create_environment();
     type_check(prog, env);
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     int rc = proptest_run_program(prog, env, &DEFAULT_OPTS, "<test>");
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     /* Zero-arg property: should run and pass */
     ASSERT(rc == 0, "zero-arg true property should pass");
 

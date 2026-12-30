@@ -151,8 +151,6 @@ fn game_tick() -> void {
             # Ball hit ground uncaught — respawn
             (println "Missed!")
             set ball_handle (spawn_ball)
-        } else {
-            (print "")   # no-op else required
         }
     }
 

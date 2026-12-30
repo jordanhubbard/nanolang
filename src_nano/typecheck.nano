@@ -4587,8 +4587,13 @@ fn check_record_callable_fields(parser: Parser, literal: ASTStructLiteral, symbo
                     if (== (at literal.field_names i) (at record.field_names f)) {
                         let id: int = (at literal.field_value_ids i)
                         let kind: int = (at literal.field_value_types i)
-                        let raw: NSType = (check_expr_node parser id kind symbols diags file_name)
                         let expected: NSType = (type_from_string_with_parser parser spelling)
+                        let mut raw: NSType = (type_void)
+                        if (tc_record_value_context parser kind expected literal.line) {
+                            set raw (tc_declared_value_context parser id kind expected symbols diags file_name)
+                        } else {
+                            set raw (check_expr_node parser id kind symbols diags file_name)
+                        }
                         let contextual: NSType = (apply_value_type_hint parser id kind raw expected)
                         let checked: NSType = (check_constructor_argument parser id kind contextual expected symbols diags file_name)
                         if (and (== spelling "u8") (not (types_equal checked expected))) {
@@ -4746,6 +4751,22 @@ shadow check_empty_map_context {
     assert (== (check_empty_map_context invalid 0 ParseNodeType.PNODE_CALL unknown expected []).kind TypeKind.TYPE_UNKNOWN)
 }
 
+fn tc_record_value_context(parser: Parser, node_type: int, expected: NSType, line: int) -> bool {
+    if (!= expected.kind TypeKind.TYPE_STRUCT) { return false }
+    if (not (or (== node_type ParseNodeType.PNODE_IF) (or (== node_type ParseNodeType.PNODE_MATCH) (== node_type ParseNodeType.PNODE_BLOCK)))) {
+        return false
+    }
+    return (str_starts_with (resource_type_identity parser expected.name line) "#record:")
+}
+shadow tc_record_value_context {
+    let parsed: Parser = (resource_test_parser "struct Point{x:int} fn choose(c:bool)->Point{return (if c { Point{x:1} } else { {x:2} })}")
+    let expected: NSType = (type_from_string_with_parser parsed "Point")
+    assert (tc_record_value_context parsed ParseNodeType.PNODE_IF expected 1)
+    assert (not (tc_record_value_context parsed ParseNodeType.PNODE_NUMBER expected 1))
+    assert (not (typecheck_phase parsed "if-return-record.nano").had_error)
+    assert (== (parser_get_struct_literal parsed 1).struct_name "Point")
+}
+
 fn tc_declared_value_context(parser: Parser, node_id: int, node_type: int, expected: NSType, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     if (== node_type ParseNodeType.PNODE_BLOCK) {
         let block: ASTBlock = (parser_get_block parser node_id)
@@ -4831,7 +4852,12 @@ fn check_anonymous_record_context(parser: Parser, node_id: int, actual: NSType, 
             let id: int = (at literal.field_value_ids i)
             let kind: int = (at literal.field_value_types i)
             let wanted: NSType = (type_from_string_with_parser parser (at definition.field_types slot))
-            let raw: NSType = (check_expr_node parser id kind symbols diags file_name)
+            let mut raw: NSType = (type_void)
+            if (tc_record_value_context parser kind wanted literal.line) {
+                set raw (tc_declared_value_context parser id kind wanted symbols diags file_name)
+            } else {
+                set raw (check_expr_node parser id kind symbols diags file_name)
+            }
             let hinted: NSType = (apply_value_type_hint parser id kind raw wanted)
             let checked: NSType = (check_constructor_argument parser id kind hinted wanted symbols diags file_name)
             if (not (tc_constructor_value_exact parser checked wanted)) { set valid false }
@@ -5643,7 +5669,12 @@ fn check_callable_value_call(parser: Parser, signature: string, name: string, ar
         if (< argument_index (array_length params)) {
             let argument: ASTStmtRef = (parser_get_call_arg parser (+ arg_start argument_index))
             let expected: NSType = (at params argument_index)
-            let raw: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+            let mut raw: NSType = (type_void)
+            if (tc_record_value_context parser argument.node_type expected line) {
+                set raw (tc_declared_value_context parser argument.node_id argument.node_type expected symbols diags file_name)
+            } else {
+                set raw (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+            }
             let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
             let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
             if (not (or (types_equal actual expected) (tc_widens_source_argument actual expected))) {
@@ -6167,7 +6198,12 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             let mut j: int = 0
             while (< j call_node.arg_count) {
                 let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
-                let arg_raw: NSType = (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
+                let mut arg_raw: NSType = (type_void)
+                if (and (< j param_count) (tc_record_value_context parser arg_ref.node_type (at param_types j) call_node.line)) {
+                    set arg_raw (tc_declared_value_context parser arg_ref.node_id arg_ref.node_type (at param_types j) symbols diags file_name)
+                } else {
+                    set arg_raw (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
+                }
                 if (< j param_count) {
                     let param_type: NSType = (at param_types j)
                     let hinted: NSType = (apply_value_type_hint parser arg_ref.node_id arg_ref.node_type arg_raw param_type)
@@ -6182,17 +6218,31 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
             }
             return (type_from_string_with_parser parser (type_to_string (fn_type_return_type callee_type.name)))
         } else { (print "") }
-        let mut i: int = 0
-        while (< i call_node.arg_count) {
-            let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start i))
-            let _arg_t: NSType = (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
-            set i (+ i 1)
-        }
         let fn_id_node: ASTIdentifier = (parser_get_identifier parser call_node.function)
         (check_lambda_creation parser fn_id_node symbols diags file_name)
         # I resolve the binding for lookup and use the caller's spelling in diagnostics.
         let fn_name: string = (tc_bound_name fn_id_node.name fn_id_node.line symbols)
         let idx: int = (env_lookup symbols fn_name)
+        let mut i: int = 0
+        while (< i call_node.arg_count) {
+            let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start i))
+            let mut deferred_record: bool = false
+            if (>= idx 0) {
+                let target: Symbol = (at symbols idx)
+                if (and target.is_function (< i target.param_count)) {
+                    set deferred_record (tc_record_value_context parser arg_ref.node_type (at target.param_types i) call_node.line)
+                } else if (and (not target.is_function) (== target.sym_type.kind TypeKind.TYPE_FUNCTION)) {
+                    let target_params: array<NSType> = (fn_type_params_with_parser parser target.sym_type.name)
+                    if (< i (array_length target_params)) {
+                        set deferred_record (tc_record_value_context parser arg_ref.node_type (at target_params i) call_node.line)
+                    }
+                }
+            }
+            if (not deferred_record) {
+                let _arg_t: NSType = (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
+            }
+            set i (+ i 1)
+        }
         let bit_intrinsic: bool = (or (== fn_name "float_from_bits") (== fn_name "float_to_bits"))
         if (and bit_intrinsic (>= idx 0)) {
             (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I cannot use a bound value as a binary64 bit intrinsic." (Diagnostics.diag_location file_name call_node.line call_node.column)))
@@ -6435,7 +6485,12 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                     if (< j sym.param_count) {
                         let arg_ref2: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
                         let param_t: NSType = (at sym.param_types j)
-                        let arg_raw2: NSType = (check_expr_node parser arg_ref2.node_id arg_ref2.node_type symbols diags file_name)
+                        let mut arg_raw2: NSType = (type_void)
+                        if (tc_record_value_context parser arg_ref2.node_type param_t call_node.line) {
+                            set arg_raw2 (tc_declared_value_context parser arg_ref2.node_id arg_ref2.node_type param_t symbols diags file_name)
+                        } else {
+                            set arg_raw2 (check_expr_node parser arg_ref2.node_id arg_ref2.node_type symbols diags file_name)
+                        }
                         let arg_hint2: NSType = (apply_value_type_hint parser arg_ref2.node_id arg_ref2.node_type arg_raw2 param_t)
                         let arg_t2: NSType = (check_constructor_argument parser arg_ref2.node_id arg_ref2.node_type arg_hint2 param_t symbols diags file_name)
                         let widens: bool = (and sym.defined (tc_widens_source_argument arg_t2 param_t))
@@ -6526,7 +6581,12 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
                         let nominal_argument: bool = (or (or (== expected.kind TypeKind.TYPE_FUNCTION) (== expected.kind TypeKind.TYPE_UNION)) (and (== expected.kind TypeKind.TYPE_STRUCT) (not (tc_is_opaque_name parser expected.name))))
                         if (or typed_argument nominal_argument) {
                             let argument: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start j))
-                            let raw: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+                            let mut raw: NSType = (type_void)
+                            if (tc_record_value_context parser argument.node_type expected mqc_node.line) {
+                                set raw (tc_declared_value_context parser argument.node_id argument.node_type expected symbols diags file_name)
+                            } else {
+                                set raw (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+                            }
                             let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
                             let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
                             let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
@@ -7108,10 +7168,8 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
             if (not (tc_constructor_value_exact parser init_type_raw declared_type)) {
                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key and value types." (Diagnostics.diag_location file_name let_node.line let_node.column)))
             }
-        } else if (and (== declared_type.kind TypeKind.TYPE_STRUCT)
-                       (and (== let_node.value_type ParseNodeType.PNODE_MATCH)
-                            (str_starts_with (resource_type_identity parser declared_type.name let_node.line) "#record:"))) {
-            set init_type_raw (check_match_expr_with_context parser let_node.value symbols diags file_name declared_type)
+        } else if (tc_record_value_context parser let_node.value_type declared_type let_node.line) {
+            set init_type_raw (tc_declared_value_context parser let_node.value let_node.value_type declared_type symbols diags file_name)
         } else {
             set init_type_raw (check_expr_node parser let_node.value let_node.value_type symbols diags file_name)
         }
@@ -7267,6 +7325,8 @@ fn check_return_statement(parser: Parser, ret_node: ASTReturn, expected_type: NS
             if (not (tc_constructor_value_exact parser expr_t_raw expected_type)) {
                 (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key and value types." (Diagnostics.diag_location file_name ret_node.line ret_node.column)))
             }
+        } else if (tc_record_value_context parser ret_node.value_type expected_type ret_node.line) {
+            set expr_t_raw (tc_declared_value_context parser ret_node.value ret_node.value_type expected_type symbols diags file_name)
         } else {
             set expr_t_raw (check_expr_node parser ret_node.value ret_node.value_type symbols diags file_name)
         }
@@ -7346,11 +7406,17 @@ fn check_set_statement(parser: Parser, set_node: ASTSet, symbols: array<Symbol>,
             (Diagnostics.diag_list_add diags diag)
             return false
         } else {
-            let rhs_t_raw: NSType = (check_expr_node parser set_node.value set_node.value_type symbols diags file_name)
+            let mut rhs_t_raw: NSType = (type_void)
+            if (tc_record_value_context parser set_node.value_type sym.sym_type set_node.line) {
+                set rhs_t_raw (tc_declared_value_context parser set_node.value set_node.value_type sym.sym_type symbols diags file_name)
+            } else {
+                set rhs_t_raw (check_expr_node parser set_node.value set_node.value_type symbols diags file_name)
+            }
             let rhs_context: NSType = (check_array_literal_context parser set_node.value set_node.value_type rhs_t_raw sym.sym_type symbols diags file_name)
             let rhs_t_hint: NSType = (apply_value_type_hint parser set_node.value set_node.value_type rhs_context sym.sym_type)
             let mut rhs_t: NSType = (apply_return_type_hint rhs_t_hint sym.sym_type)
-            if (or (== sym.sym_type.kind TypeKind.TYPE_UNION) (or (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) (== sym.sym_type.kind TypeKind.TYPE_TUPLE))) {
+            let record_literal: bool = (and (== sym.sym_type.kind TypeKind.TYPE_STRUCT) (== set_node.value_type ParseNodeType.PNODE_STRUCT_LITERAL))
+            if (or record_literal (or (== sym.sym_type.kind TypeKind.TYPE_UNION) (or (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) (== sym.sym_type.kind TypeKind.TYPE_TUPLE)))) {
                 set rhs_t (check_constructor_argument parser set_node.value set_node.value_type rhs_t_hint sym.sym_type symbols diags file_name)
             }
             if (not (types_equal rhs_t sym.sym_type)) {

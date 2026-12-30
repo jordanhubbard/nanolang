@@ -193,15 +193,12 @@ shadow sign {
 
 ## 4.3 Shadow Tests (Built-in Testing)
 
-Shadow tests are NanoLang's unique compile-time testing feature. **Every function must have a shadow test** (except `extern` functions).
-
-### What Are Shadow Tests?
-
-Shadow tests are code blocks that:
-1. Run at compile time
-2. Verify function correctness
-3. Are mandatory for all functions
-4. Use the `shadow` keyword
+I run `shadow` blocks before publishing ordinary compiled output. Each
+block tests selected behavior of the function it names. My project policy
+requires useful shadows for new and changed named functions when they can
+be tested. My compiler normally warns about missing shadows and exempts
+functions such as `main` and `extern` declarations.
+[Testing and trust](../guide/05_testing_and_trust.md)
 
 ### Basic Shadow Test
 
@@ -730,7 +727,7 @@ shadow binary_search {
 
 In this chapter, you learned:
 - ✅ Function syntax: parameters, return types, body
-- ✅ Shadow tests are mandatory and run at compile time
+- ✅ I run selected shadows before publishing an executable
 - ✅ Writing comprehensive tests for functions
 - ✅ Recursion: base cases and recursive cases
 - ✅ When to use recursion vs iteration
