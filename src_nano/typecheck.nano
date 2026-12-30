@@ -114,40 +114,46 @@ fn resource_type_identity(parser: Parser, type_name: string, line: int) -> strin
     if (str_starts_with type_name "&mut ") { return (+ "&mut " (resource_type_identity parser (str_substring type_name 5 (str_length type_name)) line)) }
     if (str_starts_with type_name "&") { return (+ "&" (resource_type_identity parser (str_substring type_name 1 (str_length type_name)) line)) }
     if (> (array_length (tc_generic_arguments type_name)) 0) { return (resource_concrete_identity parser type_name line 0) }
+    # I already have a declaration identity when the spelling starts with '#'.
+    if (str_starts_with type_name "#") { return type_name }
     let owner: int = (mb_owner line)
     let mut found: string = ""
     let mut matches: int = 0
-    let mut i: int = 0
-    while (< i (parser_get_struct_def_count parser)) {
+    let struct_count: int = (parser_get_struct_def_count parser)
+    for i in (range 0 struct_count) {
         let def: ASTStruct = (parser_get_struct_def parser i)
-        let key: string = (+ "#record:" (int_to_string i))
-        if (== type_name key) { return key }
         if (== def.name type_name) {
+            let key: string = (+ "#record:" (int_to_string i))
             if (== (mb_owner def.line) owner) { return key }
-            set found key set matches (+ matches 1)
+            set found key
+            set matches (+ matches 1)
         }
-        set i (+ i 1)
     }
-    set i 0
-    while (< i (parser_get_union_count parser)) {
+
+    let dot: int = (str_index_of type_name ".")
+    let union_name: string = (cond ((< dot 0) type_name) (else (str_substring type_name 0 dot)))
+    let variant_name: string = (cond ((< dot 0) "") (else (str_substring type_name (+ dot 1) (- (str_length type_name) (+ dot 1)))))
+    let union_count: int = (parser_get_union_count parser)
+    for i in (range 0 union_count) {
         let def: ASTUnion = (parser_get_union parser i)
-        let key: string = (+ "#union:" (int_to_string i))
-        if (== type_name key) { return key }
-        let mut variant: int = 0
-        while (< variant def.variant_count) {
-            let variant_key: string = (resource_variant_key i variant)
-            if (== type_name variant_key) { return variant_key }
-            if (== type_name (+ (+ def.name ".") (at def.variant_names variant))) {
-                if (== (mb_owner def.line) owner) { return variant_key }
-                set found variant_key set matches (+ matches 1)
+        if (== def.name union_name) {
+            let same_owner: bool = (== (mb_owner def.line) owner)
+            if (< dot 0) {
+                let key: string = (+ "#union:" (int_to_string i))
+                if same_owner { return key }
+                set found key
+                set matches (+ matches 1)
+            } else {
+                for variant in (range 0 def.variant_count) {
+                    if (== variant_name (at def.variant_names variant)) {
+                        let key: string = (resource_variant_key i variant)
+                        if same_owner { return key }
+                        set found key
+                        set matches (+ matches 1)
+                    }
+                }
             }
-            set variant (+ variant 1)
         }
-        if (== def.name type_name) {
-            if (== (mb_owner def.line) owner) { return key }
-            set found key set matches (+ matches 1)
-        }
-        set i (+ i 1)
     }
     # I retain the existing unique imported-name boundary; ambiguous names
     # require an explicit module binding before they can be used as types.
@@ -184,6 +190,14 @@ shadow resource_type_identity {
     assert (== (resource_type_identity parser "int" 1) "int")
     assert (not (resource_type_is_declared parser (resource_type_identity parser "Handle" 1)))
     assert (resource_type_is_declared parser (resource_type_identity parser "Handle" 2))
+    let unions: Parser = (resource_test_parser "union Result { Ok {} }\nunion Result { Ok {} }\nunion Other { Value {} }\n")
+    (mb_reset [1, 2, 3])
+    assert (== (resource_type_identity unions "Result.Ok" 2) "#variant:1:0")
+    assert (== (resource_type_identity unions "Result.Ok" 3) "Result.Ok")
+    assert (== (resource_type_identity unions "Other.Value" 1) "#variant:2:0")
+    assert (== (resource_type_identity unions "Other.Missing" 1) "Other.Missing")
+    assert (== (resource_type_identity unions "Result" 1) "#union:0")
+    assert (== (resource_type_identity unions "#union:1" 1) "#union:1")
     (mb_reset [])
 }
 
@@ -3155,21 +3169,7 @@ shadow fn_type_params_with_parser {
 
 /* I find the first complete needle, including an empty needle at zero. */
 fn tc_str_index_of(s: string, ch: string) -> int {
-    let len: int = (str_length s)
-    let needle_length: int = (str_length ch)
-    let mut i: int = 0
-    
-    while (<= i (- len needle_length)) {
-        let char_at: string = (str_substring s i needle_length)
-        if (== char_at ch) {
-            return i
-        } else {
-            (print "")
-        }
-        set i (+ i 1)
-    }
-    
-    return -1
+    return (str_index_of s ch)
 }
 
 shadow tc_str_index_of {
@@ -3955,21 +3955,23 @@ shadow env_add_symbol {
 }
 
 fn env_copy_symbols(symbols: array<Symbol>) -> array<Symbol> {
-    let mut copy: array<Symbol> = []
-    let mut i: int = 0
-    while (< i (array_length symbols)) {
-        set copy (array_push copy (at symbols i))
-        set i (+ i 1)
-    }
-    return copy
+    return (array_slice symbols 0 (array_length symbols))
 }
 
 shadow env_copy_symbols {
-    let original: array<Symbol> = []
+    let existing: Symbol = (symbol_new "outer" (type_int) false false 0 [] (type_void))
+    let local: Symbol = (symbol_new "local" (type_bool) false false 0 [] (type_void))
+    let original: array<Symbol> = [existing]
     let copy: array<Symbol> = (env_copy_symbols original)
-    let added: array<Symbol> = (env_add_symbol copy (symbol_new "local" (type_int) false false 0 (empty_param_types) (type_void)))
-    assert (== (array_length original) 0)
-    assert (== (array_length added) 1)
+    assert (== (at copy 0).name "outer")
+    (array_set copy 0 local)
+    let added: array<Symbol> = (env_add_symbol copy existing)
+    assert (== (array_length original) 1)
+    assert (== (at original 0).name "outer")
+    assert (== (array_length added) 2)
+    assert (== (at added 0).name "local")
+    let empty: array<Symbol> = []
+    assert (== (array_length (env_copy_symbols empty)) 0)
 }
 
 # I classify locals from every statement list, including nested expression blocks.
@@ -5359,19 +5361,22 @@ shadow tc_bound_map_builtin {
 }
 
 fn tc_bound_name(name: string, line: int, symbols: array<Symbol>) -> string {
+    let bound: string = (mb_lookup (mb_owner line) name)
+    if (== bound name) { return name }
     let index: int = (env_lookup symbols name)
-    if (>= index 0) {
-        let symbol: Symbol = (at symbols index)
-        if (not symbol.is_function) { return name }
-    }
-    return (mb_lookup (mb_owner line) name)
+    if (and (>= index 0) (not (at symbols index).is_function)) { return name }
+    return bound
 }
+
 shadow tc_bound_name {
     (mb_reset [1])
     (mb_add 0 "answer" "owned_answer")
     assert (== (tc_bound_name "answer" 1 []) "owned_answer")
     let symbols: array<Symbol> = [(symbol_new "answer" (type_int) false false 0 (empty_param_types) (type_void))]
     assert (== (tc_bound_name "answer" 1 symbols) "answer")
+    assert (== (tc_bound_name "unchanged" 1 symbols) "unchanged")
+    let function: Symbol = (symbol_new "answer" (type_int) false true 0 [] (type_int))
+    assert (== (tc_bound_name "answer" 1 [function]) "owned_answer")
     (mb_reset [])
 }
 

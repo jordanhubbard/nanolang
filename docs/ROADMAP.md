@@ -834,6 +834,10 @@ checks in that gate.
 - [ ] Under [#1715](https://github.com/jordanhubbard/nanolang/issues/1715) I localize and repair the separate Stage 2 emitter setup timeout at the original 300-second cap. In [run 50251363224](https://github.com/jordanhubbard/nanolang/actions/runs/50251363224) both hosts passed all three C-seed setups. Stage 2 timed out at 300 seconds during suite setup on both hosts, leaving zero methods executed. I retain the two-compiler suite for this work.
   - [ ] I measure my current Stage 2 setup through frontend work, shadow verification and execution, and native publication.
     - On Linux x86-64 at `9f3a22ef1de7` my native translation of the verified NanoVirt seed reaches checked emission at 100.283 seconds and is still there at the 300-second setup deadline. I sample resource declaration lookup in my checker and whole-function parsing during import discovery. In a separate comparison on the same source closure, my import-prefix change cuts import resolution from 81.801 to 24.916 seconds and both runs merge 2,172,129 bytes. These measurements use a translated seed. I require fresh Stage 2 measurements for acceptance.
+    - At `d52860920031` my translated Linux seed enters checked emission at 46.506 s. I sample repeated lexical symbol copies and scans in the checker, then repeated owner/name lookup in NanoISA lowering. My debugger run stops at 177.790 s after its output-buffering wrapper conflicts with retained host artifact capture. I use the samples to localize compiler work and keep fresh Stage 2 measurement open.
+  - [ ] I reduce declaration lookup work in my checked-emission path while keeping owner-local resolution and the existing ambiguity rules.
+  - [ ] I copy lexical symbol tables in bulk and verify that each copy keeps its own bindings.
+  - [ ] I index function declarations for each lowering pass and verify that a duplicate foreign name still resolves to its declaring owner.
   - [ ] I publish my Stage 2 emitter within the original 300-second setup and ten-second shadow deadlines on Linux and xcode-27.
   - [ ] I retain an exact-head receipt for all 12 methods through both compiler routes on both hosts.
 

@@ -267,6 +267,8 @@ let mut nisa_artifact_owners: array<int> = []
 let mut nisa_artifact_paths: array<string> = []
 let mut nisa_program_mode: bool = false
 let mut nisa_function_queue: array<int> = []
+let mut nisa_function_indices: HashMap<string, int> = (map_new)
+let mut nisa_function_indices_ready: bool = false
 let mut nisa_global_names: array<string> = []
 let mut nisa_global_types: array<string> = []
 let mut nisa_global_owners: array<int> = []
@@ -1092,6 +1094,7 @@ fn nisa_reset() -> int {
     set nisa_artifact_paths []
     set nisa_program_mode false
     set nisa_function_queue []
+    set nisa_function_indices_ready false
     set nisa_global_names []
     set nisa_global_types []
     set nisa_global_owners []
@@ -3352,19 +3355,45 @@ shadow nisa_label_line {
     assert (== (nisa_label_line "L0") "L0:\n")
 }
 
-fn nisa_fn_index(parser: Parser, name: string) -> int {
-    let n: int = (parser_get_function_count parser)
-    let mut i: int = 0
-    while (< i n) {
-        let f: ASTFunction = (parser_get_function parser i)
-        if (== f.name name) {
-            return i
-        } else {
-            (print "")
+fn nisa_index_functions(parser: Parser) -> void {
+    set nisa_function_indices (map_new)
+    # I keep the first declaration for each name and each declaring owner.
+    let mut i: int = (- (parser_get_function_count parser) 1)
+    while (>= i 0) {
+        let function: ASTFunction = (parser_get_function parser i)
+        let owner: int = (mb_owner function.line)
+        (map_set nisa_function_indices (mb_binding_key -1 function.name) i)
+        if (>= owner 0) {
+            (map_set nisa_function_indices (mb_binding_key owner function.name) i)
         }
-        set i (+ i 1)
+        set i (- i 1)
     }
-    return (- 0 1)
+    set nisa_function_indices_ready true
+}
+
+shadow nisa_index_functions {
+    let tokens: List<LexerToken> = (tokenize_string "extern fn external()->int\nextern fn external()->int" "index.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "index.nano")
+    (mb_reset [1, 2])
+    (nisa_index_functions parser)
+    assert (== (nisa_fn_index parser "external" -1) 0)
+    assert (== (nisa_fn_index parser "external" 1) 1)
+    assert (== (nisa_fn_index parser "missing" 0) -1)
+    let _: int = (nisa_reset)
+    (mb_reset [])
+}
+
+fn nisa_fn_index(parser: Parser, name: string, owner: int) -> int {
+    if nisa_function_indices_ready {
+        let key: string = (mb_binding_key owner name)
+        if (map_has nisa_function_indices key) { return (map_get nisa_function_indices key) }
+        return -1
+    }
+    for i in (range 0 (parser_get_function_count parser)) {
+        let function: ASTFunction = (parser_get_function parser i)
+        if (and (== function.name name) (or (< owner 0) (== (mb_owner function.line) owner))) { return i }
+    }
+    return -1
 }
 
 shadow nisa_fn_index {
@@ -3373,8 +3402,8 @@ shadow nisa_fn_index {
     let src: string = (+ "f" "n add(a: int, b: int) -> int { return (+ a b) } shadow add { assert (== (add 1 1) 2) }")
     let toks: List<LexerToken> = (tokenize_string src "t.nano" diags)
     let p: Parser = (parse_program toks (list_LexerToken_length toks) "t.nano")
-    assert (== (nisa_fn_index p "add") 0)
-    assert (== (nisa_fn_index p "nope") (- 0 1))
+    assert (== (nisa_fn_index p "add" -1) 0)
+    assert (== (nisa_fn_index p "nope" -1) -1)
 }
 
 # I visit each directly required function once, including recursive cycles.
@@ -3523,7 +3552,7 @@ fn nisa_emit_globals(parser: Parser) -> string {
         set i (+ i 1)
     }
     if (== (array_length nisa_global_nodes) 0) { return "" }
-    if (>= (nisa_fn_index parser "__init__") 0) {
+    if (>= (nisa_fn_index parser "__init__" -1) 0) {
         return (nisa_fail "I reserve __init__ for global initialization")
     }
     set nisa_names []
@@ -3991,7 +4020,7 @@ shadow nisa_builtin_host_symbol {
 
 fn nisa_call_host_symbol(parser: Parser, name: string) -> string {
     if (== name "vm_array_sort") { return "" }
-    let index: int = (nisa_fn_index parser name)
+    let index: int = (nisa_fn_index parser name -1)
     if (>= index 0) {
         let function: ASTFunction = (parser_get_function parser index)
         if (>= function.body 0) { return "" }
@@ -5228,14 +5257,10 @@ fn nisa_call_index(parser: Parser, call: ASTCall) -> int {
     }
     let owner: int = (mb_target_owner (mb_owner call.line) original)
     if (>= owner 0) {
-        let mut i: int = 0
-        while (< i (parser_get_function_count parser)) {
-            let function: ASTFunction = (parser_get_function parser i)
-            if (and (== function.name name) (== (mb_owner function.line) owner)) { return i }
-            set i (+ i 1)
-        }
+        let owned: int = (nisa_fn_index parser name owner)
+        if (>= owned 0) { return owned }
     }
-    let fallback: int = (nisa_fn_index parser name)
+    let fallback: int = (nisa_fn_index parser name -1)
     if (or (< owner 0) (< fallback 0)) { return fallback }
     if (>= (parser_get_function parser fallback).body 0) { return fallback }
     return -1
@@ -5246,6 +5271,8 @@ shadow nisa_call_index {
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "owner.nano")
     (mb_reset [1, 2, 3])
     (mb_add_target 2 "second" "path_basename" 1)
+    assert (== (nisa_call_index parser (parser_get_call parser 0)) 1)
+    (nisa_index_functions parser)
     assert (== (nisa_call_index parser (parser_get_call parser 0)) 1)
     (mb_reset [])
     let reset_again: int = (nisa_reset)
@@ -10227,7 +10254,7 @@ shadow nanoisa_emit_bound_program_nasm {
 # I choose synthetic names outside the supplied declaration namespace.
 fn nisa_shadow_name(parser: Parser, base: string) -> string {
     let mut name: string = base
-    while (>= (nisa_fn_index parser name) 0) { set name (+ name "_") }
+    while (>= (nisa_fn_index parser name -1) 0) { set name (+ name "_") }
     return name
 }
 shadow nisa_shadow_name {
@@ -10269,6 +10296,7 @@ fn nisa_emit_shadows_native(parser: Parser, first_shadow: int, bound: bool, cont
     let output: string = (nisa_emit_shadows_native_inner parser first_shadow bound context native_owner native_artifact)
     set nisa_native_owner -1
     set nisa_native_artifact ""
+    set nisa_function_indices_ready false
     return output
 }
 shadow nisa_emit_shadows_native {
@@ -10276,6 +10304,7 @@ shadow nisa_emit_shadows_native {
     let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "native.nano")
     assert (!= (nisa_emit_shadows_native parser 0 false [] -1 "") "")
     assert (== nisa_native_owner -1)
+    assert (not nisa_function_indices_ready)
 }
 fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool, context: array<CheckedAdvisoryOutput>, native_owner: int, native_artifact: string) -> string {
     if (> parser.services_count 0) { return (nisa_fail "I have not resolved File service declarations for this consumer.") }
@@ -10283,6 +10312,7 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
     set nisa_native_owner native_owner
     set nisa_native_artifact native_artifact
     if (not (nisa_module_declarations_valid parser bound)) { return "" }
+    (nisa_index_functions parser)
     set nisa_program_mode true
     let count: int = parser.shadows_count
     if (or (< first_shadow 0) (> first_shadow count)) {
@@ -10392,11 +10422,18 @@ fn nisa_emit_module_nasm(parser: Parser, program: bool, bound: bool) -> string {
     return (nisa_emit_module_context parser program bound [] false)
 }
 fn nisa_emit_module_context(parser: Parser, program: bool, bound: bool, context: array<CheckedAdvisoryOutput>, allow_shadow_entry: bool) -> string {
+    let output: string = (nisa_emit_module_inner parser program bound context allow_shadow_entry)
+    set nisa_function_indices_ready false
+    return output
+}
+
+fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: array<CheckedAdvisoryOutput>, allow_shadow_entry: bool) -> string {
     if (> parser.services_count 0) { return (nisa_fail "I have not resolved File service declarations for this consumer.") }
     let _: int = (nisa_reset)
     if (not (nisa_module_declarations_valid parser bound)) { return "" }
+    (nisa_index_functions parser)
     set nisa_program_mode program
-    let synthetic_main: bool = (and program (and (< (nisa_fn_index parser "main") 0) allow_shadow_entry))
+    let synthetic_main: bool = (and program (and (< (nisa_fn_index parser "main" -1) 0) allow_shadow_entry))
     let mut selected_owned: bool = (nanoisa_has_borrows parser)
     if program { if selected_owned { if (== (nanoisa_selected_ownership parser false 0) 1) { set selected_owned false } } }
     if selected_owned {
@@ -10405,7 +10442,7 @@ fn nisa_emit_module_context(parser: Parser, program: bool, bound: bool, context:
         return emitted
     }
     if program {
-        let entry: int = (nisa_fn_index parser "main")
+        let entry: int = (nisa_fn_index parser "main" -1)
         if (< entry 0) {
             if (not synthetic_main) { return (nisa_fail "no main") }
         } else { (nisa_require_function entry) }
@@ -10491,6 +10528,13 @@ fn nisa_emit_module_context(parser: Parser, program: bool, bound: bool, context:
     }
 }
 
+shadow nisa_emit_module_inner {
+    let tokens: List<LexerToken> = (tokenize_string "fn main()->int{return 7}" "module-index.nano" (diag_list_new))
+    let parser: Parser = (parse_program tokens (list_LexerToken_length tokens) "module-index.nano")
+    assert (str_contains (nisa_emit_module_inner parser true false [] false) ".function main ")
+    let _: int = (nisa_reset)
+}
+
 shadow nisa_emit_module_context {
     (mb_reset [])
     let diagnostics: List<CompilerDiagnostic> = (diag_list_new)
@@ -10516,6 +10560,7 @@ shadow nisa_emit_module_context {
     assert (str_contains global_program ".function main 0 0 0 int 1")
     assert (str_contains global_program ".function __init__")
     assert (str_contains global_program "STORE_GLOBAL 0")
+    assert (not nisa_function_indices_ready)
     (mb_reset [])
 }
 
