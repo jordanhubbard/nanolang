@@ -5340,3 +5340,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:20:56Z] I stage my Alpine bootstrap logs and manifests for the host artifact uploader (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-28T04:03:42Z] I verify my hosted Alpine bootstrap receipt and bring the sanitizer candidate onto shared integration (#1053, #1876). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-29T20:57:13Z] I restore the standalone UTF-8 provider closure and isolate the SDLC default-budget fixture for sanitizer qualification (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T00:06:54Z] I restore the native generic-record checks, the raw map publication driver, and nominal field checks on imported globals for release qualification (#1053, #1878, #1860, #986). (task:01a274ef, by:Software Engineer/software_engineer)

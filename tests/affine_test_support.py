@@ -19,6 +19,13 @@ def compiler_routes():
             yield compiler, "nvm"
 
 
+def native_compilers():
+    compilers = [compiler for compiler, target in compiler_routes() if target == "native"]
+    if not compilers:
+        raise ValueError("I require a native compiler in NANOLANG_AFFINE_COMPILERS.")
+    return compilers
+
+
 def compile_product(compiler, target, source, output, env=None):
     command = [COMPILER_ROOT / compiler, source, "-o", output]
     if target == "nvm":

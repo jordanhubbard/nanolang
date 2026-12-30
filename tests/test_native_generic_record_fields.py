@@ -1,9 +1,9 @@
 """I execute concrete union fields without confusing classification with layout."""
 import unittest
 import re
-import subprocess
 import tempfile
 from pathlib import Path
+from tests.affine_test_support import compile_product, native_compilers
 from tests import test_affine_generic_identity as generic
 
 BOX = 'union Box<T> { Some { value: T }, None {} }\n'
@@ -14,12 +14,12 @@ class NativeGenericRecordLayout(unittest.TestCase):
         generic.GenericAffineIdentity.check(self, source, accepted, modules)
 
     def reject_type(self, source, checked_diagnostic=None):
-        for compiler in generic.COMPILERS:
+        for compiler in native_compilers():
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-record-field-type-') as directory:
                 path, output = Path(directory)/'input.nano', Path(directory)/'output'
                 path.write_text(source)
                 output.write_text('prior artifact')
-                result = subprocess.run([generic.COMPILER_ROOT/compiler, path, '-o', output], cwd=generic.ROOT, capture_output=True, text=True, timeout=120)
+                result = compile_product(compiler, "native", path, output)
                 diagnostic = result.stdout + result.stderr
                 self.assertNotEqual(result.returncode, 0, diagnostic)
                 self.assertEqual(output.read_text(), 'prior artifact')
