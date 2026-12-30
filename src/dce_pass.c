@@ -32,6 +32,7 @@ static bool has_side_effect(const ASTNode *node) {
         case AST_MODULE_QUALIFIED_CALL:
         case AST_PRINT:
         case AST_ASSERT:
+        case AST_TRY_OP:
         case AST_EFFECT_OP:
             return true;
 

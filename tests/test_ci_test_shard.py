@@ -71,6 +71,9 @@ class ShardTests(unittest.TestCase):
         weights = shard.load_weights(shard.DEFAULT_WEIGHTS)
         shards, loads = shard.plan(deps, "test-units", 6, weights)
         self.assertEqual(sorted(n for s in shards for n in s), sorted(names))
+        for target in names:
+            with self.subTest(target=target):
+                self.assertFalse(shard.closure(deps, target) & {"build", ".stage2.built"})
         biggest = max(sum(shard.estimate(n, weights) for n in g) for g in shard.groups(deps, "test-units"))
         self.assertLessEqual(max(loads) - min(loads), biggest)
 
@@ -243,14 +246,17 @@ class ShardTests(unittest.TestCase):
         rows = [dict(target="a", status="pass", seconds=3.0, exit_code=0)]
         shard.write_report(partial, "shard 1/1", rows, 3.0, 2)
 
+        # I exceed both Python's recursion limit and the decoder's C stack limit.
+        depth = max(10_000, sys.getrecursionlimit() + 1)
         for contents, message in [
             ('{"label":', "invalid timing report"),
+            ("[" * depth + "0" + "]" * depth, "invalid timing report"),
             (json.dumps(dict(label="shard 1/1", planned=2, seconds=1.0,
                              results=[dict(rows[0], exit_code=False)])), "invalid timing report"),
             (json.dumps(dict(label="shard 1/1", planned=2, seconds=1.0,
                              results=[dict(rows[0], target="c")])), "does not match my Make shard plan"),
         ]:
-            with self.subTest(message=message, contents=contents):
+            with self.subTest(message=message, prefix=contents[:80]):
                 weights.unlink(missing_ok=True)
                 invalid.write_text(contents)
                 with redirect_stdout(io.StringIO()) as out:

@@ -163,6 +163,12 @@ readback and the intended payload for job names. I confirm that `ci.yml` and
 `retirement-qualification.yml` produced their respective checks. Before applying
 a change I repeat the name check on a code PR and a documentation-only PR.
 
+I run `make -f Makefile.gnu test-ci-workflow` to compare the proposed contexts
+with the names expanded from my workflow matrices. For the owner decision I
+record the exact file digest with
+`sha256sum docs/release-gates/proposed-ruleset.json` and link the passing hosted
+receipts. I use that digest to identify the approved payload at application.
+
 I use a PR to `main` whose entire Files changed list is prose to verify the
 documentation-only path. I read the PR head SHA and use it to locate both
 `pull_request` workflow runs. I record both run URLs and check the names in

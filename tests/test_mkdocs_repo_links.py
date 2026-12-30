@@ -5,7 +5,7 @@ from __future__ import annotations
 import importlib.util
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("mkdocs_repo_links", ROOT / "scripts" / "mkdocs_repo_links.py")
@@ -51,23 +51,27 @@ class RepoLinkTests(unittest.TestCase):
         text = "[x](../no-such-file-anywhere.md)\n"
         self.assertEqual(rewrite(text), text)
 
-    def test_archived_evidence_uses_pinned_blobs_and_trees(self) -> None:
-        archive = Path("docs/evidence/archive")
-        entries = {archive: "tree", archive / "report.md": "blob"}
+    def test_archived_evidence_preserves_original_url(self) -> None:
+        path = "affine-c-seed-flow.md"
+        pin = "49e9f24abf90c28473c1c117110cdfb51d8bef7b"
         page = DOCS / "release-gates" / "README.md"
-        base = f"{HOOK.GITHUB_BASE}/"
-        pin = HOOK.EVIDENCE_REVISION
-        with patch.object(HOOK, "_evidence_entries", return_value=entries):
-            self.assertEqual(
-                rewrite("[report](../evidence/archive/report.md?plain=1#result)\n", page),
-                f"[report]({base}blob/{pin}/{archive.as_posix()}/report.md?plain=1#result)\n",
-            )
-            self.assertEqual(
-                rewrite("[archive](../evidence/archive/)\n", page),
-                f"[archive]({base}tree/{pin}/{archive.as_posix()})\n",
-            )
-            missing = "[missing](../evidence/archive/missing.md)\n"
-            self.assertEqual(rewrite(missing, page), missing)
+        target = f"../evidence/{path}?plain=1#result"
+        rewritten = urlsplit(HOOK.rewrite_target(target, page, DOCS))
+        self.assertEqual(rewritten.path, "../HISTORICAL_EVIDENCE.md")
+        self.assertEqual(
+            parse_qs(rewritten.query),
+            {"source": [f"{HOOK.GITHUB_BASE}/blob/{pin}/docs/evidence/{path}?plain=1#result"]},
+        )
+
+    def test_absolute_archived_evidence_link_preserves_original_url(self) -> None:
+        source = f"{HOOK.GITHUB_BASE}/tree/69d2c4107/docs/evidence/archive/"
+        rewritten = urlsplit(HOOK.rewrite_target(source, PAGE, DOCS))
+        self.assertEqual(rewritten.path, "HISTORICAL_EVIDENCE.md")
+        self.assertEqual(parse_qs(rewritten.query), {"source": [source]})
+
+    def test_unknown_historical_path_is_left_for_the_strict_build(self) -> None:
+        missing = "[missing](evidence/archive/missing.md)\n"
+        self.assertEqual(rewrite(missing), missing)
 
     def test_code_is_not_rewritten(self) -> None:
         text = "```md\n[x](../CONTRIBUTING.md)\n```\nUse `[x](../CONTRIBUTING.md)` here.\n"
