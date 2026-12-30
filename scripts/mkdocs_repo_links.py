@@ -10,29 +10,29 @@ MkDocs site only publishes `docs/`, so those links would be broken there and
 * a relative link to a directory inside `docs/` to that directory's
   `README.md` or `index.md` when one exists, and otherwise to its GitHub
   `tree/` URL;
-* a historical `docs/evidence/` link to the pinned pre-cleanup Git tree
-  when that tree contains the target.
+* a historical `docs/evidence/` citation to my archive-status page. I
+  carry the original GitHub URL with the link so readers can identify the
+  cited record after the history rewrite.
 
-I never rewrite a link whose target does not exist, so a genuinely broken link
-still fails the strict build. Fenced and inline code is left untouched. The
-source files are not modified.
+I check relative historical citations against a list of paths verified in the
+old Git tree. Unknown relative paths still fail the strict build. I leave
+fenced and inline code and the source files untouched.
 """
 
 from __future__ import annotations
 
 import os
 import re
-import subprocess
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 GITHUB_BASE = "https://github.com/jordanhubbard/nanolang"
 BRANCH = "main"
-# Parent of the generated-evidence cleanup (#1679).
-EVIDENCE_REVISION = "49e9f24abf90c28473c1c117110cdfb51d8bef7b"
 EVIDENCE_ROOT = Path("docs/evidence")
+EVIDENCE_CITATIONS = REPO_ROOT / "tools/docs/historical-evidence.tsv"
+EVIDENCE_PAGE = "HISTORICAL_EVIDENCE.md"
 
 # [text](target) or ![alt](target), with an optional "title". Targets with
 # spaces or nested parentheses are not used by my docs.
@@ -40,26 +40,17 @@ LINK_RE = re.compile(r"(!?\[[^\]\n]*\]\()([^)\s]+)((?:\s+\"[^\"\n]*\")?\))")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)+?\1")
 SCHEME_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
+GITHUB_EVIDENCE_RE = re.compile(
+    rf"{re.escape(GITHUB_BASE)}/(?:blob|tree)/[0-9a-f]{{7,40}}/docs/evidence(?=/|[?#]|$)"
+)
 
 
 @lru_cache(maxsize=1)
-def _evidence_entries() -> dict[Path, str]:
-    result = subprocess.run(
-        ["git", "ls-tree", "-rtz", EVIDENCE_REVISION, "--", EVIDENCE_ROOT.as_posix()],
-        cwd=REPO_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if result.returncode != 0:
-        raise RuntimeError(
-            f"I cannot read my archived evidence tree. "
-            f"Run git fetch --depth=1 --filter=blob:none origin {EVIDENCE_REVISION}."
-        )
+def _evidence_entries() -> dict[Path, tuple[str, str]]:
     entries = {}
-    for entry in result.stdout.split("\0"):
-        if entry:
-            metadata, path = entry.split("\t", 1)
-            entries[Path(path)] = metadata.split()[1]
+    for line in EVIDENCE_CITATIONS.read_text(encoding="utf-8").splitlines():
+        path, kind, revision = line.split("\t")
+        entries[Path(path)] = (kind, revision)
     return entries
 
 
@@ -67,8 +58,15 @@ def _github_url(path: Path, kind: str, revision: str, suffix: str) -> str:
     return f"{GITHUB_BASE}/{kind}/{revision}/{quote(path.as_posix())}{suffix}"
 
 
+def _evidence_url(source: str, page_src: Path, docs_dir: Path) -> str:
+    guide = Path(os.path.relpath(docs_dir / EVIDENCE_PAGE, page_src.parent))
+    return f"{guide.as_posix()}?{urlencode({'source': source})}"
+
+
 def rewrite_target(target: str, page_src: Path, docs_dir: Path) -> str:
     """Return the published form of one link target from page_src."""
+    if GITHUB_EVIDENCE_RE.match(target):
+        return _evidence_url(target, page_src, docs_dir)
     if not target or target.startswith(("#", "/")) or SCHEME_RE.match(target):
         return target
     path_part, hash_mark, fragment = target.partition("#")
@@ -81,11 +79,13 @@ def rewrite_target(target: str, page_src: Path, docs_dir: Path) -> str:
         repo_path = resolved.relative_to(REPO_ROOT)
     except ValueError:
         return target
+    if repo_path == EVIDENCE_ROOT or EVIDENCE_ROOT in repo_path.parents:
+        citation = _evidence_entries().get(repo_path)
+        if citation:
+            kind, revision = citation
+            source = _github_url(repo_path, kind, revision, suffix)
+            return _evidence_url(source, page_src, docs_dir)
     if not resolved.exists():
-        if repo_path == EVIDENCE_ROOT or EVIDENCE_ROOT in repo_path.parents:
-            kind = _evidence_entries().get(repo_path)
-            if kind in ("blob", "tree"):
-                return _github_url(repo_path, kind, EVIDENCE_REVISION, suffix)
         return target
     inside_docs = resolved == docs_dir or docs_dir in resolved.parents
     if inside_docs and resolved.is_file():
