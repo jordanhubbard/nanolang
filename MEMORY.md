@@ -20,7 +20,7 @@
 - Custom VM backend (NanoISA) with process-isolated FFI
 - Core semantics mechanically verified in Coq (zero axioms)
 - Self-hosting compiler (bootstraps itself)
-- Mandatory shadow tests for every function
+- My project policy requires useful shadows for new and changed named functions, with documented exemptions
 - Dual notation (prefix and infix operators)
 - Designed specifically for LLM code generation
 
@@ -204,7 +204,7 @@ Separate from the bootstrap, the build system also validates self-hosted compone
 1. **One canonical form per construct** — no ambiguity for LLMs
 2. **Explicit types at boundaries** — function parameters and returns are annotated; `let` may infer a local type only where it is unambiguous; no implicit conversions
 3. **Immutable by default** — `mut` keyword required for mutability
-4. **Mandatory shadow tests** — every function must have tests
+4. **Shadow policy** — add useful tests for new and changed named functions
 5. **Dual notation for operators** — both prefix `(+ a b)` and infix `a + b`
 6. **Prefix notation for function calls** — always `(f x y)`, never `f(x, y)`
 7. **Equal precedence** — all infix operators have equal precedence, left-to-right
@@ -333,13 +333,15 @@ shadow name {
 }
 ```
 
-Every function MUST have a shadow test. Only exception: `extern` functions.
-Shadow tests run when the compiled binary executes.
+My compiler normally warns when a shadow is missing. I run selected shadows
+before publishing executable output. Source-only C emission skips execution.
+See [my canonical style](docs/CANONICAL_STYLE.md#shadows-enforcement-and-policy)
+for compiler exemptions and project policy.
 
 ### 5.6 Control Flow
 
 ```nano
-# If-else (else branch is required)
+# If statement with an optional else branch
 if condition {
     # then
 } else {
@@ -1216,7 +1218,7 @@ shadow divide {
 ### Design Limitations (by choice)
 
 - All infix operators have equal precedence (use parens)
-- `else` branch required on all `if` statements
+- I allow `if` statements with or without `else`. An `if` expression needs both branches.
 - Local type inference only (`let x = 42`); function signatures stay explicit
 - No implicit conversions
 - No operator overloading
@@ -1256,8 +1258,8 @@ Before generating NanoLang code, verify:
 
 - [ ] All functions have shadow tests
 - [ ] Operators use prefix `(+ a b)` or infix `a + b` (both valid)
-- [ ] All variables have explicit types: `let x: int = 5`
-- [ ] All if statements have else branches
+- [ ] Local types are unambiguous or annotated
+- [ ] Each `if` expression has both branches
 - [ ] Mutable variables declared with `let mut`
 - [ ] Function parameters have type annotations
 - [ ] Function return type is specified

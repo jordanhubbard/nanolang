@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "test_stream_redirect.h"
 
 #define TEST(name) printf("  Testing %s...", #name); test_##name(); printf(" ✓\n")
 #define ASSERT(cond) \
@@ -26,19 +27,6 @@ char **g_argv = NULL;
 char g_project_root[4096] = ".";
 const char *get_project_root(void) { return g_project_root; }
 
-/* Helper: suppress stderr during expected-error paths */
-static FILE *s_orig_stderr = NULL;
-static void suppress_stderr(void) {
-    fflush(stderr);
-    s_orig_stderr = stderr;
-    stderr = fopen("/dev/null", "w");
-}
-static void restore_stderr(void) {
-    if (stderr && stderr != s_orig_stderr) fclose(stderr);
-    stderr = s_orig_stderr;
-    s_orig_stderr = NULL;
-}
-
 /* ============================================================================
  * Tests
  * ============================================================================ */
@@ -50,9 +38,9 @@ void test_ffi_init_and_cleanup(void) {
 }
 
 void test_ffi_init_verbose(void) {
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool ok = ffi_init(true);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(ok);
     ffi_cleanup();
 }
@@ -73,9 +61,9 @@ void test_ffi_is_available_before_init(void) {
 void test_ffi_load_nonexistent_module(void) {
     ffi_init(false);
     Environment *env = create_environment();
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool loaded = ffi_load_module("nonexistent_mod", "/nonexistent/path/mod.so", env, false);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     /* Should return false for a non-existent path, not crash */
     ASSERT(!loaded);
     free_environment(env);
@@ -85,9 +73,9 @@ void test_ffi_load_nonexistent_module(void) {
 void test_ffi_load_null_args(void) {
     ffi_init(false);
     Environment *env = create_environment();
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     bool loaded = ffi_load_module(NULL, "/some/path.so", env, false);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     ASSERT(!loaded);
     free_environment(env);
     ffi_cleanup();
@@ -97,9 +85,9 @@ void test_ffi_call_extern_no_module(void) {
     ffi_init(false);
     Environment *env = create_environment();
     /* Calling a function from an unloaded module should fail gracefully */
-    suppress_stderr();
+    int saved_stderr = test_suppress_stream(stderr);
     Value result = ffi_call_extern("nonexistent_fn", NULL, 0, NULL, env);
-    restore_stderr();
+    test_restore_stream(stderr, saved_stderr);
     (void)result; /* Should not crash */
     free_environment(env);
     ffi_cleanup();

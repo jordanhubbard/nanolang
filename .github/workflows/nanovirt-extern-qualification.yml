@@ -12,6 +12,7 @@ on:
       - 'src/nanovirt/codegen.c'
       - 'src/runtime/shadow_observation.h'
       - 'src/runtime/shadow_timeout.h'
+      - 'src/typechecker.c'
   workflow_dispatch:
 
 permissions:

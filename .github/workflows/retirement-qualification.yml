@@ -78,14 +78,14 @@ jobs:
         run: |
           ./scripts/ci-apt-install.sh build-essential pkg-config libssl-dev libffi-dev \
             libsqlite3-dev libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev \
-            libsdl2-ttf-dev libutf8proc-dev
+            libsdl2-ttf-dev libutf8proc-dev zstd
 
       - name: Install Darwin dependencies
         if: runner.os == 'macOS'
         timeout-minutes: 20
         run: |
           ./scripts/ci-brew-install.sh llvm pkg-config openssl sqlite sdl2 \
-            sdl2_image sdl2_mixer sdl2_ttf utf8proc
+            sdl2_image sdl2_mixer sdl2_ttf utf8proc zstd
           # I expose the installed keg-only header to my declared constant search path.
           sqlite_header="$(brew --prefix)/include/sqlite3.h"
           if [[ ! -e "$sqlite_header" ]]; then
@@ -178,6 +178,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
+      - name: Qualify imported globals
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
+        timeout-minutes: 40
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu CC="${CC:-cc}" test-public-global-declarations \
+            test-cseed-global-identity test-cseed-imported-globals test-cseed-native-imported-globals \
+            test-eval-global-bindings test-selfhost-imported-globals \
+            2>&1 | tee .test_output/retirement/imported-globals.log
+
       - name: Qualify C-header integers through all three compilers
         if: matrix.corpus == 'retirement' && (!inputs.affine_only || inputs.headers_only)
         timeout-minutes: 40
@@ -188,6 +198,16 @@ jobs:
               shasum -a 256 bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm &&
               make -f Makefile.gnu CC="${CC:-cc}" test-header-constant-functions test-selfhost-header-constants
           } 2>&1 | tee .test_output/retirement/header-constants.log
+
+      - name: Qualify scalar and wildcard match guards
+        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
+        timeout-minutes: 60
+        env:
+          TMPDIR: ${{ github.workspace }}/.test_output/retirement
+        run: |
+          set -o pipefail
+          make -f Makefile.gnu CC="${CC:-cc}" test-canonical-match-guards test-nanoisa-match-guards \
+            2>&1 | tee .test_output/retirement/match-guards.log
 
       - name: Qualify complete File parser retirement
         if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
@@ -207,15 +227,6 @@ jobs:
           set -o pipefail
           make -f Makefile.gnu CC="${CC:-cc}" test-selfhost-native-array-slice test-selfhost-array-literal-context \
             test-native-array-identity 2>&1 | tee .test_output/retirement/array-slice.log
-
-      - name: Qualify imported globals
-        if: matrix.corpus == 'retirement' && !inputs.affine_only && !inputs.headers_only
-        timeout-minutes: 40
-        run: |
-          set -o pipefail
-          make -f Makefile.gnu CC="${CC:-cc}" test-public-global-declarations \
-            test-cseed-global-identity test-cseed-imported-globals test-selfhost-imported-globals \
-            2>&1 | tee .test_output/retirement/imported-globals.log
 
       - name: Qualify affine identity with sanitized native products
         if: matrix.corpus == 'retirement' && !inputs.headers_only

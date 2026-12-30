@@ -5335,3 +5335,21 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
+- [2026-12-29T21:54:06Z] I preserve my NanoVirt return stack when a record value arm exits early (#1710). (task:01a28ce1, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:02Z] I restore my C test harnesses’ standard stream destinations after suppression and diagnostic capture (#1888). (task:01a2bb37, by:Software Engineer/software_engineer)
+- [2026-12-29T21:30:57Z] I record my v5.1.0 non-GA rebuild and keep installer re-verification out of Hub publication (#1699). (task:01a28a0f, by:Software Engineer/software_engineer)
+- [2026-12-29T21:52:47Z] I check callable return and empty static array teardown in my standalone interpreter (#1709). (task:01a28ca7, by:Software Engineer/software_engineer)
+- My C seed recognizes its built-in native array shims. The guide's
+  `std/fs.walkdir` call runs with ABI 2, and I still check the markers of
+  independently compiled foreign providers (#1769).
+then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I also built all
+194 on each of those platforms and Windows ARM64 at `bd3e4c477517` and
+verified the aggregate receipt. I require another passing receipt at the
+landed release commit (#1750).
+[Four-platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139)
+- [2026-12-29T21:45:56Z] I print structs and union variants with their source names across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-29T21:56:05Z] I keep source record names inside array fields across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
+- [2026-12-30T01:12:17Z] I report missing retained source and producer results before restoring my sanitizer aggregate checkout. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
