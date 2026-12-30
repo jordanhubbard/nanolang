@@ -3823,8 +3823,21 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                     );
                     return TYPE_UNKNOWN;
                 }
-                Type left = check_expression(expr->as.prefix_op.args[0], env);
-                Type right = check_expression(expr->as.prefix_op.args[1], env);
+                ASTNode *left_expr = expr->as.prefix_op.args[0];
+                ASTNode *right_expr = expr->as.prefix_op.args[1];
+                Type left = check_expression(left_expr, env);
+                Type right = check_expression(right_expr, env);
+
+                /* I also represent named opaque handles as TYPE_STRUCT. */
+                if (left == TYPE_UNION || right == TYPE_UNION ||
+                    left == TYPE_OPEN_RECORD || right == TYPE_OPEN_RECORD ||
+                    (left == TYPE_STRUCT && !env_get_opaque_type(env, get_struct_type_name(left_expr, env))) ||
+                    (right == TYPE_STRUCT && !env_get_opaque_type(env, get_struct_type_name(right_expr, env)))) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                                       "I do not support == or != on structs or tagged unions.",
+                                       "Compare fields explicitly. Use match to inspect union variants.");
+                    return TYPE_BOOL;
+                }
 
                 /* Allow comparing opaque types with int (for null checks) */
                 bool types_ok = types_match(left, right);
