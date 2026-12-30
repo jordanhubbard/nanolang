@@ -5368,6 +5368,6 @@ landed release commit (#1750).
 - [2026-12-30T06:33:29Z] I preserve my Windows service-shadow timeout after terminating the worker's Job Object. (task:01a28e1e, by:Software Engineer/software_engineer)
 - [2026-12-29T23:21:29Z] I bind both field projections to their infix operands in my C and self-hosted parsers (#1891). (task:01a2c3cc, by:Software Engineer/software_engineer)
 - [2026-12-30T06:10:09Z] I carry the NanoVM opaque foreign-argument guard into PR #1168 and check direct, isolated, and C AOT boundary behavior (#1744). (task:01a29605, by:Software Engineer/software_engineer)
-- [2026-12-30T08:39:55Z] I bind record-list helpers to the record declared in their module and pass the original sanitizer fixture assertions (#1757, #1248). (task:01a29a36, by:Software Engineer/software_engineer)
+- [2026-12-30T08:48:38Z] I verify record-spread cleanup with a missing-brace regression and the original u8 field-context tests under leak detection (#1765). (task:01a2a150, by:Software Engineer/software_engineer)
 - [2026-12-30T08:37:55Z] I bind my release PR sanitizer verdict and squash merge to the pushed release commit (#1755). (task:01a2981a, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
