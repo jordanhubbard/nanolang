@@ -72,6 +72,9 @@ int nvm_shape_convert(NvmShapeGraph *graph, NvmShapeId source, NvmShapeId target
  * storage resolves. Its exact payload cannot widen the producer or the use,
  * and an unresolved producer leaves the use unconstrained (#1626). */
 int nvm_shape_checked_payload(NvmShapeGraph *graph, NvmShapeId source, NvmShapeId target);
+/* I keep a projected array in its optional carrier unless its use requires
+ * an array view. Exact producer storage still flows to the projection. */
+int nvm_shape_project_array(NvmShapeGraph *graph, NvmShapeId source, NvmShapeId target);
 /* I separate optional scalar reads from exact element storage, even when
  * the element kind becomes known only through later record conversions. */
 int nvm_shape_array_read(NvmShapeGraph *graph, NvmShapeId element, NvmShapeId result);
