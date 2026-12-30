@@ -2599,6 +2599,155 @@ static ASTNode *parse_if_expression(Stage1Parser *p) {
     return node;
 }
 
+static ASTNode *parse_projections(Stage1Parser *p, ASTNode *expr) {
+    /* Handle field access or union construction:
+     * - obj.field -> field access
+     * - UnionName.Variant { ... } -> union construction
+     * - tuple.0, tuple.1 -> tuple index access
+     */
+    while (match(p, TOKEN_DOT)) {
+        Token *dot_tok = current_token(p);
+        if (!dot_tok) {
+            parser_error(p, 0, 0, "Error: Stage1Parser reached invalid state (NULL token) in field access\n");
+            free_ast(expr);
+            return NULL;
+        }
+        int line = dot_tok->line;
+        int column = dot_tok->column;
+        advance(p);  /* consume '.' */
+
+        /* Check if this is a tuple index: tuple.0, tuple.1, etc. */
+        if (match(p, TOKEN_NUMBER)) {
+            Token *num_tok = current_token(p);
+            int index = (int)atoll(num_tok->value);
+            advance(p);  /* consume number */
+
+            /* Create tuple index node */
+            ASTNode *index_node = create_node(AST_TUPLE_INDEX, line, column);
+            index_node->as.tuple_index.tuple = expr;
+            index_node->as.tuple_index.index = index;
+            expr = index_node;
+            continue;
+        }
+
+        if (!match(p, TOKEN_IDENTIFIER)) {
+            Token *err_tok = current_token(p);
+            if (err_tok) {
+                parser_error(p, err_tok->line, err_tok->column, "Error at line %d, column %d: Expected field name, variant name, or tuple index after '.'\n",
+                        err_tok->line, err_tok->column);
+            } else {
+                parser_error(p, 0, 0, "Error: Stage1Parser reached invalid state (NULL token) after '.'\n");
+            }
+            free_ast(expr);
+            return NULL;
+        }
+
+        Token *field_tok = current_token(p);
+        if (!field_tok || !field_tok->value) {
+            parser_error(p, field_tok ? field_tok->line : 0, field_tok ? field_tok->column : 0, "Error at line %d, column %d: Invalid field/variant token\n",
+                    field_tok ? field_tok->line : 0, field_tok ? field_tok->column : 0);
+            free_ast(expr);
+            return NULL;
+        }
+        char *field_or_variant = strdup(field_tok->value);
+        if (!field_or_variant) {
+            parser_error(p, 0, 0, "Error: Failed to allocate memory for field/variant name\n");
+            free_ast(expr);
+            return NULL;
+        }
+        advance(p);
+
+        /* Check if this is union construction: UnionName.Variant { ... } */
+        /* Union names should start with uppercase by convention, and we need both
+         * the union name and variant name to be identifiers (not field access) */
+        bool looks_like_union = (expr->type == AST_IDENTIFIER &&
+                                 expr->as.identifier &&
+                                 expr->as.identifier[0] >= 'A' &&
+                                 expr->as.identifier[0] <= 'Z' &&
+                                 field_or_variant &&
+                                 field_or_variant[0] >= 'A' &&
+                                 field_or_variant[0] <= 'Z');
+
+        if (match(p, TOKEN_LBRACE) && looks_like_union) {
+            /* This is union construction */
+            char *union_name = expr->as.identifier;
+            char *variant_name = field_or_variant;
+
+            advance(p);  /* consume '{' */
+
+            /* Parse variant fields */
+            int capacity = 4;
+            int count = 0;
+            char **field_names = malloc(sizeof(char*) * capacity);
+            ASTNode **field_values = malloc(sizeof(ASTNode*) * capacity);
+
+            while (!match(p, TOKEN_RBRACE) && !match(p, TOKEN_EOF)) {
+                if (count >= capacity) {
+                    capacity *= 2;
+                    field_names = realloc(field_names, sizeof(char*) * capacity);
+                    field_values = realloc(field_values, sizeof(ASTNode*) * capacity);
+                }
+
+                /* Parse field name */
+                if (!match(p, TOKEN_IDENTIFIER)) {
+                    parser_error(p, current_token(p)->line, current_token(p)->column, "Error at line %d, column %d: Expected field name in union construction\n",
+                            current_token(p)->line, current_token(p)->column);
+                    break;
+                }
+                field_names[count] = strdup(current_token(p)->value);
+                advance(p);
+
+                /* Expect colon */
+                if (!expect(p, TOKEN_COLON, "Expected ':' after field name")) {
+                    free(field_names[count]);
+                    break;
+                }
+
+                /* Parse field value */
+                field_values[count] = parse_expression(p);
+                count++;
+
+                /* Optional comma */
+                if (match(p, TOKEN_COMMA)) {
+                    advance(p);
+                }
+            }
+
+            if (!expect(p, TOKEN_RBRACE, "Expected '}' after union fields")) {
+                free_ast(expr);
+                free(variant_name);
+                for (int i = 0; i < count; i++) {
+                    free(field_names[i]);
+                    free_ast(field_values[i]);
+                }
+                free(field_names);
+                free(field_values);
+                return NULL;
+            }
+
+            /* Create union construction node */
+            ASTNode *union_construct = create_node(AST_UNION_CONSTRUCT, line, column);
+            union_construct->as.union_construct.union_name = strdup(union_name);
+            union_construct->as.union_construct.variant_name = variant_name;
+            union_construct->as.union_construct.field_names = field_names;
+            union_construct->as.union_construct.field_values = field_values;
+            union_construct->as.union_construct.field_count = count;
+
+            /* Free the original identifier node */
+            free_ast(expr);
+            expr = union_construct;
+        } else {
+            /* Regular field access */
+            ASTNode *field_access = create_node(AST_FIELD_ACCESS, line, column);
+            field_access->as.field_access.object = expr;
+            field_access->as.field_access.field_name = field_or_variant;
+            expr = field_access;
+        }
+    }
+
+    return expr;
+}
+
 /* Parse expression */
 static ASTNode *parse_expression(Stage1Parser *p) {
     /* Recursion depth guard */
@@ -2642,151 +2791,11 @@ static ASTNode *parse_expression(Stage1Parser *p) {
         return NULL;
     }
     
-    /* Outer loop handles both postfix (dot-access) and infix binary operators.
-     * For each iteration: first consume all dot-access on expr, then check
-     * for infix binary operator. If found, parse right operand and loop again.
-     */
+    /* I finish each operand's projections before folding an infix operator. */
     for (;;) {
-        /* Handle field access or union construction:
-         * - obj.field -> field access
-         * - UnionName.Variant { ... } -> union construction
-         * - tuple.0, tuple.1 -> tuple index access
-         */
-        while (match(p, TOKEN_DOT)) {
-            Token *dot_tok = current_token(p);
-            if (!dot_tok) {
-                parser_error(p, 0, 0, "Error: Stage1Parser reached invalid state (NULL token) in field access\n");
-                p->recursion_depth--;
-                return expr;
-            }
-            int line = dot_tok->line;
-            int column = dot_tok->column;
-            advance(p);  /* consume '.' */
-
-            /* Check if this is a tuple index: tuple.0, tuple.1, etc. */
-            if (match(p, TOKEN_NUMBER)) {
-                Token *num_tok = current_token(p);
-                int index = (int)atoll(num_tok->value);
-                advance(p);  /* consume number */
-
-                /* Create tuple index node */
-                ASTNode *index_node = create_node(AST_TUPLE_INDEX, line, column);
-                index_node->as.tuple_index.tuple = expr;
-                index_node->as.tuple_index.index = index;
-                expr = index_node;
-                continue;
-            }
-
-            if (!match(p, TOKEN_IDENTIFIER)) {
-                Token *err_tok = current_token(p);
-                if (err_tok) {
-                    parser_error(p, err_tok->line, err_tok->column, "Error at line %d, column %d: Expected field name, variant name, or tuple index after '.'\n",
-                            err_tok->line, err_tok->column);
-                } else {
-                    parser_error(p, 0, 0, "Error: Stage1Parser reached invalid state (NULL token) after '.'\n");
-                }
-                p->recursion_depth--;
-                return expr;
-            }
-
-            Token *field_tok = current_token(p);
-            if (!field_tok || !field_tok->value) {
-                parser_error(p, field_tok ? field_tok->line : 0, field_tok ? field_tok->column : 0, "Error at line %d, column %d: Invalid field/variant token\n",
-                        field_tok ? field_tok->line : 0, field_tok ? field_tok->column : 0);
-                return expr;
-            }
-            char *field_or_variant = strdup(field_tok->value);
-            if (!field_or_variant) {
-                parser_error(p, 0, 0, "Error: Failed to allocate memory for field/variant name\n");
-                return expr;
-            }
-            advance(p);
-
-            /* Check if this is union construction: UnionName.Variant { ... } */
-            /* Union names should start with uppercase by convention, and we need both
-             * the union name and variant name to be identifiers (not field access) */
-            bool looks_like_union = (expr->type == AST_IDENTIFIER &&
-                                     expr->as.identifier &&
-                                     expr->as.identifier[0] >= 'A' &&
-                                     expr->as.identifier[0] <= 'Z' &&
-                                     field_or_variant &&
-                                     field_or_variant[0] >= 'A' &&
-                                     field_or_variant[0] <= 'Z');
-
-            if (match(p, TOKEN_LBRACE) && looks_like_union) {
-                /* This is union construction */
-                char *union_name = expr->as.identifier;
-                char *variant_name = field_or_variant;
-
-                advance(p);  /* consume '{' */
-
-                /* Parse variant fields */
-                int capacity = 4;
-                int count = 0;
-                char **field_names = malloc(sizeof(char*) * capacity);
-                ASTNode **field_values = malloc(sizeof(ASTNode*) * capacity);
-
-                while (!match(p, TOKEN_RBRACE) && !match(p, TOKEN_EOF)) {
-                    if (count >= capacity) {
-                        capacity *= 2;
-                        field_names = realloc(field_names, sizeof(char*) * capacity);
-                        field_values = realloc(field_values, sizeof(ASTNode*) * capacity);
-                    }
-
-                    /* Parse field name */
-                    if (!match(p, TOKEN_IDENTIFIER)) {
-                        parser_error(p, current_token(p)->line, current_token(p)->column, "Error at line %d, column %d: Expected field name in union construction\n",
-                                current_token(p)->line, current_token(p)->column);
-                        break;
-                    }
-                    field_names[count] = strdup(current_token(p)->value);
-                    advance(p);
-
-                    /* Expect colon */
-                    if (!expect(p, TOKEN_COLON, "Expected ':' after field name")) {
-                        break;
-                    }
-
-                    /* Parse field value */
-                    field_values[count] = parse_expression(p);
-                    count++;
-
-                    /* Optional comma */
-                    if (match(p, TOKEN_COMMA)) {
-                        advance(p);
-                    }
-                }
-
-                if (!expect(p, TOKEN_RBRACE, "Expected '}' after union fields")) {
-                    free(union_name);
-                    free(variant_name);
-                    for (int i = 0; i < count; i++) {
-                        free(field_names[i]);
-                        free_ast(field_values[i]);
-                    }
-                    free(field_names);
-                    free(field_values);
-                    return NULL;
-                }
-
-                /* Create union construction node */
-                ASTNode *union_construct = create_node(AST_UNION_CONSTRUCT, line, column);
-                union_construct->as.union_construct.union_name = strdup(union_name);
-                union_construct->as.union_construct.variant_name = variant_name;
-                union_construct->as.union_construct.field_names = field_names;
-                union_construct->as.union_construct.field_values = field_values;
-                union_construct->as.union_construct.field_count = count;
-
-                /* Free the original identifier node */
-                free_ast(expr);
-                expr = union_construct;
-            } else {
-                /* Regular field access */
-                ASTNode *field_access = create_node(AST_FIELD_ACCESS, line, column);
-                field_access->as.field_access.object = expr;
-                field_access->as.field_access.field_name = field_or_variant;
-                expr = field_access;
-            }
+        expr = parse_projections(p, expr);
+        if (!expr) {
+            break;
         }
 
         /* Check for ? try-propagate operator: expr? */
@@ -2854,7 +2863,7 @@ static ASTNode *parse_expression(Stage1Parser *p) {
             continue;
         }
 
-        /* Check for infix binary operator: expr op primary */
+        /* Fold infix operators from left to right. */
         {
             Token *cur = current_token(p);
             if (cur && is_infix_binary_op(cur->token_type)) {
@@ -2869,6 +2878,13 @@ static ASTNode *parse_expression(Stage1Parser *p) {
                             op_line, op_col);
                     p->recursion_depth--;
                     return expr;
+                }
+
+                right = parse_projections(p, right);
+                if (!right) {
+                    free_ast(expr);
+                    expr = NULL;
+                    break;
                 }
 
                 /* Create binary operation node (reuses AST_PREFIX_OP) */
