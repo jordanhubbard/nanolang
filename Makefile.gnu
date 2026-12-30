@@ -1219,9 +1219,13 @@ $(NANO_DISPATCH_TEST_DIR)/vm_goto $(NANO_DISPATCH_TEST_DIR)/vm_switch: $(NANOVM_
 	$(CC) $(NANO_DISPATCH_FLAGS) -o $@ $(subst $(OBJ_DIR)/nanovm/vm.o,$@.o,$(NANOVM_OBJECTS)) $(NANO_VM_LINK_INPUTS) $(NL_WIN_FFI_LINK) $(LDFLAGS) $(EXPORT_DYNAMIC_LDFLAGS)
 endif
 
-nano_vmd: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o | bin
-	$(CC) $(CFLAGS) -o bin/$@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
-		$(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o $(LDFLAGS) -lpthread
+nano_vmd: $(BIN_DIR)/nano_vmd$(EXE)
+
+NANO_WORKER_OBJECTS = $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(filter-out $(NL_WIN_FFI_OBJECTS),$(RUNTIME_OBJECTS))
+
+$(BIN_DIR)/nano_vmd$(EXE): $(NANO_WORKER_OBJECTS) $(VMD_OBJECTS) $(OBJ_DIR)/nanovm/vmd_main.o $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $(NANO_WORKER_OBJECTS) $(VMD_OBJECTS) \
+		$(OBJ_DIR)/nanovm/vmd_main.o $(NL_WIN_FFI_LINK) $(LDFLAGS) -lpthread
 
 $(OBJ_DIR)/nanovm/main.o: $(NANOVM_DIR)/main.c $(NANOVM_DIR)/vm.h $(NANOVM_DIR)/vm_ffi.h $(NANOVM_DIR)/vmd_client.h | $(OBJ_DIR)/nanovm
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -1230,9 +1234,11 @@ $(OBJ_DIR)/nanovm/vmd_main.o: $(NANOVM_DIR)/vmd_main.c $(NANOVM_DIR)/vmd_server.
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # ── Co-Process FFI (nano_cop) ────────────────────────────────────────────────
-nano_cop: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(OBJ_DIR)/nanovm/cop_main.o | bin
-	$(CC) $(CFLAGS) -o bin/$@ $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) \
-		$(OBJ_DIR)/nanovm/cop_main.o $(LDFLAGS)
+nano_cop: $(BIN_DIR)/nano_cop$(EXE)
+
+$(BIN_DIR)/nano_cop$(EXE): $(NANO_WORKER_OBJECTS) $(OBJ_DIR)/nanovm/cop_main.o $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $(NANO_WORKER_OBJECTS) \
+		$(OBJ_DIR)/nanovm/cop_main.o $(NL_WIN_FFI_LINK) $(LDFLAGS)
 
 $(OBJ_DIR)/nanovm/cop_main.o: $(NANOVM_DIR)/cop_main.c $(NANOVM_DIR)/cop_protocol.h $(NANOVM_DIR)/vm_ffi.h | $(OBJ_DIR)/nanovm
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -1320,6 +1326,18 @@ test-units: test-cop-lifecycle-harness
 test-cop-lifecycle: nano_vm nano_virt nano_vmd nano_cop $(OBJ_DIR)/test_cop_lifecycle
 	@echo "Running co-process lifecycle tests..."
 	@scripts/test_cop_lifecycle.sh
+
+ifeq ($(NL_WINDOWS),1)
+$(BIN_DIR)/test_windows_cop.exe: tests/nanovm/test_windows_cop.c $(NANO_WORKER_OBJECTS) $(NL_WIN_FFI_IMPORT) $(NL_WIN_FFI_DLL) | $(BIN_DIR)
+	$(CC) $(CFLAGS) -UNDEBUG -o $@ $< $(NANO_WORKER_OBJECTS) $(NL_WIN_FFI_LINK) $(LDFLAGS)
+
+$(OBJ_DIR)/windows_cop_fixture.dll: tests/nanovm/windows_cop_fixture.c | $(OBJ_DIR)
+	$(CC) -std=c99 -Wall -Wextra -Werror -shared -o $@ $<
+
+.PHONY: test-windows-runtime-processes
+test-windows-runtime-processes: nano_virt nano_vm nano_cop nano_vmd test-service-shadows $(BIN_DIR)/test_windows_cop.exe $(OBJ_DIR)/windows_cop_fixture.dll
+	python3 tests/windows_runtime_processes.py $(BIN_DIR) $(OBJ_DIR)/windows_cop_fixture.dll
+endif
 
 # Differential testing: Coq-extracted reference interpreter vs NanoVM
 .PHONY: test-differential
@@ -2060,7 +2078,7 @@ test-websocket-bindings: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_websocket_bindings
 
 .PHONY: test-websocket-artifacts
-test-websocket-artifacts: nvm2c nano_virt nano_vm $(BIN_DIR)/nanoisa
+test-websocket-artifacts: nvm2c nvm2c-runtime nano_virt nano_vm $(BIN_DIR)/nanoisa $(BIN_DIR)/nano-resolver
 	NANO_NATIVE_TEST_CC="$(CC)" LDFLAGS="$(LDFLAGS)" python3 -m unittest -v tests.test_websocket_artifacts.WebSocketArtifacts
 
 test-units: test-nsi-websocket-protocol test-websocket-client test-websocket-transport test-websocket-values test-websocket-bindings test-websocket-artifacts
@@ -3698,6 +3716,7 @@ test-quick: build test-empty-record-array-fields test-nominal-record-array-contr
 	@$(MAKE) --no-print-directory check-stdlib-docs
 	@$(MAKE) --no-print-directory test-forth-gforth-diff
 	@$(MAKE) --no-print-directory test-affine-selfhost
+	@$(MAKE) --no-print-directory test-projected-operands
 	@$(MAKE) --no-print-directory test-wrapper-packaged-interpreter
 	@$(MAKE) --no-print-directory test-forth-jackson
 	@$(MAKE) --no-print-directory test-scheme
@@ -3766,6 +3785,11 @@ test-units: test-cseed-extern-unsafe-context
 test-parser-parenthesized: $(COMPILER_C)
 	$(COMPILER_C) tests/parser_parenthesized.nano -o $(BIN_DIR)/parser_parenthesized_test
 	$(BIN_DIR)/parser_parenthesized_test
+
+.PHONY: test-projected-operands
+test-projected-operands: bootstrap3 nano_virt nano_vm
+	@python3 -m unittest -v tests.test_projected_operands
+test-units: test-projected-operands
 
 .PHONY: test-parser-recovery
 test-parser-recovery: $(COMPILER_C) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
@@ -6971,10 +6995,10 @@ test-service-lowering-nano: $(OBJ_DIR)/test_service_lowering $(BIN_DIR)/nano_vir
 test-units: test-service-wire test-service-lowering-nano test-service-shadows
 
 .PHONY: test-service-shadows
-$(OBJ_DIR)/test_service_shadows: tests/test_service_shadows.c src/runtime/service_shadows.c src/runtime/service_shadows.h src/runtime/service_policy.h src/runtime/shadow_timeout.h | $(OBJ_DIR)
-	$(CC) $(CFLAGS) -o $@ tests/test_service_shadows.c src/runtime/service_shadows.c
-test-service-shadows: $(OBJ_DIR)/test_service_shadows
-	./$(OBJ_DIR)/test_service_shadows
+$(OBJ_DIR)/test_service_shadows$(EXE): tests/test_service_shadows.c src/runtime/service_shadows.c src/runtime/service_shadows.h src/runtime/service_policy.h src/runtime/shadow_timeout.h $(NL_WIN_COMPAT_LIB) | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $@ tests/test_service_shadows.c src/runtime/service_shadows.c $(if $(NL_WINDOWS),$(LDFLAGS))
+test-service-shadows: $(OBJ_DIR)/test_service_shadows$(EXE)
+	$(OBJ_DIR)/test_service_shadows$(EXE)
 $(OBJ_DIR)/test_native_compile_clock: tests/test_native_compile_clock.c src/runtime/native_compile.h | $(OBJ_DIR)
 	$(CC) $(CFLAGS) -o $@ tests/test_native_compile_clock.c
 test-native-compile-clock: $(OBJ_DIR)/test_native_compile_clock
@@ -8009,6 +8033,12 @@ test-native-c-keyword-fields: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	python3 -m unittest -v tests.test_native_c_keyword_fields
 
 test-units: test-native-c-keyword-fields
+
+.PHONY: test-result-try-parity
+test-result-try-parity: $(COMPILER_C) nano_virt nano_vm
+	python3 -m unittest -v tests.test_result_try_parity
+
+test-quick test-units: test-result-try-parity
 
 .PHONY: test-native-result-string-equality
 test-native-result-string-equality: $(COMPILER_C) nano_virt nano_vm

@@ -1336,6 +1336,71 @@ TEST(builtin_file_read_owns_text) {
     vm_ffi_shutdown();
 }
 
+TEST(builtin_get_argv_typed_dispatch) {
+    char *saved_argv[] = {"nanoc_seed.nvm", "--emit-nvm", "", "-o", "out.nvm"};
+    int prev_argc = g_argc;
+    char **prev_argv = g_argv;
+    g_argc = (int)(sizeof(saved_argv) / sizeof(saved_argv[0]));
+    g_argv = saved_argv;
+
+    vm_ffi_init();
+    VmHeap heap;
+    vm_heap_init(&heap);
+
+    NvmModule *module = nvm_module_new();
+    ASSERT(module);
+    uint32_t library = nvm_add_string(module, "", 0);
+    uint32_t symbol = nvm_add_string(module, "get_argv", sizeof("get_argv") - 1);
+    uint8_t int_tag = TAG_INT;
+    uint8_t str_tag = TAG_STRING;
+    uint32_t good = nvm_add_import(module, library, symbol, 1, TAG_STRING, &int_tag);
+    uint32_t bad_param = nvm_add_import(module, library, symbol, 1, TAG_STRING, &str_tag);
+    uint32_t bad_return = nvm_add_import(module, library, symbol, 1, TAG_INT, &int_tag);
+    ASSERT(good != UINT32_MAX && bad_param != UINT32_MAX && bad_return != UINT32_MAX);
+
+    const struct {
+        int64_t index;
+        const char *expected;
+    } cases[] = {
+        {-1, ""},
+        {0, "nanoc_seed.nvm"},
+        {1, "--emit-nvm"},
+        {2, ""},
+        {3, "-o"},
+        {4, "out.nvm"},
+        {5, ""},
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(cases[0]); i++) {
+        NanoValue arg = val_int(cases[i].index);
+        NanoValue result = val_void();
+        char error[256] = {0};
+        ASSERT(vm_ffi_call(module, good, &arg, 1, &result, &heap, error, sizeof error));
+        ASSERT(result.tag == TAG_STRING && result.as.string);
+        ASSERT_EQ(strcmp(vmstring_cstr(result.as.string), cases[i].expected), 0);
+        vm_release(&heap, result);
+        ASSERT_EQ(heap.stats.num_objects, 0);
+    }
+
+    NanoValue wrong_arg = val_string(vm_string_new(&heap, "0", 1));
+    NanoValue result = val_void();
+    char error[256] = {0};
+    ASSERT(!vm_ffi_call(module, good, &wrong_arg, 1, &result, &heap, error, sizeof error));
+    ASSERT(strstr(error, "command-line argument lookup") != NULL);
+    ASSERT(!vm_ffi_call(module, bad_param, &wrong_arg, 1, &result, &heap, error, sizeof error));
+    ASSERT(strstr(error, "command-line argument lookup") != NULL);
+    NanoValue int_arg = val_int(0);
+    ASSERT(!vm_ffi_call(module, bad_return, &int_arg, 1, &result, &heap, error, sizeof error));
+    ASSERT(strstr(error, "command-line argument lookup") != NULL);
+    vm_release(&heap, wrong_arg);
+    ASSERT_EQ(heap.stats.num_objects, 0);
+
+    vm_heap_destroy(&heap);
+    nvm_module_free(module);
+    vm_ffi_shutdown();
+    g_argc = prev_argc;
+    g_argv = prev_argv;
+}
+
 TEST(builtin_array_abi_exports) {
     const char *builtins[] = {
         "vm_file_read_bytes",
@@ -1376,6 +1441,7 @@ int main(void) {
     RUN(scoped_service_dispatch);
     RUN(builtin_path_normalize_aliases);
     RUN(builtin_file_read_owns_text);
+    RUN(builtin_get_argv_typed_dispatch);
     RUN(builtin_array_abi_exports);
     RUN(retained_native_strings);
     printf("\n[vm_ffi] FFI bridge unit tests...\n\n");

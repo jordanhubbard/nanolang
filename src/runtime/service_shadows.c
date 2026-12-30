@@ -16,6 +16,9 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+#ifdef _WIN32
+#include <poll.h>
+#endif
 
 static bool record(FILE *log, const char *event, size_t index,
                    const NlServiceShadow *shadow) {
@@ -101,10 +104,11 @@ static NlServiceShadowReport execute(const NlServiceShadow *suite, size_t count,
 /*
  * I pass the already lowered suite through an inherited temporary stream.
  * The worker uses those exact bytes, even if the source changes after lowering.
- * My File and TCP hosts do not start subprocesses.
+ * I recreate the selected host policy in the worker from values, not pointers.
  */
 static const char worker_role[] = "service-shadows";
 static const char worker_fds[] = "NL_SERVICE_SHADOW_FDS";
+enum {FILE_GRANT = 1, TCP_GRANT = 2, WEBSOCKET_POLICY = 4, WS_CONNECT = 8, WS_LOOKUP = 16};
 
 int nl_service_shadow_worker(void) {
     if (!nl_win_is_reexec_role(worker_role)) return -1;
@@ -121,11 +125,20 @@ int nl_service_shadow_worker(void) {
     if (!input || !log || dup2(fds[1], STDOUT_FILENO) < 0 ||
         dup2(fds[1], STDERR_FILENO) < 0) return 1;
 
-    size_t header[2];
+    size_t header[6];
     if (fread(header, sizeof header, 1, input) != 1 ||
-        (header[0] != 1 && header[0] != 2) || header[1] > 4096) return 1;
+        header[0] < 1 || header[0] > 4 || header[1] > 4096 ||
+        header[2] > 31 || header[3] > UINT32_MAX || header[4] > UINT32_MAX ||
+        header[5] >= 4096) return 1;
     const unsigned catalog = (unsigned)header[0];
-    const size_t count = header[1];
+    const size_t count = header[1], flags = header[2];
+    char helper[4096];
+    if (fread(helper, 1, header[5], input) != header[5]) return 1;
+    helper[header[5]] = '\0';
+    NvmWebSocketHostPolicy policy = {
+        (uint32_t)header[3], (flags & WS_CONNECT) != 0, (flags & WS_LOOKUP) != 0,
+        (uint32_t)header[4], header[5] ? helper : NULL
+    };
     NlServiceShadow *suite = calloc(count ? count : 1, sizeof *suite);
     if (!suite) return 1;
     NlServiceShadowReport report = {NL_SERVICE_SHADOW_SYSTEM, 0};
@@ -145,7 +158,8 @@ int nl_service_shadow_worker(void) {
             fread(name, sizes[2], 1, input) != 1) break;
     }
     if (i == count && fgetc(input) == EOF && !ferror(input))
-        report = execute(suite, count, catalog, catalog == 1, catalog == 2, NULL, log);
+        report = execute(suite, count, catalog, (flags & FILE_GRANT) != 0,
+                         (flags & TCP_GRANT) != 0, (flags & WEBSOCKET_POLICY) ? &policy : NULL, log);
     for (size_t j = 0; j < count; ++j) {
         free((void *)suite[j].bytes);
         free((void *)suite[j].origin);
@@ -160,11 +174,23 @@ int nl_service_shadow_worker(void) {
 }
 
 static pid_t start_windows_worker(const NlServiceShadow *suite, size_t count,
-                                  unsigned catalog, FILE *log, int completion) {
+                                  unsigned catalog, bool files, bool tcp,
+                                  const NvmWebSocketHostPolicy *websocket, FILE *log, int completion) {
+    const char *helper = websocket ? websocket->resolver_helper : NULL;
+    size_t length = helper ? strnlen(helper, 4096) : 0;
+    if (helper && (!length || length >= 4096)) { errno = EINVAL; return -1; }
+    unsigned flags = (files ? FILE_GRANT : 0) | (tcp ? TCP_GRANT : 0);
+    if (websocket) {
+        flags |= WEBSOCKET_POLICY;
+        if (websocket->allow_connections) flags |= WS_CONNECT;
+        if (websocket->allow_lookup) flags |= WS_LOOKUP;
+    }
     FILE *input = nl_win_tmpfile();
     if (!input) return -1;
-    size_t header[] = {catalog, count};
-    bool ready = fwrite(header, sizeof header, 1, input) == 1;
+    size_t header[] = {catalog, count, flags, websocket ? websocket->revision : 0,
+                       websocket ? websocket->max_timeout_ms : 0, length};
+    bool ready = fwrite(header, sizeof header, 1, input) == 1 &&
+        (!length || fwrite(helper, 1, length, input) == length);
     for (size_t i = 0; ready && i < count; ++i) {
         size_t sizes[] = {suite[i].size, strlen(suite[i].origin), strlen(suite[i].name)};
         ready = fwrite(sizes, sizeof sizes, 1, input) == 1 &&
@@ -178,7 +204,7 @@ static pid_t start_windows_worker(const NlServiceShadow *suite, size_t count,
     pid_t child = -1;
     if (ready && fflush(input) == 0 && fseek(input, 0, SEEK_SET) == 0 &&
         _putenv_s(worker_fds, spec) == 0) {
-        child = nl_win_fork_reexec(worker_role, fds, 3);
+        child = nl_win_fork_reexec_group(worker_role, fds, 3);
         _putenv_s(worker_fds, "");
     }
     int saved = errno;
@@ -228,10 +254,7 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     }
     fflush(NULL);
 #ifdef _WIN32
-    pid_t child = -1;
-    errno = ENOSYS;
-    if (catalog == 1 || catalog == 2)
-        child = start_windows_worker(suite, count, catalog, log, channel[1]);
+    pid_t child = start_windows_worker(suite, count, catalog, files, tcp, websocket, log, channel[1]);
     int fork_error = errno;
 #else
     pid_t child = fork();
@@ -274,7 +297,13 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     /* I remove descendants on successful completion as well as failure. */
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {
+#ifdef _WIN32
+        /* My job includes the worker. TerminateProcess can report access
+         * denied once TerminateJobObject has terminated it. */
+        if (kill_failed) (void)kill(child, SIGKILL);
+#else
         if (kill(child, SIGKILL) && errno != ESRCH) kill_failed = true;
+#endif
         struct timespec cleanup;
         if (clock_gettime(CLOCK_MONOTONIC, &cleanup)) clock_failed = true;
         else for (;;) {
@@ -286,8 +315,12 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         }
     }
     NlServiceShadowReport received = {NL_SERVICE_SHADOW_SYSTEM, 0};
-    ssize_t got;
-    do { got = read(channel[0], &received, sizeof received); } while (got < 0 && errno == EINTR);
+    ssize_t got = -1;
+#ifdef _WIN32
+    struct pollfd completion = {.fd = channel[0], .events = POLLIN};
+    if (poll(&completion, 1, 0) == 1 && (completion.revents & POLLIN))
+#endif
+        do { got = read(channel[0], &received, sizeof received); } while (got < 0 && errno == EINTR);
     close(channel[0]);
     if (close_failed || kill_failed || clock_failed || waited != child) {
         fprintf(stderr,"I cannot finish shadow supervision (log %u, cleanup %u, clock %u, waited %ld, child %ld).\n",
@@ -298,7 +331,7 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
         fprintf(stderr,"I lost my shadow child report (exit %d, signal %d, bytes %ld).\n",
             WIFEXITED(status)?WEXITSTATUS(status):-1,WIFSIGNALED(status)?WTERMSIG(status):0,(long)got);return report;
     }
-    if (received.completed > count ||
+    if (received.status > NL_SERVICE_SHADOW_SYSTEM || received.completed > count ||
         (received.status == NL_SERVICE_SHADOW_OK && received.completed != count)) return report;
     if (reaped_late && received.status == NL_SERVICE_SHADOW_OK) {
         report.status = NL_SERVICE_SHADOW_TIMEOUT;

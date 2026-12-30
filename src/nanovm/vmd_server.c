@@ -30,8 +30,12 @@
 #include <signal.h>
 #include <poll.h>
 #include <pthread.h>
+#ifdef _WIN32
+#include "vmd_windows.h"
+#else
 #include <sys/socket.h>
 #include <sys/un.h>
+#endif
 #include <sys/stat.h>
 #include <fcntl.h>
 
@@ -39,7 +43,19 @@
  * Globals
  * ======================================================================== */
 
+#ifdef _WIN32
+static volatile LONG g_shutdown = 0;
+static BOOL WINAPI vmd_console_stop(DWORD event) {
+    if (event != CTRL_C_EVENT && event != CTRL_BREAK_EVENT) return FALSE;
+    InterlockedExchange(&g_shutdown, 1);
+    return TRUE;
+}
+static bool shutdown_requested(void) {
+    return InterlockedCompareExchange(&g_shutdown, 0, 0) != 0;
+}
+#else
 static volatile sig_atomic_t g_shutdown = 0;
+#endif
 static pthread_mutex_t g_client_count_mutex = PTHREAD_MUTEX_INITIALIZER;
 static int g_active_clients = 0;
 
@@ -47,6 +63,7 @@ static int g_active_clients = 0;
  * Signal handling
  * ======================================================================== */
 
+#ifndef _WIN32
 static void signal_handler(int sig) {
     (void)sig;
     g_shutdown = 1;
@@ -65,6 +82,7 @@ static void setup_signals(void) {
     sa.sa_handler = SIG_IGN;
     sigaction(SIGPIPE, &sa, NULL);
 }
+#endif
 
 /* ========================================================================
  * Socket-backed FILE* for output streaming
@@ -73,6 +91,23 @@ static void setup_signals(void) {
  * The write callback sends each chunk as a VMD_MSG_OUTPUT message.
  * ======================================================================== */
 
+#ifdef _WIN32
+/* I collect VM output in a private binary stream and send it before the exit
+ * frame. The Windows CRT does not expose a FILE write callback. */
+static FILE *socket_fopen(int fd) {
+    (void)fd;
+    return nl_win_tmpfile();
+}
+
+static bool send_windows_output(int fd, FILE *stream) {
+    if (fflush(stream) || fseek(stream, 0, SEEK_SET)) return false;
+    char buf[8192];
+    size_t count;
+    while ((count = fread(buf, 1, sizeof buf, stream)) > 0)
+        if (!vmd_msg_send_output(fd, buf, (uint32_t)count)) return false;
+    return !ferror(stream);
+}
+#else
 typedef struct {
     int fd;
 } SocketCookie;
@@ -135,6 +170,7 @@ static FILE *socket_fopen(int fd) {
 }
 
 #endif
+#endif
 
 /* ========================================================================
  * Per-client execution (runs in its own thread)
@@ -151,10 +187,6 @@ static void *client_thread(void *arg) {
     bool verbose = ctx->verbose;
     free(ctx);
 
-    pthread_mutex_lock(&g_client_count_mutex);
-    g_active_clients++;
-    pthread_mutex_unlock(&g_client_count_mutex);
-
     /* Read one message from the client */
     VmdMsgHeader hdr;
     if (!vmd_msg_recv_header(fd, &hdr)) {
@@ -168,8 +200,13 @@ static void *client_thread(void *arg) {
         break;
 
     case VMD_MSG_SHUTDOWN:
-        g_shutdown = 1;
         vmd_msg_send_simple(fd, VMD_MSG_PONG);
+#ifdef _WIN32
+        FlushFileBuffers((HANDLE)_get_osfhandle(fd));
+        InterlockedExchange(&g_shutdown, 1);
+#else
+        g_shutdown = 1;
+#endif
         break;
 
     case VMD_MSG_STATUS: {
@@ -261,10 +298,15 @@ static void *client_thread(void *arg) {
 
         VmResult result = vm_execute(vm);
 
-        /* Flush any remaining output */
-        if (sock_out) fflush(sock_out);
-
         int32_t exit_code = 0;
+#ifdef _WIN32
+        if (!send_windows_output(fd, sock_out)) {
+            vmd_msg_send_error(fd, "I cannot send my daemon output.");
+            exit_code = 1;
+        }
+#else
+        fflush(sock_out);
+#endif
         if (result != VM_OK) {
             exit_code = 1;
             /* Format error like standalone: "Runtime error: <type>\n  <detail>" */
@@ -295,6 +337,9 @@ static void *client_thread(void *arg) {
     }
 
 done:
+#ifdef _WIN32
+    FlushFileBuffers((HANDLE)_get_osfhandle(fd));
+#endif
     close(fd);
     pthread_mutex_lock(&g_client_count_mutex);
     g_active_clients--;
@@ -302,6 +347,98 @@ done:
     return NULL;
 }
 
+/* I count the connection before creating its thread, so idle shutdown cannot
+ * race a client that has been accepted but has not started executing. */
+static void start_client(int fd, bool verbose) {
+    ClientCtx *ctx = malloc(sizeof *ctx);
+    if (ctx) {
+        *ctx = (ClientCtx){fd, verbose};
+        pthread_mutex_lock(&g_client_count_mutex);
+        g_active_clients++;
+        pthread_mutex_unlock(&g_client_count_mutex);
+        pthread_t tid;
+        if (!pthread_create(&tid, NULL, client_thread, ctx)) {
+            pthread_detach(tid);
+            return;
+        }
+        pthread_mutex_lock(&g_client_count_mutex);
+        g_active_clients--;
+        pthread_mutex_unlock(&g_client_count_mutex);
+        free(ctx);
+    }
+    close(fd);
+}
+
+#ifdef _WIN32
+static HANDLE new_listener(const char *name, SECURITY_ATTRIBUTES *security, bool first) {
+    return CreateNamedPipeA(name, PIPE_ACCESS_DUPLEX |
+        (first ? FILE_FLAG_FIRST_PIPE_INSTANCE : 0),
+        PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_NOWAIT | PIPE_REJECT_REMOTE_CLIENTS,
+        PIPE_UNLIMITED_INSTANCES, 65536, 65536, 0, security);
+}
+
+int vmd_server_run(const VmdServerConfig *cfg) {
+    char name[256], mutex_name[256];
+    char *sid = nl_win_user_sid(GetCurrentProcess());
+    bool named = sid && vmd_windows_name(name, sizeof name, "\\\\.\\pipe\\", sid) &&
+        vmd_windows_name(mutex_name, sizeof mutex_name, "Local\\", sid);
+    PSECURITY_DESCRIPTOR acl = named ? nl_win_user_pipe_acl(sid) : NULL;
+    if (sid) LocalFree(sid);
+    if (!acl) {
+        fprintf(stderr, "[vmd] I cannot create my local daemon endpoint.\n");
+        return 1;
+    }
+    SECURITY_ATTRIBUTES security = {sizeof security, acl, FALSE};
+    HANDLE mutex = CreateMutexA(&security, FALSE, mutex_name);
+    DWORD lock = mutex ? WaitForSingleObject(mutex, 0) : WAIT_FAILED;
+    int status = 1;
+    if (lock != WAIT_OBJECT_0 && lock != WAIT_ABANDONED) goto done;
+    HANDLE listener = new_listener(name, &security, true);
+    if (listener == INVALID_HANDLE_VALUE) goto done;
+
+    SetConsoleCtrlHandler(vmd_console_stop, TRUE);
+    ULONGLONG idle = GetTickCount64();
+    ULONGLONG timeout = cfg->idle_timeout_sec > 0
+        ? (ULONGLONG)cfg->idle_timeout_sec * 1000 : 0;
+    status = 0;
+    while (!shutdown_requested()) {
+        BOOL connected = ConnectNamedPipe(listener, NULL);
+        DWORD error = connected ? ERROR_SUCCESS : GetLastError();
+        if (connected || error == ERROR_PIPE_CONNECTED) {
+            /* Keep one instance present while handing the old one to its client. */
+            HANDLE client = listener;
+            listener = new_listener(name, &security, false);
+            DWORD mode = PIPE_WAIT;
+            int fd = SetNamedPipeHandleState(client, &mode, NULL, NULL)
+                ? _open_osfhandle((intptr_t)client, _O_BINARY | _O_NOINHERIT) : -1;
+            if (fd >= 0) start_client(fd, cfg->verbose);
+            else CloseHandle(client);
+            idle = GetTickCount64();
+            if (listener == INVALID_HANDLE_VALUE) { status = 1; break; }
+            continue;
+        }
+        if (error == ERROR_NO_DATA) {
+            DisconnectNamedPipe(listener);
+        } else if (error != ERROR_PIPE_LISTENING) {
+            status = 1;
+            break;
+        }
+
+        pthread_mutex_lock(&g_client_count_mutex);
+        bool active = g_active_clients != 0;
+        pthread_mutex_unlock(&g_client_count_mutex);
+        if (active) idle = GetTickCount64();
+        if (timeout && GetTickCount64() - idle >= timeout) break;
+        Sleep(10);
+    }
+    if (listener != INVALID_HANDLE_VALUE) CloseHandle(listener);
+    SetConsoleCtrlHandler(vmd_console_stop, FALSE);
+done:
+    if (mutex) CloseHandle(mutex);
+    LocalFree(acl);
+    return status;
+}
+#else
 /* ========================================================================
  * PID file management
  * ======================================================================== */
@@ -437,22 +574,7 @@ int vmd_server_run(const VmdServerConfig *cfg) {
             continue;
         }
 
-        ClientCtx *ctx = malloc(sizeof(ClientCtx));
-        if (!ctx) {
-            close(client_fd);
-            continue;
-        }
-        ctx->client_fd = client_fd;
-        ctx->verbose = cfg->verbose;
-
-        pthread_t tid;
-        if (pthread_create(&tid, NULL, client_thread, ctx) != 0) {
-            perror("[vmd] pthread_create");
-            close(client_fd);
-            free(ctx);
-            continue;
-        }
-        pthread_detach(tid);
+        start_client(client_fd, cfg->verbose);
     }
 
     /* Cleanup */
@@ -466,3 +588,4 @@ int vmd_server_run(const VmdServerConfig *cfg) {
 
     return 0;
 }
+#endif

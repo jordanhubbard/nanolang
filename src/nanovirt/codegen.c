@@ -23,6 +23,7 @@
 #include "nanoisa/isa.h"
 #include "nanoisa/nvm_format.h"
 #include "nanoisa/record_display.h"
+#include "nanoisa/verifier.h"
 #include "nanovm/vm.h"
 #include "generated/compiler_schema.h"
 #include "checked_borrow_facts.h"
@@ -152,6 +153,11 @@ typedef struct CgPassive {
     struct CgPassive *next;
 } CgPassive;
 
+typedef struct TryReturn {
+    uint32_t jump;
+    struct TryReturn *next;
+} TryReturn;
+
 typedef struct CG CG;
 struct CG {
     /* Module being built */
@@ -178,6 +184,7 @@ struct CG {
     uint16_t local_binding_count;
     uint16_t format_slots_plus_one; /* Zero until this function reserves its scan slots. */
     uint16_t param_count;
+    TryReturn *try_returns;
     uint32_t current_fn_idx;
     Type current_return_element_type;
     const FunctionSignature *current_return_signature;
@@ -291,6 +298,56 @@ static void patch_jump(CG *cg, uint32_t patch_off, uint32_t instr_off, uint32_t 
     cg->code[patch_off + 1] = (uint8_t)((rel >> 8) & 0xFF);
     cg->code[patch_off + 2] = (uint8_t)((rel >> 16) & 0xFF);
     cg->code[patch_off + 3] = (uint8_t)((rel >> 24) & 0xFF);
+}
+
+/* I resolve early returns after ordinary branches have been patched. The
+ * verifier measures the in-progress function with self-loops at its pending
+ * returns, so an Err in an expression can discard operands already evaluated. */
+static void finalize_try_returns(CG *cg) {
+    if (!cg->try_returns) return;
+
+    VmDecodedFunction decoded = {0};
+    int32_t *heights = NULL;
+    if (!cg->had_error) {
+        NvmModule preview = *cg->module;
+        preview.code = cg->code;
+        preview.code_size = cg->code_size;
+        uint32_t fn = cg->current_fn_idx;
+        NvmFunctionEntry *entry = &preview.functions[fn];
+        NvmFunctionEntry saved = *entry;
+        entry->code_offset = 0;
+        entry->code_length = cg->code_size;
+        entry->local_count = cg->local_count;
+        char error[VM_DECODE_ERROR_SIZE];
+        if (!vm_decode_function(&preview, fn, &decoded, error)) {
+            cg_error(cg, 0, "%s", error);
+        } else {
+            NvmVerifyResult result = nvm_compiler_stack_heights(&preview, fn, &decoded, &heights);
+            if (!result.ok) cg_error(cg, 0, "%s", result.error_msg);
+        }
+        *entry = saved;
+
+        /* Preserve any jump to the original end as an implicit return. */
+        emit_op(cg, OP_RET);
+    }
+
+    while (cg->try_returns) {
+        TryReturn *pending = cg->try_returns;
+        cg->try_returns = pending->next;
+        if (!cg->had_error) {
+            const VmDecodedInstruction *jump = vm_decoded_function_at(&decoded, pending->jump);
+            int32_t height = heights[jump - decoded.instructions];
+            patch_jump(cg, pending->jump + 1, pending->jump, cg->code_size);
+            for (int32_t i = 1; i < height; ++i) {
+                emit_op(cg, OP_SWAP);
+                emit_op(cg, OP_POP);
+            }
+            emit_op(cg, OP_RET);
+        }
+        free(pending);
+    }
+    free(heights);
+    vm_decoded_function_free(&decoded);
 }
 
 /* ── Local variable management ──────────────────────────────────── */
@@ -3722,9 +3779,33 @@ static void compile_expr(CG *cg, ASTNode *node) {
         break;
     }
 
-    case AST_TRY_OP:
-        cg_error(cg, node->line, "'?' operator not supported in VM bytecode compiler");
+    case AST_TRY_OP: {
+        compile_expr(cg, node->as.try_op.operand);
+        if (cg->had_error) break;
+        if (!node->as.try_op.union_type_name ||
+            cg->module->functions[cg->current_fn_idx].result_tag != TAG_UNION) {
+            cg_error(cg, node->line, "I require a checked result union for '?'.");
+            break;
+        }
+
+        emit_op(cg, OP_DUP);
+        emit_op(cg, OP_AGG_TAG);
+        emit_op(cg, OP_PUSH_I64, (int64_t)node->as.try_op.err_variant_index);
+        emit_op(cg, OP_EQ);
+        uint32_t ok = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+        TryReturn *pending = malloc(sizeof(*pending));
+        if (!pending) {
+            cg_error(cg, node->line, "I cannot retain the early return for '?'.");
+            break;
+        }
+        pending->jump = emit_op(cg, OP_JMP, (int32_t)0);
+        pending->next = cg->try_returns;
+        cg->try_returns = pending;
+
+        if (!cg->had_error) patch_jump(cg, ok + 1, ok, cg->code_size);
+        emit_op(cg, OP_AGG_GET, 0);
         break;
+    }
 
     case AST_UNION_CONSTRUCT: {
         const char *uname = node->as.union_construct.union_name;
@@ -4059,6 +4140,8 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     }
 
     /* Save parent's compilation state */
+    TryReturn *saved_try_returns = cg->try_returns;
+    cg->try_returns = NULL;
     uint8_t *saved_code = cg->code;
     uint32_t saved_code_size = cg->code_size;
     uint32_t saved_code_cap = cg->code_cap;
@@ -4143,6 +4226,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     memcpy(st->child_upvalues, cg->upvalues, sizeof(Upvalue) * child_upvalue_count);
 
     /* Finalize nested function in module */
+    finalize_try_returns(cg);
     if (!cg->had_error) {
         uint32_t code_off = nvm_append_code(cg->module, cg->code, cg->code_size);
         NvmFunctionEntry *entry = &cg->module->functions[fn_idx];
@@ -4161,6 +4245,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
 
     /* Free child code buffer and restore parent state */
     free(cg->code);
+    cg->try_returns = saved_try_returns;
     cg->code = saved_code;
     cg->code_size = saved_code_size;
     cg->code_cap = saved_code_cap;
@@ -5086,6 +5171,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     bound_emission_symbols(cg, symbol_start, body);
     cg->names_enabled = false;
     cg->env->current_module = saved_module;
+    finalize_try_returns(cg);
     if (cg->had_error) return;
 
     /* Append code to module */
