@@ -1593,7 +1593,7 @@ My [retained diagnosis, controls and review](release-gates/oci-index-producer-co
 ## My mixed WebSocket lowerer in required CI ([#1904](https://github.com/jordanhubbard/nanolang/issues/1904))
 
 - [x] I reproduce the [PR #1902 Ubuntu x64 refusal](https://github.com/jordanhubbard/nanolang/actions/runs/52711081128/job/163133321353) and keep the checked array projection separate from the identifier record's tagged field storage. On Ubuntu x64 I pass all six original `test-mixed-websocket-source` methods, both standalone lowerer methods and the live WebSocket network check. I verify that native projection preserves the array alias and refuses wrong tags, wrong element storage and null handles.
-- [ ] I rerun the required Ubuntu x64 gate on PR #1902 after the hub integrates the reviewed fix.
+- [x] I pass the [required Ubuntu x64 gate on PR #1902](https://github.com/jordanhubbard/nanolang/actions/runs/52734832216/job/163213282349) after integrating the fix at `97e2a68b7a1e`. My test merge `cefeb4db46dd` has the same source tree as my main merge `99cb60ee1e1b`. The job passes all six original `test-mixed-websocket-source` methods, including the paired C/Nano byte comparison and VM and native live-peer executions.
 
 ## My immutable CI image OCI index edges (#1182)
 
