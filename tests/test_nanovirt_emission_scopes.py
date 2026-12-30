@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 from tests import test_nominal_record_array_mutation as nominal
 from tests import nanolang_translator_routes as routes
+from tests.test_selfhost_nonfunction_calls import BUILTIN_CALLABLE, REFUSALS
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOAT = '''fn compute()->float{return 3.5}
@@ -109,6 +110,15 @@ shadow main{assert (== (main) 0)}
  assert (== (+ (compute) (compute)) 5.0) return 0}
 shadow main{assert (== (main) 0)}
 ''', legacy_native=False)
+
+    def test_builtin_name_uses_nearest_callable_in_vm_and_aot(self):
+        self.exercise(BUILTIN_CALLABLE, legacy_native=False)
+
+    def test_builtin_names_refuse_through_all_source_producers(self):
+        for case in ('bool_parameter_shadows_function', 'zero_argument_builtin_name',
+                     'nonzero_argument_builtin_name', 'typed_builtin_name', 'generated_list_helper_name'):
+            with self.subTest(case=case):
+                self.exercise(REFUSALS[case], False)
 
     def test_actual_noncallable_bindings_still_refuse_before_publication(self):
         for source in (

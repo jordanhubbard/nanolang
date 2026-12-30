@@ -5,6 +5,8 @@ import subprocess
 import tempfile
 import unittest
 
+from tests.nanolang_translator_routes import source_compiler_command
+
 ROOT = Path(__file__).resolve().parents[1]
 SELFHOST = Path(os.environ.get('NANOLANG_SELFHOST_COMPILER', ROOT / 'bin/nanoc_stage2'))
 DECL = '''struct First { a: int }
@@ -32,9 +34,9 @@ END = '\nshadow main { assert (== (main) 0) }\n'
 
 class NominalRecordArrayMutation(unittest.TestCase):
     def routes(self):
-        return [('c', ROOT / 'bin/nanoc_c', []),
-                ('vm', ROOT / 'bin/nano_virt', ['--emit-nvm']),
-                ('selfhost', SELFHOST, ['--emit-nvm'])]
+        return [('c', [ROOT / 'bin/nanoc_c'], []),
+                ('vm', [ROOT / 'bin/nano_virt'], ['--emit-nvm']),
+                ('selfhost', source_compiler_command() or [SELFHOST], ['--emit-nvm'])]
 
     def exercise(self, text, accepted, files=None, refusal='array mutation', diagnostic='E001'):
         with tempfile.TemporaryDirectory(prefix='nano-nominal-mutation-') as temporary:
@@ -45,10 +47,10 @@ class NominalRecordArrayMutation(unittest.TestCase):
                 (work/name).write_text(content)
             for name, compiler, flags in self.routes():
                 with self.subTest(route=name):
-                    self.assertTrue(compiler.is_file(), str(compiler))
+                    self.assertTrue(Path(compiler[0]).is_file(), str(compiler))
                     output = work/(name+'.out')
                     output.write_bytes(b'prior-output')
-                    result = subprocess.run([str(compiler), str(source), *flags, '-o', str(output)],
+                    result = subprocess.run([*compiler, source, *flags, '-o', output],
                         cwd=ROOT, capture_output=True, text=True, timeout=180)
                     if not accepted:
                         self.assertNotEqual(result.returncode, 0, result.stdout+result.stderr)
