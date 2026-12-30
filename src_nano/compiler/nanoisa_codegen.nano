@@ -2976,6 +2976,7 @@ fn nisa_reviewed_opaque_owner(parser: Parser, name: string) -> int {
     if (== name "NLStringSet") { set relative "/modules/std/collections/set.nano" }
     if (== name "NLStringBuilder") { set relative "/modules/std/collections/stringbuilder.nano" }
     if (== name "Json") { set relative "/modules/std/json/json.nano" }
+    if (== name "NlPeg") { set relative "/modules/std/peg/peg.nano" }
     if (or (== relative "") (== (mb_tool_root) "")) { return -1 }
     let index: int = (nisa_opaque_index parser name)
     if (< index 0) { return -1 }
@@ -4382,6 +4383,12 @@ fn nisa_typed_artifact_signature(name: string) -> array<string> {
         let readline: array<string> = (nisa_readline_signature name nisa_selected_shadow_mode)
         if (> (array_length readline) 0) { return readline }
     }
+    if (str_starts_with name "nl_peg_") {
+        if (== name "nl_peg_compile") { return ["NlPeg", "string"] }
+        if (== name "nl_peg_match") { return ["int", "NlPeg", "string"] }
+        if (== name "nl_peg_captures") { return ["array<string>", "NlPeg", "string"] }
+        if (== name "nl_peg_free") { return ["void", "NlPeg"] }
+    }
     if (== name "nl_file_source_catalog_string") { return ["string", "int", "int", "int", "int"] }
     if (== name "nl_file_source_catalog_number") { return ["int", "int", "int", "int", "int"] }
     if (== name "nl_service_source_catalog_id") { return ["int", "string"] }
@@ -4399,6 +4406,11 @@ fn nisa_typed_artifact_signature(name: string) -> array<string> {
     return (nisa_sqlite_signature name)
 }
 shadow nisa_typed_artifact_signature {
+    assert (== (at (nisa_typed_artifact_signature "nl_peg_compile") 0) "NlPeg")
+    assert (== (at (nisa_typed_artifact_signature "nl_peg_match") 1) "NlPeg")
+    assert (== (at (nisa_typed_artifact_signature "nl_peg_captures") 0) "array<string>")
+    assert (== (at (nisa_typed_artifact_signature "nl_peg_free") 0) "void")
+    assert (== (array_length (nisa_typed_artifact_signature "nl_peg_unknown")) 0)
     let _: int = (nisa_reset)
     assert (== (array_length (nisa_typed_artifact_signature "nl_os_process_wait")) 0)
     set nisa_selected_shadow_mode true
@@ -4573,6 +4585,12 @@ fn nisa_register_artifact(parser: Parser, function: ASTFunction) -> int {
         set i (+ i 1)
     }
     let owner: int = (mb_owner function.line)
+    if (str_starts_with function.name "nl_peg_") {
+        if (or (< owner 0) (!= (nisa_reviewed_opaque_owner parser "NlPeg") owner)) {
+            let rejected: string = (nisa_fail "I require my PEG handle declaration and provider for this ABI")
+            return -1
+        }
+    }
     if (> (array_length (nisa_readline_signature function.name nisa_selected_shadow_mode)) 0) {
         let source: string = (mb_source owner)
         let root: string = (mb_tool_root)

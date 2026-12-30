@@ -704,3 +704,30 @@ My lookalike provider, inexact result, wrong operand and unsupported
 calls refuse while preserving verified NanoISA output. I keep the
 existing C-route archival refusal and counterpart checks. I require the
 fresh Linux and Darwin stages and the full corpus replay under #1081.
+
+My paired readline run at `95e3645624d3` was cancelled. Ubuntu built
+both stages and passed the focused original readline fixture and refusal
+controls. Darwin started no steps. Ubuntu's corpus step was in progress
+at cancellation and neither platform published a Source 869 archive.
+[Cancelled run](https://github.com/jordanhubbard/nanolang/actions/runs/52763219627)
+
+## My PEG provider route
+
+Both fresh stages on both hosts at `c7a9a09051f0` refuse
+`nl_peg_match` in the original `peg_literal_sequence` shadow.
+I bind the four exact PEG declarations to the canonical `NlPeg` owner.
+My native adapter copies capture strings before releasing the owned
+array through the provider's versioned companion.
+
+My Linux x86-64 seed runs 1,340 shadows and passes all three unchanged
+Source 869 PEG shadows through NanoVM and native publication. The fixture
+blob is `65a9340a301334c65fd7ce4452e52b20246cb9b4`. My application
+control checks a bad pattern, an empty result on a miss, and a capture
+that survives freeing the parser. The same control passes NanoVM,
+native publication and Clang ASan/UBSan C AOT. My C provider tests
+exercise allocation failures and refusal to release a non-provider
+array. A lookalike PEG provider and a wrong result type refuse before
+replacing a previously verified module.
+
+I require both fresh stages and the full Source 869 reports on Linux and
+Darwin at the original 120-second compile and 60-second run limits.

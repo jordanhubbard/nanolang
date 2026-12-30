@@ -18,6 +18,9 @@ on:
       - tests/test_mac_process_shadows.py
       - tests/test_readline_history_source.py
       - modules/readline/**
+      - tests/test_peg_source.py
+      - tests/test_peg_array_exports.*
+      - modules/std/peg/**
       - tests/test_empty_record_array_contexts.py
       - tests/unit/test_native_generic_contexts.nano
       - tests/unit/test_selfhost_generic_contexts.nano
@@ -362,6 +365,20 @@ jobs:
             NANO_READLINE_COMPILER="$PWD/bin/nanoc_stage$stage" \
               python3 -m unittest -v tests.test_readline_history_source \
               2>&1 | tee ".test_output/collection-qualification/readline-stage$stage.log" || status=1
+          done
+          exit "$status"
+
+      - name: Verify original PEG captures and provider refusals through both fresh stages
+        if: always() && steps.bootstrap.outcome == 'success'
+        run: |
+          set -o pipefail
+          status=0
+          python3 -m unittest -v tests.test_peg_array_exports \
+            2>&1 | tee .test_output/collection-qualification/peg-provider.log || status=1
+          for stage in 1 2; do
+            NANO_PEG_COMPILER="$PWD/bin/nanoc_stage$stage" \
+              python3 -m unittest -v tests.test_peg_source \
+              2>&1 | tee ".test_output/collection-qualification/peg-stage$stage.log" || status=1
           done
           exit "$status"
 

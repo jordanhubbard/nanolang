@@ -707,6 +707,10 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
     {{"nl_json_new_null", "nhost_json", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
     {{"nl_json_object_set", "nhost_json", 3, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_STRING, TAG_OPAQUE}},
     {{"nl_json_array_push", "nhost_json", 2, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_OPAQUE}},
+    {{"nl_peg_compile", "nhost_peg", 1, TAG_VOID, TAG_OPAQUE}, {TAG_STRING}},
+    {{"nl_peg_match", "nhost_peg", 2, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_captures", "nhost_peg", 2, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_free", "nhost_peg", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_ws_connect", "nhost_websocket", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"nl_ws_send", "nhost_websocket", 2, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING}},
     {{"nl_ws_receive", "nhost_websocket", 1, TAG_VOID, TAG_STRING}, {TAG_INT}},
@@ -743,15 +747,18 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
 static int json_artifact_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_json");
 }
+static bool peg_artifact_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_peg");
+}
 static bool context_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
+    return json_artifact_adapter(host) || peg_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
         !strcmp(host->c_name, "nhost_file_product")));
 }
 static bool collection_artifact_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_collection");
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
+    return json_artifact_adapter(host) || peg_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
         (!strcmp(host->c_name, "nhost_readline_history") ||
          !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
@@ -8715,9 +8722,11 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             emit_dyn_array_abi(b);
         }
         bool collection = collection_artifact_adapter(host);
-        bool opaque = collection || json_artifact_adapter(host);
+        bool peg = peg_artifact_adapter(host);
+        bool owned_snapshot = collection || peg;
+        bool opaque = owned_snapshot || json_artifact_adapter(host);
         bool process = !strcmp(host->name, "vm_process_run");
-        if ((collection || process) && !collection_emitted) {
+        if ((owned_snapshot || process) && !collection_emitted) {
             emit_collection_snapshot_copy(b);
             collection_emitted = true;
         }
@@ -8729,11 +8738,13 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
                 "}\n", i);
             continue;
         }
-        const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
-        const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
-        char collection_release[96];
-        snprintf(collection_release, sizeof collection_release, "%s__nano_array_release_v1", host->name);
-        const char *release_name = collection ? collection_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
+        const char *parameters = peg ? "nmap_value root, const char *input" :
+            opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
+        const char *types = peg ? "void *, const char *" :
+            opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
+        char snapshot_release[96];
+        snprintf(snapshot_release, sizeof snapshot_release, "%s__nano_array_release_v1", host->name);
+        const char *release_name = owned_snapshot ? snapshot_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
         nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(%s) {\n", i, parameters);
         nvm2c_puts(b, "    static void *library;\n");
         nvm2c_printf(b, "    static DynArray *(*walk)(%s);\n", types);
@@ -8759,8 +8770,9 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "            producer.dli_fbase != marker.dli_fbase ||\n"
             "            producer.dli_fbase != companion.dli_fbase) NVM2C_ABORT();\n"
             "    }\n");
-        if (collection) {
-            nvm2c_puts(b, "    return nhost_collection_snapshot(walk(nvalue_require_opaque(root)), release);\n}\n");
+        if (owned_snapshot) {
+            nvm2c_printf(b, "    return nhost_collection_snapshot(walk(nvalue_require_opaque(root)%s), release);\n}\n",
+                peg ? ", input" : "");
             continue;
         }
         nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", opaque ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");

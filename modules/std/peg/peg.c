@@ -653,9 +653,32 @@ int64_t nl_peg_match(void* peg_ptr, const char* input) {
     return (ok && out == in_len) ? 1 : 0;
 }
 
+static void peg_capture_marker(void *value) { (void)value; }
+
+static DynArray *peg_capture_array(int64_t capacity) {
+    DynArray *result = dyn_array_new_with_capacity(ELEM_STRING, capacity);
+    if (result) gc_get_header(result)->finalizer = peg_capture_marker;
+    return result;
+}
+
+bool nl_peg_captures__nano_array_release_v1(DynArray *captures) {
+    if (!captures || !gc_is_managed(captures)) return false;
+    GCHeader *header = gc_get_header(captures);
+    if (header->type != GC_TYPE_ARRAY || header->ref_count != 1 ||
+        header->finalizer != peg_capture_marker ||
+        !dyn_array_has_storage(captures, ELEM_STRING, sizeof(char *), 0)) return false;
+    for (int64_t i = 0; i < captures->length; ++i) {
+        free(((char **)captures->data)[i]);
+        ((char **)captures->data)[i] = NULL;
+    }
+    captures->length = 0;
+    gc_release(captures);
+    return true;
+}
+
 DynArray* nl_peg_captures(void* peg_ptr, const char* input) {
     PEG *peg = (PEG*)peg_ptr;
-    if (!peg || !peg->root || !input) return dyn_array_new(ELEM_STRING);
+    if (!peg || !peg->root || !input) return peg_capture_array(0);
 
     int64_t in_len = (int64_t)strnlen(input, 1024ULL * 1024ULL);
     CaptureState caps;
@@ -666,10 +689,10 @@ DynArray* nl_peg_captures(void* peg_ptr, const char* input) {
     if (caps.failed) { cap_free(&caps); return NULL; }
     if (!(ok && out_pos == in_len)) {
         cap_free(&caps);
-        return dyn_array_new(ELEM_STRING);
+        return peg_capture_array(0);
     }
 
-    DynArray *out_arr = dyn_array_new_with_capacity(ELEM_STRING, caps.count);
+    DynArray *out_arr = peg_capture_array(caps.count);
     if (!out_arr) { cap_free(&caps); return NULL; }
     for (int64_t i = 0; i < caps.count; i++) {
         int64_t s = caps.spans[i].start;
@@ -680,9 +703,7 @@ DynArray* nl_peg_captures(void* peg_ptr, const char* input) {
         int64_t n = e - s;
         char *buf = (char*)malloc((size_t)n + 1);
         if (!buf) {
-            for (int64_t j = 0; j < out_arr->length; ++j)
-                free((void *)dyn_array_get_string(out_arr, j));
-            gc_release(out_arr);
+            (void)nl_peg_captures__nano_array_release_v1(out_arr);
             cap_free(&caps);
             return NULL;
         }

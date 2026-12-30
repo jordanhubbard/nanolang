@@ -5381,3 +5381,4 @@ landed release commit (#1750).
 - [2026-12-30T06:10:09Z] I carry the NanoVM opaque foreign-argument guard into PR #1168 and check direct, isolated, and C AOT boundary behavior (#1744). (task:01a29605, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
 - [2026-12-30T13:47:57Z] I restore my original readline history fixture and selected dependency shadows through the source driver and C AOT (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T14:43:08Z] I bind my PEG provider through the source driver and release native capture snapshots after copying them. (task:01a274ef, by:Software Engineer/software_engineer)
