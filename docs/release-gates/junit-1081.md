@@ -16,7 +16,8 @@ records in order. [Job](https://github.com/jordanhubbard/nanolang/actions/runs/4
 
 The second invocation counts 19 language passes, 124 application passes plus
 55 failures, and 30 unit passes plus nine failures. It writes the XML with
-173 passes, 64 compile failures and zero skips. Both invocations report
+173 passes, 64 compile failures and zero skips. For the resource checker,
+the runner's alarm is the only diagnostic I capture. Both invocations report
 backend `c` and the native compiler path `./bin/nanoc`. I install
 `nanoc_stage2` at that path after bootstrap verification earlier in the
 job. The Makefile and install message identify the driver. The log gives
@@ -473,3 +474,60 @@ checking and emission call. In a separate debugger run I sample both
 NSType checking and NanoISA emission in the corrected driver. I still
 require passing installed stages at the corpus deadline.
 [Paired replay of my compiler change](https://github.com/jordanhubbard/nanolang/actions/runs/52643128042)
+
+## My paired replay on e35c40772d82
+
+I verify both archive digests and member CRCs, all five bootstrap products
+and 17 bootstrap logs on each host, and each route's compiler provider.
+I rehash the eight corpus reports and eight passing refusal counterparts.
+Every corpus report matches its archived 237-case order, has zero skips and
+uses the original 120-second compile and 60-second execution limits.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52643128042/artifacts/18198988464) | `ff9832b37298d4527a55f250f6c21fa4917d1e03af0ec506c84d7348e0ed3a51` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52643128042/artifacts/18205236565) | `ba2cb6c2af15892ee0319fc7c46118485127b0768621f618213f0f22ec4ffa90` |
+
+Each C route has 226 passes and 11 verified refusals. Each fresh stage has
+224 passes, one verified refusal and the same 12 unexpected failures as
+the preceding paired replay. Both corpus steps fail. The resource CLI
+again reaches the 120-second limit in all four stage reports and passes
+the separate extended-budget gate. [Paired workflow](https://github.com/jordanhubbard/nanolang/actions/runs/52643128042)
+
+I also verify that both original `test_process` and `test_row_poly` pass
+on all four routes in the independent #1878 candidate at `49e06a448467`.
+Its Ubuntu archive matches SHA-256
+`5c4a6cbcc3255bb30577276ac95acac142da59c9087fe24a1133085479041c8a`.
+All four reports retain the original order, deadlines and zero skips.
+Each fresh stage has 223 passes and 14 failures, including the verified
+private-record refusal. The Darwin job was cancelled. I require both
+fixtures to pass on the integrated candidate on both hosts.
+[Ubuntu candidate archive](https://github.com/jordanhubbard/nanolang/actions/runs/52211699483/artifacts/18019795149)
+
+## My lexical binding and builtin lookup checks
+
+I resolve the module spelling first. If it equals the requested spelling,
+I can return it without an extra lexical symbol scan. When the spellings
+differ, I still let the most recent non-function binding keep its local
+name. My shadows check renamed declarations, unbound names and duplicate
+lexical names. I remove empty print calls from lexical and builtin
+lookups. My native translation had emitted both `fputs` and `fflush` for
+each of those calls.
+
+I verify my Linux NanoVirt seed and run 1,333 shadows. My seed-derived
+Clang 21 native compiler publishes verified NanoISA for the unchanged
+symbol-scoping and top-level-constant fixtures. It executes the valid
+ownership control in NanoVM, refuses the unconsumed resource with E0036,
+and preserves the prior verified module. Both C routes pass the four
+original Source 869 resource CLI cases at 120/60 seconds with statuses
+`2/0/1/2` and the original ownership diagnostic.
+I also reproduce E0011 for a reference to an exited lexical binding and
+retain the prior verified module. My full Clang 21 build passes with the
+hosted shadow allowance of 120 seconds. Its first run reaches the local
+10-second shadow deadline, which I retain in my workspace build log.
+
+My seed-derived `-O0` driver reaches the 120-second compile limit on
+the archived resource CLI when emitting both NanoISA and a native
+executable. Both runs preserve the previous output. I keep the original
+corpus limit and require passing installed-stage reports under #1065
+and #1081.

@@ -3315,131 +3315,131 @@ fn is_builtin_function(fn_name: string) -> bool {
     if (== fn_name "format") { return true }
     if (>= (string_stdlib_arity fn_name) 0) { return true }
     /* Core */
-    if (== fn_name "range") { return true } else { (print "") }
-    if (== fn_name "print") { return true } else { (print "") }
-    if (== fn_name "println") { return true } else { (print "") }
-    if (== fn_name "assert") { return true } else { (print "") }
+    if (== fn_name "range") { return true }
+    if (== fn_name "print") { return true }
+    if (== fn_name "println") { return true }
+    if (== fn_name "assert") { return true }
     
     /* Math */
-    if (== fn_name "abs") { return true } else { (print "") }
-    if (== fn_name "min") { return true } else { (print "") }
-    if (== fn_name "max") { return true } else { (print "") }
-    if (== fn_name "sqrt") { return true } else { (print "") }
-    if (== fn_name "pow") { return true } else { (print "") }
-    if (== fn_name "floor") { return true } else { (print "") }
-    if (== fn_name "ceil") { return true } else { (print "") }
-    if (== fn_name "round") { return true } else { (print "") }
+    if (== fn_name "abs") { return true }
+    if (== fn_name "min") { return true }
+    if (== fn_name "max") { return true }
+    if (== fn_name "sqrt") { return true }
+    if (== fn_name "pow") { return true }
+    if (== fn_name "floor") { return true }
+    if (== fn_name "ceil") { return true }
+    if (== fn_name "round") { return true }
     
     /* String operations */
-    if (== fn_name "str_concat") { return true } else { (print "") }
+    if (== fn_name "str_concat") { return true }
     if (== fn_name "str_trim") { return true }
-    if (== fn_name "str_equals") { return true } else { (print "") }
-    if (== fn_name "char_at") { return true } else { (print "") }
-    if (== fn_name "string_from_char") { return true } else { (print "") }
-    if (== fn_name "str_starts_with") { return true } else { (print "") }
-    if (== fn_name "str_ends_with") { return true } else { (print "") }
-    if (== fn_name "tc_str_ends_with") { return true } else { (print "") }
-    if (== fn_name "str_index_of") { return true } else { (print "") }
-    if (== fn_name "str_last_index_of") { return true } else { (print "") }
+    if (== fn_name "str_equals") { return true }
+    if (== fn_name "char_at") { return true }
+    if (== fn_name "string_from_char") { return true }
+    if (== fn_name "str_starts_with") { return true }
+    if (== fn_name "str_ends_with") { return true }
+    if (== fn_name "tc_str_ends_with") { return true }
+    if (== fn_name "str_index_of") { return true }
+    if (== fn_name "str_last_index_of") { return true }
     
     /* NSType conversions */
-    if (== fn_name "int_to_string") { return true } else { (print "") }
+    if (== fn_name "int_to_string") { return true }
     if (== fn_name "string_to_int") { return true }
-    if (== fn_name "string_to_float") { return true } else { (print "") }
-    if (== fn_name "cast_int") { return true } else { (print "") }
+    if (== fn_name "string_to_float") { return true }
+    if (== fn_name "cast_int") { return true }
     if (or (== fn_name "float_from_bits") (== fn_name "float_to_bits")) { return true }
-    if (== fn_name "cast_float") { return true } else { (print "") }
-    if (== fn_name "cast_bool") { return true } else { (print "") }
-    if (== fn_name "cast_string") { return true } else { (print "") }
-    if (== fn_name "to_string") { return true } else { (print "") }
+    if (== fn_name "cast_float") { return true }
+    if (== fn_name "cast_bool") { return true }
+    if (== fn_name "cast_string") { return true }
+    if (== fn_name "to_string") { return true }
     
     /* Array operations */
-    if (== fn_name "at") { return true } else { (print "") }
-    if (== fn_name "array_get") { return true } else { (print "") }
-    if (== fn_name "array_length") { return true } else { (print "") }
-    if (== fn_name "array_new") { return true } else { (print "") }
-    if (== fn_name "array_set") { return true } else { (print "") }
-    if (== fn_name "array_push") { return true } else { (print "") }
-    if (== fn_name "array_slice") { return true } else { (print "") }
-    if (== fn_name "array_sort") { return true } else { (print "") }
-    if (== fn_name "array_reverse") { return true } else { (print "") }
-    if (== fn_name "array_contains") { return true } else { (print "") }
-    if (== fn_name "array_index_of") { return true } else { (print "") }
-    if (== fn_name "map") { return true } else { (print "") }
-    if (== fn_name "reduce") { return true } else { (print "") }
+    if (== fn_name "at") { return true }
+    if (== fn_name "array_get") { return true }
+    if (== fn_name "array_length") { return true }
+    if (== fn_name "array_new") { return true }
+    if (== fn_name "array_set") { return true }
+    if (== fn_name "array_push") { return true }
+    if (== fn_name "array_slice") { return true }
+    if (== fn_name "array_sort") { return true }
+    if (== fn_name "array_reverse") { return true }
+    if (== fn_name "array_contains") { return true }
+    if (== fn_name "array_index_of") { return true }
+    if (== fn_name "map") { return true }
+    if (== fn_name "reduce") { return true }
     
     /* OS operations */
-    if (== fn_name "getcwd") { return true } else { (print "") }
-    if (== fn_name "getenv") { return true } else { (print "") }
-    if (== fn_name "exit") { return true } else { (print "") }
-    if (== fn_name "system") { return true } else { (print "") }
+    if (== fn_name "getcwd") { return true }
+    if (== fn_name "getenv") { return true }
+    if (== fn_name "exit") { return true }
+    if (== fn_name "system") { return true }
     
     /* File I/O operations */
-    if (== fn_name "file_read") { return true } else { (print "") }
-    if (== fn_name "file_read_bytes") { return true } else { (print "") }
-    if (== fn_name "file_write") { return true } else { (print "") }
-    if (== fn_name "file_append") { return true } else { (print "") }
-    if (== fn_name "file_remove") { return true } else { (print "") }
-    if (== fn_name "file_rename") { return true } else { (print "") }
-    if (== fn_name "file_exists") { return true } else { (print "") }
-    if (== fn_name "file_size") { return true } else { (print "") }
+    if (== fn_name "file_read") { return true }
+    if (== fn_name "file_read_bytes") { return true }
+    if (== fn_name "file_write") { return true }
+    if (== fn_name "file_append") { return true }
+    if (== fn_name "file_remove") { return true }
+    if (== fn_name "file_rename") { return true }
+    if (== fn_name "file_exists") { return true }
+    if (== fn_name "file_size") { return true }
 
     /* Self-hosting helpers: diagnostics list queries (used heavily during bootstrap) */
-    if (== fn_name "diag_list_count") { return true } else { (print "") }
-    if (== fn_name "diag_list_has_errors") { return true } else { (print "") }
+    if (== fn_name "diag_list_count") { return true }
+    if (== fn_name "diag_list_has_errors") { return true }
     
     /* Directory operations */
-    if (== fn_name "dir_create") { return true } else { (print "") }
-    if (== fn_name "dir_remove") { return true } else { (print "") }
-    if (== fn_name "dir_list") { return true } else { (print "") }
-    if (== fn_name "dir_exists") { return true } else { (print "") }
-    if (== fn_name "chdir") { return true } else { (print "") }
+    if (== fn_name "dir_create") { return true }
+    if (== fn_name "dir_remove") { return true }
+    if (== fn_name "dir_list") { return true }
+    if (== fn_name "dir_exists") { return true }
+    if (== fn_name "chdir") { return true }
     
     /* Path operations */
-    if (== fn_name "path_isfile") { return true } else { (print "") }
-    if (== fn_name "path_isdir") { return true } else { (print "") }
-    if (== fn_name "path_join") { return true } else { (print "") }
-    if (== fn_name "path_basename") { return true } else { (print "") }
-    if (== fn_name "path_dirname") { return true } else { (print "") }
+    if (== fn_name "path_isfile") { return true }
+    if (== fn_name "path_isdir") { return true }
+    if (== fn_name "path_join") { return true }
+    if (== fn_name "path_basename") { return true }
+    if (== fn_name "path_dirname") { return true }
     
     /* Temp helpers */
-    if (== fn_name "tmp_dir") { return true } else { (print "") }
-    if (== fn_name "mktemp") { return true } else { (print "") }
-    if (== fn_name "mktemp_dir") { return true } else { (print "") }
+    if (== fn_name "tmp_dir") { return true }
+    if (== fn_name "mktemp") { return true }
+    if (== fn_name "mktemp_dir") { return true }
     
     /* Character classification */
-    if (== fn_name "is_digit") { return true } else { (print "") }
-    if (== fn_name "is_alpha") { return true } else { (print "") }
-    if (== fn_name "is_alnum") { return true } else { (print "") }
-    if (== fn_name "is_whitespace") { return true } else { (print "") }
-    if (== fn_name "is_upper") { return true } else { (print "") }
-    if (== fn_name "is_lower") { return true } else { (print "") }
-    if (== fn_name "digit_value") { return true } else { (print "") }
-    if (== fn_name "char_to_lower") { return true } else { (print "") }
-    if (== fn_name "char_to_upper") { return true } else { (print "") }
+    if (== fn_name "is_digit") { return true }
+    if (== fn_name "is_alpha") { return true }
+    if (== fn_name "is_alnum") { return true }
+    if (== fn_name "is_whitespace") { return true }
+    if (== fn_name "is_upper") { return true }
+    if (== fn_name "is_lower") { return true }
+    if (== fn_name "digit_value") { return true }
+    if (== fn_name "char_to_lower") { return true }
+    if (== fn_name "char_to_upper") { return true }
     
     if (str_starts_with fn_name "bstr_") { return (!= (bstring_builtin_result fn_name) "") }
     
     /* Bytes operations */
-    if (== fn_name "bytes_from_string") { return true } else { (print "") }
-    if (== fn_name "string_from_bytes") { return true } else { (print "") }
+    if (== fn_name "bytes_from_string") { return true }
+    if (== fn_name "string_from_bytes") { return true }
     
     /* Math operations (trig) */
-    if (== fn_name "sin") { return true } else { (print "") }
-    if (== fn_name "cos") { return true } else { (print "") }
-    if (== fn_name "tan") { return true } else { (print "") }
-    if (== fn_name "atan2") { return true } else { (print "") }
+    if (== fn_name "sin") { return true }
+    if (== fn_name "cos") { return true }
+    if (== fn_name "tan") { return true }
+    if (== fn_name "atan2") { return true }
 
     /* Checked arithmetic module helpers */
-    if (== fn_name "checked_add") { return true } else { (print "") }
-    if (== fn_name "checked_sub") { return true } else { (print "") }
-    if (== fn_name "checked_mul") { return true } else { (print "") }
-    if (== fn_name "checked_div") { return true } else { (print "") }
-    if (== fn_name "checked_mod") { return true } else { (print "") }
+    if (== fn_name "checked_add") { return true }
+    if (== fn_name "checked_sub") { return true }
+    if (== fn_name "checked_mul") { return true }
+    if (== fn_name "checked_div") { return true }
+    if (== fn_name "checked_mod") { return true }
     
     /* Additional type casts */
-    if (== fn_name "cast_bstring") { return true } else { (print "") }
-    if (== fn_name "null_opaque") { return true } else { (print "") }
+    if (== fn_name "cast_bstring") { return true }
+    if (== fn_name "null_opaque") { return true }
     
     return false
 }
@@ -3523,73 +3523,73 @@ fn check_builtin_function(fn_name: string) -> NSType {
     }
     if (>= (string_stdlib_arity fn_name) 0) { return (type_from_string (string_stdlib_result fn_name)) }
     /* Core functions */
-    if (== fn_name "print") { return (type_void) } else { (print "") }
-    if (== fn_name "println") { return (type_void) } else { (print "") }
-    if (== fn_name "assert") { return (type_void) } else { (print "") }
+    if (== fn_name "print") { return (type_void) }
+    if (== fn_name "println") { return (type_void) }
+    if (== fn_name "assert") { return (type_void) }
     
     /* Arithmetic operators */
-    if (== fn_name "+") { return (type_int) } else { (print "") }
-    if (== fn_name "-") { return (type_int) } else { (print "") }
-    if (== fn_name "*") { return (type_int) } else { (print "") }
-    if (== fn_name "/") { return (type_int) } else { (print "") }
-    if (== fn_name "%") { return (type_int) } else { (print "") }
+    if (== fn_name "+") { return (type_int) }
+    if (== fn_name "-") { return (type_int) }
+    if (== fn_name "*") { return (type_int) }
+    if (== fn_name "/") { return (type_int) }
+    if (== fn_name "%") { return (type_int) }
     
     /* Comparison operators */
-    if (== fn_name "==") { return (type_bool) } else { (print "") }
-    if (== fn_name "!=") { return (type_bool) } else { (print "") }
-    if (== fn_name "<") { return (type_bool) } else { (print "") }
-    if (== fn_name "<=") { return (type_bool) } else { (print "") }
-    if (== fn_name ">") { return (type_bool) } else { (print "") }
-    if (== fn_name ">=") { return (type_bool) } else { (print "") }
+    if (== fn_name "==") { return (type_bool) }
+    if (== fn_name "!=") { return (type_bool) }
+    if (== fn_name "<") { return (type_bool) }
+    if (== fn_name "<=") { return (type_bool) }
+    if (== fn_name ">") { return (type_bool) }
+    if (== fn_name ">=") { return (type_bool) }
     
     /* Logical operators */
-    if (== fn_name "and") { return (type_bool) } else { (print "") }
-    if (== fn_name "or") { return (type_bool) } else { (print "") }
-    if (== fn_name "not") { return (type_bool) } else { (print "") }
+    if (== fn_name "and") { return (type_bool) }
+    if (== fn_name "or") { return (type_bool) }
+    if (== fn_name "not") { return (type_bool) }
     
     /* Math functions */
-    if (== fn_name "abs") { return (type_int) } else { (print "") }
-    if (== fn_name "min") { return (type_int) } else { (print "") }
-    if (== fn_name "max") { return (type_int) } else { (print "") }
-    if (== fn_name "sqrt") { return (type_float) } else { (print "") }
-    if (== fn_name "pow") { return (type_float) } else { (print "") }
-    if (== fn_name "floor") { return (type_float) } else { (print "") }
-    if (== fn_name "ceil") { return (type_float) } else { (print "") }
-    if (== fn_name "round") { return (type_float) } else { (print "") }
+    if (== fn_name "abs") { return (type_int) }
+    if (== fn_name "min") { return (type_int) }
+    if (== fn_name "max") { return (type_int) }
+    if (== fn_name "sqrt") { return (type_float) }
+    if (== fn_name "pow") { return (type_float) }
+    if (== fn_name "floor") { return (type_float) }
+    if (== fn_name "ceil") { return (type_float) }
+    if (== fn_name "round") { return (type_float) }
     
     /* String operations */
-    if (== fn_name "str_concat") { return (type_string) } else { (print "") }
+    if (== fn_name "str_concat") { return (type_string) }
     if (== fn_name "str_trim") { return (type_string) }
-    if (== fn_name "str_equals") { return (type_bool) } else { (print "") }
-    if (== fn_name "char_at") { return (type_int) } else { (print "") }
-    if (== fn_name "string_from_char") { return (type_string) } else { (print "") }
-    if (== fn_name "str_starts_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "str_ends_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "tc_str_ends_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "str_index_of") { return (type_int) } else { (print "") }
-    if (== fn_name "str_last_index_of") { return (type_int) } else { (print "") }
+    if (== fn_name "str_equals") { return (type_bool) }
+    if (== fn_name "char_at") { return (type_int) }
+    if (== fn_name "string_from_char") { return (type_string) }
+    if (== fn_name "str_starts_with") { return (type_bool) }
+    if (== fn_name "str_ends_with") { return (type_bool) }
+    if (== fn_name "tc_str_ends_with") { return (type_bool) }
+    if (== fn_name "str_index_of") { return (type_int) }
+    if (== fn_name "str_last_index_of") { return (type_int) }
     
     /* NSType conversions */
-    if (== fn_name "int_to_string") { return (type_string) } else { (print "") }
+    if (== fn_name "int_to_string") { return (type_string) }
     if (== fn_name "string_to_int") { return (type_int) }
-    if (== fn_name "string_to_float") { return (type_float) } else { (print "") }
-    if (== fn_name "cast_int") { return (type_int) } else { (print "") }
+    if (== fn_name "string_to_float") { return (type_float) }
+    if (== fn_name "cast_int") { return (type_int) }
     if (== fn_name "float_from_bits") { return (type_float) }
     if (== fn_name "float_to_bits") { return (type_int) }
-    if (== fn_name "cast_float") { return (type_float) } else { (print "") }
-    if (== fn_name "cast_bool") { return (type_bool) } else { (print "") }
-    if (== fn_name "cast_string") { return (type_string) } else { (print "") }
-    if (== fn_name "to_string") { return (type_string) } else { (print "") }
+    if (== fn_name "cast_float") { return (type_float) }
+    if (== fn_name "cast_bool") { return (type_bool) }
+    if (== fn_name "cast_string") { return (type_string) }
+    if (== fn_name "to_string") { return (type_string) }
     
     /* Array operations */
-    if (== fn_name "array_length") { return (type_int) } else { (print "") }
-    if (== fn_name "array_set") { return (type_void) } else { (print "") }
-    if (== fn_name "array_push") { return (type_array 0 "") } else { (print "") }
-    if (== fn_name "array_reverse") { return (type_array 0 "") } else { (print "") }
-    if (== fn_name "array_contains") { return (type_bool) } else { (print "") }
-    if (== fn_name "array_index_of") { return (type_int) } else { (print "") }
-    if (== fn_name "at") { return (type_unknown_named "array_elem") } else { (print "") }
-    if (== fn_name "array_get") { return (type_unknown_named "array_elem") } else { (print "") }
+    if (== fn_name "array_length") { return (type_int) }
+    if (== fn_name "array_set") { return (type_void) }
+    if (== fn_name "array_push") { return (type_array 0 "") }
+    if (== fn_name "array_reverse") { return (type_array 0 "") }
+    if (== fn_name "array_contains") { return (type_bool) }
+    if (== fn_name "array_index_of") { return (type_int) }
+    if (== fn_name "at") { return (type_unknown_named "array_elem") }
+    if (== fn_name "array_get") { return (type_unknown_named "array_elem") }
 
     /* HashMap operations */
     /* map_new return type is inferred from the declared variable type at the call site.
@@ -3604,91 +3604,91 @@ fn check_builtin_function(fn_name: string) -> NSType {
      * so it unifies with both HashMap<string,int> and HashMap<string,string> on the lhs.
      * The actual C-level type safety is enforced by the transpiler dispatch (nl_map_* vs
      * nl_hm_*) which reads the variable's declared type from the genenv, not this return. */
-    if (== fn_name "map_new") { return (type_unknown_named "HashMap") } else { (print "") }
-    if (== fn_name "map_put") { return (type_void) } else { (print "") }
-    if (== fn_name "map_has") { return (type_bool) } else { (print "") }
-    if (== fn_name "map_get") { return (type_unknown_named "map_value") } else { (print "") }
-    if (== fn_name "map_set") { return (type_void) } else { (print "") }
-    if (== fn_name "map_size") { return (type_int) } else { (print "") }
-    if (== fn_name "map_length") { return (type_int) } else { (print "") }
+    if (== fn_name "map_new") { return (type_unknown_named "HashMap") }
+    if (== fn_name "map_put") { return (type_void) }
+    if (== fn_name "map_has") { return (type_bool) }
+    if (== fn_name "map_get") { return (type_unknown_named "map_value") }
+    if (== fn_name "map_set") { return (type_void) }
+    if (== fn_name "map_size") { return (type_int) }
+    if (== fn_name "map_length") { return (type_int) }
 
     /* OS operations */
-    if (== fn_name "getcwd") { return (type_string) } else { (print "") }
-    if (== fn_name "getenv") { return (type_string) } else { (print "") }
-    if (== fn_name "exit") { return (type_void) } else { (print "") }
-    if (== fn_name "system") { return (type_int) } else { (print "") }
+    if (== fn_name "getcwd") { return (type_string) }
+    if (== fn_name "getenv") { return (type_string) }
+    if (== fn_name "exit") { return (type_void) }
+    if (== fn_name "system") { return (type_int) }
     
     /* File I/O operations */
-    if (== fn_name "file_read") { return (type_string) } else { (print "") }
-    if (== fn_name "file_read_bytes") { return (type_u8_array) } else { (print "") }
-    if (== fn_name "file_write") { return (type_int) } else { (print "") }
-    if (== fn_name "file_append") { return (type_int) } else { (print "") }
-    if (== fn_name "file_remove") { return (type_void) } else { (print "") }
-    if (== fn_name "file_rename") { return (type_void) } else { (print "") }
-    if (== fn_name "file_exists") { return (type_bool) } else { (print "") }
-    if (== fn_name "file_size") { return (type_int) } else { (print "") }
+    if (== fn_name "file_read") { return (type_string) }
+    if (== fn_name "file_read_bytes") { return (type_u8_array) }
+    if (== fn_name "file_write") { return (type_int) }
+    if (== fn_name "file_append") { return (type_int) }
+    if (== fn_name "file_remove") { return (type_void) }
+    if (== fn_name "file_rename") { return (type_void) }
+    if (== fn_name "file_exists") { return (type_bool) }
+    if (== fn_name "file_size") { return (type_int) }
     
     /* Directory operations */
-    if (== fn_name "dir_create") { return (type_void) } else { (print "") }
-    if (== fn_name "dir_remove") { return (type_void) } else { (print "") }
-    if (== fn_name "dir_list") { return (type_array TypeKind.TYPE_STRING "string") } else { (print "") }
-    if (== fn_name "dir_exists") { return (type_bool) } else { (print "") }
-    if (== fn_name "chdir") { return (type_void) } else { (print "") }
+    if (== fn_name "dir_create") { return (type_void) }
+    if (== fn_name "dir_remove") { return (type_void) }
+    if (== fn_name "dir_list") { return (type_array TypeKind.TYPE_STRING "string") }
+    if (== fn_name "dir_exists") { return (type_bool) }
+    if (== fn_name "chdir") { return (type_void) }
     
     /* Path operations */
-    if (== fn_name "path_isfile") { return (type_bool) } else { (print "") }
-    if (== fn_name "path_isdir") { return (type_bool) } else { (print "") }
-    if (== fn_name "path_join") { return (type_string) } else { (print "") }
-    if (== fn_name "path_basename") { return (type_string) } else { (print "") }
-    if (== fn_name "path_dirname") { return (type_string) } else { (print "") }
+    if (== fn_name "path_isfile") { return (type_bool) }
+    if (== fn_name "path_isdir") { return (type_bool) }
+    if (== fn_name "path_join") { return (type_string) }
+    if (== fn_name "path_basename") { return (type_string) }
+    if (== fn_name "path_dirname") { return (type_string) }
     
     /* Temp helpers */
-    if (== fn_name "tmp_dir") { return (type_string) } else { (print "") }
-    if (== fn_name "mktemp") { return (type_string) } else { (print "") }
-    if (== fn_name "mktemp_dir") { return (type_string) } else { (print "") }
+    if (== fn_name "tmp_dir") { return (type_string) }
+    if (== fn_name "mktemp") { return (type_string) }
+    if (== fn_name "mktemp_dir") { return (type_string) }
     
     /* Character classification */
     let character: string = (character_builtin_result fn_name)
     if (!= character "") { return (type_from_string character) }
     
     /* Bytes operations */
-    if (== fn_name "bytes_from_string") { return (type_u8_array) } else { (print "") }
-    if (== fn_name "string_from_bytes") { return (type_string) } else { (print "") }
+    if (== fn_name "bytes_from_string") { return (type_u8_array) }
+    if (== fn_name "string_from_bytes") { return (type_string) }
     
     /* Math operations (trig) */
-    if (== fn_name "sin") { return (type_float) } else { (print "") }
-    if (== fn_name "cos") { return (type_float) } else { (print "") }
-    if (== fn_name "tan") { return (type_float) } else { (print "") }
-    if (== fn_name "atan2") { return (type_float) } else { (print "") }
+    if (== fn_name "sin") { return (type_float) }
+    if (== fn_name "cos") { return (type_float) }
+    if (== fn_name "tan") { return (type_float) }
+    if (== fn_name "atan2") { return (type_float) }
 
     /* Checked arithmetic module helpers - return union type, not struct */
-    if (== fn_name "checked_add") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_sub") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_mul") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_div") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_mod") { return (type_union "Result") } else { (print "") }
+    if (== fn_name "checked_add") { return (type_union "Result") }
+    if (== fn_name "checked_sub") { return (type_union "Result") }
+    if (== fn_name "checked_mul") { return (type_union "Result") }
+    if (== fn_name "checked_div") { return (type_union "Result") }
+    if (== fn_name "checked_mod") { return (type_union "Result") }
     
     /* Additional type casts */
-    if (== fn_name "cast_bstring") { return (type_string) } else { (print "") }
-    if (== fn_name "null_opaque") { return (type_int) } else { (print "") }
+    if (== fn_name "cast_bstring") { return (type_string) }
+    if (== fn_name "null_opaque") { return (type_int) }
 
     /* Collections: HashMap */
-    if (== fn_name "map_new") { return (type_from_string "HashMap<string,string>") } else { (print "") }
-    if (== fn_name "map_put") { return (type_from_string "HashMap<string,string>") } else { (print "") }
-    if (== fn_name "map_has") { return (type_bool) } else { (print "") }
-    if (== fn_name "map_get") { return (type_string) } else { (print "") }
+    if (== fn_name "map_new") { return (type_from_string "HashMap<string,string>") }
+    if (== fn_name "map_put") { return (type_from_string "HashMap<string,string>") }
+    if (== fn_name "map_has") { return (type_bool) }
+    if (== fn_name "map_get") { return (type_string) }
     
     /* Diagnostics module functions (workaround for module qualification) */
-    if (== fn_name "diag_typecheck_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_backend_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_nanoisa_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_location") { return (type_from_string "CompilerSourceLocation") } else { (print "") }
-    if (== fn_name "diag_list_new") { return (type_from_string "List<CompilerDiagnostic>") } else { (print "") }
-    if (== fn_name "list_CompilerDiagnostic_new") { return (type_from_string "List<CompilerDiagnostic>") } else { (print "") }
-    if (== fn_name "diag_list_add") { return (type_void) } else { (print "") }
-    if (== fn_name "diag_list_count") { return (type_int) } else { (print "") }
-    if (== fn_name "diag_list_get") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_list_has_errors") { return (type_bool) } else { (print "") }
+    if (== fn_name "diag_typecheck_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_backend_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_nanoisa_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_location") { return (type_from_string "CompilerSourceLocation") }
+    if (== fn_name "diag_list_new") { return (type_from_string "List<CompilerDiagnostic>") }
+    if (== fn_name "list_CompilerDiagnostic_new") { return (type_from_string "List<CompilerDiagnostic>") }
+    if (== fn_name "diag_list_add") { return (type_void) }
+    if (== fn_name "diag_list_count") { return (type_int) }
+    if (== fn_name "diag_list_get") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_list_has_errors") { return (type_bool) }
     
     /* Default: unknown */
     return (type_unknown_named "builtin")
@@ -3702,6 +3702,7 @@ shadow check_builtin_function {
     assert (== (check_builtin_function "float_from_bits").kind TypeKind.TYPE_FLOAT)
     assert (== (check_builtin_function "float_to_bits").kind TypeKind.TYPE_INT)
     assert (== (check_builtin_function "string_to_float").kind TypeKind.TYPE_FLOAT)
+    assert (== (check_builtin_function "my_custom_function").kind TypeKind.TYPE_UNKNOWN)
     let t1: NSType = (check_builtin_function "println")
     assert (== t1.kind TypeKind.TYPE_VOID)
     
@@ -3992,20 +3993,11 @@ shadow typecheck_local_lets {
 
 /* Look up symbol by name */
 fn env_lookup(symbols: array<Symbol>, name: string) -> int {
-    /* Returns index of symbol, or -1 if not found */
-    let count: int = (array_length symbols)
-    let mut i: int = (- count 1)  /* Search backwards for most recent definition */
-    
+    let mut i: int = (- (array_length symbols) 1)
     while (>= i 0) {
-        let sym: Symbol = (at symbols i)
-        if (== sym.name name) {
-            return i
-        } else {
-            (print "")
-        }
+        if (== (at symbols i).name name) { return i }
         set i (- i 1)
     }
-    
     return -1
 }
 
@@ -4079,8 +4071,14 @@ shadow tc_str_ends_with {
 }
 
 shadow env_lookup {
-    /* Note: array<Symbol> testing skipped in shadow tests */
-    assert (== 1 1)
+    let outer: Symbol = (symbol_new "name" (type_int) false false 0 (empty_param_types) (type_void))
+    let inner: Symbol = (symbol_new "name" (type_bool) false false 0 (empty_param_types) (type_void))
+    let other: Symbol = (symbol_new "other" (type_int) false false 0 (empty_param_types) (type_void))
+    let symbols: array<Symbol> = [outer, other, inner]
+    assert (== (env_lookup symbols "name") 2)
+    assert (== (env_lookup symbols "other") 1)
+    assert (== (env_lookup symbols "missing") -1)
+    assert (== (env_lookup [] "name") -1)
 }
 
 /* Check if symbol exists */
@@ -5364,12 +5362,14 @@ shadow tc_bound_map_builtin {
 }
 
 fn tc_bound_name(name: string, line: int, symbols: array<Symbol>) -> string {
+    let resolved: string = (mb_lookup (mb_owner line) name)
+    if (== resolved name) { return name }
     let index: int = (env_lookup symbols name)
     if (>= index 0) {
         let symbol: Symbol = (at symbols index)
         if (not symbol.is_function) { return name }
     }
-    return (mb_lookup (mb_owner line) name)
+    return resolved
 }
 shadow tc_bound_name {
     (mb_reset [1])
@@ -5377,7 +5377,11 @@ shadow tc_bound_name {
     assert (== (tc_bound_name "answer" 1 []) "owned_answer")
     let symbols: array<Symbol> = [(symbol_new "answer" (type_int) false false 0 (empty_param_types) (type_void))]
     assert (== (tc_bound_name "answer" 1 symbols) "answer")
+    assert (== (tc_bound_name "missing" 1 symbols) "missing")
+    let function: Symbol = (symbol_new "answer" (type_int) false true 0 (empty_param_types) (type_int))
+    assert (== (tc_bound_name "answer" 1 [function]) "owned_answer")
     (mb_reset [])
+    assert (== (tc_bound_name "answer" 1 []) "answer")
 }
 
 fn reduce_type_known(parser: Parser, value: NSType) -> bool {
