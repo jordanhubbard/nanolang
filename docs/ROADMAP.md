@@ -9336,6 +9336,13 @@ their individual acceptance evidence closes them.
       and recover after removal. The allocation-failure retry and indirect
       response visibility checks pass. Larger groups and indirect linker
       response capture remain open.
+      - [x] In #1900 I keep the Linux direct-link transport control within
+        its 30-second deadline while preserving long argument groups,
+        returned argument order, runnable output, and cache reuse checks.
+        My repeated system-library control still passes 2,401 `-l` arguments.
+        On Linux with GCC 13 and GNU ld 2.42, its direct link took 0.404 seconds
+        with two fixture archives, down from 8.146 seconds with host libraries.
+        My strict characterization passes with GCC 13 and Clang 18.
       I next measure response arguments supplied through linker metadata,
       restoring an archive-selection change during the shared link. I compare
       cold, warm and fresh results in local and shared caches before extending

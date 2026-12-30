@@ -59,8 +59,21 @@ def measure(compiler):
                 pkg.chmod(0o700)
                 env["PKG_CONFIG"] = str(pkg)
             elif origin == "system_libs":
-                metadata[origin] = ["m", "c"] * 1200 + ["m"]
-                values = ["-l" + value for value in metadata[origin]]
+                # I stress repeated -l arguments with small archives whose
+                # link cost does not depend on the host libc linker script.
+                for name, value in (("x", 19), ("y", 23)):
+                    source = directory / f"{name}.c"
+                    obj = directory / f"{name}.o"
+                    source.write_text(f"int nano_{name}(void) {{ return {value}; }}\n")
+                    run([compiler, "-fPIC", "-c", str(source), "-o", str(obj)], check=True)
+                    run(["ar", "rcs", str(directory / f"lib{name}.a"), str(obj)], check=True)
+                (module / "answer.c").write_text("#include <stdint.h>\n"
+                    "extern int nano_x(void), nano_y(void);\n"
+                    "int64_t nano_build_answer(void) { return nano_x() + nano_y(); }\n")
+                search = "-L" + str(directory)
+                metadata["ldflags"] = [shlex.quote(search)]
+                metadata[origin] = ["x", "y"] * 1200 + ["x"]
+                values = [search] + ["-l" + value for value in metadata[origin]]
             else:
                 metadata[origin] = values
             config.write_text(json.dumps(metadata))
