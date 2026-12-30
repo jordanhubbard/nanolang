@@ -5379,3 +5379,5 @@ landed release commit (#1750).
 - [2026-12-30T15:18:06Z] I wait on Windows service-shadow job members before releasing the shadow log. (task:01a2c75c, by:Software Engineer/software_engineer)
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
+- [2026-12-29T21:39:08Z] I reject equality and inequality on structs and tagged unions during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-30T05:52:41Z] I reject self-hosted equality and inequality on matched union payloads during type checking (#1705). (task:01a28a83, by:Software Engineer/software_engineer)

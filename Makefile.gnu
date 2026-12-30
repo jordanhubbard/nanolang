@@ -8053,6 +8053,16 @@ test-result-try-parity: $(COMPILER_C) nano_virt nano_vm
 
 test-quick test-units: test-result-try-parity
 
+.PHONY: test-record-equality
+test-record-equality: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
+	python3 -m unittest -v tests.test_record_equality.RecordEquality
+
+.PHONY: test-selfhost-record-equality
+test-selfhost-record-equality: bootstrap1
+	NANOLANG_RECORD_EQUALITY_SEED=$(abspath $(BIN_DIR)/nanoc_seed.nvm) python3 -m unittest -v tests.test_record_equality.SelfHostedRecordEquality
+
+test-units: test-record-equality test-selfhost-record-equality
+
 .PHONY: test-native-result-string-equality
 test-native-result-string-equality: $(COMPILER_C) nano_virt nano_vm
 	python3 -m unittest -v tests.test_native_result_string_equality
