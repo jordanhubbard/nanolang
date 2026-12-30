@@ -9025,11 +9025,9 @@ shadow parse_definition {
  * Returns:
  *   Parser state containing all parsed definitions
  */
-pub fn parse_program(tokens: List<LexerToken>, token_count: int, file_name: string) -> Parser {
+fn parse_program_prefix(tokens: List<LexerToken>, token_count: int, file_name: string, end: int) -> Parser {
     let mut p: Parser = (parser_new tokens token_count file_name)
-    
-    /* Parse all definitions until end of tokens or error */
-    while (and (not (parser_is_at_end p)) (not (parser_has_error p))) {
+    while (and (< p.position end) (and (not (parser_is_at_end p)) (not (parser_has_error p)))) {
         let before_pos: int = p.position
         set p (parse_definition p)
 
@@ -9040,6 +9038,61 @@ pub fn parse_program(tokens: List<LexerToken>, token_count: int, file_name: stri
     }
     
     return p
+}
+
+shadow parse_program_prefix {
+    let tokens: List<LexerToken> = (tokenize_string "fn first() -> int { return 1 } fn second() -> int { return 2 }" "prefix.nano" (list_CompilerDiagnostic_new))
+    let prefix: Parser = (parse_program_prefix tokens (list_LexerToken_length tokens) "prefix.nano" 1)
+    assert (== prefix.functions_count 1)
+    assert (== (parser_get_function prefix 0).name "first")
+}
+
+pub fn parse_program(tokens: List<LexerToken>, token_count: int, file_name: string) -> Parser {
+    return (parse_program_prefix tokens token_count file_name token_count)
+}
+
+pub fn parse_program_imports(tokens: List<LexerToken>, token_count: int, file_name: string) -> Parser {
+    # I parse through the last token that can introduce an import. The parser
+    # consumes its complete declaration and sees the original token stream.
+    let mut end: int = token_count
+    while (> end 0) {
+        let kind: int = (list_LexerToken_get tokens (- end 1)).token_type
+        if (or (or (== kind LexerTokenType.TOKEN_IMPORT) (== kind LexerTokenType.TOKEN_FROM))
+               (or (== kind LexerTokenType.TOKEN_MODULE) (== kind LexerTokenType.TOKEN_USE))) {
+            break
+        }
+        set end (- end 1)
+    }
+    return (parse_program_prefix tokens token_count file_name end)
+}
+
+shadow parse_program_imports {
+    let source: string = "import bare fn before()->int{return 1}\nmodule\n\"direct.nano\" as direct unsafe module \"foreign.nano\" as ffi from \"selected.nano\" import answer as value pub use \"public.nano\" as public_api fn suffix()->int{return 2}"
+    let tokens: List<LexerToken> = (tokenize_string source "imports.nano" (list_CompilerDiagnostic_new))
+    let count: int = (list_LexerToken_length tokens)
+    let full: Parser = (parse_program tokens count "imports.nano")
+    let prefix: Parser = (parse_program_imports tokens count "imports.nano")
+    assert (not full.has_error)
+    assert (not prefix.has_error)
+    assert (== prefix.imports_count 5)
+    assert (== prefix.imports_count full.imports_count)
+    assert (== prefix.functions_count 1)
+    assert (== full.functions_count 2)
+    for i in (range 0 prefix.imports_count) {
+        assert (== (parser_get_import prefix i).module_path (parser_get_import full i).module_path)
+    }
+    assert (== (parser_get_import prefix 1).module_name "direct")
+    assert (parser_get_import prefix 2).is_unsafe
+    assert (== (at (parser_get_import prefix 3).import_aliases 0) "value")
+    assert (parser_get_import prefix 4).is_pub_use
+    let invalid: List<LexerToken> = (tokenize_string "fn broken( module \"unreached.nano\"" "imports.nano" (list_CompilerDiagnostic_new))
+    let refused: Parser = (parse_program_imports invalid (list_LexerToken_length invalid) "imports.nano")
+    assert refused.has_error
+    assert (== refused.imports_count 0)
+    let no_imports: List<LexerToken> = (tokenize_string "fn ignored()->string{return \"module\"}" "imports.nano" (list_CompilerDiagnostic_new))
+    let empty: Parser = (parse_program_imports no_imports (list_LexerToken_length no_imports) "imports.nano")
+    assert (== empty.position 0)
+    assert (== empty.imports_count 0)
 }
 
 shadow parse_program {
