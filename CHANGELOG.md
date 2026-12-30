@@ -5372,6 +5372,5 @@ landed release commit (#1750).
 - [2026-12-30T08:36:24Z] I remove the legacy bootstrap prerequisite from my executable-path unit fixture and verify the six-shard Make graph (task:01a29772, by:Software Engineer/software_engineer)
 - [2026-12-30T08:37:55Z] I bind my release PR sanitizer verdict and squash merge to the pushed release commit (#1755). (task:01a2981a, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
-- [2026-12-30T14:44:06Z] Issue #1110: Release owned C string buffers returned by vm_string_from_bytes, vm_tmp_dir, vm_mktemp, and vm_mktemp_dir in NanoVM FFI dispatch and verify zero leaks under ASan/UBSan/LSan (task:01a274ef, by:Software Engineer/software_engineer)
-- [2026-12-30T15:25:36Z] I retain checked array-loop element TypeInfo under environment checker ownership so iterable field-access rechecks during C emission do not free active loop binding metadata (#1906). (task:01a2c75c, by:Software Engineer/software_engineer)
+- [2026-12-30T14:42:34Z] I retain runtime tag checks at string calls for global arrays projected through nested records (#1907). (task:01a2c75c, by:Software Engineer/software_engineer)
 - [2026-12-30T13:41:12Z] I scope a GCC switch-table workaround to my Linux ARM64 ASan NanoISA object and add an opt-in managed fixture replay. (task:01a2c645, by:Software Engineer/software_engineer)

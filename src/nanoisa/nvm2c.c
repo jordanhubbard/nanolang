@@ -3209,12 +3209,16 @@ static int classify_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t id
             field.kind = proved_record ? NVM2C_VK_REC : variant_field(fk) ? NVM2C_VK_VALUE : fk;
             NvmShapeId output = shape_variable(b, b->shape_current);
             NvmShapeId storage = shape_child(b, rec.shape, fi);
-            if (proved_record || proved_array) {
+            if (proved_record) {
                 /* I constrain the checked projection without rewriting the
                  * carrier of the field it reads. */
-                if (!shape_type(b, output, proved_record ? NVM_SHAPE_RECORD : NVM_SHAPE_ARRAY) ||
+                if (!shape_type(b, output, NVM_SHAPE_RECORD) ||
                     (b->track_shapes && (!nvm_shape_checked_payload(&b->shapes, storage, output) ||
                                          !shape_ok(b)))) return 0;
+                field.shape = output;
+            } else if (proved_array) {
+                if (b->track_shapes && (!nvm_shape_project_array(&b->shapes, storage, output) ||
+                                         !shape_ok(b))) return 0;
                 field.shape = output;
             } else if (!shape_equal(b, output, storage)) return 0;
             if (variant_field(fk)) {
