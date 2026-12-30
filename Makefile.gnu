@@ -1721,13 +1721,13 @@ test-units: test-env-effect-metadata
 
 .PHONY: test-typechecker-module-context-ownership
 test-typechecker-module-context-ownership: stage1
-	@echo "Running typechecker module context ownership leak test (#1638)..."
+	@echo "I check module context and match-arm binding ownership (#1638, #1700)."
 ifeq ($(UNAME_S),Darwin)
 	$(CC) $(CFLAGS) -UNDEBUG -o $(OBJ_DIR)/test_typechecker_module_context_ownership tests/test_typechecker_module_context_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS)
 	MallocStackLogging=1 leaks --atExit -- $(OBJ_DIR)/test_typechecker_module_context_ownership
 else
 	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=leak -o $(OBJ_DIR)/test_typechecker_module_context_ownership tests/test_typechecker_module_context_ownership.c $(COMMON_OBJECTS) $(RUNTIME_OBJECTS) $(LDFLAGS) -fsanitize=leak
-	LSAN_OPTIONS=exitcode=23 $(OBJ_DIR)/test_typechecker_module_context_ownership
+	ASAN_OPTIONS="$${ASAN_OPTIONS:+$$ASAN_OPTIONS:}detect_leaks=1" LSAN_OPTIONS=exitcode=23 $(OBJ_DIR)/test_typechecker_module_context_ownership
 endif
 
 test-units: test-typechecker-module-context-ownership
@@ -2278,7 +2278,7 @@ test-path-normalize-limits: $(RUNTIME_OBJECTS) $(OBJ_DIR)/utf8.o
 	@rm -f tests/test_path_normalize_limits
 
 .PHONY: test-proptest-unit
-test-proptest-unit: stage1
+test-proptest-unit: stage1 $(OBJ_DIR)/proptest.o
 	@echo "Running proptest unit tests..."
 	$(CC) $(CFLAGS) -o tests/test_proptest_unit tests/test_proptest.c $(COMMON_OBJECTS) $(OBJ_DIR)/proptest.o $(RUNTIME_OBJECTS) $(LDFLAGS)
 	@./tests/test_proptest_unit
@@ -6839,6 +6839,10 @@ test-cseed-imported-globals: nano_virt nano_vm nvm2c bin/nano_aot_runtime.o
 
 test-units: test-cseed-imported-globals
 
+.PHONY: test-cseed-native-imported-globals
+test-cseed-native-imported-globals: $(COMPILER_C)
+	NANO_IMPORTED_GLOBAL_ROUTE=native NANO_IMPORTED_GLOBAL_COMPILER=$(CURDIR)/bin/nanoc_c python3 -m unittest -v tests.test_imported_globals
+
 .PHONY: test-native-imported-constants
 test-native-imported-constants: bin/nanoc_c
 	python3 -m unittest -v tests.test_native_imported_constants
@@ -7978,6 +7982,8 @@ test-union-field-native-target: $(NANOISA_OBJECTS) $(NANOISA_UTF8)
 	RECORD_ARRAY_CC="$(CC)" RECORD_ARRAY_CFLAGS="$(CFLAGS)" RECORD_ARRAY_OBJECTS="$(NANOISA_OBJECTS) $(NANOISA_UTF8)" RECORD_ARRAY_LDFLAGS="$(LDFLAGS)" python3 -m unittest -v tests.test_union_field_native_target
 
 # I qualify #1322 owner-heap list reservation and compound list dispatch.
+$(OBJ_DIR)/nanoisa/nvm2c.o: $(NANOISA_DIR)/nvm2c_list_runtime.inc src/list_intrinsic_contracts.h
+
 .PHONY: test-vm-list-intrinsics
 test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) $(RUNTIME_OBJECTS)
 	$(CC) $(CFLAGS) -UNDEBUG -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -o $(OBJ_DIR)/nanovm/test_list_intrinsics \
@@ -7987,8 +7993,8 @@ test-vm-list-intrinsics: $(NANOVM_OBJECTS) $(NANOISA_OBJECTS) $(COMMON_OBJECTS) 
 	ASAN_OPTIONS=detect_leaks=$(if $(filter Darwin,$(UNAME_S)),0,1) $(OBJ_DIR)/nanovm/test_list_intrinsics
 
 .PHONY: test-compound-list-dispatch
-test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm
-	python3 -m unittest -v tests.test_compound_list_dispatch
+test-compound-list-dispatch: $(COMPILER_C) nano_virt nano_vm $(BIN_DIR)/nanoisa nvm2c
+	NANO_COMPOUND_NATIVE=1 NANO_NATIVE_TEST_CC="$(CC)" python3 -m unittest -v tests.test_compound_list_dispatch
 
 test-units: test-compound-list-dispatch test-vm-list-intrinsics
 
@@ -7999,7 +8005,7 @@ test-native-c-keyword-locals: $(COMPILER_C) nano_virt nano_vm
 test-units: test-native-c-keyword-locals
 
 .PHONY: test-native-c-keyword-fields
-test-native-c-keyword-fields: $(COMPILER_C) nano_virt nano_vm
+test-native-c-keyword-fields: $(COMPILER_C) $(INTERPRETER) nano_virt nano_vm
 	python3 -m unittest -v tests.test_native_c_keyword_fields
 
 test-units: test-native-c-keyword-fields

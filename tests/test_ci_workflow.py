@@ -392,6 +392,31 @@ class CIWorkflowTests(unittest.TestCase):
     def test_sanitizer_shells_pass_the_image_admission_check(self):
         assert_sanitizer_shells(self.jobs)
 
+    def test_memory_sanitizers_checks_source_before_restoring_checkout(self):
+        steps = self.jobs["sanitizers"]["steps"]
+        require_source, download, checkout = steps[:3]
+        self.assertEqual(require_source["id"], "require-source")
+        self.assertEqual(require_source["env"]["SOURCE_ARTIFACT"], download["with"]["artifact-ids"])
+        self.assertEqual(checkout["id"], "checkout")
+        self.assertEqual(download["if"], "needs.sanitizers-stage1.outputs.source-artifact != ''")
+        self.assertNotIn("if", checkout)
+        self.assertNotIn("continue-on-error", require_source)
+
+        for artifact, expected in (("", 1), ("12345", 0)):
+            with self.subTest(source_artifact=artifact):
+                result = subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", require_source["run"]],
+                    env=dict(os.environ, SOURCE_ARTIFACT=artifact, STAGE1="cancelled",
+                             STAGE2="cancelled", UNITS="cancelled"),
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, expected, result.stderr)
+                if expected:
+                    self.assertIn("I have no retained sanitizer source", result.stderr)
+                    self.assertIn("Stage 1: cancelled, Stage 2: cancelled, units: cancelled", result.stderr)
+                else:
+                    self.assertEqual(result.stderr, "")
+
     def test_memory_sanitizers_reports_from_evidence_of_every_shard(self):
         final = self.jobs["sanitizers"]
         self.assertEqual(final["name"], "Memory Sanitizers")
@@ -407,11 +432,32 @@ class CIWorkflowTests(unittest.TestCase):
         receipt = next(s for s in self.jobs["sanitizers-stage2"]["steps"] if s["name"] == "Retain the Stage 2 pass receipt")
         self.assertNotIn("if", receipt)
         require = next(s for s in final["steps"] if s["name"] == "Require successful sanitizer jobs and the Stage 2 receipt")
-        self.assertEqual(require["if"], "always()")
+        self.assertEqual(require["if"], "always() && steps.require-source.outcome == 'success'")
         self.assertIn("stage2-passed.txt", require["run"])
         self.assertIn("$GITHUB_SHA", require["run"])
         self.assertEqual(require["env"]["STAGE2"], "${{ needs.sanitizers-stage2.result }}")
         self.assertEqual(require["env"]["UNITS"], "${{ needs.sanitizers-units.result }}")
+
+        with tempfile.TemporaryDirectory() as directory:
+            receipt_file = pathlib.Path(directory) / "receipt" / "stage2-passed.txt"
+            receipt_file.parent.mkdir()
+            sha = "a" * 40
+            for receipt_sha, units, expected in (
+                (None, "success", 2),
+                ("b" * 40, "success", 1),
+                (sha, "failure", 1),
+                (sha, "success", 0),
+            ):
+                with self.subTest(receipt_sha=receipt_sha, units=units):
+                    if receipt_sha is not None:
+                        receipt_file.write_text(f"{receipt_sha} sanitizer Stage 2 and negative tests passed\n")
+                    result = subprocess.run(
+                        ["bash", "-eo", "pipefail", "-c", require["run"]],
+                        env=dict(os.environ, RUNNER_TEMP=directory, GITHUB_SHA=sha,
+                                 CLASSIFICATION="success", CODE_CHANGED="true", STAGE2="success", UNITS=units),
+                        capture_output=True, text=True,
+                    )
+                    self.assertEqual(result.returncode, expected, result.stderr)
 
     def test_sanitizer_jobs_are_blocking(self):
         for name in ("instrumented-image", "sanitizers-stage1", "sanitizers-stage2",

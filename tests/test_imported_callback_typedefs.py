@@ -16,6 +16,7 @@ class ImportedCallbackTypedefs(unittest.TestCase):
         module.mkdir()
         (module / "SDL.h").write_text("#ifndef NANO_OWN_HEADER_SDL_H\n"
             "#define NANO_OWN_HEADER_SDL_H\ntypedef unsigned int Uint32;\n"
+            "#define SDL_INIT_VIDEO 7\nenum { SDL_WINDOW_SHOWN = 8 };\n"
             "Uint32 SDL_GetTicks(void);\n#endif\n")
         (module / "anchor.c").write_text('#include "SDL.h"\nUint32 SDL_GetTicks(void) { return 42; }\n')
         (module / "bridge.nano").write_text('module bridge\nextern fn SDL_GetTicks() -> int\n'
@@ -34,6 +35,43 @@ class ImportedCallbackTypedefs(unittest.TestCase):
             source = self.own_header_fixture(work, ['SDL.h'])
             output = work / "program"
             result = subprocess.run([str(ROOT / "bin/nanoc_c"), str(source), '-o', str(output)],
+                cwd=work, env=dict(os.environ, NANO_BUILD_CACHE=str(work / 'cache')),
+                capture_output=True, timeout=30)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            run = subprocess.run([str(output)], cwd=work, capture_output=True, timeout=10)
+            self.assertEqual((run.returncode, run.stdout, run.stderr), (0, b'', b''))
+
+    def test_native_module_globals_can_share_header_names(self):
+        with tempfile.TemporaryDirectory(prefix="nano-module-header-globals-") as directory:
+            work = Path(directory)
+            source = self.own_header_fixture(work, ['SDL.h'])
+            module = work / 'bridge'
+            with (module / 'bridge.nano').open('a') as implementation:
+                implementation.write('''
+let SDL_INIT_VIDEO: int = 41
+pub let mut SDL_WINDOW_SHOWN: int = (+ SDL_INIT_VIDEO 1)
+
+pub fn advance() -> int {
+    let __nl_kw_global_SDL_WINDOW_SHOWN: int = 1
+    set SDL_WINDOW_SHOWN (+ SDL_WINDOW_SHOWN __nl_kw_global_SDL_WINDOW_SHOWN)
+    return SDL_WINDOW_SHOWN
+}
+
+shadow advance {
+    assert (== (advance) 43)
+    set SDL_WINDOW_SHOWN 42
+}
+''')
+            source.write_text('''module "bridge/bridge.nano" as bridge
+fn main() -> int {
+    assert (== bridge.SDL_WINDOW_SHOWN 42)
+    assert (== (bridge.advance) 43)
+    assert (== bridge.SDL_WINDOW_SHOWN 43)
+    return 0
+}
+''')
+            output = work / 'program'
+            result = subprocess.run([str(ROOT / 'bin/nanoc_c'), str(source), '-o', str(output)],
                 cwd=work, env=dict(os.environ, NANO_BUILD_CACHE=str(work / 'cache')),
                 capture_output=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)

@@ -95,9 +95,9 @@ static void check_lexical_capture(Environment *env, Symbol *binding) {
     }
 }
 
-static char *typeinfo_to_monomorphized_generic_name(TypeInfo *info);
+static char *typeinfo_to_monomorphized_generic_name(const TypeInfo *info);
 
-char *typeinfo_to_generic_arg_name(TypeInfo *param) {
+char *typeinfo_to_generic_arg_name(const TypeInfo *param) {
     if (!param) return strdup("unknown");
     if (param->generic_name && param->type_param_count > 0)
         return typeinfo_to_monomorphized_generic_name(param);
@@ -152,7 +152,7 @@ char *typeinfo_to_generic_arg_name(TypeInfo *param) {
     }
 }
 
-static char *typeinfo_to_monomorphized_generic_name(TypeInfo *info) {
+static char *typeinfo_to_monomorphized_generic_name(const TypeInfo *info) {
     if (!info || !info->generic_name) return NULL;
     if (info->type_param_count <= 0) return strdup(info->generic_name);
 
@@ -879,7 +879,7 @@ static const char *array_record_name(ASTNode *array, Environment *env) {
 static bool retain_anonymous_record_context(Environment *env, const char *name, ASTNode *value) {
     if (!value || value->type != AST_STRUCT_LITERAL || value->as.struct_literal.struct_name ||
         value->as.struct_literal.spread_source || !name) return true;
-    StructDef *record = env_get_struct(env, name);
+    StructDef *record = canonical_record(env, name);
     if (!record || record->is_extern) return true;
     char *identity = strdup(name);
     if (!identity) {
@@ -1411,12 +1411,12 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
-            /* I resolve qualified globals through their checked declarations. */
-            if (expr->checked_global) {
-                Symbol *global = env_get_declared_global(env, expr->checked_global);
-                if (global && (global->type == TYPE_STRUCT || global->type == TYPE_UNION ||
-                               global->type == TYPE_ENUM))
+            /* I use the checked import's declaration for its nominal type. */
+            Symbol *global = env_get_declared_global(env, expr->checked_global);
+            if (global) {
+                if (global->type == TYPE_STRUCT || global->type == TYPE_UNION || global->type == TYPE_ENUM)
                     return global->struct_type_name;
+                return NULL;
             }
             ASTNode *receiver=expr->as.field_access.object;
             if (receiver && receiver->type==AST_IDENTIFIER &&
@@ -2007,13 +2007,17 @@ static bool record_identity_matches(Environment *env, Type declared_type,
     switch (value->type) {
         case AST_IF:
             if (!value->as.if_stmt.else_branch) return true;
-            return record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1) &&
-                   record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1);
+            return (ast_always_returns(value->as.if_stmt.then_branch) ||
+                    record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.then_branch, depth + 1)) &&
+                   (ast_always_returns(value->as.if_stmt.else_branch) ||
+                    record_identity_matches(env, declared_type, declared_name, value->as.if_stmt.else_branch, depth + 1));
         case AST_COND:
             for (int i = 0; i < value->as.cond_expr.clause_count; ++i)
-                if (!record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
+                if (!ast_always_returns(value->as.cond_expr.values[i]) &&
+                    !record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.values[i], depth + 1))
                     return false;
-            return record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
+            return ast_always_returns(value->as.cond_expr.else_value) ||
+                   record_identity_matches(env, declared_type, declared_name, value->as.cond_expr.else_value, depth + 1);
         case AST_MATCH:
             for (int i = 0; i < value->as.match_expr.arm_count; ++i) {
                 ASTNode *arm = value->as.match_expr.arm_bodies[i];
@@ -2055,20 +2059,28 @@ static void check_record_binding_identity(TypeChecker *tc, ASTNode *binding, Typ
     tc->has_error = true;
 }
 
-/* I supply the nominal annotation that a plain record let stores outside TypeInfo. */
-static Type check_binding_value(Environment *env, ASTNode *binding) {
-    ASTNode *value = binding->as.let.value;
-    const TypeInfo *expected = binding->as.let.type_info;
-    StructDef *record = NULL;
-    if (value && value->type == AST_MATCH && binding->as.let.var_type == TYPE_STRUCT &&
-        binding->as.let.type_name)
-        record = canonical_record(env, binding->as.let.type_name);
-    TypeInfo nominal = {.base_type = TYPE_STRUCT};
-    if (record && !record->is_extern) {
-        nominal.generic_name = record->name;
-        expected = &nominal;
+/* I supply the nominal annotation that a plain record stores outside TypeInfo. */
+static const TypeInfo *declared_record_context(Environment *env, Type declared_type,
+                                               const char *declared_name,
+                                               const TypeInfo *existing,
+                                               TypeInfo *nominal) {
+    if (declared_type == TYPE_STRUCT && declared_name &&
+        (!existing || (existing->base_type == TYPE_STRUCT && !existing->type_param_count))) {
+        StructDef *record = canonical_record(env, declared_name);
+        if (record && !record->is_extern) {
+            *nominal = (TypeInfo){.base_type = TYPE_STRUCT, .generic_name = (char *)declared_name};
+            return nominal;
+        }
     }
-    return check_expression_with_context(value, env, expected, 0);
+    return existing;
+}
+
+static Type check_binding_value(Environment *env, ASTNode *binding) {
+    TypeInfo nominal = {0};
+    const TypeInfo *expected = declared_record_context(
+        env, binding->as.let.var_type, binding->as.let.type_name,
+        binding->as.let.type_info, &nominal);
+    return check_expression_with_context(binding->as.let.value, env, expected, 0);
 }
 
 /* I compare tuple contents at each declared value boundary. */
@@ -3060,7 +3072,8 @@ static bool indirect_argument_matches(ASTNode *argument, Environment *env,
     if (depth > 128) return false;
     if (expected && expected->base_type == TYPE_STRUCT &&
         !retain_anonymous_record_context(env, expected->generic_name, argument)) return false;
-    Type actual = check_expression(argument, env);
+    Type actual = check_expression_with_context(
+        argument, env, expected && expected->base_type == TYPE_STRUCT ? expected : NULL, 0);
     if (!types_match(actual, expected ? expected->base_type : fallback)) return false;
     if (!expected) return true;
     if (expected->base_type == TYPE_FUNCTION) {
@@ -3097,8 +3110,8 @@ static bool indirect_argument_matches(ASTNode *argument, Environment *env,
     if (expected->base_type == TYPE_STRUCT && expected->generic_name) {
         const char *actual_name = get_struct_type_name(argument, env);
         if (!actual_name) return false;
-        StructDef *wanted = env_get_struct(env, expected->generic_name);
-        StructDef *found = env_get_struct(env, actual_name);
+        StructDef *wanted = canonical_record(env, expected->generic_name);
+        StructDef *found = canonical_record(env, actual_name);
         if (wanted || found) return wanted && wanted == found;
         return strcmp(expected->generic_name, actual_name) == 0;
     }
@@ -3431,7 +3444,7 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
              "I require an unsafe block or unsafe module for the call to extern function '%s'.", name);
     emit_context_error("E037 UNSAFE EXTERN CALL", call->line, call->column,
                        (int)safe_strlen(name), message,
-                       "Wrap the call in an unsafe block or declare the enclosing module unsafe.");
+                       "This call requires unsafe context. Wrap it in an unsafe block or declare the enclosing module unsafe.");
 }
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
@@ -4971,8 +4984,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                         }
                         
                         /* Regular argument type checking */
+                        TypeInfo arg_nominal = {0};
+                        const TypeInfo *arg_context = declared_record_context(
+                            env, func->params[i].type, func->params[i].struct_type_name,
+                            func->params[i].type_info, &arg_nominal);
                         Type arg_type = check_expression_with_context(arg, env,
-                            func->params[i].type_info, 0);
+                            arg_context, 0);
                         if (func->params[i].type == TYPE_TUPLE &&
                             !check_tuple_contract(env,func->params[i].type_info,arg)) return TYPE_UNKNOWN;
                         if (arg->type == AST_ARRAY_LITERAL &&
@@ -5384,12 +5401,16 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
 
             ASTNode *then_branch = expr->as.if_stmt.then_branch;
             ASTNode *else_branch = expr->as.if_stmt.else_branch;
-            Type then_type = check_expression_with_context(then_branch, env, value_context,
-                                                          context_depth + 1);
-            Type else_type = check_expression_with_context(else_branch, env, value_context,
-                                                          context_depth + 1);
             bool then_returns = ast_always_returns(then_branch);
             bool else_returns = ast_always_returns(else_branch);
+            const TypeInfo *then_context = (then_returns && value_context && value_context->base_type == TYPE_STRUCT)
+                ? NULL : value_context;
+            const TypeInfo *else_context = (else_returns && value_context && value_context->base_type == TYPE_STRUCT)
+                ? NULL : value_context;
+            Type then_type = check_expression_with_context(then_branch, env, then_context,
+                                                          context_depth + 1);
+            Type else_type = check_expression_with_context(else_branch, env, else_context,
+                                                          context_depth + 1);
             Type result = then_returns ? else_type : then_type;
 
             if (!else_branch || (!then_returns && then_type == TYPE_VOID) ||
@@ -5401,7 +5422,11 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             } else if (!then_returns && !else_returns && then_type != TYPE_UNKNOWN && else_type != TYPE_UNKNOWN) {
                 const char *then_name = get_struct_type_name(then_branch, env);
                 const char *else_name = get_struct_type_name(else_branch, env);
-                if (then_type != else_type || (then_name && else_name && strcmp(then_name, else_name))) {
+                const StructDef *then_record = then_name ? canonical_record(env, then_name) : NULL;
+                const StructDef *else_record = else_name ? canonical_record(env, else_name) : NULL;
+                bool record_mismatch = then_name && else_name &&
+                    ((then_record && else_record) ? then_record != else_record : strcmp(then_name, else_name) != 0);
+                if (then_type != else_type || record_mismatch) {
                     emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                         "I require the value arms of an if expression to have the same type.",
                         "Use the same type in each continuing arm.");
@@ -5435,9 +5460,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             Type result_type = TYPE_UNKNOWN;
             for (int i = 0; i < expr->as.cond_expr.clause_count; i++) {
                 ASTNode *arm = expr->as.cond_expr.values[i];
-                Type arm_type = check_expression_with_context(arm, env, value_context,
+                bool exits = ast_always_returns(arm);
+                const TypeInfo *arm_context = (exits && value_context && value_context->base_type == TYPE_STRUCT)
+                    ? NULL : value_context;
+                Type arm_type = check_expression_with_context(arm, env, arm_context,
                                                               context_depth + 1);
-                if (ast_always_returns(arm) || arm_type == TYPE_UNKNOWN) continue;
+                if (exits || arm_type == TYPE_UNKNOWN) continue;
                 if (result_type == TYPE_UNKNOWN) {
                     result_type = arm_type;
                 } else if (arm_type != result_type) {
@@ -5447,9 +5475,12 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
             }
 
+            bool else_exits = ast_always_returns(expr->as.cond_expr.else_value);
+            const TypeInfo *else_context = (else_exits && value_context && value_context->base_type == TYPE_STRUCT)
+                ? NULL : value_context;
             Type else_type = check_expression_with_context(expr->as.cond_expr.else_value,
-                                                          env, value_context, context_depth + 1);
-            if (ast_always_returns(expr->as.cond_expr.else_value)) return result_type;
+                                                          env, else_context, context_depth + 1);
+            if (else_exits) return result_type;
             if (else_type != result_type && result_type != TYPE_UNKNOWN && else_type != TYPE_UNKNOWN) {
                 emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
                     "I require the cond else value to match the clause value type.",
@@ -5687,8 +5718,14 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                     !retain_anonymous_record_context(env, sdef->field_type_names[field_index], field_value)) {
                     return TYPE_UNKNOWN;
                 }
+                TypeInfo field_nominal = {0};
+                const TypeInfo *field_context = declared_record_context(
+                    env, sdef->field_types[field_index],
+                    sdef->field_type_names ? sdef->field_type_names[field_index] : NULL,
+                    sdef->field_type_info ? sdef->field_type_info[field_index] : NULL,
+                    &field_nominal);
                 Type field_type = check_expression_with_context(field_value, env,
-                    sdef->field_type_info ? sdef->field_type_info[field_index] : NULL, 0);
+                    field_context, 0);
                 if (field_type == TYPE_STRUCT &&
                     !(field_value->type == AST_STRUCT_LITERAL && field_value->as.struct_literal.spread_source) &&
                     !record_identity_matches(env, sdef->field_types[field_index],
@@ -7313,8 +7350,11 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->has_error = true;
             }
 
+            TypeInfo set_nominal = {0};
+            const TypeInfo *set_context = declared_record_context(
+                tc->env, sym->type, sym->struct_type_name, sym->type_info, &set_nominal);
             Type value_type = check_expression_with_context(stmt->as.set.value, tc->env,
-                sym->type_info, 0);
+                set_context, 0);
             if (sym->type == TYPE_TUPLE && !check_tuple_contract(tc->env,sym->type_info,stmt->as.set.value))
                 tc->has_error = true;
             if(sym->is_global && sym->type==TYPE_UNION &&
@@ -7508,8 +7548,13 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 
+                TypeInfo return_nominal = {0};
+                const TypeInfo *return_context = declared_record_context(
+                    tc->env, tc->current_function_return_type,
+                    tc->current_function_return_struct_name,
+                    tc->current_function_return_info, &return_nominal);
                 Type return_type = check_expression_with_context(stmt->as.return_stmt.value, tc->env,
-                    tc->current_function_return_info, 0);
+                    return_context, 0);
                 if (tc->current_function_return_type == TYPE_FUNCTION &&
                     tc->current_function_return_signature) {
                     FunctionSignature *signature = copy_contextual_callable_signature(
