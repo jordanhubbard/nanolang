@@ -150,6 +150,15 @@ jobs:
           "$fixed" --version > "$PROOF/fixed-assembler.txt"
           test "$(head -n 1 "$PROOF/fixed-assembler.txt")" = 'GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210'
           sha256sum "$gcc" "$clang" "$stock" "$fixed" "$PROOF/private.patch" > "$PROOF/inputs.sha256"
+          # I pin the reconciled #1158 delta from PR #1665 for this private candidate.
+          response_base=228564ca04af385bacc356898674560771ea8a79
+          response_head=47a21323500ae4b5434e33ac131528ec70ca7643
+          response_hash=9445c352a60f87553f9f52b38f5d7cfce7fe8888b7f51096b234d1776e6b0f6e
+          curl --retry 2 -fsSL -H 'Accept: application/vnd.github.diff' \
+            "https://api.github.com/repos/jordanhubbard/nanolang/compare/$response_base...$response_head" \
+            -o "$PROOF/response-grammar.patch"
+          printf '%s  %s\n' "$response_hash" "$PROOF/response-grammar.patch" >> "$PROOF/inputs.sha256"
+          sha256sum -c "$PROOF/inputs.sha256"
       - name: Check production refusal with stock and source-fixed GNU as
         run: |
           set -euo pipefail
@@ -157,6 +166,16 @@ jobs:
           cp obj/test_module_generation_probe "$PROOF/production-probe"
           cp bin/nano_as_capture.so "$PROOF/real-capture-helper.so"
           python3 -m unittest -v tests.test_gnu_tool_queries tests.test_source_snapshots.SourceSnapshots.test_supported_assembler_version_line 2>&1 | tee "$PROOF/production-controls.log"
+          python3 - <<'PY' > "$PROOF/original-methods.json"
+          import json
+          import unittest
+
+          from tests.test_source_snapshots import SourceSnapshots
+
+          methods = unittest.defaultTestLoader.getTestCaseNames(SourceSnapshots)
+          assert len(methods) == 128, methods
+          print(json.dumps(methods, indent=2))
+          PY
           python3 scripts/ci_source_capture_linux.py
           mv .test_output/source-capture-diagnostic/linux-capture "$PROOF/stock-cold"
           export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
@@ -181,9 +200,12 @@ jobs:
           test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
           git apply --check "$PROOF/private.patch"
           git apply "$PROOF/private.patch"
-          trap 'git apply -R "$PROOF/private.patch" && git diff --exit-code HEAD' EXIT
+          trap 'git apply -R "$PROOF/applied.patch" && git diff --exit-code HEAD' EXIT
           git diff --binary HEAD > "$PROOF/applied.patch"
-          sha256sum src/module_builder.c tests/test_source_snapshots.py > "$PROOF/candidate-sources.sha256"
+          git apply --include=src/module_builder.c --include=tests/test_module_generation_probe.c \
+            --include=tests/test_source_snapshots.py "$PROOF/response-grammar.patch"
+          git diff --binary HEAD > "$PROOF/applied.patch"
+          sha256sum src/module_builder.c tests/test_module_generation_probe.c tests/test_source_snapshots.py > "$PROOF/candidate-sources.sha256"
           make -f Makefile.gnu -j2 obj/test_module_generation_probe bin/nano_as_capture.so CC=cc 2>&1 | tee "$PROOF/candidate-build.log"
           cp obj/test_module_generation_probe "$PROOF/candidate-probe"
           cmp bin/nano_as_capture.so "$PROOF/real-capture-helper.so"
@@ -238,9 +260,18 @@ jobs:
           import sys
           import unittest
 
+          from tests.test_source_snapshots import SourceSnapshots
+
           proof = Path(os.environ['PROOF'])
           suite = unittest.defaultTestLoader.loadTestsFromName('tests.test_source_snapshots')
           discovered = suite.countTestCases()
+          original = set(json.loads((proof / 'original-methods.json').read_text()))
+          methods = set(unittest.defaultTestLoader.getTestCaseNames(SourceSnapshots))
+          added = {
+              'test_response_grammar_follows_each_real_driver',
+              'test_response_unclassified_driver_keeps_the_original_path',
+          }
+          assert original.isdisjoint(added) and methods == original | added, methods ^ (original | added)
           result = unittest.TextTestRunner(verbosity=2).run(suite)
           skipped = {case.id().rsplit('.', 1)[-1]: reason for case, reason in result.skipped}
           required = {
@@ -248,11 +279,12 @@ jobs:
               'test_equals_path_native_debug_identity',
               'test_gcc_macro_argument_replays_captured_reads',
               'test_supported_assembler_version_line',
-          }
-          report = dict(discovered=discovered, ran=result.testsRun, errors=len(result.errors),
+          } | added
+          report = dict(original=len(original), added=sorted(added), discovered=discovered,
+                        ran=result.testsRun, errors=len(result.errors),
                         failures=len(result.failures), skipped=skipped)
           (proof / 'source-snapshots.json').write_text(json.dumps(report, indent=2) + '\n')
-          sys.exit(0 if result.wasSuccessful() and discovered == result.testsRun == 128
+          sys.exit(0 if result.wasSuccessful() and discovered == result.testsRun == len(methods)
                    and len(skipped) == 24 and required.isdisjoint(skipped) else 1)
           PY
           test "$cold_status" = 0
