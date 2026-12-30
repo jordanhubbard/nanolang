@@ -717,6 +717,8 @@ checks in that gate.
   - [ ] I reap my isolated worker at VM destruction, including repeated standalone execution.
   - [ ] I qualify my Windows daemon endpoint and supervise my service shadows in an owned child.
   - [ ] I preserve the service-shadow timeout result after terminating my Windows job. In [run 52691205604](https://github.com/jordanhubbard/nanolang/actions/runs/52691205604), my second termination request reported a cleanup failure after the job had already terminated the worker.
+  - [ ] I wait for my Windows service-shadow descendants to leave their job before returning. In [PR #1905's Windows ARM64 run](https://github.com/jordanhubbard/nanolang/actions/runs/52761194580), my descendant test failed to delete the shadow log immediately after supervision returned. My [original repair run](https://github.com/jordanhubbard/nanolang/actions/runs/52712554970) passed on native Windows ARM64. I verify immediate deletion and the absence of a descendant marker again on the integration head.
+  - [ ] I wait on my Windows job members' process handles during cleanup. The [task-branch run](https://github.com/jordanhubbard/nanolang/actions/runs/52776097454) reproduced the immediate log deletion failure with the job accounting check in place. I keep the original deadline and immediate unlink assertion.
   - [ ] I document my transports and test termination and recovery on `windows-11-arm`.
 
 ## My patch release publication handoff (#1280)

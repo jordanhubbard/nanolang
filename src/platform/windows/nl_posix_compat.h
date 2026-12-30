@@ -148,7 +148,10 @@ int sigaction(int sig, const struct sigaction *act, struct sigaction *old);
  * numbers. Each call site passes its own role name. */
 pid_t fork(void);
 pid_t nl_win_fork_reexec(const char *role, const int *share, int share_count);
-pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count);
+/* I give the caller job ownership independently of waitpid's worker ownership. */
+pid_t nl_win_fork_reexec_group(const char *role, const int *share, int share_count, void **job);
+/* I terminate, drain and close the caller's job. I close it on failure as well. */
+int nl_win_stop_reexec_job(void *job, unsigned timeout_ms);
 int nl_win_is_reexec_role(const char *role);
 /* fork()+execl("/bin/sh", "sh", "-c", command) with stdout/stderr redirected
  * to the given descriptors (-1 inherits). */

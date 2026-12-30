@@ -276,7 +276,9 @@ int main(int argc, char **argv) {
         assert(fread(log,1,sizeof log-1,file)>0 && fclose(file)==0);
         /* Two individually sub-deadline invocations still time out as a suite. */
         assert(occurrences(log,"DONE ")== (code==2?1u:0u));
-        assert(unlink(path)==0);
+        int removed = unlink(path);
+        if (removed != 0) perror("I cannot remove my shadow log immediately");
+        assert(removed == 0);
     }
     select_fault(0);
 #ifndef _WIN32
