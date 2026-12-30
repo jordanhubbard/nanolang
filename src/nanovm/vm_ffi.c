@@ -1222,10 +1222,88 @@ ffi_array_failure:
  * Co-process lifecycle (shared-memory mailbox fast path)
  * ======================================================================== */
 
+#ifdef _WIN32
+#include <spawn.h>
+#include "../self_exe.h"
+#include "../platform/windows/local_pipe.h"
+#include "../../modules/nanoisa/nanoisa.h"
+
+static bool cop_windows_pipe(int *parent_fd, int *child_fd, bool parent_writes,
+                             SECURITY_ATTRIBUTES *security) {
+    static volatile LONG serial;
+    char name[96];
+    snprintf(name, sizeof name, "\\\\.\\pipe\\nanolang-cop-%lu-%lu",
+             (unsigned long)GetCurrentProcessId(), (unsigned long)InterlockedIncrement(&serial));
+    HANDLE parent = CreateNamedPipeA(name,
+        (parent_writes ? PIPE_ACCESS_OUTBOUND : PIPE_ACCESS_INBOUND) |
+        FILE_FLAG_FIRST_PIPE_INSTANCE | FILE_FLAG_OVERLAPPED,
+        PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
+        1, 65536, 65536, 0, security);
+    if (parent == INVALID_HANDLE_VALUE) return false;
+    /* Opening my client end completes the connection before either side does I/O. */
+    HANDLE child = CreateFileA(name, parent_writes ? GENERIC_READ : GENERIC_WRITE,
+                               0, NULL, OPEN_EXISTING, SECURITY_SQOS_PRESENT |
+                               SECURITY_IDENTIFICATION, NULL);
+    int parent_mode = parent_writes ? _O_WRONLY : _O_RDONLY;
+    int child_mode = parent_writes ? _O_RDONLY : _O_WRONLY;
+    if (child == INVALID_HANDLE_VALUE) {
+        CloseHandle(parent);
+        return false;
+    }
+    *parent_fd = _open_osfhandle((intptr_t)parent, parent_mode | _O_BINARY | _O_NOINHERIT);
+    *child_fd = _open_osfhandle((intptr_t)child, child_mode | _O_BINARY | _O_NOINHERIT);
+    if (*parent_fd < 0) CloseHandle(parent);
+    if (*child_fd < 0) CloseHandle(child);
+    return *parent_fd >= 0 && *child_fd >= 0;
+}
+
+static bool cop_windows_start(VmState *vm, const NvmModule *module) {
+    char worker[PATH_MAX];
+    if (!nl_self_exe_path(NULL, worker, sizeof worker)) return false;
+    char *name = strrchr(worker, '/');
+    if (!name || (size_t)(name + 1 - worker) + sizeof "nano_cop.exe" > sizeof worker)
+        return false;
+    strcpy(name + 1, "nano_cop.exe");
+
+    uint32_t size;
+    uint8_t *bytes = nanoisa_save_bytes(module, &size, NULL);
+    if (!bytes) return false;
+    int child_in = -1, child_out = -1;
+    pid_t child = -1;
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    char *sid = nl_win_user_sid(GetCurrentProcess());
+    PSECURITY_DESCRIPTOR acl = sid ? nl_win_user_pipe_acl(sid) : NULL;
+    SECURITY_ATTRIBUTES security = {sizeof security, acl, FALSE};
+    char *argv[] = {worker, NULL};
+    if (acl && size <= COP_MAX_PAYLOAD &&
+        cop_windows_pipe(&vm->cop_in_fd, &child_in, true, &security) &&
+        cop_windows_pipe(&vm->cop_out_fd, &child_out, false, &security) &&
+        !posix_spawn_file_actions_adddup2(&actions, child_in, STDIN_FILENO) &&
+        !posix_spawn_file_actions_adddup2(&actions, child_out, STDOUT_FILENO) &&
+        (_get_osfhandle(STDERR_FILENO) >= 0 ||
+         !posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, "NUL", O_WRONLY, 0)))
+        nl_win_spawn_group(&child, worker, &actions, argv);
+    if (acl) LocalFree(acl);
+    if (sid) LocalFree(sid);
+    posix_spawn_file_actions_destroy(&actions);
+    if (child_in >= 0) close(child_in);
+    if (child_out >= 0) close(child_out);
+    vm->cop_pid = child;
+    bool ready = child > 0 && cop_init_worker(vm->cop_in_fd, vm->cop_out_fd, bytes, size);
+    free(bytes);
+    if (!ready) vm_ffi_cop_stop(vm);
+    return ready;
+}
+#endif
+
 bool vm_ffi_cop_start(VmState *vm, const NvmModule *module) {
     if (nvm_service_execution_pending(module)) return false;
     if (vm->cop_pid > 0) return true;
 
+#ifdef _WIN32
+    return cop_windows_start(vm, module);
+#else
     /* Create the shared-memory mailbox — inherited across fork() */
     size_t mbox_size = sizeof(CopMailbox);
     CopMailbox *mailbox = (CopMailbox *)mmap(NULL, mbox_size,
@@ -1300,11 +1378,10 @@ bool vm_ffi_cop_start(VmState *vm, const NvmModule *module) {
     }
 
     return true;
+#endif
 }
 
 void vm_ffi_cop_stop(VmState *vm) {
-    if (vm->cop_pid <= 0) return;
-
     /* Close the send pipe — child sees EOF and exits cleanly */
     if (vm->cop_sig_send_fd >= 0) {
         close(vm->cop_sig_send_fd);
@@ -1327,14 +1404,19 @@ void vm_ffi_cop_stop(VmState *vm) {
 
     /* Wait up to 50 ms for EOF-driven exit, then kill the owned worker.
      * Foreign code can ignore SIGTERM; it must not defeat the call deadline. */
-    int status;
-    pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
-    if (w == 0) {
-        usleep(50000);
-        w = waitpid(vm->cop_pid, &status, WNOHANG);
+    if (vm->cop_pid > 0) {
+        int status;
+        pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
         if (w == 0) {
-            kill(vm->cop_pid, SIGKILL);
-            waitpid(vm->cop_pid, &status, 0);
+            usleep(50000);
+            w = waitpid(vm->cop_pid, &status, WNOHANG);
+            if (w == 0) {
+#ifdef _WIN32
+                if (kill(-vm->cop_pid, SIGKILL) != 0)
+#endif
+                    kill(vm->cop_pid, SIGKILL);
+                waitpid(vm->cop_pid, &status, 0);
+            }
         }
     }
     vm->cop_pid = -1;
@@ -1351,17 +1433,9 @@ static bool cop_is_alive(VmState *vm) {
     if (vm->cop_pid <= 0) return false;
     int status;
     pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
-    if (w > 0) {
+    if (w != 0) {
         vm->cop_pid = -1;
-        if (vm->cop_sig_send_fd >= 0) { close(vm->cop_sig_send_fd); vm->cop_sig_send_fd = -1; }
-        if (vm->cop_sig_recv_fd >= 0) { close(vm->cop_sig_recv_fd); vm->cop_sig_recv_fd = -1; }
-        if (vm->cop_in_fd  >= 0) { close(vm->cop_in_fd);  vm->cop_in_fd  = -1; }
-        if (vm->cop_out_fd >= 0) { close(vm->cop_out_fd); vm->cop_out_fd = -1; }
-        if (vm->cop_mailbox) {
-            munmap(vm->cop_mailbox, vm->cop_mailbox_size);
-            vm->cop_mailbox = NULL;
-            vm->cop_mailbox_size = 0;
-        }
+        vm_ffi_cop_stop(vm);
         return false;
     }
     return true;

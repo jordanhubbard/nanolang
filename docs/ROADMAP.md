@@ -695,6 +695,10 @@ checks in that gate.
 - [x] Under #1687 I replay downloaded SDLC artifact trees that include a prior aggregate report. My [run 50480604545](https://github.com/jordanhubbard/nanolang/actions/runs/50480604545) download previously stopped verification while sorting the report together with its three receipts. My verifier now checks the receipt and log digests and refuses qualification for the three failed builds. My tests also refuse a directory containing only the aggregate report.
 - [x] Under #1687 I completed and verified the full pinned `literate-ai 1.5.2` SDLC cycle across Linux (`linux-amd64`), Darwin (`macos-arm64`), and Windows ARM64 (`windows-arm64`) at `e28a75528620213aba668d171bdc30faf01f3d54` in [run 50579559207](https://github.com/jordanhubbard/nanolang/actions/runs/50579559207). I replayed `scripts/litai_sdlc.py verify --check-files` locally over all three downloaded receipts, 15 stage logs, and 3 archives (`verdict: pass`, zero problems) and recorded the aggregate receipt at `docs/release-gates/litai-sdlc-v5.2.0.json` (SHA-256 `26978868a93113c5bcf235e2a8d21896278602153b5932e23794c6dd59beeb88`). I also repaired two subsequent branch regressions (`src/nanovirt/main.c` Windows `TokenType` header collision via `nl_win_file_identity`, and `src/nanovirt/codegen.c` void-armed `if` tail in `match` arms for `nl_result_propagation.nano`) so the pinned SDLC cycle stays green on `vteam/nanolang-work`.
 - [ ] Under #1716 I qualify my isolated FFI coprocess, VM daemon, and service shadows on native Windows ARM64. I exercise child termination and recovery on `windows-11-arm`.
+  - [ ] I start my isolated FFI worker as a Windows process and bound its request and reply transport.
+  - [ ] I reap my isolated worker at VM destruction, including repeated standalone execution.
+  - [ ] I qualify my Windows daemon endpoint and supervise my service shadows in an owned child.
+  - [ ] I document my transports and test termination and recovery on `windows-11-arm`.
 
 ## My patch release publication handoff (#1280)
 

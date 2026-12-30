@@ -229,7 +229,11 @@ static int run_standalone(const char *path, bool verify_only) {
     }
 
     /* Preload FFI modules if the .nvm has imports */
-    if (module->import_count > 0) {
+    if (module->import_count > 0
+#ifdef _WIN32
+        && !g_isolate_ffi
+#endif
+    ) {
         vm_ffi_init();
 
         /* Load modules referenced by name in the import table */
