@@ -3115,6 +3115,44 @@ shadow tc_is_opaque_name {
     assert (not (tc_is_opaque_name parser "Point"))
 }
 
+fn tc_record_equality_operand(parser: Parser, value: NSType) -> bool {
+    if (== value.kind TypeKind.TYPE_UNION) { return true }
+    if (!= value.kind TypeKind.TYPE_STRUCT) { return false }
+    let count: int = (parser_get_struct_def_count parser)
+    let mut i: int = 0
+    while (< i count) {
+        if (== (parser_get_struct_def parser i).name value.name) { return true }
+        set i (+ i 1)
+    }
+    # I represent a matched payload by its declared union and selected variant.
+    let dot: int = (last_index_of_dot value.name)
+    if (< dot 0) { return false }
+    let union_name: string = (str_substring value.name 0 dot)
+    let variant_name: string = (module_qualified_suffix value.name)
+    let mut ui: int = 0
+    while (< ui (parser_get_union_count parser)) {
+        let definition: ASTUnion = (parser_get_union parser ui)
+        if (and (== definition.name union_name) (resource_name_in definition.variant_names variant_name)) {
+            return true
+        }
+        set ui (+ ui 1)
+    }
+    return false
+}
+
+shadow tc_record_equality_operand {
+    let parser: Parser = (resource_test_parser "opaque type Custom\nstruct Entry { value: int }\nunion Choice { Some { value: int } }\nunion Outcome<T> { Value { value: T } }")
+    assert (tc_record_equality_operand parser (type_from_string_with_parser parser "Entry"))
+    assert (tc_record_equality_operand parser (type_from_string_with_parser parser "Choice"))
+    assert (tc_record_equality_operand parser (type_from_string "Choice.Some"))
+    let generic: NSType = NSType { kind: TypeKind.TYPE_STRUCT, name: "Outcome.Value",
+        element_type_kind: TypeKind.TYPE_UNKNOWN, element_type_name: "Outcome<int>" }
+    assert (tc_record_equality_operand parser generic)
+    assert (not (tc_record_equality_operand parser (type_from_string "Choice.Missing")))
+    assert (not (tc_record_equality_operand parser (type_from_string_with_parser parser "Custom")))
+    assert (not (tc_record_equality_operand parser (type_int)))
+}
+
 fn type_from_string_with_parser(parser: Parser, s: string) -> NSType {
     if (tc_str_starts_with s "array<") {
         let element: NSType = (type_from_string_with_parser parser (array_elem_type_from_array_decl s))
@@ -6167,6 +6205,11 @@ fn check_binary_expression(parser: Parser, node_id: int, symbols: SymbolScope, d
     let left_t: NSType = (check_expr_node parser binop.left binop.left_type symbols diags file_name)
     let right_t: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
     let op_str: string = (op_token_to_string binop.op)
+    if (and (or (== op_str "==") (== op_str "!="))
+            (or (tc_record_equality_operand parser left_t) (tc_record_equality_operand parser right_t))) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I do not support == or != on structs or tagged unions." (Diagnostics.diag_location file_name binop.line binop.column)))
+        return (type_bool)
+    }
     let result: NSType = (check_binary_op op_str left_t right_t)
     if (== result.kind TypeKind.TYPE_UNKNOWN) {
         if (array_string_addition_selected op_str left_t right_t) {
@@ -6964,6 +7007,23 @@ shadow check_qualified_call_expression {
 }
 
 shadow check_expr_node {
+    for source in [
+        "struct Box { value: int } fn equal(x: Box, y: Box) -> bool { return (== x y) }",
+        "union Choice { Some { value: int } } fn equal(x: Choice, y: Choice) -> bool { return x != y }",
+        "union Box<T> { Some { value: T } } fn equal(x: Box<int>) -> bool { return (== 0 x) }"
+    ] {
+        let parsed: Parser = (resource_test_parser source)
+        assert (not parsed.has_error)
+        let result: TypecheckPhaseOutput = (typecheck_phase parsed "record-equality.nano")
+        assert result.had_error
+        let diag: CompilerDiagnostic = (list_CompilerDiagnostic_get result.diagnostics 0)
+        assert (== diag.code "E0011")
+        assert (== diag.message "I do not support == or != on structs or tagged unions.")
+    }
+    let scalar_equality: Parser = (resource_test_parser "struct Box { value: int } fn equal(x: Box, y: Box) -> bool { return (== x.value y.value) }")
+    assert (not scalar_equality.has_error)
+    assert (not (typecheck_phase scalar_equality "record-equality.nano").had_error)
+
     (mb_reset [1])
     (mb_add 0 "chosen" "owned_flag")
     (mb_add 0 "lib.flag" "owned_flag")
