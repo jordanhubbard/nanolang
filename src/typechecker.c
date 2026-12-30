@@ -3444,7 +3444,25 @@ static void check_direct_call_context(const ASTNode *call, Function *func, Envir
              "I require an unsafe block or unsafe module for the call to extern function '%s'.", name);
     emit_context_error("E037 UNSAFE EXTERN CALL", call->line, call->column,
                        (int)safe_strlen(name), message,
-                       "Wrap the call in an unsafe block or declare the enclosing module unsafe.");
+                       "This call requires unsafe context. Wrap it in an unsafe block or declare the enclosing module unsafe.");
+}
+
+/* I compare generic instances independently of their generated C names. */
+static bool array_union_elements_match(ASTNode *first, ASTNode *next, Environment *env) {
+    const TypeInfo *left = try_get_expr_type_info(first, env);
+    const TypeInfo *right = try_get_expr_type_info(next, env);
+    if (left && right && left->type_param_count > 0 && right->type_param_count > 0) {
+        TypeInfo *a = copy_payload_type_info(left);
+        TypeInfo *b = copy_payload_type_info(right);
+        bool same = generic_normalize_nominals(env, a, 0) &&
+                    generic_normalize_nominals(env, b, 0) && type_infos_equal(a, b);
+        free_payload_type_info(a);
+        free_payload_type_info(b);
+        return same;
+    }
+    const char *a = get_struct_type_name(first, env);
+    const char *b = get_struct_type_name(next, env);
+    return !a || !b || strcmp(a, b) == 0;
 }
 
 static Type check_expression_impl(ASTNode *expr, Environment *env,
@@ -5322,29 +5340,27 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
             }
             
             /* Check first element to determine array type */
-            Type first_type = check_expression(expr->as.array_literal.elements[0], env);
+            ASTNode *first = expr->as.array_literal.elements[0];
+            Type first_type = check_expression(first, env);
             if (first_type == TYPE_UNKNOWN) {
                 return TYPE_UNKNOWN;
             }
             
             /* Check all remaining elements match first element's type */
-            const char *first_union = first_type == TYPE_UNION
-                ? get_struct_type_name(expr->as.array_literal.elements[0], env) : NULL;
             for (int i = 1; i < element_count; i++) {
-                Type elem_type = check_expression(expr->as.array_literal.elements[i], env);
-                if (first_union && elem_type == TYPE_UNION) {
-                    const char *next_union = get_struct_type_name(expr->as.array_literal.elements[i], env);
-                    if (next_union && strcmp(first_union, next_union) != 0) {
-                        emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
-                            "I require the same nominal union type for every array element.",
-                            "Use one union declaration and generic instance for this array.");
-                        return TYPE_UNKNOWN;
-                    }
+                ASTNode *next = expr->as.array_literal.elements[i];
+                Type elem_type = check_expression(next, env);
+                if (first_type == TYPE_UNION && elem_type == TYPE_UNION &&
+                    !array_union_elements_match(first, next, env)) {
+                    emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,
+                        "I require the same nominal union type for every array element.",
+                        "Use one union declaration and generic instance for this array.");
+                    return TYPE_UNKNOWN;
                 }
                 const char *first_record = first_type == TYPE_STRUCT
-                    ? get_struct_type_name(expr->as.array_literal.elements[0], env) : NULL;
+                    ? get_struct_type_name(first, env) : NULL;
                 const char *next_record = elem_type == TYPE_STRUCT
-                    ? get_struct_type_name(expr->as.array_literal.elements[i], env) : NULL;
+                    ? get_struct_type_name(next, env) : NULL;
                 if (first_type == TYPE_STRUCT && elem_type == TYPE_STRUCT &&
                     (!first_record || !next_record || strcmp(first_record, next_record))) {
                     emit_context_error("E001 TYPE MISMATCH", expr->line, expr->column, 1,

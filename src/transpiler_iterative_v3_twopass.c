@@ -368,11 +368,15 @@ static const char *native_local_name(WorkList *list, const char *name) {
         ? list->underscore_name : nl_native_c_local_name(name);
 }
 
-/* I keep global storage spellings unchanged (#1181) and map only locals. */
+static const char *native_symbol_storage(WorkList *list, const Symbol *symbol, const char *name) {
+    if (symbol && symbol->is_global)
+        return symbol->from_c_header ? name : native_global_name(name);
+    return native_local_name(list, name);
+}
+
 static const char *native_storage_name(WorkList *list, Environment *env, const char *name,
                                        int line, int column) {
-    Symbol *sym = env_get_var_visible_at(env, name, line, column);
-    return sym && sym->is_global ? name : native_local_name(list, name);
+    return native_symbol_storage(list, env_get_var_visible_at(env, name, line, column), name);
 }
 
 static const char *new_underscore_name(WorkList *list, Environment *env) {
@@ -1584,7 +1588,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 }
             }
             if (sym && (sym->type == TYPE_BORROW_SHARED || sym->type == TYPE_BORROW_MUT)) {
-                emit_formatted(list, "(*%s)", sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
+                emit_formatted(list, "(*%s)", native_symbol_storage(list, sym, expr->as.identifier));
                 break;
             }
             if (sym && sym->type == TYPE_VOID) {
@@ -1612,7 +1616,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
              * A local variable shadows any same-named function from an imported module.
              * Only fall through to the function-name check when no variable is in scope. */
             if (sym) {
-                emit_literal(list, sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
+                emit_literal(list, native_symbol_storage(list, sym, expr->as.identifier));
                 break;
             }
 
@@ -2896,7 +2900,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 Symbol *callee_symbol = env_get_var_visible_at(env, func_name, expr->line, expr->column);
                 bool capture_callee = callee_symbol && callee_symbol->type == TYPE_FUNCTION;
                 if (capture_callee) {
-                    mapped_name = native_local_name(list, effect_capture_name(func_name, expr->line, expr->column));
+                    const char *capture = effect_capture_name(func_name, expr->line, expr->column);
+                    mapped_name = capture != func_name ? capture : native_symbol_storage(list, callee_symbol, func_name);
                     func_info = NULL;
                     needs_wrapping = false;
                     needs_unwrap_check = false;
@@ -4623,9 +4628,9 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             if (imported) {
                 emit_imported_global(list, imported);
             } else {
-                emit_literal(list, in_effect_handler
-                    ? native_local_name(list, effect_capture_name(stmt->as.set.name, stmt->line, stmt->column))
-                    : native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
+                const char *name = stmt->as.set.name;
+                const char *capture = in_effect_handler ? effect_capture_name(name, stmt->line, stmt->column) : name;
+                emit_literal(list, capture != name ? capture : native_storage_name(list, env, name, stmt->line, stmt->column));
             }
             emit_literal(list, " = ");
             
