@@ -1,10 +1,11 @@
-"""I retain the two original std integration shadow refusals and binding controls."""
+"""I qualify the original std integration shadows and binding controls."""
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
 import shlex
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -19,8 +20,9 @@ DUMP = BIN / "nanoisa"
 TRANSLATOR = BIN / "nvm2c"
 RUNTIME = BIN / "nano_aot_runtime.o"
 PATH_JOIN_FIXTURE = ROOT / "tests/fixtures/std_fs_path_join_shadow.nano"
+FS_FIXTURE = "tests/test_std_modules_env_process_fs_binary.nano"
 FILES = {
-    "tests/test_std_modules_env_process_fs_binary.nano":
+    FS_FIXTURE:
         "5ae66a09a47859adb1ab045ed0b6a4ea06d92ffdbc74b20c362d8be937896997",
     "tests/selfhost/test_std_modules_env_fs_binary.nano":
         "efb8ac712acfb56778af8d4ef11a931ff89461a62e5b73ed57305f3b6c833f1b",
@@ -200,22 +202,111 @@ class StdIntegrationShadowBindings(unittest.TestCase):
         self.assertFalse(self.product.is_symlink())
         self.assertEqual(self.product.read_bytes(), previous)
         self.checked("verify-preserved", [VM, "--verify-only", self.product])
+        prior = run(self.work, "run-preserved", [VM, self.product])
+        self.assertEqual(prior.returncode, 17, prior.stdout + prior.stderr)
         self.record_products(self.product)
 
     def original(self, source):
         self.assertEqual(digest(ROOT / source), FILES[source])
         return source
 
-    def test_original_fs_artifact_refusal(self):
-        self.refuse(self.original("tests/test_std_modules_env_process_fs_binary.nano"),
-                    r"(?m)^I cannot lower the selected shadows: I cannot lower shadow "
-                    r"std_fs_walkdir_glob_normalize at merged line \d+: "
-                    r"I require a bound declaration for this artifact call$")
+    def qualify_original_integration(self, source):
+        emitted = self.execute(source)
+        for shadow in ("std_fs_walkdir_glob_normalize", "std_binary_int_and_string", "std_binary_int_array"):
+            self.assertIn(f"I am testing shadow {shadow}\n", emitted.stderr)
+        native = self.work / "program"
+        compiled = self.checked("publish-native", [VM, self.producer, "--", source, "-o", native],
+                                env=self.env, timeout=120)
+        self.assertIn("I am testing shadow std_binary_int_array\n", compiled.stderr)
+        self.assertEqual(self.checked("run-native", [native]).stdout, "")
+        self.record_products(ROOT / source, self.product, native)
 
-    def test_original_selfhost_result_refusal(self):
-        self.refuse(self.original("tests/selfhost/test_std_modules_env_fs_binary.nano"),
-                    r"(?m)^I cannot lower the selected shadows: I cannot lower shadow "
-                    r"std_binary_int_and_string at merged line \d+: undefined function result_is_ok$")
+    def test_original_fs_and_binary_shadows(self):
+        source = self.work / Path(FS_FIXTURE).name
+        source.write_bytes(subprocess.check_output(
+            ["git", "show", f"869f11634fea9a618416a3173e92d36e3a59aad2:{FS_FIXTURE}"], cwd=ROOT))
+        self.assertEqual(digest(source), "8554bea37da33a70c9caa108e25926364fcb134737c048e5f9905605f6ceaad9")
+        self.qualify_original_integration(source)
+
+    def test_original_selfhost_binary_shadows(self):
+        self.qualify_original_integration(self.original("tests/selfhost/test_std_modules_env_fs_binary.nano"))
+
+    def test_legacy_path_join_evaluates_each_path_once(self):
+        source = self.work / "paths.nano"
+        source.write_text('''let mut order: int = 0
+fn next_path(value: string, digit: int) -> string {
+    set order (+ (* order 10) digit)
+    return value
+}
+shadow next_path {
+    set order 0
+    assert (== (next_path "a" 1) "a")
+    assert (== order 1)
+}
+fn main() -> int {
+    set order 0
+    assert (== (path_join (next_path "a" 1) (next_path "b" 2)) "a/b")
+    assert (== order 12)
+    assert (== (path_join "" "b") "b")
+    assert (== (path_join "a/" "b") "a/b")
+    assert (== (path_join "a" "") "a/")
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        self.execute(source)
+        assembly = self.checked("inspect-builtin", [DUMP, "dump", self.product]).stdout
+        self.assertNotIn("CALL_EXTERN", assembly)
+        self.assertIn("STR_ENDS_WITH", assembly)
+        generated, native = self.work / "paths.c", self.work / "paths"
+        self.translate_sanitized(self.product, generated, native)
+        self.assertEqual(self.run_sanitized(native).stdout, "")
+        self.record_products(self.product, generated, native)
+
+    def test_result_helper_requires_a_result(self):
+        source = self.work / "not-result.nano"
+        source.write_text('''union Choice { Ok { value: int }, Err { error: string } }
+fn main() -> int {
+    assert (result_is_ok Choice.Ok { value: 7 })
+    return 0
+}
+''')
+        self.refuse(source, "I require one concrete Result for this result helper")
+
+    def test_result_unwrap_checks_variant_before_projection(self):
+        source = self.work / "unwrap.nano"
+        sentinel = self.work / "allow-ok"
+        sentinel.touch()
+        source.write_text('''from "modules/std/result.nano" import Result
+
+fn pick(ok: bool) -> Result<int, string> {
+    if ok { return Result.Ok { value: 7 } }
+    return Result.Err { error: "bad" }
+}
+shadow pick {
+    assert (result_is_ok (pick true))
+    assert (result_is_err (pick false))
+}
+fn main() -> int {
+    let ok: bool = (file_exists "sentinel")
+    let result: Result<int, string> = (pick ok)
+    assert (== (result_unwrap result) 7)
+    return 0
+}
+'''.replace('"sentinel"', json.dumps(str(sentinel))))
+        self.execute(source)
+        generated, native = self.work / "unwrap.c", self.work / "unwrap"
+        self.translate_sanitized(self.product, generated, native)
+        self.assertEqual(self.run_sanitized(native).stdout, "")
+        sentinel.unlink()
+        for mode, command, diagnostic in (
+            ("vm", [VM, self.product], "I could not execute the module: Assertion failed"),
+            ("native", [native], "I stopped at a native invariant in nl_main"),
+        ):
+            refused = run(self.work, f"unwrap-err-{mode}", command)
+            self.assertNotEqual(refused.returncode, 0, refused.stdout + refused.stderr)
+            self.assertIn(diagnostic, refused.stderr)
+        self.record_products(source, self.product, generated, native)
 
     def test_inexact_artifact_declaration_preserves_output(self):
         source = self.work / "wrong-signature.nano"

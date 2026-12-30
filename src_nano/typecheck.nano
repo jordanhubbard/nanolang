@@ -6171,6 +6171,50 @@ shadow check_numeric_builtin {
     }
 }
 
+pub fn legacy_result_union_index(parser: Parser, identity: string) -> int {
+    if (!= (array_length (tc_generic_arguments identity)) 2) { return -1 }
+    let index: int = (resource_union_index parser identity)
+    if (< index 0) { return -1 }
+    let definition: ASTUnion = (parser_get_union parser index)
+    if (or (== definition.name "Result")
+        (== (mb_lookup (mb_owner definition.line) "#type:Result") definition.name)) { return index }
+    return -1
+}
+shadow legacy_result_union_index {
+    let parser: Parser = (resource_test_parser "union Result<T,E> { Ok { value: T } Err { error: E } } union Choice<T,E> { Ok { value: T } Err { error: E } }")
+    assert (== (legacy_result_union_index parser "Result<array<int>,string>") 0)
+    assert (== (legacy_result_union_index parser "Result<int>") -1)
+    assert (== (legacy_result_union_index parser "Choice<int,string>") -1)
+}
+
+fn check_result_helper(parser: Parser, call: ASTCall, name: string, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    if (== call.arg_count 1) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        if (== actual.kind TypeKind.TYPE_UNION) {
+            let identity: string = (type_to_string actual)
+            let index: int = (legacy_result_union_index parser identity)
+            if (>= index 0) {
+                if (!= name "result_unwrap") { return (type_bool) }
+                let definition: ASTUnion = (parser_get_union parser index)
+                let payload: NSType = (check_variant_field_type parser (+ definition.name ".Ok") "value" identity)
+                if (!= payload.kind TypeKind.TYPE_UNKNOWN) { return payload }
+            }
+        }
+    }
+    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one concrete Result for this result helper." (Diagnostics.diag_location file_name call.line call.column)))
+    return (type_unknown_named name)
+}
+shadow check_result_helper {
+    let result_type: string = "union Result<T,E> { Ok { value: T } Err { error: E } } "
+    let valid: Parser = (resource_test_parser (+ result_type "fn read_first(v: Result<array<int>,string>)->int { let values = (result_unwrap v) return (at values 0) }"))
+    assert (not (parser_has_error valid))
+    assert (not (typecheck_phase valid "result.nano").had_error)
+    let invalid: Parser = (resource_test_parser (+ result_type "fn check_value(v: int)->bool { return (result_is_ok v) }"))
+    assert (not (parser_has_error invalid))
+    assert (typecheck_phase invalid "result.nano").had_error
+}
+
 fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<Symbol>, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     if (== node_type ParseNodeType.PNODE_EFFECT_OP) { return (tc_effect_perform parser (at parser.performs node_id) symbols diags file_name) }
     if (== node_type ParseNodeType.PNODE_HANDLE_EXPR) { return (tc_effect_handle parser (at parser.handlers node_id) symbols diags file_name) }
@@ -6449,6 +6493,9 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: array<
         }
         if (and (== fn_name "format") (< idx 0)) {
             return (check_format_builtin parser call_node symbols diags file_name)
+        }
+        if (and (< idx 0) (or (== fn_name "result_unwrap") (or (== fn_name "result_is_ok") (== fn_name "result_is_err")))) {
+            return (check_result_helper parser call_node fn_name symbols diags file_name)
         }
         let character_result: string = (character_builtin_result fn_name)
         if (and (!= character_result "") (< idx 0)) {

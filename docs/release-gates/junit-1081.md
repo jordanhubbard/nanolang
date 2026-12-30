@@ -773,3 +773,45 @@ NanoVM and leaves stderr empty. Both C seed routes pass the archived
 fixture. My lookalike provider, inexact result and application call to a
 shadow-only descriptor operation refuse and preserve runnable prior
 output. I require the paired fresh stages and complete corpus replay.
+
+## My Ubuntu replay on 36f75279
+
+I verify the Ubuntu 24.04 Source 869 archive at
+`36f75279ccfe8a5084eb8bc60959b7480e7b7fd2` against SHA-256
+`4dc24cc6f55c14006b2332728b32e29bdc71b07598482637d253c81a268002b9`.
+I rehash the four reports and their compiler products, check the four
+refusal counterparts, and match all 237 ordered case identities and
+the original 120-second compile and 60-second run deadlines. No case
+is skipped. [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52795179623/artifacts/18264580696)
+
+Both C routes retain 226 passes and 11 verified refusals. Both fresh
+stages improve to 231 passes, one verified private-record refusal,
+and five unexpected failures. All four routes pass the original
+launcher. The focused launcher, readline and PEG checks pass both
+fresh stages. The corpus step fails on three Python bridge cases,
+the original filesystem case and the resource checker deadline.
+[Ubuntu job](https://github.com/jordanhubbard/nanolang/actions/runs/52795179623/job/163418335257)
+
+## My legacy filesystem and Result calls
+
+My baseline source driver refuses the unqualified builtin `path_join`
+in the original Source 869 filesystem shadow. I lower that builtin
+with string instructions and preserve the declaring provider for
+explicitly bound filesystem calls. My path control evaluates each
+argument once, in source order, and checks empty and slash-terminated
+paths.
+
+I type the two Result predicates and infer `result_unwrap` from the
+declared `Ok.value` field of the concrete instance. I project that
+field only after checking the variant tag. My controls refuse a
+non-Result input and keep the previous NanoISA output runnable. I
+exercise `Ok` and an `Err` trap in NanoVM and Clang ASan/UBSan C AOT.
+
+My Linux x86-64 seed runs 1,346 compiler shadows and verifies in
+NanoVM. It exercises the selected dependency and root shadows of the
+exact Source 869 filesystem input, SHA-256
+`8554bea37da33a70c9caa108e25926364fcb134737c048e5f9905605f6ceaad9`,
+and the unchanged self-host integration fixture. Both verified
+modules and both published native programs exit zero. I retain the
+two C seed refusals for the archived filesystem input and require
+passing fresh-stage results on Linux and Darwin.
