@@ -1,7 +1,13 @@
 #ifndef NL_RUNTIME_LEGACY_CLOSURE_H
 #define NL_RUNTIME_LEGACY_CLOSURE_H
 
+/* I prefer libffi on the compiler's include path. The macOS SDK also
+ * exposes its system header under ffi/ for generated C built without Make. */
+#if defined(__APPLE__) && !__has_include(<ffi.h>)
+#include <ffi/ffi.h>
+#else
 #include <ffi.h>
+#endif
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
