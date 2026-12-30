@@ -80,7 +80,13 @@ subprocess.run(['node', '-e',
                 str(wasm)], check=True)
 clang = ['clang', '-O1', '-g', '-fsanitize=address,undefined,function', '-fno-sanitize-recover=all']
 (root/'provider.c').write_text('int probe(void) { return 7; }\n')
-(root/'caller.c').write_text('int probe(void);\nint main(void) { return probe() == 7 ? 0 : 1; }\n')
+# I keep the call indirect at -O1 so Clang checks its function type.
+(root/'caller.c').write_text("""int probe(void);
+int main(void) {
+    int (*volatile call)(void) = probe;
+    return call() == 7 ? 0 : 1;
+}
+""")
 provider = root/'libprobe.so'
 caller = root/'clang-probe'
 subprocess.run([*clang, '-shared', '-fPIC', str(root/'provider.c'), '-o', str(provider)], check=True)
