@@ -168,13 +168,14 @@ class CanonicalMatchGuards(unittest.TestCase):
     def refuse(self, name, text, pattern, compilers=("nanoc_c", "nanoc_stage1", "nanoc_stage2"), bytecode=False):
         path = self.source(name, text)
         for compiler in compilers:
-            output = self.work / f"{name}-{compiler}-prior"
-            output.write_bytes(b"prior guard artifact")
-            result = self.command([BIN / compiler, path, "-o", output] + (["--emit-nvm"] if bytecode else []), expected=None)
-            self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
-            self.assertRegex(result.stdout + result.stderr, pattern)
-            self.assertNotRegex(result.stdout + result.stderr, r"(?i)(parse error|parsing failed|unexpected token|error: incompatible)")
-            self.assertEqual(output.read_bytes(), b"prior guard artifact")
+            with self.subTest(compiler=compiler):
+                output = self.work / f"{name}-{compiler}-prior"
+                output.write_bytes(b"prior guard artifact")
+                result = self.command([BIN / compiler, path, "-o", output] + (["--emit-nvm"] if bytecode else []), expected=None)
+                self.assertGreater(result.returncode, 0, result.stdout + result.stderr)
+                self.assertRegex(result.stdout + result.stderr, pattern)
+                self.assertNotRegex(result.stdout + result.stderr, r"(?i)(parse error|parsing failed|unexpected token|error: incompatible)")
+                self.assertEqual(output.read_bytes(), b"prior guard artifact")
 
     def test_native_order_scope_and_control(self):
         self.native("named-order", TRACE)
@@ -206,12 +207,17 @@ class CanonicalMatchGuards(unittest.TestCase):
         cases = {
             "bool": ("match 1 { 1 if 7 => 2 _ => 0 }", r"(?is)(bool.*guard|guard.*bool)"),
             "coverage": ("match 1 { 1 if true => 2 }", r"(?is)(E035|coverage|exhaustive)"),
+            "wildcard-coverage": ("match 1 { _ if (== 1 1) => 2 }", r"(?is)(E035|coverage|exhaustive)"),
             "unreachable": ("match 1 { _ if true => 2 1 => 0 }", r"(?is)(E036|reach.*arm)"),
             "domain": ('match "text" { _ => 1 }', r"(?is)(match.*(int|union)|(int|union).*match)"),
             "union-coverage": ("match Choice.Some { number: 1 } { Some(p) if (> p.number 0) => p.number None(n) => 0 }", r"(?is)(E035|coverage|exhaustive)"),
         }
         for name, (value, pattern) in cases.items():
-            self.refuse(name, PREFIX + "fn main() -> int { return " + value + " } shadow main { assert true }", pattern)
+            text = PREFIX + "fn main() -> int { return " + value + " } shadow main { assert true }"
+            with self.subTest(case=name, target="native"):
+                self.refuse(name, text, pattern)
+            with self.subTest(case=name, target="bytecode"):
+                self.refuse(name + "-bytecode", text, pattern, ("nano_virt", "nanoc_stage1", "nanoc_stage2"), True)
         impure = PREFIX + 'let mut state: bool = true\npure fn choose(c: Choice) -> int { return match c { Some(p) if state => p.number Some(p) => 0 None(n) => 0 } } fn main() -> int { return 0 } shadow main { assert true }'
         self.refuse("guard-purity", impure, r"I cannot prove a closed empty effect summary for this pure fn")
         changing = 'resource struct Handle { fd: int } fn consume(h: Handle) -> bool { let Handle { fd } = h return (> fd 0) } shadow consume { assert (consume Handle { fd: 1 }) } fn choose(h: Handle) -> int { return match 1 { _ if (consume h) => 1 _ => 0 } } fn main() -> int { return 0 } shadow main { assert true }'
@@ -227,28 +233,30 @@ class CanonicalMatchGuards(unittest.TestCase):
         driver = self.work / "backstop-driver"
         self.command([BIN / "nanoc_c", source, "-o", driver, "--keep-c"], timeout=600)
         for mode in ("expression", "statement"):
-            for outcome in ("match", "miss"):
-                text = self.command([driver, mode, outcome]).stdout
-                self.assertIn("PUSH_BOOL 0\n  ASSERT\n  HALT", text)
-                assembly = self.work / f"backstop-{mode}-{outcome}.nasm"
-                assembly.write_text(text)
-                module = assembly.with_suffix(".nvm")
-                self.command([BIN / "nanoisa", "asm", assembly, "-o", module])
-                self.command([BIN / "nano_vm", "--verify-only", module])
-                vm = self.command([BIN / "nano_vm", module], expected=1 if outcome == "miss" else 0)
-                generated = assembly.with_suffix(".c")
-                self.command([BIN / "nvm2c", module, "-o", generated])
-                output = assembly.with_suffix(".native")
-                self.command([*self.cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
-                              "-fno-omit-frame-pointer", "-fno-sanitize-recover=all", generated, "-lm", "-o", output])
-                native = self.command([output], expected=-signal.SIGABRT if outcome == "miss" else 0)
-                if outcome == "miss":
-                    self.assertIn("Assertion failed", vm.stderr)
-                    self.assertIn("I stopped at a native invariant", native.stderr)
-                for result in (vm, native):
-                    self.assertEqual(result.stdout, "")
-                    self.assertNotIn("runtime error:", result.stderr)
-                    self.assertNotIn("ERROR: AddressSanitizer", result.stderr)
+            for outcome in ("match", "miss", "guard-false"):
+                with self.subTest(mode=mode, outcome=outcome):
+                    matched = outcome == "match"
+                    text = self.command([driver, mode, outcome]).stdout
+                    self.assertIn("PUSH_BOOL 0\n  ASSERT\n  HALT", text)
+                    assembly = self.work / f"backstop-{mode}-{outcome}.nasm"
+                    assembly.write_text(text)
+                    module = assembly.with_suffix(".nvm")
+                    self.command([BIN / "nanoisa", "asm", assembly, "-o", module])
+                    self.command([BIN / "nano_vm", "--verify-only", module])
+                    vm = self.command([BIN / "nano_vm", module], expected=0 if matched else 1)
+                    generated = assembly.with_suffix(".c")
+                    self.command([BIN / "nvm2c", module, "-o", generated])
+                    output = assembly.with_suffix(".native")
+                    self.command([*self.cc, "-std=c11", "-Wall", "-Wextra", "-Werror", "-fsanitize=address,undefined",
+                                  "-fno-omit-frame-pointer", "-fno-sanitize-recover=all", generated, "-lm", "-o", output])
+                    native = self.command([output], expected=0 if matched else -signal.SIGABRT)
+                    if not matched:
+                        self.assertIn("Assertion failed", vm.stderr)
+                        self.assertIn("I stopped at a native invariant", native.stderr)
+                    for result in (vm, native):
+                        self.assertEqual(result.stdout, "")
+                        self.assertNotIn("runtime error:", result.stderr)
+                        self.assertNotIn("ERROR: AddressSanitizer", result.stderr)
 
     def test_parser877_unchanged(self):
         for compiler in ("nanoc_c", "nanoc_stage1", "nanoc_stage2"):

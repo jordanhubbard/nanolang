@@ -10,25 +10,40 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class ImportedGlobals(unittest.TestCase):
-    def check(self, source, bad=False, files=None):
+    def check(self, source, bad=False, files=None, package_entry=None):
         override = os.environ.get('NANO_IMPORTED_GLOBAL_COMPILER')
         compilers = [shlex.split(override)] if override else [[str(ROOT/'bin'/stage)] for stage in ('nanoc_stage1', 'nanoc_stage2')]
+        native = os.environ.get('NANO_IMPORTED_GLOBAL_ROUTE') == 'native'
         for compiler in compilers:
             with self.subTest(compiler=compiler), tempfile.TemporaryDirectory(prefix='nano-imported-global-') as tmp:
                 work = Path(tmp)
                 (work/'a.nano').write_text('pub let answer: int = 41\nlet hidden: int = 99\npub let mut count: int = 0\npub fn read_answer()->int{return answer}\nshadow read_answer {assert (== (read_answer) 41)}\n')
                 (work/'b.nano').write_text('pub let answer: string = "second"\npub fn read_answer()->string{return answer}\nshadow read_answer {assert (== (read_answer) "second")}\n')
-                for name, text in (files or {}).items(): (work/name).write_text(text)
+                for name, text in (files or {}).items():
+                    (work/name).parent.mkdir(parents=True, exist_ok=True)
+                    (work/name).write_text(text)
                 path, module, native_source, binary = [work/name for name in ('main.nano','main.nvm','main.c','main')]
+                if package_entry:
+                    subprocess.run(
+                        ['tar', '--use-compress-program', 'zstd', '-cf', work/'counter.nano.tar.zst',
+                         '-C', work/'package', package_entry],
+                        check=True, capture_output=True, timeout=30,
+                    )
                 path.write_text(source)
-                module.write_bytes(b'prior-output')
+                target = binary if native else module
+                target.write_bytes(b'prior-output')
                 env = {**os.environ, 'NANO_BUILD_CACHE': str(work/'cache')}
-                result = subprocess.run(compiler + [str(path),'--emit-nvm','-o',str(module)],cwd=ROOT,env=env,capture_output=True,text=True,timeout=120)
+                command = [*compiler, str(path), *([] if native else ['--emit-nvm']), '-o', str(target)]
+                result = subprocess.run(command,cwd=ROOT,env=env,capture_output=True,text=True,timeout=120)
                 if bad:
-                    self.assertNotEqual(result.returncode,0,result.stdout+result.stderr)
-                    self.assertEqual(module.read_bytes(),b'prior-output')
+                    self.assertGreater(result.returncode,0,result.stdout+result.stderr)
+                    self.assertEqual(target.read_bytes(),b'prior-output')
                     continue
                 self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+                if native:
+                    result = subprocess.run([binary],cwd=ROOT,env=env,capture_output=True,text=True,timeout=120)
+                    self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+                    continue
                 cc=shlex.split(os.environ.get('NANO_NATIVE_TEST_CC',os.environ.get('CC','cc')))
                 for command in ([ROOT/'bin/nano_vm','--verify-only',module], [ROOT/'bin/nano_vm',module],
                                 [os.environ.get('NANO_IMPORTED_GLOBAL_TRANSLATOR', str(ROOT/'bin/nvm2c')),module,'-o',native_source],
@@ -106,6 +121,99 @@ class ImportedGlobals(unittest.TestCase):
             'a.nano':'pub let mut count: int = 0\nfn next()->int{set count (+ count 1) return count}\nshadow next {let saved: int = count set count 0 assert (== (next) 1) set count saved}\npub let value: int = (next)\n',
             'left.nano':'module "a.nano" as first\npub fn read()->int{return first.value}\nshadow read {assert (== (read) 1)}\n',
             'right.nano':'module "./a.nano" as first\npub fn read()->int{return first.value}\nshadow read {assert (== (read) 1)}\n'})
+
+    def test_root_initializer_observes_private_diamond_state(self):
+        self.check('''module "left.nano" as left
+module "right.nano" as right
+let observed: int = (+ (left.read) (right.read))
+fn main()->int { assert (== observed 82) assert (== (right.starts) 1) return 0 }
+shadow main { assert (== (main) 0) }
+''', files={
+            'a.nano': '''let mut count: int = 0
+fn initialize()->int { set count (+ count 1) return 41 }
+shadow initialize { let saved: int = count assert (== (initialize) 41) set count saved }
+let hidden: int = (initialize)
+pub fn read()->int { return hidden }
+shadow read { assert (== (read) 41) }
+pub fn starts()->int { return count }
+shadow starts { assert (== (starts) 1) }
+''',
+            'left.nano': '''module "a.nano" as owner
+let observed: int = (owner.read)
+pub fn read()->int { return observed }
+shadow read { assert (== (read) 41) }
+''',
+            'right.nano': '''module "./a.nano" as owner
+pub fn read()->int { return (owner.read) }
+shadow read { assert (== (read) 41) }
+pub fn starts()->int { return (owner.starts) }
+shadow starts { assert (== (starts) 1) }
+'''})
+
+    @unittest.skipUnless(os.environ.get('NANO_IMPORTED_GLOBAL_ROUTE') == 'native',
+                         'I exercise the C-seed native package linker here.')
+    def test_packaged_initializer_is_linked(self):
+        self.check('''module "counter.nano.tar.zst" as counter
+let observed: int = counter.value
+fn main() -> int { assert (== observed 42) return 0 }
+shadow main { assert (== (main) 0) }
+''', files={
+            'package/module.nano': '''fn initial_value() -> int { return 42 }
+shadow initial_value { assert (== (initial_value) 42) }
+pub let value: int = (initial_value)
+''',
+        }, package_entry='module.nano')
+
+    @unittest.skipUnless(os.environ.get('NANO_IMPORTED_GLOBAL_ROUTE') == 'native',
+                         'I exercise the C-seed native package linker here.')
+    def test_packaged_diamond_keeps_one_initialized_storage(self):
+        self.check('''module "left.nano" as left
+module "right.nano" as right
+from "counter.nano.tar.zst" import count as shared
+let observed: int = (+ (left.read) (right.read))
+fn main() -> int {
+    assert (== observed 2)
+    assert (== shared 1)
+    set shared 7
+    assert (== (left.read) 7)
+    assert (== (right.read) 7)
+    set shared 1
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''', files={
+            'package/counter_entry.nano': '''module packaged_counter
+pub let mut count: int = 0
+fn start() -> int { set count (+ count 1) return count }
+shadow start {
+    let saved: int = count
+    set count 0
+    assert (== (start) 1)
+    set count saved
+}
+let initial: int = (start)
+pub fn read() -> int { return count }
+shadow read { assert (== initial 1) assert (== (read) 1) }
+''',
+            'left.nano': '''module "counter.nano.tar.zst" as counter
+pub fn read() -> int { return (counter.read) }
+shadow read { assert (== (read) 1) }
+''',
+            'right.nano': '''from "./counter.nano.tar.zst" import count as value
+pub fn read() -> int { return value }
+shadow read { assert (== (read) 1) }
+''',
+        }, package_entry='counter_entry.nano')
+
+    def test_c_backed_extern_module_retains_public_storage(self):
+        self.check('''module "bridge/api.nano" as bridge
+fn main()->int { assert (== bridge.answer 41) return 0 }
+shadow main { assert (== (main) 0) }
+''', files={
+            'bridge/api.nano': 'extern fn get_argc()->int\npub let answer: int = 41\n',
+            'bridge/module.json': '{"name":"global_bridge","version":"1.0.0","sources":["helper.c"]}',
+            'bridge/helper.c': '#include <stdint.h>\nint64_t helper(void) { return 0; }\n',
+        })
 
     def test_imported_qualified_string_array(self):
         self.check('module "a.nano" as first\nfn main()->int{set first.values (array_push first.values "kept") assert (== (at first.values 0) "kept") set first.values [] return 0}\nshadow main {assert (== (main) 0)}', files={'a.nano': 'pub let mut values: array<string> = []\n'})

@@ -4,7 +4,8 @@
 
 union Shape {
     Small { volatile: int },
-    Big { register: string, unsigned: bool }
+    Big { register: string, unsigned: bool },
+    Empty {}
 }
 
 struct Box {
@@ -14,10 +15,41 @@ struct Box {
     double: float
 }
 
+struct P { x: int, y: string }
+struct Empty {}
+union Choice<T> { Some { item: T } }
+struct GenericHolder { choice: Choice<int> }
+union S { A { n: int }, Wrapped { point: P, shape: Shape } }
+struct Nested { point: P, wrapped: S, empty: Empty, measure: float }
+struct RecordArrays { points: array<P>, shapes: array<array<Shape>> }
+union RecordBatch { Items { records: array<Choice<int>> } }
+
 fn main() -> int {
     (println Box { default: 4, static: "hi", signed: true, double: 1.5 })
     (println Shape.Small { volatile: 7 })
-    (println Shape.Big { register: "q", unsigned: false })
+    (println Shape.Big { unsigned: false, register: "q" })
+    (println Shape.Empty {})
+    (println P { y: "a", x: 1 })
+    (println S.A { n: 2 })
+    (println Nested {
+        measure: 2.0,
+        empty: Empty {},
+        wrapped: S.Wrapped { shape: Shape.Small { volatile: 9 }, point: P { x: 3, y: "b" } },
+        point: P { x: 4, y: "c" }
+    })
+    let choice: Choice<int> = Choice.Some { item: 8 }
+    (print choice)
+    (println "")
+    (println GenericHolder { choice: choice })
+    let points: array<P> = [P { y: "d", x: 5 }, P { x: 6, y: "e" }]
+    let shapes: array<array<Shape>> = [[Shape.Empty {}, Shape.Small { volatile: 10 }]]
+    (println RecordArrays { points: points, shapes: shapes })
+    let empty_points: array<P> = []
+    let empty_shapes: array<array<Shape>> = []
+    (println RecordArrays { points: empty_points, shapes: empty_shapes })
+    let other_choice: Choice<int> = Choice.Some { item: 11 }
+    let choices: array<Choice<int>> = [choice, other_choice]
+    (println RecordBatch.Items { records: choices })
     return 0
 }
 
