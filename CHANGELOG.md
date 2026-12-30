@@ -5368,6 +5368,5 @@ landed release commit (#1750).
 - [2026-12-30T06:33:29Z] I preserve my Windows service-shadow timeout after terminating the worker's Job Object. (task:01a28e1e, by:Software Engineer/software_engineer)
 - [2026-12-29T23:21:29Z] I bind both field projections to their infix operands in my C and self-hosted parsers (#1891). (task:01a2c3cc, by:Software Engineer/software_engineer)
 - [2026-12-30T06:10:09Z] I carry the NanoVM opaque foreign-argument guard into PR #1168 and check direct, isolated, and C AOT boundary behavior (#1744). (task:01a29605, by:Software Engineer/software_engineer)
-- [2026-12-30T08:31:43Z] I verify my earlier four-platform examples receipt and record the hosted dispatches for the landed main and work-branch v5.2.0 candidates (#1750). (task:01a2973a, by:Software Engineer/software_engineer)
-- [2026-12-30T09:00:04Z] I keep my Windows C-seed runtime source paths in a private response file so long native links retain their library flags (#1750). (task:01a2973a, by:Software Engineer/software_engineer)
+- [2026-12-30T08:37:55Z] I bind my release PR sanitizer verdict and squash merge to the pushed release commit (#1755). (task:01a2981a, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)

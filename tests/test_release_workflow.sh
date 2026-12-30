@@ -36,7 +36,8 @@ require_line 'names=$(gh pr view "$pr_url" --json statusCheckRollup'
 require_line 'test_target=$(release_test_target)'
 require_line 'gh pr checks "$pr_url" --required --watch --fail-fast'
 require_line 'gh pr checks "$pr_url" --watch --fail-fast'
-require_line 'gh pr merge "$pr_url" --squash --delete-branch'
+require_line 'release_head=$(git rev-parse HEAD)'
+require_line 'gh pr merge "$pr_url" --squash --delete-branch --match-head-commit "$release_head"'
 require_line 'check_release_github_work "$NEXT_VERSION"'
 require_line '^[0-9]+\.[0-9]+\.[0-9]+$'
 require_line 'gh issue list --repo "$repo" --state open'
@@ -54,15 +55,14 @@ reject_line 'git push origin main'
 reject_line 'if gh pr checks "$pr_url" >/dev/null 2>&1; then'
 
 pr_line=$(grep -nF 'pr_url=$(gh pr create \' "$release_script" | cut -d: -f1)
-merge_line=$(grep -nF 'gh pr merge "$pr_url"' "$release_script" | cut -d: -f1)
+watch_line=$(grep -nF 'gh pr checks "$pr_url" --required --watch --fail-fast' "$release_script" | cut -d: -f1)
+merge_line=$(grep -nF '    merge_checked_release_pr "$pr_url"' "$release_script" | cut -d: -f1)
 reset_line=$(grep -nF 'git reset --hard origin/main' "$release_script" | cut -d: -f1)
 version_line=$(grep -nFx '    python3 scripts/litai_sdlc.py check-release-version "$version"' "$release_script" | cut -d: -f1)
 tag_line=$(grep -nF 'git tag -a "v$version"' "$release_script" | cut -d: -f1)
 examples_line=$(grep -nF 'qualify_release_examples "$version" "$candidate" || error' "$release_script" | cut -d: -f1)
 platforms_line=$(grep -nF 'qualify_release_platforms "$version" "$candidate" || error' "$release_script" | cut -d: -f1)
-verdict_line=$(grep -nF '    verify_required_sanitizer_verdict "$pr_url" "$required_contexts"' "$release_script" | cut -d: -f1)
-
-if (( pr_line >= verdict_line || verdict_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= examples_line || examples_line >= platforms_line || platforms_line >= tag_line )); then
+if (( pr_line >= watch_line || watch_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= examples_line || examples_line >= platforms_line || platforms_line >= tag_line )); then
     printf 'I require the landed versions, examples and platform matrix to qualify before tagging\n' >&2
     exit 1
 fi
@@ -77,11 +77,17 @@ cat > "$work/bin/gh" <<'FAKE'
 # FAKE_GH_SCRIPT lists one response per `gh pr view` call: "none" (no checks
 # yet) or a comma-separated list of registered check names. The last line
 # repeats once the list is exhausted.
+if [[ "$1 $2" == "pr view" && "$4 $5 $6" == "--json headRefOid,statusCheckRollup --jq" ]]; then
+    jq -n --arg head "$FAKE_PR_HEAD" --argjson checks "$FAKE_GH_VERDICT" \
+        '{headRefOid: $head, statusCheckRollup: $checks}' | jq -r "$7"
+    exit
+fi
+if [[ "$1 $2" == "pr merge" ]]; then
+    printf '%s\n' "$*" > "$FAKE_MERGE_CALL"
+    [[ "$4 $5 $6" == '--squash --delete-branch --match-head-commit' && "$7" == "$FAKE_MERGE_HEAD" ]]
+    exit
+fi
 if [[ "$1 $2" == "pr view" && "$4 $5 $6" == "--json statusCheckRollup --jq" ]]; then
-    if [[ -n "${FAKE_GH_VERDICT+x}" ]]; then
-        jq -n --argjson checks "$FAKE_GH_VERDICT" '{statusCheckRollup: $checks}' | jq -r "$7"
-        exit
-    fi
     count=$(cat "$FAKE_GH_STATE" 2>/dev/null || echo 0)
     echo $((count + 1)) > "$FAKE_GH_STATE"
     total=$(wc -l < "$FAKE_GH_SCRIPT")
@@ -206,24 +212,42 @@ grep -q '^Req2$' "$work/out" || fail "did not name the missing required check"
 if WAIT=0 run_wait "none" ""; then fail "accepted a PR with no checks"; fi
 grep -q 'no checks reported' "$work/out" || fail "did not report gh's error"
 
-run_verdict() {
+release_head=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+changed_head=bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+
+run_checked_merge() {
+    rm -f "$work/merge"
     PATH="$work/bin:$PATH" FAKE_GH_VERDICT="$1" \
-        bash -c 'source scripts/release.sh; verify_required_sanitizer_verdict https://example/pr/1 "$1"' _ "$2"
+        FAKE_PR_HEAD="${3-$release_head}" FAKE_MERGE_HEAD="${4-$release_head}" FAKE_MERGE_CALL="$work/merge" \
+        bash -c 'source scripts/release.sh; merge_checked_release_pr https://example/pr/1 "$1" "$2"' \
+        _ "$2" "$release_head" > "$work/out" 2>&1
 }
-run_verdict '[]' 'Build' || fail "required a sanitizer verdict outside the live policy"
+refuse_verdict() {
+    if run_checked_merge "$1" 'Memory Sanitizers' "${2-$release_head}"; then
+        fail "accepted an unqualified sanitizer verdict: $1"
+    fi
+    [[ ! -e "$work/merge" ]] || fail "attempted to merge after refusing the verdict"
+}
+
+run_checked_merge '[]' 'Build' || fail "required a sanitizer verdict outside the live policy"
 for state in SUCCESS FAILURE CANCELLED SKIPPED NEUTRAL ""; do
     checks=$(jq -nc --arg state "$state" \
-        '[{name: "Memory Sanitizers", workflowName: "CI", conclusion: $state}]')
-    if run_verdict "$checks" 'Memory Sanitizers'; then
-        [[ "$state" == SUCCESS ]] || fail "accepted a non-passing sanitizer verdict ($state)"
+        '[{name: "Memory Sanitizers", workflowName: "CI",
+           status: (if $state == "" then "IN_PROGRESS" else "COMPLETED" end), conclusion: $state}]')
+    if [[ "$state" == SUCCESS ]]; then
+        run_checked_merge "$checks" 'Memory Sanitizers' || fail "refused the successful sanitizer verdict"
+        passing_checks=$checks
     else
-        [[ "$state" != SUCCESS ]] || fail "refused the successful sanitizer verdict"
+        refuse_verdict "$checks"
     fi
 done
-if run_verdict '[]' 'Memory Sanitizers'; then fail "accepted an absent sanitizer verdict"; fi
-if run_verdict '[{"name":"Memory Sanitizers","workflowName":"Other","conclusion":"SUCCESS"}]' 'Memory Sanitizers'; then
-    fail "accepted a sanitizer verdict from a different workflow"
+refuse_verdict '[]'
+refuse_verdict "$(jq '.[0].workflowName = "Other"' <<< "$passing_checks")"
+refuse_verdict "$passing_checks" "$changed_head"
+if run_checked_merge "$passing_checks" 'Memory Sanitizers' "$release_head" "$changed_head"; then
+    fail "merged a PR whose head moved after the verdict read"
 fi
+grep -Fq -- "--match-head-commit $release_head" "$work/merge" || fail "did not pin the merge to the checked commit"
 
 run_policy_read() {
     PATH="$work/bin:$PATH" bash -c 'source scripts/release.sh; release_required_contexts main'
