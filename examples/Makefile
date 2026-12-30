@@ -578,6 +578,7 @@ $(BIN_DIR)/julia_flow$(BIN_SUFFIX)$(BIN_EXT): gpu/julia_flow.nano $(COMPILER)
 #
 # Every eligible example must lower to bytecode. I report all failures before
 # returning a non-zero status so one bad example does not hide the next one.
+# I use my CI coverage budget unless an example or compiler timeout is set.
 VM_COMPILER := $(BIN_DIR)/nano_virt
 VM_RUNNER := $(BIN_DIR)/nano_vm
 
@@ -599,7 +600,9 @@ vm-examples: $(VM_COMPILER) $(VM_RUNNER)
 	        stem=$$base; \
 	    fi; \
 	    grants=$$(sed -n 's/^\# Grants:[[:space:]]*//p' "$$src" | head -n 1); \
-	    if (cd .. && "$(abspath $(VM_COMPILER))" "examples/$$src" $$grants --emit-nvm -o "$(abspath $(BIN_DIR))/vm_$$stem.nvm") >"$$log" 2>&1; then \
+	    if (cd .. && \
+	        NANO_SHADOW_TIMEOUT_SECONDS="$${NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS-$${NANO_SHADOW_TIMEOUT_SECONDS-60}}" \
+	        "$(abspath $(VM_COMPILER))" "examples/$$src" $$grants --emit-nvm -o "$(abspath $(BIN_DIR))/vm_$$stem.nvm") >"$$log" 2>&1; then \
 	        echo "  ✓ vm_$$stem.nvm"; \
 	        built=$$((built+1)); \
 	    else \

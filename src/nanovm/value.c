@@ -17,7 +17,46 @@
  * Printing
  * ======================================================================== */
 
-void val_print(NanoValue v, FILE *out) {
+static void print_value(NanoValue v, FILE *out, VmRecordLabels lookup,
+                        const void *context, bool record_field);
+
+static bool print_record(NanoValue v, FILE *out, VmRecordLabels lookup, const void *context) {
+    const char *labels = lookup ? lookup(context, v) : NULL;
+    if (!labels || !*labels) return false;
+    bool is_union = v.tag == TAG_UNION;
+    uint32_t count = is_union ? v.as.uval->field_count : v.as.sval->field_count;
+    const NanoValue *fields = is_union ? v.as.uval->fields : v.as.sval->fields;
+
+    const char *first_space = strchr(labels, ' ');
+    const char *field = first_space;
+    for (uint32_t i = 0; i < count; ++i) {
+        if (!field || !field[1] || field[1] == ' ') return false;
+        field = strchr(field + 1, ' ');
+    }
+    if (field) return false;
+
+    if (!count) {
+        fputs(labels, out);
+        if (!is_union) fputs(" {}", out);
+        return true;
+    }
+    fwrite(labels, 1, (size_t)(first_space - labels), out);
+    fputs(" { ", out);
+    field = first_space + 1;
+    for (uint32_t i = 0; i < count; ++i) {
+        if (i) fputs(", ", out);
+        size_t length = strcspn(field, " ");
+        fwrite(field, 1, length, out);
+        fputs(": ", out);
+        print_value(fields[i], out, lookup, context, true);
+        field += length + 1;
+    }
+    fputs(" }", out);
+    return true;
+}
+
+static void print_value(NanoValue v, FILE *out, VmRecordLabels lookup,
+                        const void *context, bool record_field) {
     switch (v.tag) {
         case TAG_VOID:
             fprintf(out, "void");
@@ -29,6 +68,12 @@ void val_print(NanoValue v, FILE *out) {
             fprintf(out, "%u", v.as.u8);
             break;
         case TAG_FLOAT: {
+            if (record_field) {
+                char text[64];
+                nano_rt_f64_display(text, sizeof(text), v.as.f64);
+                fputs(text, out);
+                break;
+            }
             /* Print without trailing zeros, but always with at least one decimal */
             double d = v.as.f64;
             const char *special = nano_rt_f64_nonfinite(d);
@@ -66,7 +111,11 @@ void val_print(NanoValue v, FILE *out) {
                 fprintf(out, "[");
                 for (uint32_t i = 0; i < v.as.array->length; i++) {
                     if (i > 0) fprintf(out, ", ");
-                    val_print(vm_array_get(v.as.array, i), out);
+                    NanoValue item = vm_array_get(v.as.array, i);
+                    bool quote = record_field && item.tag == TAG_STRING;
+                    if (quote) fputc('"', out);
+                    print_value(item, out, lookup, context, record_field);
+                    if (quote) fputc('"', out);
                 }
                 fprintf(out, "]");
             } else {
@@ -75,13 +124,14 @@ void val_print(NanoValue v, FILE *out) {
             break;
         case TAG_STRUCT:
             if (v.as.sval) {
+                if (print_record(v, out, lookup, context)) break;
                 fprintf(out, "{");
                 for (uint32_t i = 0; i < v.as.sval->field_count; i++) {
                     if (i > 0) fprintf(out, ", ");
                     if (v.as.sval->field_names && v.as.sval->field_names[i]) {
                         fprintf(out, "%s: ", vmstring_cstr(v.as.sval->field_names[i]));
                     }
-                    val_print(v.as.sval->fields[i], out);
+                    print_value(v.as.sval->fields[i], out, lookup, context, record_field);
                 }
                 fprintf(out, "}");
             } else {
@@ -90,10 +140,11 @@ void val_print(NanoValue v, FILE *out) {
             break;
         case TAG_UNION:
             if (v.as.uval) {
+                if (print_record(v, out, lookup, context)) break;
                 fprintf(out, "variant(%u", v.as.uval->variant);
                 for (uint32_t i = 0; i < v.as.uval->field_count; i++) {
                     fprintf(out, ", ");
-                    val_print(v.as.uval->fields[i], out);
+                    print_value(v.as.uval->fields[i], out, lookup, context, record_field);
                 }
                 fprintf(out, ")");
             } else {
@@ -105,7 +156,7 @@ void val_print(NanoValue v, FILE *out) {
                 fprintf(out, "(");
                 for (uint32_t i = 0; i < v.as.tuple->count; i++) {
                     if (i > 0) fprintf(out, ", ");
-                    val_print(v.as.tuple->elements[i], out);
+                    print_value(v.as.tuple->elements[i], out, lookup, context, record_field);
                 }
                 fprintf(out, ")");
             } else {
@@ -128,6 +179,14 @@ void val_print(NanoValue v, FILE *out) {
             fprintf(out, "unknown(%u)", v.tag);
             break;
     }
+}
+
+void val_print_with_records(NanoValue v, FILE *out, VmRecordLabels labels, const void *context) {
+    print_value(v, out, labels, context, false);
+}
+
+void val_print(NanoValue v, FILE *out) {
+    val_print_with_records(v, out, NULL, NULL);
 }
 
 void val_println(NanoValue v) {
@@ -165,7 +224,7 @@ bool val_equal(NanoValue a, NanoValue b) {
         case TAG_BOOL:   return a.as.boolean == b.as.boolean;
         case TAG_ENUM:   return a.as.enum_val == b.as.enum_val;
         case TAG_FUNCTION:
-            return a.callable_module == b.callable_module && a.as.fn_idx == b.as.fn_idx;
+            return a.owner_module == b.owner_module && a.as.fn_idx == b.as.fn_idx;
         case TAG_STRING:
             if (a.as.string == b.as.string) return true;
             if (!a.as.string || !b.as.string) return false;
@@ -180,8 +239,8 @@ bool val_equal(NanoValue a, NanoValue b) {
 
 int val_compare(NanoValue a, NanoValue b) {
     if (a.tag == TAG_FUNCTION && b.tag == TAG_FUNCTION) {
-        if (a.callable_module != b.callable_module)
-            return a.callable_module < b.callable_module ? -1 : 1;
+        if (a.owner_module != b.owner_module)
+            return a.owner_module < b.owner_module ? -1 : 1;
         return a.as.fn_idx < b.as.fn_idx ? -1 : a.as.fn_idx > b.as.fn_idx ? 1 : 0;
     }
     /* Cross-type comparisons */

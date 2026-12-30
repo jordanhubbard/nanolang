@@ -45,6 +45,7 @@ require_line 'Release-scoped GitHub issues or pull requests remain open.'
 require_line 'git reset --hard origin/main'
 require_line 'git tag -a "v$version" "$candidate" -m "Release v$version"'
 require_line 'qualify_release_examples "$version" "$candidate" || error'
+require_line 'qualify_release_platforms "$version" "$candidate" || error'
 require_line 'python3 scripts/generate_root_package_json.py "$version" --version-header src/version.h --litai-pin tools/litai/pin.json'
 require_line 'python3 scripts/litai_sdlc.py refresh-authority'
 require_line 'stage_release_metadata "$version"'
@@ -58,10 +59,11 @@ reset_line=$(grep -nF 'git reset --hard origin/main' "$release_script" | cut -d:
 version_line=$(grep -nFx '    python3 scripts/litai_sdlc.py check-release-version "$version"' "$release_script" | cut -d: -f1)
 tag_line=$(grep -nF 'git tag -a "v$version"' "$release_script" | cut -d: -f1)
 examples_line=$(grep -nF 'qualify_release_examples "$version" "$candidate" || error' "$release_script" | cut -d: -f1)
+platforms_line=$(grep -nF 'qualify_release_platforms "$version" "$candidate" || error' "$release_script" | cut -d: -f1)
 verdict_line=$(grep -nF '    verify_required_sanitizer_verdict "$pr_url" "$required_contexts"' "$release_script" | cut -d: -f1)
 
-if (( pr_line >= verdict_line || verdict_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= examples_line || examples_line >= tag_line )); then
-    printf 'I require the release PR to merge, landed versions to agree and examples to qualify before tagging\n' >&2
+if (( pr_line >= verdict_line || verdict_line >= merge_line || merge_line >= reset_line || reset_line >= version_line || version_line >= examples_line || examples_line >= platforms_line || platforms_line >= tag_line )); then
+    printf 'I require the landed versions, examples and platform matrix to qualify before tagging\n' >&2
     exit 1
 fi
 
@@ -94,7 +96,10 @@ if [[ "$1 $2" == "pr view" && "$4 $5 $6" == "--json statusCheckRollup --jq" ]]; 
 fi
 if [[ "$1" == api ]]; then
     case "$2" in
-        --method) printf '%s\n' '42'; exit 0 ;;
+        --method)
+            [[ "$3" == POST && "$6" == "repos/example/nanolang/actions/workflows/$FAKE_WORKFLOW/dispatches" &&
+               "$8" == ref=main && "${10}" == 'inputs[release]=v5.2.0' ]] || exit 2
+            printf '%s\n' '42'; exit 0 ;;
         --paginate)
             [[ "$3" == 'repos/{owner}/{repo}/rules/branches/main' ]] || exit 2
             if [[ "${FAKE_GH_RULES_FAILURE:-}" == rules ]]; then
@@ -113,7 +118,7 @@ if [[ "$1" == api ]]; then
             printf '%s\n' "$classic" | jq -r "$4"
             exit $? ;;
         repos/example/nanolang/actions/runs/42)
-            printf '%s\n' "$FAKE_EXAMPLES_RUN" | jq -r "$4"; exit ;;
+            printf '%s\n' "$FAKE_QUALIFICATION_RUN" | jq -r "$4"; exit ;;
         *) echo '{"message":"Branch not protected","status":"404"}'; exit 1 ;;
     esac
 fi
@@ -122,12 +127,12 @@ if [[ "$1 $2" == "repo view" ]]; then
     exit 0
 fi
 if [[ "$1 $2" == "run watch" ]]; then
-    [[ "${FAKE_EXAMPLES_MODE:-}" != failed-run ]]
+    [[ "${FAKE_QUALIFICATION_MODE:-}" != failed-run ]]
     exit
 fi
-if [[ "$1 $2" == "run download" && "$3" == 42 && "$7" == examples-qualification-receipt ]]; then
-    if [[ "${FAKE_EXAMPLES_MODE:-}" != missing-receipt ]]; then
-        cp "$FAKE_EXAMPLES_RECEIPT" "$9/examples-qualification-v5.2.0.json"
+if [[ "$1 $2" == "run download" && "$3" == 42 && "$7" == "$FAKE_ARTIFACT" ]]; then
+    if [[ "${FAKE_QUALIFICATION_MODE:-}" != missing-receipt ]]; then
+        cp "$FAKE_RECEIPT_SOURCE" "$9/$FAKE_RECEIPT_NAME"
     fi
     exit
 fi
@@ -263,9 +268,10 @@ jq -n --arg sha "$candidate" --arg url "$run_url" '{
     log_sha256: ("a" * 64)}]' > "$work/examples.json"
 
 run_examples() {
-    PATH="$work/bin:$PATH" FAKE_EXAMPLES_RUN="$1" FAKE_EXAMPLES_MODE="${2:-}" \
+    PATH="$work/bin:$PATH" FAKE_QUALIFICATION_RUN="$1" FAKE_QUALIFICATION_MODE="${2:-}" \
         GITHUB_STEP_SUMMARY="$work/examples-summary.md" \
-        FAKE_EXAMPLES_RECEIPT="$work/examples.json" \
+        FAKE_WORKFLOW=pre-release-examples.yml FAKE_ARTIFACT=examples-qualification-receipt \
+        FAKE_RECEIPT_NAME=examples-qualification-v5.2.0.json FAKE_RECEIPT_SOURCE="$work/examples.json" \
         bash -c 'source scripts/release.sh; qualify_release_examples 5.2.0 "$1"' _ "$candidate" \
         > "$work/out" 2>&1
 }
@@ -280,5 +286,34 @@ jq '(.legs[] | select(.platform == "windows-arm64") | .exit_code) = 2' \
     "$work/examples.json" > "$work/failing-examples.json"
 mv "$work/failing-examples.json" "$work/examples.json"
 if run_examples "$run"; then fail "accepted a failed Windows leg"; fi
+
+platform_run=$(jq '.path = ".github/workflows/release-platform-matrix.yml"' <<< "$run")
+jq -n --arg sha "$candidate" --arg url "$run_url" '{
+    schema: "nanolang/release-platform-receipt@1", release: "v5.2.0", commit: $sha,
+    run_url: $url, promotion: "allowed", partial_platform_promotion: false, blocked_platforms: [],
+    platforms: {"linux-amd64": "pass", "macos-arm64": "pass", "windows-arm64": "pass"}
+}' > "$work/platforms-valid.json"
+cp "$work/platforms-valid.json" "$work/platforms.json"
+
+run_platforms() {
+    PATH="$work/bin:$PATH" FAKE_QUALIFICATION_RUN="$1" FAKE_QUALIFICATION_MODE="${2:-}" \
+        FAKE_WORKFLOW=release-platform-matrix.yml FAKE_ARTIFACT=release-platform-receipt \
+        FAKE_RECEIPT_NAME=release-platform-v5.2.0.json FAKE_RECEIPT_SOURCE="$work/platforms.json" \
+        bash -c 'source scripts/release.sh; qualify_release_platforms 5.2.0 "$1"' _ "$candidate" \
+        > "$work/out" 2>&1
+}
+run_platforms "$platform_run" || fail "refused the matching successful matrix receipt"
+for mode in failed-run missing-receipt; do
+    if run_platforms "$platform_run" "$mode"; then fail "accepted matrix in mode $mode"; fi
+done
+for selector in '.path = "other.yml"' '.head_branch = "qualify/other"' '.event = "push"' '.head_sha = "other"'; do
+    if run_platforms "$(jq "$selector" <<< "$platform_run")"; then fail "accepted different matrix run metadata ($selector)"; fi
+done
+for selector in 'del(.platforms["windows-arm64"])' '.platforms["windows-arm64"] = "failure"' \
+    '.promotion = "rejected"' '.partial_platform_promotion = true' '.blocked_platforms = ["windows-arm64"]' \
+    '.schema = "other"' '.release = "v5.1.0"' '.commit = "other"' '.run_url += "0"'; do
+    jq "$selector" "$work/platforms-valid.json" > "$work/platforms.json"
+    if run_platforms "$platform_run"; then fail "accepted different matrix receipt ($selector)"; fi
+done
 
 printf 'release workflow checks passed\n'

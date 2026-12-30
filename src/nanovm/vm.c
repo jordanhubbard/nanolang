@@ -15,6 +15,7 @@
  */
 
 #include "vm.h"
+#include "../nanoisa/record_display.h"
 #include "record_array_runtime_private.h"
 #include "record_map_runtime_private.h"
 #include "../binary64_bits.h"
@@ -588,6 +589,7 @@ void vm_init(VmState *vm, const NvmModule *module) {
 static void vm_clear_reference_activations(VmState *vm);
 
 void vm_destroy(VmState *vm) {
+    if (vm->cop_pid > 0) vm_ffi_cop_stop(vm);
     vm_clear_reference_activations(vm);
     if (vm->callbacks && vm_callback_shutdown(vm) != NANO_CALLBACK_OK) {
         /* I cannot free roots beneath a running callback or on another thread. */
@@ -800,11 +802,35 @@ uint32_t vm_link_named_module(VmState *vm, const char *name,
     return vm_link_module_at_next_index(vm, mod);
 }
 
-static uint32_t vm_callable_module_id(const VmState *vm, const NvmModule *module) {
+static uint32_t vm_module_id(const VmState *vm, const NvmModule *module) {
     if (module == vm->root_module) return 1;
     for (uint32_t i = 0; i < vm->linked_module_count; i++)
         if (vm->linked_modules[i] == module && i <= UINT32_MAX - 2) return i + 2;
     return 0;
+}
+
+static const NvmModule *vm_module_by_id(const VmState *vm, uint32_t owner) {
+    if (owner == 1) return vm->root_module;
+    return owner >= 2 && owner - 2 < vm->linked_module_count ? vm->linked_modules[owner - 2] : NULL;
+}
+
+static const char *vm_record_labels(const void *context, NanoValue record) {
+    const NvmModule *module = vm_module_by_id(context, record.owner_module);
+    if (!module) return NULL;
+    bool is_union = record.tag == TAG_UNION;
+    uint32_t def = is_union ? record.as.uval->def_idx : record.as.sval->def_idx;
+    uint16_t variant = is_union ? record.as.uval->variant : 0;
+    char key[64];
+    nvm_record_display_key(key, is_union, def, variant);
+    size_t length = strlen(key);
+    for (uint32_t i = 0; i < module->metadata_count; ++i) {
+        const NvmMetadataEntry *row = &module->metadata[i];
+        const char *row_key = nvm_get_string(module, row->key_idx);
+        if (row_key && nvm_get_string_len(module, row->key_idx) == length &&
+            memcmp(row_key, key, length) == 0)
+            return nvm_get_string(module, row->value_idx);
+    }
+    return NULL;
 }
 
 bool vm_callable_target(const VmState *vm, NanoValue callable,
@@ -812,14 +838,13 @@ bool vm_callable_target(const VmState *vm, NanoValue callable,
     if (!vm || !module || !function_index) return false;
     uint32_t owner, index;
     if (callable.tag == TAG_FUNCTION) {
-        owner = callable.callable_module;
+        owner = callable.owner_module;
         index = callable.as.fn_idx;
     } else if (callable.tag == TAG_CLOSURE && callable.as.closure) {
         owner = callable.as.closure->callable_module;
         index = callable.as.closure->fn_idx;
     } else return false;
-    const NvmModule *target = owner == 1 ? vm->root_module :
-        owner >= 2 && owner - 2 < vm->linked_module_count ? vm->linked_modules[owner - 2] : NULL;
+    const NvmModule *target = vm_module_by_id(vm, owner);
     if (!target || index >= target->function_count) return false;
     *module = target;
     *function_index = index;
@@ -2460,7 +2485,7 @@ vm_dispatch_top:
 
         VM_CASE(OP_FUNCREF)
             stack_push(vm, val_function_owned(instr->operands[0].u32,
-                                              vm_callable_module_id(vm, vm->module)));
+                                              vm_module_id(vm, vm->module)));
             VM_NEXT();
 
         VM_CASE(OP_DUP) {
@@ -4534,14 +4559,19 @@ vm_return_values: ;
                                                "AGG_PACK record allocation failed");
                 for (uint16_t i = 0; i < count; i++)
                     record->fields[count - 1 - i] = stack_pop(vm);
-                stack_push(vm, val_struct(record));
+                NanoValue value = val_struct(record);
+                if (layout == instr->operands[1].u32)
+                    value.owner_module = vm_module_id(vm, vm->module);
+                stack_push(vm, value);
             } else if (kind == AGG_VARIANT) {
                 VmUnion *value = vm_union_new(&vm->heap, layout, variant, count);
                 if (!value) return trap_error(vm, VM_ERR_MEMORY,
                                               "AGG_PACK variant allocation failed");
                 for (uint16_t i = 0; i < count; i++)
                     value->fields[count - 1 - i] = stack_pop(vm);
-                stack_push(vm, val_union(value));
+                NanoValue aggregate = val_union(value);
+                aggregate.owner_module = vm_module_id(vm, vm->module);
+                stack_push(vm, aggregate);
             } else if (kind == AGG_TUPLE) {
                 VmTuple *tuple = vm_tuple_new(&vm->heap, count);
                 if (!tuple) return trap_error(vm, VM_ERR_MEMORY,
@@ -4970,7 +5000,7 @@ vm_return_values: ;
             uint16_t capture_count = instr->operands[1].u16;
             VmClosure *c = vm_closure_new(&vm->heap, fn_idx_c, capture_count);
             if (!c) return trap_error(vm, VM_ERR_MEMORY, "I could not allocate the closure.");
-            c->callable_module = vm_callable_module_id(vm, vm->module);
+            c->callable_module = vm_module_id(vm, vm->module);
             /* Pop captures from stack (pushed in order, stored in order) */
             for (uint32_t i = capture_count; i > 0; i--) {
                 c->captures[i - 1] = stack_pop(vm);
@@ -5385,7 +5415,7 @@ static VmResult vm_call_function_impl(VmState *vm, uint32_t fn_idx, NanoValue *a
 
         case TRAP_PRINT:
             if(!proof->owner_arrays)proof->module=NULL;
-            val_print(trap.data.print.value, vm_out(vm));
+            val_print_with_records(trap.data.print.value, vm_out(vm), vm_record_labels, vm);
             if (trap.data.print.newline) fprintf(vm_out(vm), "\n");
             vm_release(&vm->heap, trap.data.print.value);
             break;

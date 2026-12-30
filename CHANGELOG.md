@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5332,6 +5334,42 @@ See "git help gc" for manual housekeeping.
 - [2026-12-27T15:26:23Z] I reuse source byte lengths during native lexing and copy only the token spans I need (#1872). (task:01a2b6bb, by:Software Engineer/software_engineer)
 - [2026-12-27T21:20:07Z] I record the hosted bootstrap dependency repair and sanitizer checkpoint results for #1050. (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-27T21:17:30Z] I build my C tools on Alpine musl and run a Clang Stage 2 bootstrap and relocated-install gate on Alpine x86-64 (#1876). (task:01a2b84e, by:Software Engineer/software_engineer)
+- [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
+- [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
+- [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
+- [2026-12-29T21:54:06Z] I preserve my NanoVirt return stack when a record value arm exits early (#1710). (task:01a28ce1, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:02Z] I restore my C test harnesses’ standard stream destinations after suppression and diagnostic capture (#1888). (task:01a2bb37, by:Software Engineer/software_engineer)
+- [2026-12-29T21:30:57Z] I record my v5.1.0 non-GA rebuild and keep installer re-verification out of Hub publication (#1699). (task:01a28a0f, by:Software Engineer/software_engineer)
+- [2026-12-29T21:52:47Z] I check callable return and empty static array teardown in my standalone interpreter (#1709). (task:01a28ca7, by:Software Engineer/software_engineer)
+- My C seed recognizes its built-in native array shims. The guide's
+  `std/fs.walkdir` call runs with ABI 2, and I still check the markers of
+  independently compiled foreign providers (#1769).
+then-current Linux x64, Linux ARM64 and macOS ARM64 matrix. I also built all
+194 on each of those platforms and Windows ARM64 at `bd3e4c477517` and
+verified the aggregate receipt. I require another passing receipt at the
+landed release commit (#1750).
+[Four-platform run](https://github.com/jordanhubbard/nanolang/actions/runs/51538977139)
+- [2026-12-29T21:45:56Z] I print structs and union variants with their source names across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-29T21:56:05Z] I keep source record names inside array fields across my C seed, NanoVirt/VM, and interpreter (#1704). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-28T04:39:14Z] I add a Linux x86-64 and Darwin arm64 regression gate for my NanoVirt native-effect wrapper (#1667) (task:01a28634, by:Software Engineer/software_engineer)
+- [2026-12-30T00:26:01Z] I restore strict Clang and GCC compile recipes for my GC shutdown and module generation probes (#1728). (task:01a28f56, by:Software Engineer/software_engineer)
+- [2026-12-29T23:30:41Z] I exercise Clang function-type instrumentation across the shared-provider boundary in my pinned image smoke (#1714). (task:01a28de7, by:Software Engineer/software_engineer)
+- [2026-12-29T23:21:48Z] I accept matching inline generic union constructors and typed bindings in array literals and reject incompatible instances (#1892). (task:01a2c407, by:Software Engineer/software_engineer)
+- [2026-12-30T01:12:17Z] I report missing retained source and producer results before restoring my sanitizer aggregate checkout. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
+- [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
+- [2026-12-30T04:49:19Z] I verify that my parallel user-guide checker build waits for the C seed (#1730). (task:01a28fc5, by:Software Engineer/software_engineer)
+- [2026-12-30T05:59:47Z] I stop my Memory Sanitizers aggregate when its workflow is canceled and continue checking sanitizer evidence in active runs. (task:01a2c584, by:Software Engineer/software_engineer)
+- [2026-12-30T06:55:43Z] Call NanoVM get_argv host import through its declared C signature and route declared foreign signatures through typed libffi dispatch under UBSan (#1748). (task:01a296ad, by:Software Engineer/software_engineer)
+- [2026-12-30T04:23:10Z] I record the integrated qualification results for #1894 and track the remaining Darwin deadline and publication fixture checks. (task:01a2c4a6, by:Software Engineer/software_engineer)
+- [2026-12-30T05:48:07Z] I restore WebSocket artifact coverage under unsafe extern checking and build its native runtime and resolver on demand. (task:01a2c554, by:Software Engineer/software_engineer)
+- [2026-12-30T06:19:52Z] I qualify the original MAC process shadows through the existing shell ABI and their owning process module (task:01a2c58f, by:Software Engineer/software_engineer)
+- [2026-12-30T05:58:54Z] I add Windows process transports and termination checks for isolated FFI, the VM daemon, and service shadows. (task:01a28e1e, by:Software Engineer/software_engineer)
+- [2026-12-30T06:33:29Z] I preserve my Windows service-shadow timeout after terminating the worker's Job Object. (task:01a28e1e, by:Software Engineer/software_engineer)
+- [2026-12-29T23:21:29Z] I bind both field projections to their infix operands in my C and self-hosted parsers (#1891). (task:01a2c3cc, by:Software Engineer/software_engineer)
+- [2026-12-30T06:10:09Z] I carry the NanoVM opaque foreign-argument guard into PR #1168 and check direct, isolated, and C AOT boundary behavior (#1744). (task:01a29605, by:Software Engineer/software_engineer)
+- [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
 - [2026-12-28T01:23:23Z] I restore release qualification for affine compiler routing, imported record identity, record-map allocation diagnostics, and emitter YAML setup. (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T01:51:14Z] I lower the archived process capture case and record the remaining source 869 and shadow deadline failures. (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:38:59Z] I lower archived record spreads and scalar open-row calls, route both process-capture declarations, and reduce compiler shadow spelling work (task:01a2b972, by:Software Engineer/software_engineer)
+- [2026-12-30T14:12:36Z] I carry forward the post-#1877 affine and Source 869 repairs, verify PyYAML before emitter setup, and retain the paired qualification evidence. (task:01a2b972, by:Software Engineer/software_engineer)

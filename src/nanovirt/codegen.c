@@ -22,6 +22,8 @@
 #include "resource_tracking.h"
 #include "nanoisa/isa.h"
 #include "nanoisa/nvm_format.h"
+#include "nanoisa/record_display.h"
+#include "nanoisa/verifier.h"
 #include "nanovm/vm.h"
 #include "generated/compiler_schema.h"
 #include "checked_borrow_facts.h"
@@ -151,6 +153,11 @@ typedef struct CgPassive {
     struct CgPassive *next;
 } CgPassive;
 
+typedef struct TryReturn {
+    uint32_t jump;
+    struct TryReturn *next;
+} TryReturn;
+
 typedef struct CG CG;
 struct CG {
     /* Module being built */
@@ -177,6 +184,7 @@ struct CG {
     uint16_t local_binding_count;
     uint16_t format_slots_plus_one; /* Zero until this function reserves its scan slots. */
     uint16_t param_count;
+    TryReturn *try_returns;
     uint32_t current_fn_idx;
     Type current_return_element_type;
     const FunctionSignature *current_return_signature;
@@ -290,6 +298,56 @@ static void patch_jump(CG *cg, uint32_t patch_off, uint32_t instr_off, uint32_t 
     cg->code[patch_off + 1] = (uint8_t)((rel >> 8) & 0xFF);
     cg->code[patch_off + 2] = (uint8_t)((rel >> 16) & 0xFF);
     cg->code[patch_off + 3] = (uint8_t)((rel >> 24) & 0xFF);
+}
+
+/* I resolve early returns after ordinary branches have been patched. The
+ * verifier measures the in-progress function with self-loops at its pending
+ * returns, so an Err in an expression can discard operands already evaluated. */
+static void finalize_try_returns(CG *cg) {
+    if (!cg->try_returns) return;
+
+    VmDecodedFunction decoded = {0};
+    int32_t *heights = NULL;
+    if (!cg->had_error) {
+        NvmModule preview = *cg->module;
+        preview.code = cg->code;
+        preview.code_size = cg->code_size;
+        uint32_t fn = cg->current_fn_idx;
+        NvmFunctionEntry *entry = &preview.functions[fn];
+        NvmFunctionEntry saved = *entry;
+        entry->code_offset = 0;
+        entry->code_length = cg->code_size;
+        entry->local_count = cg->local_count;
+        char error[VM_DECODE_ERROR_SIZE];
+        if (!vm_decode_function(&preview, fn, &decoded, error)) {
+            cg_error(cg, 0, "%s", error);
+        } else {
+            NvmVerifyResult result = nvm_compiler_stack_heights(&preview, fn, &decoded, &heights);
+            if (!result.ok) cg_error(cg, 0, "%s", result.error_msg);
+        }
+        *entry = saved;
+
+        /* Preserve any jump to the original end as an implicit return. */
+        emit_op(cg, OP_RET);
+    }
+
+    while (cg->try_returns) {
+        TryReturn *pending = cg->try_returns;
+        cg->try_returns = pending->next;
+        if (!cg->had_error) {
+            const VmDecodedInstruction *jump = vm_decoded_function_at(&decoded, pending->jump);
+            int32_t height = heights[jump - decoded.instructions];
+            patch_jump(cg, pending->jump + 1, pending->jump, cg->code_size);
+            for (int32_t i = 1; i < height; ++i) {
+                emit_op(cg, OP_SWAP);
+                emit_op(cg, OP_POP);
+            }
+            emit_op(cg, OP_RET);
+        }
+        free(pending);
+    }
+    free(heights);
+    vm_decoded_function_free(&decoded);
 }
 
 /* ── Local variable management ──────────────────────────────────── */
@@ -2751,6 +2809,64 @@ static bool restore_match_binding(CG *cg, ASTNode *match, int arm, const char *o
     return true;
 }
 
+static void publish_record_display(CG *cg, uint32_t ordinal, const char *type,
+                                   const char *variant, uint16_t tag,
+                                   char **fields, int count) {
+    char key[64];
+    nvm_record_display_key(key, variant != NULL, ordinal, tag);
+    size_t type_length = strlen(type);
+    size_t variant_length = variant ? strlen(variant) : 0;
+    uint64_t length = (uint64_t)type_length + (variant ? variant_length + 1 : 0);
+    for (int i = 0; i < count; ++i) length += strlen(fields[i]) + 1;
+    char *labels = length < UINT32_MAX ? malloc((size_t)length + 1) : NULL;
+    if (!labels) {
+        cg_error(cg, 0, "I cannot retain source record labels");
+        return;
+    }
+
+    memcpy(labels, type, type_length);
+    char *end = labels + type_length;
+    if (variant) {
+        *end++ = '.';
+        memcpy(end, variant, variant_length);
+        end += variant_length;
+    }
+    for (int i = 0; i < count; ++i) {
+        *end++ = ' ';
+        size_t size = strlen(fields[i]);
+        memcpy(end, fields[i], size);
+        end += size;
+    }
+    *end = '\0';
+    uint32_t key_idx = nvm_add_string(cg->module, key, (uint32_t)strlen(key));
+    uint32_t value_idx = nvm_add_string(cg->module, labels, (uint32_t)length);
+    free(labels);
+    if (key_idx == UINT32_MAX || value_idx == UINT32_MAX ||
+        !nvm_add_metadata(cg->module, key_idx, value_idx))
+        cg_error(cg, 0, "I cannot retain source record labels");
+}
+
+static void publish_record_displays(CG *cg) {
+    for (int i = 0; i < cg->struct_count && !cg->had_error; ++i) {
+        const CgStructDef *def = &cg->structs[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.struct_def.original_name;
+        publish_record_display(cg, def->def_idx, source ? source : def->name,
+                               NULL, 0, def->field_names, def->field_count);
+    }
+    for (int i = 0; i < cg->union_count && !cg->had_error; ++i) {
+        const CgUnionDef *def = &cg->unions[i];
+        if (def->declaration_ambiguous || !def->declaration) continue;
+        const char *source = def->declaration->as.union_def.original_name;
+        for (int j = 0; j < def->variant_count && !cg->had_error; ++j) {
+            int count = def->variant_field_counts[j];
+            publish_record_display(cg, def->def_idx, source ? source : def->name,
+                                   def->variant_names[j], (uint16_t)j,
+                                   count ? def->variant_field_names[j] : NULL, count);
+        }
+    }
+}
+
 /* I evaluate named payloads in source order, then pack declared positions. */
 static void compile_union_fields(CG *cg, CgUnionDef *definition, int variant,
                                  char **names, ASTNode **values, int count, int line) {
@@ -2833,6 +2949,68 @@ static int32_t qualified_source_target(CG *cg, const char *qualified, const char
     if (declaration && declaration->is_extern) return -1;
     int32_t target = fn_find(cg, qualified);
     return target >= 0 ? target : fn_find(cg, short_name);
+}
+
+static bool record_operand_may_exit(const ASTNode *node);
+
+static bool record_operands_may_exit(ASTNode *const *nodes, int count) {
+    for (int i = 0; nodes && i < count; ++i)
+        if (record_operand_may_exit(nodes[i])) return true;
+    return false;
+}
+
+/* I keep stack packing for expressions known to evaluate within the field.
+ * A call can exit while evaluating its operands. Its callee has its own frame. */
+static bool record_operand_may_exit(const ASTNode *node) {
+    if (!node) return false;
+    switch (node->type) {
+    case AST_NUMBER:
+    case AST_FLOAT:
+    case AST_BOOL:
+    case AST_STRING:
+    case AST_IDENTIFIER:
+        return false;
+    case AST_FIELD_ACCESS:
+        return record_operand_may_exit(node->as.field_access.object);
+    case AST_PREFIX_OP:
+        return record_operands_may_exit(node->as.prefix_op.args, node->as.prefix_op.arg_count);
+    case AST_CALL:
+        return record_operand_may_exit(node->as.call.func_expr)
+            || record_operands_may_exit(node->as.call.args, node->as.call.arg_count);
+    case AST_MODULE_QUALIFIED_CALL:
+        return record_operands_may_exit(node->as.module_qualified_call.args,
+                                       node->as.module_qualified_call.arg_count);
+    case AST_ARRAY_LITERAL:
+        return record_operands_may_exit(node->as.array_literal.elements,
+                                       node->as.array_literal.element_count);
+    case AST_STRUCT_LITERAL:
+        return record_operand_may_exit(node->as.struct_literal.spread_source)
+            || record_operands_may_exit(node->as.struct_literal.field_values,
+                                       node->as.struct_literal.field_count);
+    case AST_UNION_CONSTRUCT:
+        return record_operands_may_exit(node->as.union_construct.field_values,
+                                       node->as.union_construct.field_count);
+    case AST_IF:
+        return record_operand_may_exit(node->as.if_stmt.condition)
+            || record_operand_may_exit(node->as.if_stmt.then_branch)
+            || record_operand_may_exit(node->as.if_stmt.else_branch);
+    case AST_MATCH:
+        return record_operand_may_exit(node->as.match_expr.expr)
+            || record_operands_may_exit(node->as.match_expr.guard_exprs, node->as.match_expr.arm_count)
+            || record_operands_may_exit(node->as.match_expr.arm_bodies, node->as.match_expr.arm_count);
+    case AST_COND:
+        return record_operands_may_exit(node->as.cond_expr.conditions, node->as.cond_expr.clause_count)
+            || record_operands_may_exit(node->as.cond_expr.values, node->as.cond_expr.clause_count)
+            || record_operand_may_exit(node->as.cond_expr.else_value);
+    case AST_BLOCK:
+        return record_operands_may_exit(node->as.block.statements, node->as.block.count);
+    case AST_LET:
+        return record_operand_may_exit(node->as.let.value);
+    case AST_ASSERT:
+        return record_operand_may_exit(node->as.assert.condition);
+    default:
+        return true;
+    }
 }
 
 static void compile_expr(CG *cg, ASTNode *node) {
@@ -3438,8 +3616,24 @@ static void compile_expr(CG *cg, ASTNode *node) {
             }
         }
         if (cg->had_error) { free(override_slots); break; }
-        /* Push field values in definition order */
-        for (int i = 0; i < sd->field_count; i++) {
+        /* I stage ordinary records only when an expression after the first
+         * field may escape, and keep evaluating in declaration order. */
+        bool stage_fields = false;
+        if (!spread && !byte_fields && sd->field_count > 1) {
+            for (int j = 0; j < node->as.struct_literal.field_count; ++j) {
+                if (strcmp(node->as.struct_literal.field_names[j], sd->field_names[0]) != 0
+                    && record_operand_may_exit(node->as.struct_literal.field_values[j])) {
+                    stage_fields = true;
+                    break;
+                }
+            }
+        }
+        uint16_t first_slot = cg->local_count;
+        if (stage_fields) {
+            for (int i = 0; i < sd->field_count && !cg->had_error; ++i)
+                local_add(cg, "", node->line);
+        }
+        for (int i = 0; i < sd->field_count && !cg->had_error; i++) {
             /* Find matching field in the literal */
             bool found = false;
             for (int j = 0; j < node->as.struct_literal.field_count; j++) {
@@ -3464,8 +3658,14 @@ static void compile_expr(CG *cg, ASTNode *node) {
                     emit_op(cg, OP_PUSH_VOID);
                 }
             }
+            if (stage_fields) emit_op(cg, OP_STORE_LOCAL, (int)first_slot + i);
         }
         free(override_slots);
+        if (cg->had_error) break;
+        if (stage_fields) {
+            for (int i = 0; i < sd->field_count; ++i)
+                emit_op(cg, OP_LOAD_LOCAL, (int)first_slot + i);
+        }
         emit_op(cg, OP_AGG_PACK, AGG_RECORD, sd->def_idx, 0,
                 sd->field_count);
         break;
@@ -3579,9 +3779,33 @@ static void compile_expr(CG *cg, ASTNode *node) {
         break;
     }
 
-    case AST_TRY_OP:
-        cg_error(cg, node->line, "'?' operator not supported in VM bytecode compiler");
+    case AST_TRY_OP: {
+        compile_expr(cg, node->as.try_op.operand);
+        if (cg->had_error) break;
+        if (!node->as.try_op.union_type_name ||
+            cg->module->functions[cg->current_fn_idx].result_tag != TAG_UNION) {
+            cg_error(cg, node->line, "I require a checked result union for '?'.");
+            break;
+        }
+
+        emit_op(cg, OP_DUP);
+        emit_op(cg, OP_AGG_TAG);
+        emit_op(cg, OP_PUSH_I64, (int64_t)node->as.try_op.err_variant_index);
+        emit_op(cg, OP_EQ);
+        uint32_t ok = emit_op(cg, OP_JMP_FALSE, (int32_t)0);
+        TryReturn *pending = malloc(sizeof(*pending));
+        if (!pending) {
+            cg_error(cg, node->line, "I cannot retain the early return for '?'.");
+            break;
+        }
+        pending->jump = emit_op(cg, OP_JMP, (int32_t)0);
+        pending->next = cg->try_returns;
+        cg->try_returns = pending;
+
+        if (!cg->had_error) patch_jump(cg, ok + 1, ok, cg->code_size);
+        emit_op(cg, OP_AGG_GET, 0);
         break;
+    }
 
     case AST_UNION_CONSTRUCT: {
         const char *uname = node->as.union_construct.union_name;
@@ -3916,6 +4140,8 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     }
 
     /* Save parent's compilation state */
+    TryReturn *saved_try_returns = cg->try_returns;
+    cg->try_returns = NULL;
     uint8_t *saved_code = cg->code;
     uint32_t saved_code_size = cg->code_size;
     uint32_t saved_code_cap = cg->code_cap;
@@ -4000,6 +4226,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
     memcpy(st->child_upvalues, cg->upvalues, sizeof(Upvalue) * child_upvalue_count);
 
     /* Finalize nested function in module */
+    finalize_try_returns(cg);
     if (!cg->had_error) {
         uint32_t code_off = nvm_append_code(cg->module, cg->code, cg->code_size);
         NvmFunctionEntry *entry = &cg->module->functions[fn_idx];
@@ -4018,6 +4245,7 @@ static void compile_nested_function_body(CG *cg, ASTNode *node, bool source_bind
 
     /* Free child code buffer and restore parent state */
     free(cg->code);
+    cg->try_returns = saved_try_returns;
     cg->code = saved_code;
     cg->code_size = saved_code_size;
     cg->code_cap = saved_code_cap;
@@ -4943,6 +5171,7 @@ static void compile_function_at(CG *cg, ASTNode *fn_node, int32_t fn_idx) {
     bound_emission_symbols(cg, symbol_start, body);
     cg->names_enabled = false;
     cg->env->current_module = saved_module;
+    finalize_try_returns(cg);
     if (cg->had_error) return;
 
     /* Append code to module */
@@ -5821,6 +6050,7 @@ static CodegenResult codegen_compile_emit(ASTNode *program, Environment *env,
     while(authority_slots) {
         CgAuthoritySlot *next=authority_slots->next;free(authority_slots);authority_slots=next;
     }
+    if (!cg.had_error) publish_record_displays(&cg);
     publish_local_names(&cg);
     publish_passive(&cg);
     free(cg.code);

@@ -43,25 +43,35 @@ class VmExampleReporting(unittest.TestCase):
                 expected = scoped if scoped is not None else ambient
                 self.assertEqual((directory / "observed").read_text(), expected if expected is not None else "unset")
 
-    def test_vm_build_runs_compiler_from_repository_root(self):
+    def test_vm_build_runs_compiler_from_repository_root_with_example_budget(self):
         with tempfile.TemporaryDirectory(prefix="nano-example-cwd-") as tmp:
             directory = Path(tmp)
             compiler = directory / "compiler"
             compiler.write_text(
-                '#!/bin/sh\nprintf "%s\n%s\n" "$PWD" "$1" > "$4.cwd"\n'
+                '#!/bin/sh\nprintf "%s\n%s\n%s\n" "$PWD" "$1" '
+                '"${NANO_SHADOW_TIMEOUT_SECONDS-unset}" > "$4.observed"\n'
             )
             compiler.chmod(0o700)
-            result = subprocess.run(
-                ["make", "-C", "examples", "vm-examples",
-                 "ALL_VM_SOURCES=language/nl_ownership_borrows.nano",
-                 f"VM_COMPILER={compiler}", f"VM_RUNNER={compiler}", f"BIN_DIR={directory}"],
-                cwd=ROOT, capture_output=True, text=True, timeout=15,
-            )
-            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertEqual(
-                (directory / "vm_nl_ownership_borrows.nvm.cwd").read_text().splitlines(),
-                [str(ROOT), "examples/language/nl_ownership_borrows.nano"],
-            )
+            cases = ((None, None, "60"), (None, "3", "3"), ("45", "3", "45"), ("", "3", ""))
+            for scoped, ambient, expected in cases:
+                with self.subTest(scoped=scoped, ambient=ambient):
+                    env = os.environ.copy()
+                    for name, value in (("NANO_VM_EXAMPLE_SHADOW_TIMEOUT_SECONDS", scoped),
+                                        ("NANO_SHADOW_TIMEOUT_SECONDS", ambient)):
+                        env.pop(name, None)
+                        if value is not None:
+                            env[name] = value
+                    result = subprocess.run(
+                        ["make", "-C", "examples", "vm-examples",
+                         "ALL_VM_SOURCES=language/nl_ownership_borrows.nano",
+                         f"VM_COMPILER={compiler}", f"VM_RUNNER={compiler}", f"BIN_DIR={directory}"],
+                        cwd=ROOT, env=env, capture_output=True, text=True, timeout=15,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertEqual(
+                        (directory / "vm_nl_ownership_borrows.nvm.observed").read_text().splitlines(),
+                        [str(ROOT), "examples/language/nl_ownership_borrows.nano", expected],
+                    )
 
     def test_exit_status_and_modern_diagnostics(self):
         with tempfile.TemporaryDirectory(prefix="nano-example-reporting-") as tmp:

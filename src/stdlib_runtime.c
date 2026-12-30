@@ -664,15 +664,9 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "}\n\n");
 
     sb_append(sb, "static char* float_to_string(double x) {\n");
-    sb_append(sb, "    char* buffer = nl_raw_float_to_string(x);\n");
-    sb_append(sb, "    if (!*buffer) return buffer;\n");
-    sb_append(sb, "    /* Ensure at least one decimal place for whole-number floats\n");
-    sb_append(sb, "     * so 0.0 -> \"0.0\" rather than \"0\" */\n");
-    sb_append(sb, "    if (!strchr(buffer, '.') && !strchr(buffer, 'e')\n");
-    sb_append(sb, "            && !strchr(buffer, 'n') && !strchr(buffer, 'i')) {\n");
-    sb_append(sb, "        size_t len = strlen(buffer);\n");
-    sb_append(sb, "        if (len + 2 < 64) { buffer[len] = '.'; buffer[len+1] = '0'; buffer[len+2] = '\\0'; }\n");
-    sb_append(sb, "    }\n");
+    sb_append(sb, "    char* buffer = gc_alloc_string(63);\n");
+    sb_append(sb, "    if (!buffer) return \"\";\n");
+    sb_append(sb, "    nano_rt_f64_display(buffer, 64, x);\n");
     sb_append(sb, "    return buffer;\n");
     sb_append(sb, "}\n\n");
 
@@ -730,6 +724,27 @@ void generate_string_operations(StringBuilder *sb) {
     sb_append(sb, "static const char* nl_to_string_float(double v) { return float_to_string(v); }\n");
     sb_append(sb, "static const char* nl_to_string_bool(bool v) { return v ? \"true\" : \"false\"; }\n");
     sb_append(sb, "static const char* nl_to_string_string(const char* v) { return v ? v : \"\"; }\n\n");
+
+    sb_append(sb,
+        "static void nl_fmt_append_record_array(nl_fmt_sb_t* sb, DynArray* arr,\n"
+        "                                       unsigned depth, size_t width,\n"
+        "                                       const char* (*format)(const void*)) {\n"
+        "    int64_t len = arr ? dyn_array_length(arr) : 0;\n"
+        "    if (len && !dyn_array_has_storage(arr, depth > 1 ? ELEM_ARRAY : ELEM_STRUCT,\n"
+        "                                     depth > 1 ? sizeof(DynArray*) : width, 0)) {\n"
+        "        nl_fmt_sb_append_cstr(sb, \"?\");\n"
+        "        return;\n"
+        "    }\n"
+        "    nl_fmt_sb_append_char(sb, '[');\n"
+        "    for (int64_t i = 0; i < len; ++i) {\n"
+        "        if (i) nl_fmt_sb_append_cstr(sb, \", \");\n"
+        "        if (depth > 1)\n"
+        "            nl_fmt_append_record_array(sb, dyn_array_get_array(arr, i), depth - 1, width, format);\n"
+        "        else\n"
+        "            nl_fmt_sb_append_cstr(sb, format(dyn_array_get_struct(arr, i)));\n"
+        "    }\n"
+        "    nl_fmt_sb_append_char(sb, ']');\n"
+        "}\n\n");
 
     sb_append(sb, "static const char* nl_to_string_array(DynArray* arr) {\n");
     sb_append(sb, "    if (!arr) return \"[]\";\n");

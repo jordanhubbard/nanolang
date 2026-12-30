@@ -103,6 +103,17 @@ named records with `Type { field: value }` and read fields with `value.field`.
 Named types and variants start with an uppercase letter because the parser uses
 that convention when distinguishing constructors from ordinary identifiers.
 
+## Displaying Records
+
+In my C seed, NanoVirt/VM, and interpreter, `print` and `println` display a
+struct as `Point { x: 1, y: 2 }` and a union payload as
+`Shape.Circle { radius: 3 }`. I use the declared type, variant, and field names.
+I list fields in declaration order and use the same form for nested records,
+including records inside array fields. For example, I display a field as
+`points: [Point { x: 1, y: 2 }]` and an empty array field as `points: []`.
+A string field displays its text directly. An empty struct displays as
+`Empty {}`, and a payload-free union variant displays as `Shape.Empty`.
+
 ## Function Values And Captures
 
 My NanoVirt backend instantiates anonymous functions at their lexical expression,
@@ -517,9 +528,10 @@ compilation as a check, not proof of resource safety.
 ## Errors
 
 Use `Result<T, E>` or another explicit union for failures callers can handle.
-Match the variants where context exists to recover or report. The postfix `?`
-operator is accepted for compatible result propagation, but an explicit
-`match` is better when adding context or cleanup.
+With postfix `?`, I evaluate the operand once, read the first declared field of
+`Ok`, or return the original `Err` from the enclosing function. I require an
+`Ok`/`Err` union and the same concrete union as the function's return type.
+Use an explicit `match` to add context, clean up, or recover.
 
 Use `assert` in shadows for invariants and expected behavior. Do not use an
 assertion as routine input validation. At process boundaries, print a concise

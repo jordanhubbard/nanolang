@@ -23,11 +23,15 @@ make test
 ```
 
 My build and SDLC driver is the pinned literate-ai 1.5.2. `make litai-sdlc`
-runs authority, build (`make build`), test (`make test-quick`), qualify and
-package, then writes a receipt. `make litai-sdlc-verify` re-checks it. The
-contributor guide (`CONTRIBUTING.md`) describes the cycle and the pre-release
-gates a release candidate must pass: strict examples on three platforms, the
-release platform matrix and the literate-ai SDLC receipts.
+runs authority, build, test, qualify and package, then writes a receipt.
+`make litai-sdlc-verify` checks the receipt, logs and package digests. The
+stage commands vary by platform.
+
+Before I tag a release, I require strict examples receipts for Linux x64,
+Linux ARM64, macOS ARM64 and Windows ARM64 at the landed release commit. I
+also require platform qualification and SDLC receipts for Linux x64, macOS
+ARM64 and Windows ARM64. My contributor guide records the commands and all
+pre-release checks. [Contributor guide](../../CONTRIBUTING.md#my-pre-release-test-gates)
 
 ## 25.2 Code Standards
 
