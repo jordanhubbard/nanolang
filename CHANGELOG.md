@@ -1,3 +1,5 @@
+Auto packing the repository in background for optimum performance.
+See "git help gc" for manual housekeeping.
 # Changelog
 
 I record notable changes here using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
@@ -5335,9 +5337,6 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:30:25Z] I redirect expected diagnostics in my standalone typechecker tests on musl and glibc (#1885). (task:01a2ba53, by:Software Engineer/software_engineer)
 - [2026-12-28T01:14:29Z] I require STRUCT fields in forward layout tables to target STRUCT declarations (#1879). (task:01a2b972, by:Software Engineer/software_engineer)
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
-- [2026-12-29T21:28:30Z] I record and verify my historical evidence purge rehearsal and cutover review steps (#1695). (task:01a288f7, by:Software Engineer/software_engineer)
-- [2026-12-29T21:43:26Z] I preserve historical evidence citations and build my strict docs without the pre-cleanup Git tree (#1695). (task:01a288f7, by:Software Engineer/software_engineer)
-- [2026-12-30T00:24:55Z] I identify the fetched 945-ref baseline for my history rewrite rehearsal and require matching inventories at cutover (#1695). (task:01a288f7, by:Software Engineer/software_engineer)
 - [2026-12-29T21:54:06Z] I preserve my NanoVirt return stack when a record value arm exits early (#1710). (task:01a28ce1, by:Software Engineer/software_engineer)
 - [2026-12-29T21:05:02Z] I restore my C test harnesses’ standard stream destinations after suppression and diagnostic capture (#1888). (task:01a2bb37, by:Software Engineer/software_engineer)
 - [2026-12-29T21:30:57Z] I record my v5.1.0 non-GA rebuild and keep installer re-verification out of Hub publication (#1699). (task:01a28a0f, by:Software Engineer/software_engineer)
@@ -5359,7 +5358,7 @@ landed release commit (#1750).
 - [2026-12-30T01:12:17Z] I report missing retained source and producer results before restoring my sanitizer aggregate checkout. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
-- [2026-12-29T21:36:55Z] I unwrap concrete generic results with postfix `?` in native C and NanoVirt and return the original `Err` (#1707). (task:01a28a83, by:Software Engineer/software_engineer)
+- [2026-12-30T04:49:26Z] I default my VM example builds to the CI shadow budget of 60 seconds and honor explicit overrides (#1726). (task:01a28f56, by:Software Engineer/software_engineer)
 - [2026-12-30T05:59:47Z] I stop my Memory Sanitizers aggregate when its workflow is canceled and continue checking sanitizer evidence in active runs. (task:01a2c584, by:Software Engineer/software_engineer)
 - [2026-12-30T06:55:43Z] Call NanoVM get_argv host import through its declared C signature and route declared foreign signatures through typed libffi dispatch under UBSan (#1748). (task:01a296ad, by:Software Engineer/software_engineer)
 - [2026-12-30T04:23:10Z] I record the integrated qualification results for #1894 and track the remaining Darwin deadline and publication fixture checks. (task:01a2c4a6, by:Software Engineer/software_engineer)
