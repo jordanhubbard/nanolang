@@ -422,7 +422,10 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertEqual(final["name"], "Memory Sanitizers")
         self.assertIn("sanitizers-units", final["needs"])
         self.assertIn("sanitizers-stage2", final["needs"])
-        self.assertIn("always()", final["if"])
+        self.assertEqual(
+            final["if"],
+            "${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false') }}",
+        )
         shards = len(self.jobs["sanitizers-units"]["strategy"]["matrix"]["shard"])
         rank = next(s for s in final["steps"] if s["name"] == "Rank the instrumented suite by measured duration")
         self.assertIn(f"of {shards} shard reports.", rank["run"])
@@ -431,8 +434,10 @@ class CIWorkflowTests(unittest.TestCase):
         self.assertNotIn("continue-on-error", rank)
         receipt = next(s for s in self.jobs["sanitizers-stage2"]["steps"] if s["name"] == "Retain the Stage 2 pass receipt")
         self.assertNotIn("if", receipt)
+        weights = next(s for s in final["steps"] if s["name"] == "Retain refreshed shard weights")
         require = next(s for s in final["steps"] if s["name"] == "Require successful sanitizer jobs and the Stage 2 receipt")
-        self.assertEqual(require["if"], "always() && steps.require-source.outcome == 'success'")
+        for step in (weights, require):
+            self.assertEqual(step["if"], "${{ !cancelled() && steps.require-source.outcome == 'success' }}")
         self.assertIn("stage2-passed.txt", require["run"])
         self.assertIn("$GITHUB_SHA", require["run"])
         self.assertEqual(require["env"]["STAGE2"], "${{ needs.sanitizers-stage2.result }}")
@@ -442,19 +447,21 @@ class CIWorkflowTests(unittest.TestCase):
             receipt_file = pathlib.Path(directory) / "receipt" / "stage2-passed.txt"
             receipt_file.parent.mkdir()
             sha = "a" * 40
-            for receipt_sha, units, expected in (
-                (None, "success", 2),
-                ("b" * 40, "success", 1),
-                (sha, "failure", 1),
-                (sha, "success", 0),
+            for receipt_sha, stage2, units, expected in (
+                (None, "success", "success", 2),
+                ("b" * 40, "success", "success", 1),
+                (sha, "success", "failure", 1),
+                (sha, "cancelled", "success", 1),
+                (sha, "success", "cancelled", 1),
+                (sha, "success", "success", 0),
             ):
-                with self.subTest(receipt_sha=receipt_sha, units=units):
+                with self.subTest(receipt_sha=receipt_sha, stage2=stage2, units=units):
                     if receipt_sha is not None:
                         receipt_file.write_text(f"{receipt_sha} sanitizer Stage 2 and negative tests passed\n")
                     result = subprocess.run(
                         ["bash", "-eo", "pipefail", "-c", require["run"]],
                         env=dict(os.environ, RUNNER_TEMP=directory, GITHUB_SHA=sha,
-                                 CLASSIFICATION="success", CODE_CHANGED="true", STAGE2="success", UNITS=units),
+                                 CLASSIFICATION="success", CODE_CHANGED="true", STAGE2=stage2, UNITS=units),
                         capture_output=True, text=True,
                     )
                     self.assertEqual(result.returncode, expected, result.stderr)
