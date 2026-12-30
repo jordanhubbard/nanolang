@@ -811,6 +811,7 @@ checks in that gate.
 - [x] Under #1691 I verify bounded acyclic calls with positional value and borrow arguments, and execute them in NanoVM and `nvm2c`.
 - [x] Under #1691 I lower those calls, control flow, string output and executable main shadows with both NanoISA source producers.
 - [x] Under #1725 I run VM example compiler invocations from the repository root and build the compiler the eval shadows invoke.
+- [x] Under [#1726](https://github.com/jordanhubbard/nanolang/issues/1726) I use my CI coverage gate's 60-second shadow budget by default in `make vm-examples`. With GCC 13 and GNU assembler 2.42 I build all 247 eligible examples, including `nl_pi_calculator.nano`. My reporting tests check both overrides, and my bytecode shadow tests check my ordinary 10-second deadline.
 - [x] Under #1691 I restore my ownership example and check it with `make vm-examples` and producer and consumer regression tests.
 - [x] Under #1688 I keep the production grant reader in the isolated VM example reporting test. Without it the test reports a shell error in place of the compiler's empty or structured diagnostics. I require the original diagnostic assertions to pass on the refreshed PR.
 
