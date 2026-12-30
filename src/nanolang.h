@@ -943,6 +943,7 @@ typedef struct {
     int module_capacity;
     bool emit_module_metadata;  /* Emit ___module_* metadata functions in transpiled C (disable for module objects) */
     bool emit_c_main;  /* Emit C main()/g_argc/g_argv wrapper in transpiled C (disable for module objects) */
+    bool defer_native_module_init; /* A linked module is initialized by its importing source. */
     bool current_module_is_unsafe;  /* Is the current module context unsafe? */
     /* Phase 3: Module safety warning flags */
     bool warn_unsafe_imports;  /* Warn when importing unsafe modules */
@@ -1052,7 +1053,7 @@ Value call_function_value(Value callable, Value *args, int arg_count, Environmen
 Value repl_eval_node(ASTNode *node, Environment *env);
 /* I identify fresh callable results that the display caller must release. */
 Value repl_eval_node_with_callable_owner(ASTNode *node, Environment *env, bool *owned_callable);
-void  repl_print_value(Value val);
+void  repl_print_value(Value val, Environment *env);
 
 /* C Transpiler */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file);
@@ -1148,7 +1149,7 @@ bool env_import_enum(Environment *env, const char *alias, const EnumDef *target)
 void env_register_list_instantiation(Environment *env, const char *element_type);
 void env_register_hashmap_instantiation(Environment *env, const char *key_type, const char *value_type);
 /* I return an owned recursive C specialization spelling. */
-char *typeinfo_to_generic_arg_name(TypeInfo *info);
+char *typeinfo_to_generic_arg_name(const TypeInfo *info);
 void env_register_union_instantiation(Environment *env, const char *union_name,
                                       const char **type_args, int type_arg_count);
 int env_get_enum_variant(Environment *env, const char *variant_name);
@@ -1241,6 +1242,7 @@ ModuleList *create_module_list(void);
 void free_module_list(ModuleList *list);
 void module_list_add(ModuleList *list, const char *module_path);
 const char *resolve_module_path(const char *module_path, const char *current_file);
+const char *resolve_module_source_path(const char *module_path, const char *current_file);
 bool register_declared_module_metadata(const ASTNode *declaration, Environment *env);
 char *find_module_in_paths(const char *module_name);
 char *unpack_module_package(const char *package_path, char *temp_dir_out, size_t temp_dir_size);
@@ -1258,6 +1260,7 @@ bool process_imports_for_service(ASTNode *program, Environment *env, ModuleList 
 void clear_module_cache(void);
 int module_cache_count(void);
 ASTNode *module_cache_pop(void);
+bool module_is_ffi_only(const char *module_path);
 bool compile_module_to_object(const char *module_path,
                               const char *output_obj,
                               Environment *env,

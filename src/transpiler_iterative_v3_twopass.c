@@ -51,7 +51,7 @@ extern const char *g_trace_func_name; /* function name for tracing guard */
  * GENERIC TYPE NAME HELPERS
  * ========================================================================= */
 
-static bool build_monomorphized_name_from_typeinfo_iter(char *dest, size_t dest_size, TypeInfo *info) {
+static bool build_monomorphized_name_from_typeinfo_iter(char *dest, size_t dest_size, const TypeInfo *info) {
     if (!dest || !dest_size || !info || !info->generic_name || info->type_param_count <= 0) return false;
     char *name = typeinfo_to_generic_arg_name(info);
     if (!name) return false;
@@ -72,6 +72,10 @@ static const char *hashmap_suffix_from_typeinfo(TypeInfo *hm_info, char *buf, si
 
 static const char *hashmap_suffix_from_expr(ASTNode *hm_expr, Environment *env, char *buf, size_t buf_size) {
     if (!hm_expr || !env) return NULL;
+    if (hm_expr->type == AST_IDENTIFIER || hm_expr->type == AST_FIELD_ACCESS) {
+        Symbol *global = env_get_declared_global(env, hm_expr->checked_global);
+        if (global) return hashmap_suffix_from_typeinfo(global->type_info, buf, buf_size);
+    }
     if (hm_expr->type == AST_FIELD_ACCESS)
         return hashmap_suffix_from_typeinfo(hm_expr->as.field_access.resolved_type_info, buf, buf_size);
     if (hm_expr->type == AST_CALL) {
@@ -364,11 +368,15 @@ static const char *native_local_name(WorkList *list, const char *name) {
         ? list->underscore_name : nl_native_c_local_name(name);
 }
 
-/* I keep global storage spellings unchanged (#1181) and map only locals. */
+static const char *native_symbol_storage(WorkList *list, const Symbol *symbol, const char *name) {
+    if (symbol && symbol->is_global)
+        return symbol->from_c_header ? name : native_global_name(name);
+    return native_local_name(list, name);
+}
+
 static const char *native_storage_name(WorkList *list, Environment *env, const char *name,
                                        int line, int column) {
-    Symbol *sym = env_get_var_visible_at(env, name, line, column);
-    return sym && sym->is_global ? name : native_local_name(list, name);
+    return native_symbol_storage(list, env_get_var_visible_at(env, name, line, column), name);
 }
 
 static const char *new_underscore_name(WorkList *list, Environment *env) {
@@ -768,15 +776,20 @@ static bool native_array_pop_is_builtin(ASTNode *call, Environment *env) {
     return !function || (!function->body && !function->is_extern && !function->params);
 }
 
-static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
+static const TypeInfo *native_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr && expr->type == AST_TUPLE_INDEX) {
-        const TypeInfo *tuple = array_expr_type_info(expr->as.tuple_index.tuple, env);
+        const TypeInfo *tuple = native_expr_type_info(expr->as.tuple_index.tuple, env);
         int index = expr->as.tuple_index.index;
         return tuple && tuple->base_type == TYPE_TUPLE && tuple->tuple_elements &&
             index >= 0 && index < tuple->tuple_element_count ? tuple->tuple_elements[index] : NULL;
     }
     if (!expr) return NULL;
+    if (expr->type == AST_IDENTIFIER || expr->type == AST_FIELD_ACCESS) {
+        Symbol *global = env_get_declared_global(env, expr->checked_global);
+        if (global) return global->type_info;
+    }
     if (expr->type == AST_TUPLE_LITERAL) return expr->as.tuple_literal.type_info;
+    if (expr->type == AST_UNION_CONSTRUCT) return expr->as.union_construct.type_info;
     if (expr->type == AST_CALL && expr->as.call.name &&
         strcmp(expr->as.call.name, "array_push") == 0 &&
         !env_array_push_is_builtin(env, expr->line, expr->column)) {
@@ -803,10 +816,20 @@ static const TypeInfo *array_expr_type_info(ASTNode *expr, Environment *env) {
     if (expr->type == AST_CALL && expr->as.call.name &&
         strcmp(expr->as.call.name, "at") == 0 &&
         expr->as.call.arg_count == 2) {
-        const TypeInfo *array = array_expr_type_info(expr->as.call.args[0], env);
+        const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
         return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
     }
     return NULL;
+}
+
+static const char *native_record_display_type(ASTNode *expr, Environment *env, char concrete[256]) {
+    const TypeInfo *info = native_expr_type_info(expr, env);
+    if (info && info->type_param_count && info->generic_name &&
+        env_get_annotation_union(env, info->generic_name)) {
+        const TypeInfo *type = native_generic_bindings ? native_generic_local(env, info) : info;
+        if (build_monomorphized_name_from_typeinfo_iter(concrete, 256, type)) return concrete;
+    }
+    return get_struct_type_name(expr, env);
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
@@ -834,7 +857,7 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
             return infer_array_element_type(array_expr->as.call.args[0], env);
     }
 
-    const TypeInfo *info = array_expr_type_info(array_expr, env);
+    const TypeInfo *info = native_expr_type_info(array_expr, env);
     if (info && info->base_type == TYPE_ARRAY && info->element_type) {
         return resolved_array_element(info->element_type->base_type, info->element_type->generic_name, env);
     }
@@ -949,7 +972,7 @@ static Type array_mutation_element(ASTNode *expr, Environment *env, const TypeIn
             return TYPE_UNKNOWN;
         default: {
             Type element = infer_array_element_type(expr, env);
-            if (info && element != TYPE_UNKNOWN) *info = array_expr_type_info(expr, env);
+            if (info && element != TYPE_UNKNOWN) *info = native_expr_type_info(expr, env);
             return element;
         }
     }
@@ -1386,7 +1409,7 @@ static void build_ordered_hashmap_call(WorkList *list, ASTNode *call, Environmen
 /* I borrow complete callback annotations for sized callable array reads. */
 static void build_callable_array_read(WorkList *list, ASTNode *array,
         ASTNode *callback, int parameter, Environment *env) {
-    const TypeInfo *info = array_expr_type_info(array, env);
+    const TypeInfo *info = native_expr_type_info(array, env);
     FunctionSignature *signature = info && info->element_type ? info->element_type->fn_sig : NULL;
     FunctionSignature *operation = NULL;
     if (!signature && callback && callback->contextual_func_name) {
@@ -1427,6 +1450,25 @@ static void build_callable_array_read(WorkList *list, ASTNode *array,
     emit_literal(list, "void *_slot = dyn_array_get_struct(_arr, _i); ");
     emit_literal(list, "if (!_slot) { fputs(\"I require an in-bounds callable array element.\\n\", stderr); abort(); } ");
     emit_formatted(list, "%s _elem = *((%s *)_slot); ", type, type);
+}
+
+static void emit_imported_global(WorkList *list, const Symbol *binding) {
+    const ASTNode *declaration = binding->global_declaration;
+    char *suffix = native_source_suffix(binding->def_file);
+    emit_formatted(list, "(*__nl_global_%s__%s())", suffix, declaration->as.let.name);
+    free(suffix);
+}
+
+static void build_indirect_call(WorkList *list, ASTNode **args, int arg_count,
+                                Environment *env, ASTNode *callee) {
+    emit_literal(list, "({ ");
+    unsigned call_id = build_ordered_call_args_with_callee(list, args, arg_count, env, NULL, callee);
+    emit_formatted(list, "__nl_callee_%u(", call_id);
+    for (int i = 0; i < arg_count; i++) {
+        if (i) emit_literal(list, ", ");
+        emit_formatted(list, "__nl_arg_%u_%d", call_id, i);
+    }
+    emit_literal(list, "); })");
 }
 
 static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
@@ -1505,9 +1547,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             break;
             
         case AST_IDENTIFIER: {
-            const char *getter = legacy_callable_getter(env, expr->checked_global);
-            if (getter) {
-                emit_formatted(list, "%s()", getter);
+            Symbol *binding = native_imported_global(env, expr->checked_global);
+            if (binding) {
+                emit_imported_global(list, binding);
                 break;
             }
             if (expr->lambda_definition && expr->lambda_definition->as.function.capture_count) {
@@ -1546,7 +1588,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 }
             }
             if (sym && (sym->type == TYPE_BORROW_SHARED || sym->type == TYPE_BORROW_MUT)) {
-                emit_formatted(list, "(*%s)", sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
+                emit_formatted(list, "(*%s)", native_symbol_storage(list, sym, expr->as.identifier));
                 break;
             }
             if (sym && sym->type == TYPE_VOID) {
@@ -1574,7 +1616,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
              * A local variable shadows any same-named function from an imported module.
              * Only fall through to the function-name check when no variable is in scope. */
             if (sym) {
-                emit_literal(list, sym->is_global ? expr->as.identifier : native_local_name(list, expr->as.identifier));
+                emit_literal(list, native_symbol_storage(list, sym, expr->as.identifier));
                 break;
             }
 
@@ -1967,16 +2009,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_CALL: {
-            if (expr->checked_global && legacy_callable_getter(env, expr->checked_global)) {
-                ASTNode callee = {0};
-                callee.type = AST_IDENTIFIER;
-                callee.checked_global = expr->checked_global;
-                callee.as.identifier = expr->as.call.name;
-                ASTNode call = *expr;
-                call.checked_global = NULL;
-                call.as.call.name = NULL;
-                call.as.call.func_expr = &callee;
-                build_expr(list, &call, env);
+            if (native_imported_global(env, expr->checked_global)) {
+                ASTNode callee = {.type = AST_IDENTIFIER, .checked_global = expr->checked_global};
+                build_indirect_call(list, expr->as.call.args, expr->as.call.arg_count, env, &callee);
                 break;
             }
             if (expr->as.call.borrow_mode) {
@@ -1993,18 +2028,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             /* Check for NULL function name (happens with function pointers: ((get_operation choice) a b)) */
             if (!func_name) {
                 /* This is a function pointer call - use func_expr */
-                if (expr->as.call.func_expr) {
-                    emit_literal(list, "({ ");
-                    unsigned call_id = build_ordered_call_args_with_callee(list,
-                        expr->as.call.args, expr->as.call.arg_count, env,
-                        NULL, expr->as.call.func_expr);
-                    emit_formatted(list, "__nl_callee_%u(", call_id);
-                    for (int i = 0; i < expr->as.call.arg_count; i++) {
-                        if (i > 0) emit_literal(list, ", ");
-                        emit_formatted(list, "__nl_arg_%u_%d", call_id, i);
-                    }
-                    emit_literal(list, "); })");
-                }
+                if (expr->as.call.func_expr)
+                    build_indirect_call(list, expr->as.call.args, expr->as.call.arg_count,
+                                        env, expr->as.call.func_expr);
                 break;
             }
             
@@ -2028,7 +2054,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.call.args[0], env);
                         emit_literal(list, ")");
                     } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                        const char *type_name = get_struct_type_name(expr->as.call.args[0], env);
+                        char concrete[256];
+                        const char *type_name = native_record_display_type(expr->as.call.args[0], env, concrete);
                         if (type_name) {
                             emit_formatted(list, "nl_to_string_%s(", type_name);
                             build_expr(list, expr->as.call.args[0], env);
@@ -2067,7 +2094,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         build_expr(list, expr->as.call.args[0], env);
                         emit_literal(list, ")");
                     } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                        const char *type_name = get_struct_type_name(expr->as.call.args[0], env);
+                        char concrete[256];
+                        const char *type_name = native_record_display_type(expr->as.call.args[0], env, concrete);
                         if (type_name) {
                             emit_formatted(list, "nl_to_string_%s(", type_name);
                             build_expr(list, expr->as.call.args[0], env);
@@ -2116,7 +2144,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     build_expr(list, arg, env);
                     emit_literal(list, ")");
                 } else if (arg_type == TYPE_STRUCT || arg_type == TYPE_UNION) {
-                    const char *type_name = get_struct_type_name(arg, env);
+                    char concrete[256];
+                    const char *type_name = native_record_display_type(arg, env, concrete);
                     if (type_name) {
                         emit_formatted(list, "nl_to_string_%s(", type_name);
                         build_expr(list, arg, env);
@@ -2622,7 +2651,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 Type element = infer_array_element_type(array, env);
                 const char *struct_name = element == TYPE_STRUCT ? get_struct_type_name(expr, env) : NULL;
                 if (element == TYPE_FUNCTION) {
-                    const TypeInfo *array_info = array_expr_type_info(array, env);
+                    const TypeInfo *array_info = native_expr_type_info(array, env);
                     FunctionSignature *signature = array_info && array_info->element_type
                         ? array_info->element_type->fn_sig : NULL;
                     if (!signature) { fprintf(stderr, "I require the complete callable array signature.\n"); exit(1); }
@@ -2739,7 +2768,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                     }
                 }
                 
-                const TypeInfo *array_info = array_expr_type_info(array_arg, env);
+                const TypeInfo *array_info = native_expr_type_info(array_arg, env);
                 if (array_info && array_info->element_type) elem_type = array_info->element_type->base_type;
                 if (elem_type == TYPE_FUNCTION) {
                     FunctionSignature *signature = array_info && array_info->element_type
@@ -2831,7 +2860,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 Symbol *callee_symbol = env_get_var_visible_at(env, func_name, expr->line, expr->column);
                 bool capture_callee = callee_symbol && callee_symbol->type == TYPE_FUNCTION;
                 if (capture_callee) {
-                    mapped_name = native_local_name(list, effect_capture_name(func_name, expr->line, expr->column));
+                    const char *capture = effect_capture_name(func_name, expr->line, expr->column);
+                    mapped_name = capture != func_name ? capture : native_symbol_storage(list, callee_symbol, func_name);
                     func_info = NULL;
                     needs_wrapping = false;
                     needs_unwrap_check = false;
@@ -2904,16 +2934,10 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_MODULE_QUALIFIED_CALL: {
-            if (legacy_callable_getter(env, expr->checked_global)) {
-                ASTNode callee = {0};
-                callee.type = AST_IDENTIFIER;
-                callee.checked_global = expr->checked_global;
-                callee.as.identifier = expr->as.module_qualified_call.function_name;
-                ASTNode call = {.type = AST_CALL, .line = expr->line, .column = expr->column};
-                call.as.call.func_expr = &callee;
-                call.as.call.args = expr->as.module_qualified_call.args;
-                call.as.call.arg_count = expr->as.module_qualified_call.arg_count;
-                build_expr(list, &call, env);
+            if (native_imported_global(env, expr->checked_global)) {
+                ASTNode callee = {.type = AST_IDENTIFIER, .checked_global = expr->checked_global};
+                build_indirect_call(list, expr->as.module_qualified_call.args,
+                                    expr->as.module_qualified_call.arg_count, env, &callee);
                 break;
             }
             /* Module-qualified function call: (Module.function args...) */
@@ -3144,9 +3168,9 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
         }
         
         case AST_FIELD_ACCESS: {
-            const char *getter = legacy_callable_getter(env, expr->checked_global);
-            if (getter) {
-                emit_formatted(list, "%s()", getter);
+            Symbol *binding = native_imported_global(env, expr->checked_global);
+            if (binding) {
+                emit_imported_global(list, binding);
                 break;
             }
             ASTNode *literal = env_qualified_import_literal(env, expr);
@@ -4524,8 +4548,9 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             break;
         }
         
-        case AST_SET:
-            if (stmt->as.set.field_name) {
+        case AST_SET: {
+            Symbol *imported = native_imported_global(env, stmt->checked_global);
+            if (stmt->as.set.field_name && !stmt->as.set.qualified_global) {
                 emit_indent_item(list, indent);
                 emit_literal(list, native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
                 emit_literal(list, "->");
@@ -4544,7 +4569,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 break;
             }
             /* Detect self-assignment (set x x) and skip generating code */
-            if (stmt->as.set.value &&
+            if (!imported && stmt->as.set.value &&
                 stmt->as.set.value->type == AST_IDENTIFIER &&
                 strcmp(stmt->as.set.value->as.identifier, stmt->as.set.name) == 0) {
                 /* Self-assignment detected: skip code generation to avoid -Wself-assign warning */
@@ -4558,9 +4583,13 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             }
             
             emit_indent_item(list, indent);
-            emit_literal(list, in_effect_handler
-                ? native_local_name(list, effect_capture_name(stmt->as.set.name, stmt->line, stmt->column))
-                : native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
+            if (imported) {
+                emit_imported_global(list, imported);
+            } else {
+                const char *name = stmt->as.set.name;
+                const char *capture = in_effect_handler ? effect_capture_name(name, stmt->line, stmt->column) : name;
+                emit_literal(list, capture != name ? capture : native_storage_name(list, env, name, stmt->line, stmt->column));
+            }
             emit_literal(list, " = ");
             
             /* Special handling for empty array literals: infer type from target variable */
@@ -4570,7 +4599,8 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 stmt->as.set.value->as.array_literal.element_type == TYPE_UNKNOWN) {
                 
                 /* Look up the target variable's element type */
-                Symbol *sym = env_get_var_visible_at(env, stmt->as.set.name, stmt->line, stmt->column);
+                Symbol *sym = imported ? imported :
+                    env_get_var_visible_at(env, stmt->as.set.name, stmt->line, stmt->column);
                 if (sym && sym->element_type != TYPE_UNKNOWN) {
                     /* Propagate the element type to the empty array literal */
                     stmt->as.set.value->as.array_literal.element_type = sym->element_type;
@@ -4580,7 +4610,8 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
             build_expr(list, stmt->as.set.value, env);
             emit_literal(list, ";\n");
             break;
-            
+        }
+
         case AST_WHILE:
             emit_indent_item(list, indent);
             emit_literal(list, "while (");

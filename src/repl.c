@@ -98,10 +98,10 @@ static char *read_input(void) {
 
 /* --- value display --------------------------------------------------------- */
 
-static void show_result(Value val) {
+static void show_result(Value val, Environment *env) {
     if (val.type == VAL_VOID) return;
     printf("=> ");
-    repl_print_value(val);
+    repl_print_value(val, env);
     printf("\n");
 }
 
@@ -560,7 +560,7 @@ static bool admit_program(ASTNode *program, Environment *env, const char *origin
             attach_checked_let(env, before_eval, &lets[let_index]);
         }
         if (node->type == AST_LET) let_index++;
-        show_result(result);
+        show_result(result, env);
         if (owns_callable) {
             free_function_value(result);
         }

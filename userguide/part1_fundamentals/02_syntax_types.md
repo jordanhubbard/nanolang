@@ -536,17 +536,14 @@ shadow is_valid_age {
 
 ## 2.5 Type Annotations
 
-NanoLang requires **explicit type annotations** for all variables and function parameters.
-
-### Why Explicit Types?
-
-Explicit types eliminate ambiguity and make code generation by LLMs more reliable. The compiler always knows what type you intend.
+I require explicit types for function parameters and returns. I infer local
+`let` types from their initializers when the type is unambiguous.
 
 ### Variable Type Annotations
 
 ```nano
 fn type_annotation_examples() -> int {
-    let x: int = 42
+    let x = 42
     let y: float = 3.14
     let name: string = "Alice"
     let is_valid: bool = true
@@ -558,17 +555,8 @@ shadow type_annotation_examples {
 }
 ```
 
-**Rule:** Every `let` binding must have a type annotation.
-
-❌ **This doesn't compile:**
-```nano
-let x = 42  # Missing type annotation
-```
-
-✅ **This compiles:**
-```nano
-let x: int = 42
-```
+Use an annotation when a local needs an explicit type, such as an empty
+array whose element type cannot be inferred.
 
 ### Function Type Annotations
 
@@ -601,31 +589,6 @@ shadow print_greeting {
 ```
 
 ⚠️ **Watch Out:** `void` functions still need a return type annotation.
-
-### Type Inference (Limited)
-
-NanoLang has **minimal type inference**. In most cases, you must annotate types explicitly.
-
-**Where inference works:**
-
-```nano
-fn infer_from_return() -> int {
-    return 42  # Return type inferred from function signature
-}
-
-shadow infer_from_return {
-    assert (== (infer_from_return) 42)
-}
-```
-
-**Where inference doesn't work:**
-
-```nano
-# This won't compile:
-# fn needs_annotation(x) -> int {  # Parameter type missing
-#     return (+ x 1)
-# }
-```
 
 ### Type Conversion Functions
 
@@ -684,7 +647,7 @@ In this chapter, you learned:
 - ✅ Numbers: `int` and `float`
 - ✅ Strings: Immutable text with operations
 - ✅ Booleans: `true` and `false` with logical operators
-- ✅ Type annotations: Always explicit, never inferred
+- ✅ I require explicit function types and infer unambiguous local binding types
 
 ### Practice Exercises
 
