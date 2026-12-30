@@ -37,7 +37,7 @@ class NativeMapLifetimes(unittest.TestCase):
             self.run_checked([translator, module, '-o', source])
             generated = source.read_text()
             self.assertIn('    nmap_release_owned();', generated)
-            self.assertNotIn('nroot_add(&nroots.live, 11,', generated)
+            self.assertNotIn('nroot_save(&nroots.live, 11,', generated)
             # I bound bytes across batching, not merely an eventual process exit.
             # The 64 KiB floor plus 4 KiB covers retained fixture roots and one allocation.
             generated = generated.replace('    nmap_release_owned();',

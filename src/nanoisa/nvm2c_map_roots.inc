@@ -2,8 +2,9 @@
  * Kind 128 is an internal exact owner key obtained from a currently live array
  * handle. I never retain/dereference a discarded foreign stack handle.
  * Kinds here are NVM2C_VK_* storage kinds, not NanoISA runtime tags.
- * I keep traversal order in items; my half-full power-of-two index stores
- * item indices plus one so reallocating items never invalidates membership. */
+ * I save frame snapshots in order and index only my collection work list.
+ * My half-full power-of-two index stores item indices plus one so
+ * reallocating items never invalidates membership. */
 "typedef struct { uint8_t kind; const void *ptr; } nroot_ref;\n"
 "typedef struct { nroot_ref *items; size_t count, capacity; size_t *slots; size_t slot_count; } nroot_list;\n"
 "typedef struct nroot_frame { nroot_list live; struct nroot_frame *prev; } nroot_frame;\n"
@@ -33,8 +34,24 @@
 "static void nroot_destroy(nroot_list *list) {\n"
 "    free(list->items); free(list->slots); *list = (nroot_list){0};\n"
 "}\n"
+"static inline int nroot_has_pointer(uint8_t kind, const void *ptr) {\n"
+"    return ptr && kind != 0 && kind != 2 && kind != 9 && kind != 11;\n"
+"}\n"
+"static inline void nroot_append(nroot_list *list, uint8_t kind, const void *ptr) {\n"
+"    if (list->count == list->capacity) {\n"
+"        if (list->capacity > SIZE_MAX / 2 / sizeof *list->items) NVM2C_ABORT();\n"
+"        size_t capacity = list->capacity ? list->capacity * 2 : 16;\n"
+"        nroot_ref *items = realloc(list->items, capacity * sizeof *items);\n"
+"        if (!items) NVM2C_ABORT();\n"
+"        list->items = items; list->capacity = capacity;\n"
+"    }\n"
+"    list->items[list->count++] = (nroot_ref){kind, ptr};\n"
+"}\n"
+"static inline void nroot_save(nroot_list *live, uint8_t kind, const void *ptr) {\n"
+"    if (nroot_has_pointer(kind, ptr)) nroot_append(live, kind, ptr);\n"
+"}\n"
 "static void nroot_add(nroot_list *list, uint8_t kind, const void *ptr) {\n"
-"    if (!ptr || kind == 0 || kind == 2 || kind == 9 || kind == 11) return;\n"
+"    if (!nroot_has_pointer(kind, ptr)) return;\n"
 "    if (nroot_contains(list, kind, ptr)) return;\n"
 "    if (list->count >= list->slot_count / 2) {\n"
 "        if (list->slot_count > SIZE_MAX / 2 / sizeof *list->slots) NVM2C_ABORT();\n"
@@ -45,15 +62,8 @@
 "        for (size_t i = 0; i < list->count; ++i)\n"
 "            list->slots[nroot_slot(list, list->items[i].kind, list->items[i].ptr)] = i + 1;\n"
 "    }\n"
-"    if (list->count == list->capacity) {\n"
-"        if (list->capacity > SIZE_MAX / 2 / sizeof *list->items) NVM2C_ABORT();\n"
-"        size_t capacity = list->capacity ? list->capacity * 2 : 16;\n"
-"        nroot_ref *items = realloc(list->items, capacity * sizeof *items);\n"
-"        if (!items) NVM2C_ABORT();\n"
-"        list->items = items; list->capacity = capacity;\n"
-"    }\n"
 "    size_t slot = nroot_slot(list, kind, ptr);\n"
-"    list->items[list->count++] = (nroot_ref){kind, ptr};\n"
+"    nroot_append(list, kind, ptr);\n"
 "    list->slots[slot] = list->count;\n"
 "}\n"
 "static void nroot_value(nroot_list *work, nmap_value value) {\n"

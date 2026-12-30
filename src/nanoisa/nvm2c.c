@@ -4174,19 +4174,19 @@ static void emit_map_roots(Nvm2cBuf *b, const Nvm2cStack *st,
     if (b->has_unwind) emit_effect_top(b, st, fn, kinds, idx, "nfx_top");
     if (!b->has_maps) return;
     nvm2c_puts(b, "    nroot_reset(&nroots.live);\n");
-    if (fn->upvalue_count) nvm2c_puts(b, "    nroot_add(&nroots.live, 4, nenv);\n");
+    if (fn->upvalue_count) nvm2c_puts(b, "    nroot_save(&nroots.live, 4, nenv);\n");
     for (uint16_t i = 0; i < fn->local_count; ++i) {
         uint8_t k = fn_local_kind(b, kinds, idx, i);
         if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
         char local[32];
         local_operand(local, b, kinds, idx, i);
-        nvm2c_printf(b, "    nroot_add(&nroots.live, %u, %s%s);\n", k,
+        nvm2c_printf(b, "    nroot_save(&nroots.live, %u, %s%s);\n", k,
                      k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "", local);
     }
     for (int i = 0; i < st->sp; ++i) {
         uint8_t k = st->kinds[i];
         if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
-        nvm2c_printf(b, "    nroot_add(&nroots.live, %u, %s%s[%d]);\n", k,
+        nvm2c_printf(b, "    nroot_save(&nroots.live, %u, %s%s[%d]);\n", k,
                      k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "",
                      stack_array_name(k), st->slots[i]);
     }
@@ -6761,7 +6761,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_fail(b, "I require resolved targets and arguments for native indirect dispatch"); goto done;
             }
             emit_map_roots(b, &st, fn, kinds, idx);
-            nvm2c_printf(b, "    nroot_value(&nroots.live, v[%d]);\n", callable);
+            nvm2c_printf(b, "    nroot_save(&nroots.live, %u, &v[%d]);\n", NVM2C_VK_FUNC, callable);
             if (b->has_owned_strings || b->has_owned_aggregates)
                 nvm2c_puts(b, "    nmap_collect_if_needed();\n");
             int argument_slots[NVM2C_MAX_LOCALS];
@@ -10276,7 +10276,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "    (void)nvalue_compare;\n"
             "    (void)nvalue_require_int_array; (void)nvalue_array_len; (void)nvalue_array_get; (void)nvalue_array_set; (void)nvalue_array_push;\n"
             "    (void)nmap_has; (void)nmap_len; (void)nmap_delete; (void)nmap_collect;\n"
-            "    (void)nroot_reset; (void)nmap_collect_if_needed;\n");
+            "    (void)nroot_reset; (void)nroot_save; (void)nmap_collect_if_needed;\n");
         if (module_uses_host(mod, "nhost_array_sort")) nvm2c_puts(&b, "    (void)nhost_array_sort;\n");
         if (need_byte_integer) nvm2c_puts(&b, "    (void)nvalue_require_byte_integer;\n");
         if (b.has_owned_aggregates) nvm2c_puts(&b,

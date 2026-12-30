@@ -884,3 +884,41 @@ outside the provider and verify that the previous module remains runnable.
 My verified Linux seed passes all four Python bridge methods through
 NanoVM and native publication. My Clang ASan/UBSan native run of the
 original fixture passes with leak detection and a live helper.
+
+## My Ubuntu replay on 0f75bc6b6f46
+
+I verify the [Ubuntu Source 869 archive](https://github.com/jordanhubbard/nanolang/actions/runs/52828565992/artifacts/18274984487)
+with SHA-256 `88e2b9c8145f52f4ee62c1b3328da3d79387c797e3597ac2e906c94d266ea8ee`.
+I verify its five bootstrap products, 17 bootstrap log digests and four
+passing counterpart reports. Each original report retains 237 ordered cases,
+zero skips and the 120-second compile and 60-second execution limits.
+
+| Route | Passes | Verified refusals | Unexpected failures |
+| --- | ---: | ---: | ---: |
+| C native seed | 226 | 11 | 0 |
+| C VM seed | 226 | 11 | 0 |
+| Stage 1 | 235 | 1 | 1 |
+| Stage 2 | 235 | 1 | 1 |
+
+Both stages pass the original Matplotlib fixture. The remaining unexpected
+failure, `test_resource_effect_checker`, reaches the compile deadline on
+both stages. [The Darwin job](https://github.com/jordanhubbard/nanolang/actions/runs/52828565992/job/163532149085)
+is cancelled before starting its first step.
+
+## My native frame snapshots
+
+I append each live frame reference at a safepoint. I deduplicate exact
+`(storage kind, pointer)` identities when the collector walks those frames.
+The closure value remains reachable through its caller's operand slot.
+My sanitized root-scaling control checks that aliased frame entries require
+zero identity probes before collection. It also checks that the collector
+keeps reachable values and reclaims them when I drop those roots.
+
+I run the archived Ubuntu Stage 2 binary locally with its missing hosted
+library paths redirected to locally built providers. It reaches the
+120-second limit in parsing. In a separate exploratory run, a Clang
+`-O0` seed-derived prototype with append-only frame snapshots reaches
+NSType checking within 120 seconds but still reaches the deadline.
+The concurrently running baseline is killed. That pair gives no
+matched end-to-end timing. I retain the original deadlines and keep
+qualification of both installed stages open.

@@ -5397,3 +5397,4 @@ landed release commit (#1750).
 - [2026-12-30T18:53:02Z] I restore the original Python bridge smoke and full fixtures through my source driver and release owned response text after copying it. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-30T19:57:28Z] I restore live Matplotlib PNG rendering through my Python bridge on NanoVM and native routes (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T22:31:47Z] I defer native root deduplication to collection and verify the Ubuntu Source 869 receipt after the Matplotlib repair (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
