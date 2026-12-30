@@ -5383,3 +5383,4 @@ landed release commit (#1750).
 - [2026-12-30T08:29:19Z] I record the original GNU assembler debug provenance loss in the Ubuntu 2.46-3ubuntu2.2 update (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T13:41:15Z] I pin my hosted stock GNU as 2.46 qualification run to the current draft #1144 revision (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T14:34:24Z] I record my completed hosted GNU as 2.46 stock qualification and its reproduced native-debug provenance failure (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T16:43:40Z] I record the GNU as 2.46.1 instruction provenance failure after the upstream compile-unit naming fix (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
