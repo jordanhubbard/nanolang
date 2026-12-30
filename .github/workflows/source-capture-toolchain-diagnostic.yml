@@ -150,14 +150,16 @@ jobs:
           "$fixed" --version > "$PROOF/fixed-assembler.txt"
           test "$(head -n 1 "$PROOF/fixed-assembler.txt")" = 'GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210'
           sha256sum "$gcc" "$clang" "$stock" "$fixed" "$PROOF/private.patch" > "$PROOF/inputs.sha256"
-          # I pin the reconciled #1158 delta from PR #1665 for this private candidate.
+          # I derive the private #1158 delta from the reconciled PR #1665 commits.
           response_base=228564ca04af385bacc356898674560771ea8a79
           response_head=47a21323500ae4b5434e33ac131528ec70ca7643
-          response_hash=9445c352a60f87553f9f52b38f5d7cfce7fe8888b7f51096b234d1776e6b0f6e
-          curl --retry 2 -fsSL -H 'Accept: application/vnd.github.diff' \
-            "https://api.github.com/repos/jordanhubbard/nanolang/compare/$response_base...$response_head" \
-            -o "$PROOF/response-grammar.patch"
-          printf '%s  %s\n' "$response_hash" "$PROOF/response-grammar.patch" >> "$PROOF/inputs.sha256"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$response_base" "$response_head"
+          printf '%s\n' "$response_base" "$response_head" > "$PROOF/response-revisions.txt"
+          git diff --no-ext-diff --no-textconv --binary --full-index --no-color \
+            "$response_base" "$response_head" -- src/module_builder.c \
+            tests/test_module_generation_probe.c tests/test_source_snapshots.py > "$PROOF/response-grammar.patch"
+          test -s "$PROOF/response-grammar.patch"
+          sha256sum "$PROOF/response-revisions.txt" "$PROOF/response-grammar.patch" >> "$PROOF/inputs.sha256"
           sha256sum -c "$PROOF/inputs.sha256"
       - name: Check production refusal with stock and source-fixed GNU as
         run: |
@@ -202,8 +204,7 @@ jobs:
           git apply "$PROOF/private.patch"
           trap 'git apply -R "$PROOF/applied.patch" && git diff --exit-code HEAD' EXIT
           git diff --binary HEAD > "$PROOF/applied.patch"
-          git apply --include=src/module_builder.c --include=tests/test_module_generation_probe.c \
-            --include=tests/test_source_snapshots.py "$PROOF/response-grammar.patch"
+          git apply "$PROOF/response-grammar.patch"
           git diff --binary HEAD > "$PROOF/applied.patch"
           sha256sum src/module_builder.c tests/test_module_generation_probe.c tests/test_source_snapshots.py > "$PROOF/candidate-sources.sha256"
           make -f Makefile.gnu -j2 obj/test_module_generation_probe bin/nano_as_capture.so CC=cc 2>&1 | tee "$PROOF/candidate-build.log"
@@ -288,12 +289,16 @@ jobs:
                    and len(skipped) == 24 and required.isdisjoint(skipped) else 1)
           PY
           test "$cold_status" = 0
-      - name: Verify source and tool continuity and archive evidence
+      - name: Verify source and tool continuity
         if: always()
         run: |
           set -euo pipefail
           git diff --exit-code HEAD
           if test -f "$PROOF/inputs.sha256"; then sha256sum -c "$PROOF/inputs.sha256"; fi
+      - name: Archive evidence
+        if: always()
+        run: |
+          set -euo pipefail
           test -d "$PROOF"
           (
             cd "$PROOF"
