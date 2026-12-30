@@ -3742,9 +3742,15 @@ static void test_projected_string_call_storage(void) {
             }
         }
     }
-    const char *invalid[] = {"PUSH_I64 7", "PUSH_BOOL 0", "LOAD_GLOBAL 1", "ARR_NEW 1",
-        "HM_NEW 5 5\nPUSH_STR key\nHM_GET"};
-    for (size_t v = 0; v < sizeof invalid / sizeof invalid[0]; ++v) {
+    const struct { const char *value, *consumer; int rejects; } checked[] = {
+        {"PUSH_I64 7", "STR_LEN", 1},
+        {"PUSH_BOOL 0", "STR_LEN", 1},
+        {"LOAD_GLOBAL 1", "STR_LEN", 1},
+        {"ARR_NEW 1", "STR_LEN", 1},
+        {"HM_NEW 5 5\nPUSH_STR key\nHM_GET", "STR_LEN", 1},
+        {"ARR_NEW 1", "ARR_LEN", 0},
+    };
+    for (size_t v = 0; v < sizeof checked / sizeof checked[0]; ++v) {
         for (int taken = 0; taken < 2; ++taken) {
             char source[3072];
             snprintf(source, sizeof source,
@@ -3754,14 +3760,16 @@ static void test_projected_string_call_storage(void) {
                 "done:\nPUSH_I64 0\nRET\n.end\n"
                 ".function project 1 2 0 int 1\nLOAD_LOCAL 0\nAGG_GET 0\nSTORE_LOCAL 1\n"
                 "LOAD_LOCAL 1\nAGG_GET 0\nCALL length\nRET\n.end\n"
-                ".function length 1 1 0 int 1\nLOAD_LOCAL 0\nSTR_LEN\nRET\n.end\n", invalid[v], taken);
-            NvmModule *m = assemble_ok(source, "checked projected string consumption");
+                ".function length 1 1 0 int 1\nLOAD_LOCAL 0\n%s\nRET\n.end\n",
+                checked[v].value, taken, checked[v].consumer);
+            NvmModule *m = assemble_ok(source, "checked projected consumption");
             if (!m) continue;
-            char *c = emit_or_fail(m, "I retain runtime checks for a projected string parameter");
+            char *c = emit_or_fail(m, "I retain runtime checks for a projected parameter");
             if (c) {
                 int status = 0;
-                CHECK(compile_and_run(c, &status) == 0 && (taken ? status != 0 : status == 0),
-                      "I reject wrong or absent tags only when the string consumer executes");
+                CHECK(compile_and_run(c, &status) == 0 &&
+                      ((taken && checked[v].rejects) ? status != 0 : status == 0),
+                      "I check the projected global tag when its consumer executes");
                 free(c);
             }
             nvm_module_free(m);

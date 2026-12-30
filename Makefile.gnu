@@ -553,6 +553,19 @@ $(OBJ_DIR)/c_backend.o: src/binary64_format.h src/c_backend_values.inc
 $(OBJ_DIR)/nanovm/vm.o: $(NANOISA_DIR)/binary64_parse.h
 $(OBJ_DIR)/nanoisa/nvm2c.o: src/binary64_arithmetic_source.h $(NANOISA_DIR)/binary64_parse_source.h $(NANOISA_DIR)/nvm2c_owned.h $(NANOISA_DIR)/managed_native_source.h $(NANOISA_DIR)/nvm2c_map_private.h $(NANOISA_DIR)/nvm2c_map_private.inc
 
+# On Linux ARM64 my mixed GCC/Clang ASan probes report an ODR violation
+# when GCC folds the two local switch arrays in this object (#1903).
+ifneq ($(filter aarch64%,$(NL_TARGET_MACHINE)),)
+ifneq ($(findstring linux,$(NL_TARGET_MACHINE)),)
+ifneq ($(findstring address,$(filter -fsanitize=%,$(CFLAGS))),)
+ifneq ($(shell $(CC) -Q --help=optimizers 2>/dev/null | grep -w -- -fipa-icf-variables),)
+$(OBJ_DIR)/nanoisa/nvm2c.o: private override CFLAGS += -fno-ipa-icf-variables
+$(OBJ_DIR)/nanoisa/nvm2c.o: Makefile.gnu
+endif
+endif
+endif
+endif
+
 $(NANOISA_DIR)/managed_native_source.h: scripts/embed_managed_native.py $(NANOISA_DIR)/managed_strings.h $(NANOISA_DIR)/binary64_parse.h $(NANOISA_DIR)/managed_strings.c
 	python3 scripts/embed_managed_native.py
 

@@ -11,12 +11,18 @@ on:
       - 'tests/test_native_closures.py'
       - 'tests/test_native_array_pop.py'
   workflow_dispatch:
+    inputs:
+      managed_arm64_ref:
+        description: 'Run my Linux ARM64 managed sanitizer fixtures at this commit or ref'
+        type: string
+        required: false
 
 permissions:
   contents: read
 
 jobs:
   fixtures:
+    if: inputs.managed_arm64_ref == ''
     name: Native sanitizer fixtures (${{ matrix.runner }})
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 65
@@ -61,3 +67,59 @@ jobs:
           LSAN_OPTIONS: detect_leaks=0
           NANO_COMPONENT_BUILD_TIMEOUT: '1800'
         run: make -f Makefile.gnu -j2 test-bootstrap-components test-native-callables test-native-array-pop
+
+  managed-arm64:
+    name: Mixed GCC and Clang managed fixtures (Linux ARM64)
+    if: inputs.managed_arm64_ref != ''
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 25
+    env:
+      ASAN_OPTIONS: detect_leaks=0
+      NANO_SHADOW_TIMEOUT_SECONDS: '300'
+      CMD_TIMEOUT: '4500'
+      CFLAGS: '-Wall -Wextra -Werror -std=c99 -O3 -g -Isrc -D_GNU_SOURCE -fsanitize=address,undefined -fno-omit-frame-pointer'
+      LDFLAGS: '-lm -lcrypto -fsanitize=address,undefined'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.managed_arm64_ref }}
+          persist-credentials: false
+
+      - name: Install my fixture dependencies
+        run: |
+          ./scripts/ci-apt-install.sh build-essential gcc-13 clang-18 llvm-18 lld-18 libclang-rt-18-dev \
+            pkg-config python3-yaml libssl-dev libffi-dev libsqlite3-dev libutf8proc-dev \
+            libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev
+          python3 .github/containers/instrumented/install_wasmtime.py --prefix "$RUNNER_TEMP/nanolang-tools"
+          printf '%s\n' /usr/lib/llvm-18/bin "$RUNNER_TEMP/nanolang-tools/bin" >> "$GITHUB_PATH"
+
+      - name: Record the source and compilers
+        run: |
+          git rev-parse HEAD
+          uname -m
+          gcc-13 --version
+          cc --version
+          clang --version
+          opt --version
+          wasm-ld --version
+          llvm-symbolizer --version
+          wasmtime --version
+
+      - name: Run my original managed and verifier targets
+        id: managed-fixtures
+        run: |
+          make -f Makefile.gnu -j2 CC=gcc-13 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
+            nvm2llvm nvm2wasm nanoisa_dump nano_vm nvm2c
+          make -f Makefile.gnu CC=gcc-13 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
+            test-managed-record-plan test-managed-array-eligibility test-managed-record-eligibility \
+            test-ordinary-record-authority test-verifier-profiles
+
+      - name: Record local switch-table addresses
+        if: always()
+        run: nm -an obj/nanoisa/nvm2c.o | awk '/CSWTCH[.]/{print}'
+
+      - name: Replay a failed record-plan probe without symbolization
+        if: failure() && steps.managed-fixtures.outcome == 'failure'
+        env:
+          ASAN_OPTIONS: detect_leaks=0:symbolize=0
+        run: make -f Makefile.gnu CC=gcc-13 CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" test-managed-record-plan
