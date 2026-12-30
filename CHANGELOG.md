@@ -5337,3 +5337,4 @@ See "git help gc" for manual housekeeping.
 - [2026-12-28T02:56:10Z] I preserve nested evaluator stderr suppression and strict float diagnostic capture on musl (#1886). (task:01a2ba90, by:Software Engineer/software_engineer)
 - [2026-12-29T21:28:30Z] I record and verify my historical evidence purge rehearsal and cutover review steps (#1695). (task:01a288f7, by:Software Engineer/software_engineer)
 - [2026-12-29T21:43:26Z] I preserve historical evidence citations and build my strict docs without the pre-cleanup Git tree (#1695). (task:01a288f7, by:Software Engineer/software_engineer)
+- [2026-12-30T00:24:55Z] I identify the fetched 945-ref baseline for my history rewrite rehearsal and require matching inventories at cutover (#1695). (task:01a288f7, by:Software Engineer/software_engineer)

@@ -68,6 +68,14 @@ fetch disabled, I require an empty missing-object list before removing the
 promisor configuration. Then I verify and measure fresh clones with the same
 commands above. I retain the original ref manifest and fetch receipts.
 
+My completed local rehearsal measured the 945-ref **fetched** manifest with
+SHA-256 `2dc3d79875dffe8c6e7a6fb3deb83f041f4f0da4dfe3812dba72374ce33f0cdb`.
+One task branch appeared between the 944-ref advertisement and the fetch. My
+hydrated source, original-ref backup and fresh full baseline clone all contain
+the same 945 refs. My fresh rewritten clone matches its rewritten manifest.
+I retain both inventories and the measurements in the private rehearsal
+archive recorded in [#1695](https://github.com/jordanhubbard/nanolang/issues/1695#issuecomment-8201093078).
+
 The PR report keeps GitHub's API SHAs and compares patches using the base and head
 tips in the pinned ref manifest. If a PR's base or head is absent from that
 manifest, I record it for coordination. An empty patch needs a disposition even
@@ -105,12 +113,15 @@ I verify the agreed archive's availability before I move a tag. I also build
 the documentation in a shallow rewritten checkout using the agreed evidence
 destinations and verify those destinations independently of the old Git tree.
 
-I pin the PR and fork inventories at the freeze. I record who owns each PR
-disposition, what happened to empty or replacement PRs, and where I rerun
-required checks. I record the approved communication, window and recovery
-instructions for fork maintainers and each active fork's acknowledgement or
-maintainer disposition. I put the manifest and evidence checksums where the
-owner and cutover operator can retrieve them.
+At the freeze I require the advertised heads and tags, fetched baseline and
+rollback backup to agree on every ref name and OID. If an inventory differs,
+I refresh the snapshot, rewrite and measurements before requesting approval
+of the update. I pin the PR and fork inventories at the same freeze. I record
+who owns each PR disposition, what happened to empty or replacement PRs, and
+where I rerun required checks. I record the approved communication, window and
+recovery instructions for fork maintainers. I record each active fork's
+acknowledgement or maintainer disposition. I put the manifest and evidence
+checksums where the owner and cutover operator can retrieve them.
 
 I capture the full active `sanity` ruleset (ID `21250292`), other applicable
 rulesets, branch protection and tag restrictions. The captured `sanity` ruleset
