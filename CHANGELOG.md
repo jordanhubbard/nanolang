@@ -5380,3 +5380,4 @@ landed release commit (#1750).
 - [2026-12-30T15:18:06Z] I wait on Windows service-shadow job members before releasing the shadow log. (task:01a2c75c, by:Software Engineer/software_engineer)
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
+- [2026-12-30T18:48:05Z] I carry the #1898 raw map driver repair into my #1784 sanitizer candidate. (task:01a2a842, by:Software Engineer/software_engineer)
