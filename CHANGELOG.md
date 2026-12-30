@@ -5372,3 +5372,4 @@ landed release commit (#1750).
 - [2026-12-30T08:36:24Z] I remove the legacy bootstrap prerequisite from my executable-path unit fixture and verify the six-shard Make graph (task:01a29772, by:Software Engineer/software_engineer)
 - [2026-12-30T08:37:55Z] I bind my release PR sanitizer verdict and squash merge to the pushed release commit (#1755). (task:01a2981a, by:Software Engineer/software_engineer)
 - [2026-12-30T10:33:55Z] I preserve checked array projections from tagged record fields when translating my independent service lowerer (#1904). (task:01a2c661, by:Software Engineer/software_engineer)
+- [2026-12-30T14:35:58Z] I verify exact manifest replay for both corrective instrumented checkpoints within my 32 MiB limit (#1190). (task:01a274ef, by:Software Engineer/software_engineer)
