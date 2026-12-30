@@ -244,6 +244,7 @@ let mut nisa_types: array<string> = []
 let mut nisa_named_slots: array<int> = []
 let mut nisa_str_vals: array<string> = []
 let mut nisa_str_names: array<string> = []
+let mut nisa_str_indices: HashMap<string, int> = (map_new)
 let mut nisa_ok: bool = true
 let mut nisa_err: string = ""
 let mut nisa_label: int = 0
@@ -618,19 +619,22 @@ shadow nisa_bound_ordinary_declarations {
 }
 
 fn nisa_ordinary_str_index(lit: string) -> int {
-    let _: string = (nisa_intern lit)
-    let mut i: int = 0
-    while (< i (array_length nisa_str_vals)) {
-        if (== (at nisa_str_vals i) lit) { return i }
-        set i (+ i 1)
-    }
-    return -1
+    if (map_has nisa_str_indices lit) { return (map_get nisa_str_indices lit) }
+    let index: int = (array_length nisa_str_vals)
+    (map_set nisa_str_indices lit index)
+    set nisa_str_vals (array_push nisa_str_vals lit)
+    set nisa_str_names (array_push nisa_str_names (+ "s" (int_to_string index)))
+    return index
 }
 shadow nisa_ordinary_str_index {
     let _: int = (nisa_reset)
     assert (== (nisa_ordinary_str_index "alpha") 0)
     assert (== (nisa_ordinary_str_index "beta") 1)
     assert (== (nisa_ordinary_str_index "alpha") 0)
+    assert (== (nisa_ordinary_str_index "") 2)
+    assert (== (nisa_ordinary_str_index "") 2)
+    let _2: int = (nisa_reset)
+    assert (== (nisa_ordinary_str_index "beta") 0)
 }
 fn nisa_intern_ordinary_union_names(parser: Parser) -> int {
     let sc: int = (parser_get_struct_def_count parser)
@@ -1077,6 +1081,7 @@ fn nisa_reset() -> int {
     set nisa_named_slots []
     set nisa_str_vals []
     set nisa_str_names []
+    set nisa_str_indices (map_new)
     set nisa_ok true
     set nisa_err ""
     set nisa_label 0
@@ -1307,15 +1312,8 @@ shadow nisa_local_find {
 }
 
 fn nisa_intern(lit: string) -> string {
-    let mut i: int = 0
-    while (< i (array_length nisa_str_vals)) {
-        if (== (at nisa_str_vals i) lit) { return (at nisa_str_names i) }
-        set i (+ i 1)
-    }
-    let name: string = (+ "s" (int_to_string (array_length nisa_str_vals)))
-    set nisa_str_vals (array_push nisa_str_vals lit)
-    set nisa_str_names (array_push nisa_str_names name)
-    return name
+    let index: int = (nisa_ordinary_str_index lit)
+    return (at nisa_str_names index)
 }
 
 shadow nisa_intern {
@@ -1328,6 +1326,7 @@ shadow nisa_intern {
 
 # My parser stores source spellings; I decode the C-seed string contract first.
 fn nisa_decode_string(raw: string) -> string {
+    if (not (str_contains raw "\\")) { return raw }
     let mut output: string = ""
     let mut i: int = 0
     while (< i (str_length raw)) {
@@ -1352,6 +1351,7 @@ fn nisa_decode_string(raw: string) -> string {
     return output
 }
 shadow nisa_decode_string {
+    assert (== (nisa_decode_string "café") "café")
     assert (== (nisa_decode_string "\\n\\r\\t") "\n\r\t")
     assert (== (nisa_decode_string "\\\"\\\\\\'") "\"\\'")
     assert (== (nisa_decode_string "a\\qb") "a\\qb")
@@ -1391,25 +1391,22 @@ shadow nisa_escape_string {
 }
 
 fn nisa_str_prelude() -> string {
-    let mut out: string = ""
+    let mut lines: array<string> = []
     let mut i: int = 0
     while (< i (array_length nisa_str_names)) {
-        set out (+ out ".string ")
-        set out (+ out (at nisa_str_names i))
-        set out (+ out " \"")
-        set out (+ out (nisa_escape_string (at nisa_str_vals i)))
-        set out (+ out "\"\n")
+        let line: string = (+ ".string " (+ (at nisa_str_names i) (+ " \"" (+ (nisa_escape_string (at nisa_str_vals i)) "\"\n"))))
+        set lines (array_push lines line)
         set i (+ i 1)
     }
-    return out
+    return (str_join lines "")
 }
 
 shadow nisa_str_prelude {
     let _: int = (nisa_reset)
     let name: string = (nisa_intern "hi")
-    let text: string = (nisa_str_prelude)
     assert (== name "s0")
-    assert (str_contains text ".string s0 \"hi\"")
+    assert (== (nisa_intern "a\nb") "s1")
+    assert (== (nisa_str_prelude) ".string s0 \"hi\"\n.string s1 \"a\\nb\"\n")
     let _2: int = (nisa_reset)
 }
 
@@ -10332,8 +10329,8 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
     # Initializer dependencies have no shadow owner.
     let mut queue_shadows: array<int> = (array_new (array_length nisa_function_queue) -1)
     let entry_name: string = (nisa_shadow_name parser "__nanoisa_shadow_entry")
-    let mut entry_body: string = ""
-    let mut out: string = ""
+    let mut entry_body: array<string> = []
+    let mut functions: array<string> = []
     let mut i: int = first_shadow
     while (< i count) {
         let selected: ASTShadow = (list_ASTShadow_get parser.shadows i)
@@ -10342,7 +10339,7 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
             node_type: ParseNodeType.PNODE_FUNCTION, line: selected.line, column: selected.column,
             name: name, param_start: 0, param_count: 0, return_type: "void",
             body: selected.body, is_pure: false, self_name: "", checked_affine: 0, affine_owner: [0], affine_completed_epoch: 0 }
-        set out (+ out (nisa_emit_function parser function))
+        set functions (array_push functions (nisa_emit_function parser function))
         if (not nisa_ok) {
             set nisa_err (+ (+ "I cannot lower shadow " selected.target_name)
                 (+ (+ " at merged line " (int_to_string selected.line)) (+ ": " nisa_err)))
@@ -10351,13 +10348,14 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
         while (< (array_length queue_shadows) (array_length nisa_function_queue)) {
             set queue_shadows (array_push queue_shadows i)
         }
-        set entry_body (+ entry_body (+ "  .shadow \"" (+ (nisa_escape_string selected.target_name) "\"\n")))
-        set entry_body (+ entry_body (nisa_line_imm "CALL" name))
+        set entry_body (array_push entry_body (+ "  .shadow \"" (+ (nisa_escape_string selected.target_name) "\"\n")))
+        set entry_body (array_push entry_body (nisa_line_imm "CALL" name))
         set i (+ i 1)
     }
     let entry_index: int = (- count first_shadow)
-    set out (+ out (+ ".function " (+ entry_name " 0 0 0 int 1\n")))
-    set out (+ out (+ entry_body "  PUSH_I64 0\n  RET\n.end\n"))
+    set functions (array_push functions (+ ".function " (+ entry_name " 0 0 0 int 1\n")))
+    set functions (array_push functions (str_join entry_body ""))
+    set functions (array_push functions "  PUSH_I64 0\n  RET\n.end\n")
     set nisa_ordinary_functions (+ nisa_ordinary_functions (nisa_ordinary_contract parser "int" 0 []))
     set nisa_ordinary_count (+ nisa_ordinary_count 1)
     set i 0
@@ -10367,9 +10365,9 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
         if (and (>= queued 0) (nisa_generic_function parser function)) { set i (+ i 1) continue }
         if (== function.node_type ParseNodeType.PNODE_LAMBDA) { set i (+ i 1) continue }
         let origin: int = (at queue_shadows i)
-        if (and (< function.body 0) (!= (nisa_module_result function.name) "")) { set out (+ out (nisa_emit_module_function parser function)) }
+        if (and (< function.body 0) (!= (nisa_module_result function.name) "")) { set functions (array_push functions (nisa_emit_module_function parser function)) }
         else if (< function.body 0) { let _: int = (nisa_register_extern parser function) }
-        else { set out (+ out (nisa_emit_function_effects parser function (nisa_immediate_effect parser function queued context))) }
+        else { set functions (array_push functions (nisa_emit_function_effects parser function (nisa_immediate_effect parser function queued context))) }
         while (< (array_length queue_shadows) (array_length nisa_function_queue)) {
             set queue_shadows (array_push queue_shadows origin)
         }
@@ -10383,7 +10381,6 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
         }
         set i (+ i 1)
     }
-    set out (+ out (+ initializers nisa_lambda_text))
     if (not nisa_ok) { return "" }
     let mut prelude: string = (+ ".types " (int_to_string (parser_get_struct_def_count parser)))
     set prelude (+ prelude (+ " " (int_to_string (parser_get_enum_count parser))))
@@ -10392,7 +10389,7 @@ fn nisa_emit_shadows_native_inner(parser: Parser, first_shadow: int, bound: bool
     set prelude (+ prelude (+ "\n\n" nisa_import_text))
     let _: int = (nisa_intern_ordinary_union_names parser)
     set prelude (+ prelude (nisa_str_prelude))
-    return (nisa_finish_ordinary parser bound (+ prelude out))
+    return (nisa_finish_ordinary parser bound (+ prelude (+ (str_join functions "") (+ initializers nisa_lambda_text))))
 }
 shadow nisa_emit_shadows_native_inner {
     let tokens: List<LexerToken> = (tokenize_string "fn f()->int{return 7}" "native.nano" (diag_list_new))
@@ -10463,7 +10460,7 @@ fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: a
         if (not nisa_ok) { return "" }
         let initializers: string = (nisa_emit_globals parser)
         if (not nisa_ok) { return "" }
-        let mut out: string = ""
+        let mut functions: array<string> = []
         let mut main_idx: int = (- 0 1)
         let mut emitted: int = 0
         let mut i: int = 0
@@ -10475,7 +10472,7 @@ fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: a
             if (and (>= function_index 0) (nisa_generic_function parser func)) { set i (+ i 1) continue }
             if (== func.node_type ParseNodeType.PNODE_LAMBDA) { set i (+ i 1) continue }
             if (and (< func.body 0) (!= (nisa_module_result func.name) "")) {
-                set out (+ out (nisa_emit_module_function parser func))
+                set functions (array_push functions (nisa_emit_module_function parser func))
                 set emitted (+ emitted 1)
             } else if (< func.body 0) {
                 if program { let _: int = (nisa_register_extern parser func) }
@@ -10485,9 +10482,9 @@ fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: a
                 } else {
                     (print "")
                 }
-                set out (+ out (nisa_emit_function_effects parser func (nisa_immediate_effect parser func function_index context)))
+                set functions (array_push functions (nisa_emit_function_effects parser func (nisa_immediate_effect parser func function_index context)))
                 if (not nisa_ok) { return "" }
-                set out (+ out "\n")
+                set functions (array_push functions "\n")
                 set emitted (+ emitted 1)
             }
             set i (+ i 1)
@@ -10496,11 +10493,10 @@ fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: a
             # I give a checked shadow-only program an inert product entry.
             # Global initialization keeps its own function and startup policy.
             set main_idx emitted
-            set out (+ out ".function main 0 0 0 int 1\n  PUSH_I64 0\n  RET\n.end\n\n")
+            set functions (array_push functions ".function main 0 0 0 int 1\n  PUSH_I64 0\n  RET\n.end\n\n")
             set nisa_ordinary_functions (+ nisa_ordinary_functions (nisa_ordinary_contract parser "int" 0 []))
             set nisa_ordinary_count (+ nisa_ordinary_count 1)
         }
-        set out (+ out (+ initializers nisa_lambda_text))
         if (< main_idx 0) {
             let missing: string = (nisa_fail "no main")
             return missing
@@ -10522,7 +10518,7 @@ fn nisa_emit_module_inner(parser: Parser, program: bool, bound: bool, context: a
                 } else {
                     (print "")
                 }
-                return (nisa_finish_ordinary parser bound (+ prelude out))
+                return (nisa_finish_ordinary parser bound (+ prelude (+ (str_join functions "") (+ initializers nisa_lambda_text))))
             }
         }
     }

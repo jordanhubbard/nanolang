@@ -6152,556 +6152,536 @@ shadow check_numeric_builtin {
     }
 }
 
-fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
-    if (== node_type ParseNodeType.PNODE_EFFECT_OP) { return (tc_effect_perform parser (at parser.performs node_id) symbols diags file_name) }
-    if (== node_type ParseNodeType.PNODE_HANDLE_EXPR) { return (tc_effect_handle parser (at parser.handlers node_id) symbols diags file_name) }
-    if (== node_type ParseNodeType.PNODE_BLOCK) {
-        let expected: NSType = (type_from_string_with_parser parser tc_enclosing_return)
-        let checked: CheckedBlock = (check_block_value parser node_id symbols expected diags file_name tc_enclosing_function)
-        return checked.value_type
+fn check_binary_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let binop: ASTBinaryOp = (parser_get_binary_op parser node_id)
+    if binop.is_unary {
+        let operand: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
+        if (== operand.kind TypeKind.TYPE_FLOAT) { return (type_float) }
+        if (!= (array_arithmetic_element operand) TypeKind.TYPE_UNKNOWN) { return operand }
+        if (or (== operand.kind TypeKind.TYPE_INT) (== operand.kind TypeKind.TYPE_ENUM)) { return (type_int) }
+        # I keep my integer fallback when operand inference has no type yet.
+        if (== operand.kind TypeKind.TYPE_UNKNOWN) { return (type_int) }
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require a numeric scalar, an enum, or a flat int or float array for unary negation." (Diagnostics.diag_location file_name binop.line binop.column)))
+        return (type_unknown_named "unary negation")
     }
-    if (== node_type ParseNodeType.PNODE_NUMBER) { return (type_int) } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_STRING) { return (type_string) } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_BOOL) { return (type_bool) } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_FLOAT) { return (type_float) } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_IDENTIFIER) {
-        let id_node: ASTIdentifier = (parser_get_identifier parser node_id)
-        (check_lambda_creation parser id_node symbols diags file_name)
-        let lookup: OptionType = (env_get_type symbols (tc_bound_name id_node.name id_node.line symbols))
-        if lookup.has_value { return lookup.value }
-        if (!= (mb_header_value id_node.name) "") { return (type_int) }
-        let builtin: NSType = (check_builtin_function id_node.name)
-        let named_type: bool = (or (is_enum_name parser id_node.name) (is_union_name parser id_node.name))
-        if (and (not named_type) (== builtin.kind TypeKind.TYPE_UNKNOWN)) {
-            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" (+ "I cannot find this name in the current scope: " id_node.name) (Diagnostics.diag_location file_name id_node.line id_node.column)))
+    let left_t: NSType = (check_expr_node parser binop.left binop.left_type symbols diags file_name)
+    let right_t: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
+    let op_str: string = (op_token_to_string binop.op)
+    let result: NSType = (check_binary_op op_str left_t right_t)
+    if (== result.kind TypeKind.TYPE_UNKNOWN) {
+        if (array_string_addition_selected op_str left_t right_t) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require matching flat string arrays and string operands for addition." (Diagnostics.diag_location file_name binop.line binop.column)))
+        } else {
+            if (array_arithmetic_selected op_str left_t right_t) {
+                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require matching flat numeric array and scalar element types for arithmetic." (Diagnostics.diag_location file_name binop.line binop.column)))
+            }
         }
-        return (type_unknown_named id_node.name)
-    } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_BINARY_OP) {
-        let binop: ASTBinaryOp = (parser_get_binary_op parser node_id)
-        if binop.is_unary {
-            let operand: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
-            if (== operand.kind TypeKind.TYPE_FLOAT) { return (type_float) }
-            if (!= (array_arithmetic_element operand) TypeKind.TYPE_UNKNOWN) { return operand }
-            if (or (== operand.kind TypeKind.TYPE_INT) (== operand.kind TypeKind.TYPE_ENUM)) { return (type_int) }
-            # I keep my integer fallback when operand inference has no type yet.
-            if (== operand.kind TypeKind.TYPE_UNKNOWN) { return (type_int) }
-            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require a numeric scalar, an enum, or a flat int or float array for unary negation." (Diagnostics.diag_location file_name binop.line binop.column)))
-            return (type_unknown_named "unary negation")
+    }
+    return result
+}
+
+fn check_call_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let call_node: ASTCall = (parser_get_call parser node_id)
+    if (> call_node.borrow_mode 0) {
+        if (and (or (== call_node.borrow_mode 1) (== call_node.borrow_mode 2)) (== call_node.arg_count 1)) {
+            let place: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+            let root: string = (resource_place_root parser place.node_id place.node_type)
+            if (!= root "") {
+                let referent: NSType = (check_expr_node parser place.node_id place.node_type symbols diags file_name)
+                let mut prefix: string = "&"
+                let mut mutable: bool = true
+                if (== call_node.borrow_mode 2) {
+                    set prefix "&mut "
+                    let index: int = (env_lookup symbols root)
+                    set mutable false
+                    if (>= index 0) { let owner: Symbol = (env_symbol symbols index) set mutable owner.is_mutable }
+                }
+                let annotation: string = (+ prefix referent.name)
+                if (and mutable (scalar_borrow_shape parser annotation)) { return (type_from_string annotation) }
+            }
         }
-        let left_t: NSType = (check_expr_node parser binop.left binop.left_type symbols diags file_name)
-        let right_t: NSType = (check_expr_node parser binop.right binop.right_type symbols diags file_name)
-        let op_str: string = (op_token_to_string binop.op)
-        let result: NSType = (check_binary_op op_str left_t right_t)
-        if (== result.kind TypeKind.TYPE_UNKNOWN) {
-            if (array_string_addition_selected op_str left_t right_t) {
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require matching flat string arrays and string operands for addition." (Diagnostics.diag_location file_name binop.line binop.column)))
+        (resource_flow_error diags file_name call_node.line call_node.column "I require an explicit borrow of a supported owner with matching mutability")
+        return (type_unknown_named "invalid borrow")
+    }
+    if (!= call_node.function_type ParseNodeType.PNODE_IDENTIFIER) {
+        let callee_type: NSType = (check_expr_node parser call_node.function call_node.function_type symbols diags file_name)
+        if (!= callee_type.kind TypeKind.TYPE_FUNCTION) {
+            let msg: string = (+ "I cannot call an expression of type `" (+ (type_to_string callee_type) "`."))
+            let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
+            (Diagnostics.diag_list_add diags diag)
+            return (type_unknown_named "call")
+        } else { (print "") }
+        let param_types: array<NSType> = (fn_type_params_with_parser parser callee_type.name)
+        let param_count: int = (array_length param_types)
+        if (!= call_node.arg_count param_count) {
+            let msg: string = (+ "The function expression expects " (+ (int_to_string param_count) (+ " argument(s), but I see " (+ (int_to_string call_node.arg_count) "."))))
+            let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
+            (Diagnostics.diag_list_add diags diag)
+        } else { (print "") }
+        let mut j: int = 0
+        while (< j call_node.arg_count) {
+            let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
+            let mut arg_raw: NSType = (type_void)
+            if (and (< j param_count) (tc_record_value_context parser arg_ref.node_type (at param_types j) call_node.line)) {
+                set arg_raw (tc_declared_value_context parser arg_ref.node_id arg_ref.node_type (at param_types j) symbols diags file_name)
             } else {
-                if (array_arithmetic_selected op_str left_t right_t) {
-                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require matching flat numeric array and scalar element types for arithmetic." (Diagnostics.diag_location file_name binop.line binop.column)))
-                }
+                set arg_raw (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
             }
+            if (< j param_count) {
+                let param_type: NSType = (at param_types j)
+                let hinted: NSType = (apply_value_type_hint parser arg_ref.node_id arg_ref.node_type arg_raw param_type)
+                let arg_type: NSType = (check_constructor_argument parser arg_ref.node_id arg_ref.node_type hinted param_type symbols diags file_name)
+                if (not (or (types_equal arg_type param_type) (tc_widens_source_argument arg_type param_type))) {
+                    let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to the function expression: expected " (+ (type_to_string param_type) (+ ", got " (type_to_string arg_type))))))
+                    let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
+                    (Diagnostics.diag_list_add diags diag)
+                } else { (print "") }
+            } else { (print "") }
+            set j (+ j 1)
         }
-        return result
+        return (type_from_string_with_parser parser (type_to_string (fn_type_return_type callee_type.name)))
     } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_CALL) {
-        let call_node: ASTCall = (parser_get_call parser node_id)
-        if (> call_node.borrow_mode 0) {
-            if (and (or (== call_node.borrow_mode 1) (== call_node.borrow_mode 2)) (== call_node.arg_count 1)) {
-                let place: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
-                let root: string = (resource_place_root parser place.node_id place.node_type)
-                if (!= root "") {
-                    let referent: NSType = (check_expr_node parser place.node_id place.node_type symbols diags file_name)
-                    let mut prefix: string = "&"
-                    let mut mutable: bool = true
-                    if (== call_node.borrow_mode 2) {
-                        set prefix "&mut "
-                        let index: int = (env_lookup symbols root)
-                        set mutable false
-                        if (>= index 0) { let owner: Symbol = (env_symbol symbols index) set mutable owner.is_mutable }
-                    }
-                    let annotation: string = (+ prefix referent.name)
-                    if (and mutable (scalar_borrow_shape parser annotation)) { return (type_from_string annotation) }
+    let fn_id_node: ASTIdentifier = (parser_get_identifier parser call_node.function)
+    (check_lambda_creation parser fn_id_node symbols diags file_name)
+    # I resolve the binding for lookup and use the caller's spelling in diagnostics.
+    let fn_name: string = (tc_bound_name fn_id_node.name fn_id_node.line symbols)
+    let idx: int = (env_lookup symbols fn_name)
+    let mut i: int = 0
+    while (< i call_node.arg_count) {
+        let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start i))
+        let mut deferred_record: bool = false
+        if (>= idx 0) {
+            let target: Symbol = (env_symbol symbols idx)
+            if (and target.is_function (< i target.param_count)) {
+                set deferred_record (tc_record_value_context parser arg_ref.node_type (at target.param_types i) call_node.line)
+            } else if (and (not target.is_function) (== target.sym_type.kind TypeKind.TYPE_FUNCTION)) {
+                let target_params: array<NSType> = (fn_type_params_with_parser parser target.sym_type.name)
+                if (< i (array_length target_params)) {
+                    set deferred_record (tc_record_value_context parser arg_ref.node_type (at target_params i) call_node.line)
                 }
             }
-            (resource_flow_error diags file_name call_node.line call_node.column "I require an explicit borrow of a supported owner with matching mutability")
-            return (type_unknown_named "invalid borrow")
         }
-        if (!= call_node.function_type ParseNodeType.PNODE_IDENTIFIER) {
-            let callee_type: NSType = (check_expr_node parser call_node.function call_node.function_type symbols diags file_name)
-            if (!= callee_type.kind TypeKind.TYPE_FUNCTION) {
-                let msg: string = (+ "I cannot call an expression of type `" (+ (type_to_string callee_type) "`."))
+        if (not deferred_record) {
+            let _arg_t: NSType = (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
+        }
+        set i (+ i 1)
+    }
+    let bit_intrinsic: bool = (or (== fn_name "float_from_bits") (== fn_name "float_to_bits"))
+    if (and bit_intrinsic (>= idx 0)) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I cannot use a bound value as a binary64 bit intrinsic." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        return (type_unknown_named fn_name)
+    }
+    # I resolve the nearest value before builtin and generated-list dispatch.
+    if (>= idx 0) {
+        let sym: Symbol = (env_symbol symbols idx)
+        if (not sym.is_function) {
+            if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
+                return (check_callable_value_call parser sym.sym_type.name fn_id_node.name call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
+            }
+            if (tc_noncallable_value_kind sym.sym_type.kind) {
+                return (check_noncallable_value_call sym.sym_type fn_id_node.name call_node.line call_node.column diags file_name)
+            }
+            return sym.sym_type
+        }
+    }
+    if (and (< idx 0) (!= (mb_header_value fn_id_node.name) "")) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require a function value for a bound call." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        return (type_unknown_named fn_name)
+    }
+    if (and (== fn_name "map_get") (and (== call_node.arg_count 2) (< idx 0))) {
+        let receiver: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+        let receiver_type: NSType = (check_expr_node parser receiver.node_id receiver.node_type symbols diags file_name)
+        if (and (== receiver_type.kind TypeKind.TYPE_STRUCT) (== (base_type_name receiver_type.name) "HashMap")) {
+            let arguments: array<string> = (tc_generic_arguments receiver_type.name)
+            if (== (array_length arguments) 2) {
+                let key: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start 1))
+                let key_type: NSType = (check_expr_node parser key.node_id key.node_type symbols diags file_name)
+                let expected_key: NSType = (type_from_string_with_parser parser (at arguments 0))
+                if (not (types_equal key_type expected_key)) {
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key type." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+                }
+                return (type_from_string_with_parser parser (at arguments 1))
+            }
+        }
+    }
+    if (and (or (== fn_name "reduce") (== fn_name "array_fold")) (< idx 0)) {
+        return (check_reduce_call parser call_node symbols diags file_name)
+    }
+    if (and (or (== fn_name "map") (== fn_name "array_map")) (< idx 0)) {
+        return (check_map_call parser call_node symbols diags file_name)
+    }
+    if (and (or (== fn_name "filter") (== fn_name "array_filter")) (< idx 0)) {
+        let signature: string = (check_functional_signature parser call_node symbols diags file_name false true)
+        if (== signature "") { return (type_unknown_named "filter") }
+        return (type_array_of (at (fn_type_params_with_parser parser signature) 0))
+    }
+    if (or (== fn_name "sb_new") (or (== fn_name "sb_with_capacity") (or (== fn_name "sb_append") (or (== fn_name "sb_append_line") (or (== fn_name "sb_append_int") (or (== fn_name "sb_append_char") (or (== fn_name "sb_clear") (or (== fn_name "sb_free") (or (== fn_name "sb_is_empty") (or (== fn_name "sb_length") (or (== fn_name "sb_capacity") (== fn_name "sb_to_string")))))))))))) {
+        if (or (== fn_name "sb_to_string") (or (== fn_name "sb_length") (== fn_name "sb_capacity"))) {
+            if (or (== fn_name "sb_length") (== fn_name "sb_capacity")) {
+                return (type_int)
+            } else {
+                return (type_string)
+            }
+        } else {
+            if (or (== fn_name "sb_free") (== fn_name "sb_is_empty")) {
+                if (== fn_name "sb_is_empty") { return (type_bool) } else { return (type_void) }
+            } else {
+                return (type_from_string "StringBuilder")
+            }
+        }
+    } else { (print "") }
+    if (and (or (== fn_name "array_push") (== fn_name "array_set")) (< idx 0)) {
+        return (check_array_mutation_call parser call_node symbols diags file_name (== fn_name "array_set"))
+    }
+    if (and (and (== fn_name "array_new") (== call_node.arg_count 2)) (< idx 0)) {
+        let fill: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start 1))
+        let element: NSType = (check_expr_node parser fill.node_id fill.node_type symbols diags file_name)
+        if (and (== element.kind TypeKind.TYPE_STRUCT) (reduce_type_known parser element)) {
+            return (type_array_of element)
+        }
+    }
+    if (and (== fn_name "array_slice") (< idx 0)) {
+        return (check_array_slice_call parser call_node symbols diags file_name)
+    }
+    if (or (== fn_name "at") (== fn_name "array_get")) {
+        if (>= call_node.arg_count 1) {
+            let first_arg: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+            if (== first_arg.node_type ParseNodeType.PNODE_ARRAY_LITERAL) {
+                let arr: ASTArrayLiteral = (parser_get_array_literal parser first_arg.node_id)
+                if (== arr.element_type "") {
+                    let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)
+                    if (== arr_t.kind TypeKind.TYPE_ARRAY) {
+                        if (and (or (== arr_t.element_type_kind TypeKind.TYPE_ARRAY) (== arr_t.element_type_kind TypeKind.TYPE_UNION)) (!= arr_t.element_type_name "")) {
+                            return (type_from_string_with_parser parser arr_t.element_type_name)
+                        }
+                        return NSType {
+                            kind: arr_t.element_type_kind,
+                            name: arr_t.element_type_name,
+                            element_type_kind: TypeKind.TYPE_UNKNOWN,
+                            element_type_name: ""
+                        }
+                    } else { (print "") }
+                } else {
+                    return (type_from_string_with_parser parser arr.element_type)
+                }
+            } else {
+                let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)
+                if (== arr_t.kind TypeKind.TYPE_ARRAY) {
+                    /* I recover nested arrays and concrete union arguments in full. */
+                    if (and (or (== arr_t.element_type_kind TypeKind.TYPE_ARRAY) (== arr_t.element_type_kind TypeKind.TYPE_UNION)) (!= arr_t.element_type_name "")) {
+                        return (type_from_string_with_parser parser arr_t.element_type_name)
+                    } else {
+                        return NSType {
+                            kind: arr_t.element_type_kind,
+                            name: arr_t.element_type_name,
+                            element_type_kind: TypeKind.TYPE_UNKNOWN,
+                            element_type_name: ""
+                        }
+                    }
+                } else { (print "") }
+            }
+        } else { (print "") }
+    } else { (print "") }
+    /* Check if it's a builtin function/operator */
+    if bit_intrinsic {
+        let mut valid_bits: bool = (== call_node.arg_count 1)
+        if valid_bits {
+            let bits_arg: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+            let bits_type: NSType = (check_expr_node parser bits_arg.node_id bits_arg.node_type symbols diags file_name)
+            if (== fn_name "float_from_bits") { set valid_bits (== bits_type.kind TypeKind.TYPE_INT) }
+            else { set valid_bits (== bits_type.kind TypeKind.TYPE_FLOAT) }
+        }
+        if (not valid_bits) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one exactly typed operand for binary64 bit transport." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        }
+        return (check_builtin_function fn_name)
+    }
+    let numeric_builtin: bool = (or (== fn_name "abs") (or (== fn_name "min") (== fn_name "max")))
+    if (and numeric_builtin (< idx 0)) {
+        return (check_numeric_builtin parser call_node fn_name symbols diags file_name)
+    }
+    let string_arity: int = (string_stdlib_arity fn_name)
+    if (and (>= string_arity 0) (< idx 0)) {
+        return (check_string_stdlib parser call_node fn_name symbols diags file_name)
+    }
+    if (and (== fn_name "format") (< idx 0)) {
+        return (check_format_builtin parser call_node symbols diags file_name)
+    }
+    let character_result: string = (character_builtin_result fn_name)
+    if (and (!= character_result "") (< idx 0)) {
+        let mut valid: bool = (== call_node.arg_count 1)
+        if valid {
+            let argument: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
+            let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+            set valid (== operand.kind TypeKind.TYPE_INT)
+        }
+        if (not valid) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one INT character operand." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        }
+        return (type_from_string character_result)
+    }
+    let byte_conversion: bool = (or (== fn_name "bytes_from_string") (== fn_name "string_from_bytes"))
+    if (and byte_conversion (< idx 0)) {
+        return (check_byte_conversion parser call_node fn_name symbols diags file_name)
+    }
+    if (and (== fn_name "array_sort") (< idx 0)) {
+        return (check_array_sort_builtin parser call_node symbols diags file_name)
+    }
+    let array_removal: bool = (or (== fn_name "array_pop") (== fn_name "array_remove_at"))
+    if (and array_removal (< idx 0)) {
+        return (check_array_removal_builtin parser call_node fn_name symbols diags file_name)
+    }
+    let array_search: bool = (or (== fn_name "array_reverse") (or (== fn_name "array_contains") (== fn_name "array_index_of")))
+    if (and array_search (< idx 0)) {
+        return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
+    }
+    if (and (and (== fn_name "cast_float") (< idx 0)) (!= call_node.arg_count 1)) {
+        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one value argument for cast_float." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+    }
+    let math_arity: int = (float_math_builtin_arity fn_name)
+    if (and (>= math_arity 0) (< idx 0)) {
+        let mut valid: bool = (== call_node.arg_count math_arity)
+        if valid {
+            for position in (range 0 math_arity) {
+                let argument: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start position))
+                let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+                if (!= operand.kind TypeKind.TYPE_FLOAT) { set valid false }
+            }
+        }
+        if (not valid) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the exact arity and float operands for this math builtin." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        }
+        return (type_float)
+    }
+    let mut builtin_type: NSType = (check_builtin_function fn_name)
+    if (and (or (>= math_arity 0) (or (>= string_arity 0) (== fn_name "str_trim"))) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
+    if (or numeric_builtin (!= character_result "")) { set builtin_type (type_unknown_named fn_name) }
+    if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
+    if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
+        set builtin_type (type_unknown_named fn_name)
+    }
+    if byte_conversion { set builtin_type (type_unknown_named fn_name) }
+    if (and (or (== fn_name "string_to_float") (== fn_name "cast_float")) (>= idx 0)) {
+        set builtin_type (type_unknown_named fn_name)
+    }
+    # I keep bound mutation names on the ordinary symbol-checking path.
+    if (and (or (== fn_name "array_set") (== fn_name "array_push")) (>= idx 0)) {
+        set builtin_type (type_unknown_named fn_name)
+    }
+    # I keep declared HashMap helpers (for example std/collections map_put -> HashMap)
+    # on their declared signatures; the generic-map builtin results apply only unbound.
+    if (tc_bound_map_builtin fn_name symbols) {
+        set builtin_type (type_unknown_named fn_name)
+    }
+    # I retain the empty constructor sentinel until a concrete context checks it.
+    if (and (== fn_name "map_new") (< (env_lookup symbols fn_name) 0)) {
+        if (!= call_node.arg_count 0) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require zero arguments for the empty map constructor." (Diagnostics.diag_location file_name call_node.line call_node.column)))
+        }
+        return builtin_type
+    }
+    if (!= builtin_type.kind TypeKind.TYPE_UNKNOWN) {
+        return builtin_type
+    } else {
+        /* Check if it's a List<T> function (only for functions starting with "list_") */
+        if (tc_str_starts_with fn_name "list_") {
+            let list_type: NSType = (check_list_function_call fn_name)
+            if (!= list_type.kind TypeKind.TYPE_UNKNOWN) {
+                return list_type
+            } else { (print "") }
+        } else { (print "") }
+
+        /* Check if it's a user-defined function */
+        if (>= idx 0) {
+            let sym: Symbol = (env_symbol symbols idx)
+            if (tc_generic_function parser sym) {
+                return (tc_generic_call parser sym call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
+            }
+            if (!= call_node.arg_count sym.param_count) {
+                let msg: string = (+ "The function `" (+ fn_id_node.name (+ "` expects " (+ (int_to_string sym.param_count) (+ " argument(s), but I see " (+ (int_to_string call_node.arg_count) "."))))))
                 let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
                 (Diagnostics.diag_list_add diags diag)
-                return (type_unknown_named "call")
             } else { (print "") }
-            let param_types: array<NSType> = (fn_type_params_with_parser parser callee_type.name)
-            let param_count: int = (array_length param_types)
-            if (!= call_node.arg_count param_count) {
-                let msg: string = (+ "The function expression expects " (+ (int_to_string param_count) (+ " argument(s), but I see " (+ (int_to_string call_node.arg_count) "."))))
-                let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
-                (Diagnostics.diag_list_add diags diag)
-            } else { (print "") }
+            /* Validate argument types against parameter types */
             let mut j: int = 0
             while (< j call_node.arg_count) {
-                let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
-                let mut arg_raw: NSType = (type_void)
-                if (and (< j param_count) (tc_record_value_context parser arg_ref.node_type (at param_types j) call_node.line)) {
-                    set arg_raw (tc_declared_value_context parser arg_ref.node_id arg_ref.node_type (at param_types j) symbols diags file_name)
-                } else {
-                    set arg_raw (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
-                }
-                if (< j param_count) {
-                    let param_type: NSType = (at param_types j)
-                    let hinted: NSType = (apply_value_type_hint parser arg_ref.node_id arg_ref.node_type arg_raw param_type)
-                    let arg_type: NSType = (check_constructor_argument parser arg_ref.node_id arg_ref.node_type hinted param_type symbols diags file_name)
-                    if (not (or (types_equal arg_type param_type) (tc_widens_source_argument arg_type param_type))) {
-                        let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to the function expression: expected " (+ (type_to_string param_type) (+ ", got " (type_to_string arg_type))))))
+                if (< j sym.param_count) {
+                    let arg_ref2: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
+                    let param_t: NSType = (at sym.param_types j)
+                    let mut arg_raw2: NSType = (type_void)
+                    if (tc_record_value_context parser arg_ref2.node_type param_t call_node.line) {
+                        set arg_raw2 (tc_declared_value_context parser arg_ref2.node_id arg_ref2.node_type param_t symbols diags file_name)
+                    } else {
+                        set arg_raw2 (check_expr_node parser arg_ref2.node_id arg_ref2.node_type symbols diags file_name)
+                    }
+                    let arg_hint2: NSType = (apply_value_type_hint parser arg_ref2.node_id arg_ref2.node_type arg_raw2 param_t)
+                    let arg_t2: NSType = (check_constructor_argument parser arg_ref2.node_id arg_ref2.node_type arg_hint2 param_t symbols diags file_name)
+                    let widens: bool = (and sym.defined (tc_widens_source_argument arg_t2 param_t))
+                    let opaque_param: bool = (tc_is_opaque_name parser param_t.name)
+                    let mut opaque_null: bool = false
+                    if (and opaque_param (== arg_ref2.node_type ParseNodeType.PNODE_NUMBER)) {
+                        let number_arg: ASTNumber = (parser_get_number parser arg_ref2.node_id)
+                        if (== number_arg.value "0") { set opaque_null true } else { (print "") }
+                    } else { (print "") }
+                    if (and (not opaque_null) (not (or widens (types_equal arg_t2 param_t)))) {
+                        let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to '" (+ fn_id_node.name (+ "': expected " (+ (type_to_string param_t) (+ ", got " (type_to_string arg_t2))))))))
                         let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
                         (Diagnostics.diag_list_add diags diag)
                     } else { (print "") }
                 } else { (print "") }
                 set j (+ j 1)
             }
-            return (type_from_string_with_parser parser (type_to_string (fn_type_return_type callee_type.name)))
-        } else { (print "") }
-        let fn_id_node: ASTIdentifier = (parser_get_identifier parser call_node.function)
-        (check_lambda_creation parser fn_id_node symbols diags file_name)
-        # I resolve the binding for lookup and use the caller's spelling in diagnostics.
-        let fn_name: string = (tc_bound_name fn_id_node.name fn_id_node.line symbols)
-        let idx: int = (env_lookup symbols fn_name)
-        let mut i: int = 0
-        while (< i call_node.arg_count) {
-            let arg_ref: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start i))
-            let mut deferred_record: bool = false
-            if (>= idx 0) {
-                let target: Symbol = (env_symbol symbols idx)
-                if (and target.is_function (< i target.param_count)) {
-                    set deferred_record (tc_record_value_context parser arg_ref.node_type (at target.param_types i) call_node.line)
-                } else if (and (not target.is_function) (== target.sym_type.kind TypeKind.TYPE_FUNCTION)) {
-                    let target_params: array<NSType> = (fn_type_params_with_parser parser target.sym_type.name)
-                    if (< i (array_length target_params)) {
-                        set deferred_record (tc_record_value_context parser arg_ref.node_type (at target_params i) call_node.line)
-                    }
-                }
-            }
-            if (not deferred_record) {
-                let _arg_t: NSType = (check_expr_node parser arg_ref.node_id arg_ref.node_type symbols diags file_name)
-            }
-            set i (+ i 1)
-        }
-        let bit_intrinsic: bool = (or (== fn_name "float_from_bits") (== fn_name "float_to_bits"))
-        if (and bit_intrinsic (>= idx 0)) {
-            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I cannot use a bound value as a binary64 bit intrinsic." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            return (type_unknown_named fn_name)
-        }
-        # I resolve the nearest value before builtin and generated-list dispatch.
-        if (>= idx 0) {
-            let sym: Symbol = (env_symbol symbols idx)
-            if (not sym.is_function) {
-                if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
-                    return (check_callable_value_call parser sym.sym_type.name fn_id_node.name call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
-                }
-                if (tc_noncallable_value_kind sym.sym_type.kind) {
-                    return (check_noncallable_value_call sym.sym_type fn_id_node.name call_node.line call_node.column diags file_name)
-                }
-                return sym.sym_type
-            }
-        }
-        if (and (< idx 0) (!= (mb_header_value fn_id_node.name) "")) {
-            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require a function value for a bound call." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            return (type_unknown_named fn_name)
-        }
-        if (and (== fn_name "map_get") (and (== call_node.arg_count 2) (< idx 0))) {
-            let receiver: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
-            let receiver_type: NSType = (check_expr_node parser receiver.node_id receiver.node_type symbols diags file_name)
-            if (and (== receiver_type.kind TypeKind.TYPE_STRUCT) (== (base_type_name receiver_type.name) "HashMap")) {
-                let arguments: array<string> = (tc_generic_arguments receiver_type.name)
-                if (== (array_length arguments) 2) {
-                    let key: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start 1))
-                    let key_type: NSType = (check_expr_node parser key.node_id key.node_type symbols diags file_name)
-                    let expected_key: NSType = (type_from_string_with_parser parser (at arguments 0))
-                    if (not (types_equal key_type expected_key)) {
-                        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the declared map key type." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-                    }
-                    return (type_from_string_with_parser parser (at arguments 1))
-                }
-            }
-        }
-        if (and (or (== fn_name "reduce") (== fn_name "array_fold")) (< idx 0)) {
-            return (check_reduce_call parser call_node symbols diags file_name)
-        }
-        if (and (or (== fn_name "map") (== fn_name "array_map")) (< idx 0)) {
-            return (check_map_call parser call_node symbols diags file_name)
-        }
-        if (and (or (== fn_name "filter") (== fn_name "array_filter")) (< idx 0)) {
-            let signature: string = (check_functional_signature parser call_node symbols diags file_name false true)
-            if (== signature "") { return (type_unknown_named "filter") }
-            return (type_array_of (at (fn_type_params_with_parser parser signature) 0))
-        }
-        if (or (== fn_name "sb_new") (or (== fn_name "sb_with_capacity") (or (== fn_name "sb_append") (or (== fn_name "sb_append_line") (or (== fn_name "sb_append_int") (or (== fn_name "sb_append_char") (or (== fn_name "sb_clear") (or (== fn_name "sb_free") (or (== fn_name "sb_is_empty") (or (== fn_name "sb_length") (or (== fn_name "sb_capacity") (== fn_name "sb_to_string")))))))))))) {
-            if (or (== fn_name "sb_to_string") (or (== fn_name "sb_length") (== fn_name "sb_capacity"))) {
-                if (or (== fn_name "sb_length") (== fn_name "sb_capacity")) {
-                    return (type_int)
-                } else {
-                    return (type_string)
-                }
-            } else {
-                if (or (== fn_name "sb_free") (== fn_name "sb_is_empty")) {
-                    if (== fn_name "sb_is_empty") { return (type_bool) } else { return (type_void) }
-                } else {
-                    return (type_from_string "StringBuilder")
-                }
-            }
-        } else { (print "") }
-        if (and (or (== fn_name "array_push") (== fn_name "array_set")) (< idx 0)) {
-            return (check_array_mutation_call parser call_node symbols diags file_name (== fn_name "array_set"))
-        }
-        if (and (and (== fn_name "array_new") (== call_node.arg_count 2)) (< idx 0)) {
-            let fill: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start 1))
-            let element: NSType = (check_expr_node parser fill.node_id fill.node_type symbols diags file_name)
-            if (and (== element.kind TypeKind.TYPE_STRUCT) (reduce_type_known parser element)) {
-                return (type_array_of element)
-            }
-        }
-        if (and (== fn_name "array_slice") (< idx 0)) {
-            return (check_array_slice_call parser call_node symbols diags file_name)
-        }
-        if (or (== fn_name "at") (== fn_name "array_get")) {
-            if (>= call_node.arg_count 1) {
-                let first_arg: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
-                if (== first_arg.node_type ParseNodeType.PNODE_ARRAY_LITERAL) {
-                    let arr: ASTArrayLiteral = (parser_get_array_literal parser first_arg.node_id)
-                    if (== arr.element_type "") {
-                        let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)
-                        if (== arr_t.kind TypeKind.TYPE_ARRAY) {
-                            if (and (or (== arr_t.element_type_kind TypeKind.TYPE_ARRAY) (== arr_t.element_type_kind TypeKind.TYPE_UNION)) (!= arr_t.element_type_name "")) {
-                                return (type_from_string_with_parser parser arr_t.element_type_name)
-                            }
-                            return NSType {
-                                kind: arr_t.element_type_kind,
-                                name: arr_t.element_type_name,
-                                element_type_kind: TypeKind.TYPE_UNKNOWN,
-                                element_type_name: ""
-                            }
-                        } else { (print "") }
-                    } else {
-                        return (type_from_string_with_parser parser arr.element_type)
-                    }
-                } else {
-                    let arr_t: NSType = (check_expr_node parser first_arg.node_id first_arg.node_type symbols diags file_name)
-                    if (== arr_t.kind TypeKind.TYPE_ARRAY) {
-                        /* I recover nested arrays and concrete union arguments in full. */
-                        if (and (or (== arr_t.element_type_kind TypeKind.TYPE_ARRAY) (== arr_t.element_type_kind TypeKind.TYPE_UNION)) (!= arr_t.element_type_name "")) {
-                            return (type_from_string_with_parser parser arr_t.element_type_name)
-                        } else {
-                            return NSType {
-                                kind: arr_t.element_type_kind,
-                                name: arr_t.element_type_name,
-                                element_type_kind: TypeKind.TYPE_UNKNOWN,
-                                element_type_name: ""
-                            }
-                        }
-                    } else { (print "") }
-                }
-            } else { (print "") }
-        } else { (print "") }
-        /* Check if it's a builtin function/operator */
-        if bit_intrinsic {
-            let mut valid_bits: bool = (== call_node.arg_count 1)
-            if valid_bits {
-                let bits_arg: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
-                let bits_type: NSType = (check_expr_node parser bits_arg.node_id bits_arg.node_type symbols diags file_name)
-                if (== fn_name "float_from_bits") { set valid_bits (== bits_type.kind TypeKind.TYPE_INT) }
-                else { set valid_bits (== bits_type.kind TypeKind.TYPE_FLOAT) }
-            }
-            if (not valid_bits) {
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one exactly typed operand for binary64 bit transport." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            }
-            return (check_builtin_function fn_name)
-        }
-        let numeric_builtin: bool = (or (== fn_name "abs") (or (== fn_name "min") (== fn_name "max")))
-        if (and numeric_builtin (< idx 0)) {
-            return (check_numeric_builtin parser call_node fn_name symbols diags file_name)
-        }
-        let string_arity: int = (string_stdlib_arity fn_name)
-        if (and (>= string_arity 0) (< idx 0)) {
-            return (check_string_stdlib parser call_node fn_name symbols diags file_name)
-        }
-        if (and (== fn_name "format") (< idx 0)) {
-            return (check_format_builtin parser call_node symbols diags file_name)
-        }
-        let character_result: string = (character_builtin_result fn_name)
-        if (and (!= character_result "") (< idx 0)) {
-            let mut valid: bool = (== call_node.arg_count 1)
-            if valid {
-                let argument: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
-                let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
-                set valid (== operand.kind TypeKind.TYPE_INT)
-            }
-            if (not valid) {
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one INT character operand." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            }
-            return (type_from_string character_result)
-        }
-        let byte_conversion: bool = (or (== fn_name "bytes_from_string") (== fn_name "string_from_bytes"))
-        if (and byte_conversion (< idx 0)) {
-            return (check_byte_conversion parser call_node fn_name symbols diags file_name)
-        }
-        if (and (== fn_name "array_sort") (< idx 0)) {
-            return (check_array_sort_builtin parser call_node symbols diags file_name)
-        }
-        let array_removal: bool = (or (== fn_name "array_pop") (== fn_name "array_remove_at"))
-        if (and array_removal (< idx 0)) {
-            return (check_array_removal_builtin parser call_node fn_name symbols diags file_name)
-        }
-        let array_search: bool = (or (== fn_name "array_reverse") (or (== fn_name "array_contains") (== fn_name "array_index_of")))
-        if (and array_search (< idx 0)) {
-            return (check_array_search_builtin parser call_node fn_name symbols diags file_name)
-        }
-        if (and (and (== fn_name "cast_float") (< idx 0)) (!= call_node.arg_count 1)) {
-            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one value argument for cast_float." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-        }
-        let math_arity: int = (float_math_builtin_arity fn_name)
-        if (and (>= math_arity 0) (< idx 0)) {
-            let mut valid: bool = (== call_node.arg_count math_arity)
-            if valid {
-                for position in (range 0 math_arity) {
-                    let argument: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start position))
-                    let operand: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
-                    if (!= operand.kind TypeKind.TYPE_FLOAT) { set valid false }
-                }
-            }
-            if (not valid) {
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require the exact arity and float operands for this math builtin." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            }
-            return (type_float)
-        }
-        let mut builtin_type: NSType = (check_builtin_function fn_name)
-        if (and (or (>= math_arity 0) (or (>= string_arity 0) (== fn_name "str_trim"))) (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
-        if (or numeric_builtin (!= character_result "")) { set builtin_type (type_unknown_named fn_name) }
-        if (and array_search (>= idx 0)) { set builtin_type (type_unknown_named fn_name) }
-        if (and (>= idx 0) (str_starts_with fn_name "bstr_")) {
-            set builtin_type (type_unknown_named fn_name)
-        }
-        if byte_conversion { set builtin_type (type_unknown_named fn_name) }
-        if (and (or (== fn_name "string_to_float") (== fn_name "cast_float")) (>= idx 0)) {
-            set builtin_type (type_unknown_named fn_name)
-        }
-        # I keep bound mutation names on the ordinary symbol-checking path.
-        if (and (or (== fn_name "array_set") (== fn_name "array_push")) (>= idx 0)) {
-            set builtin_type (type_unknown_named fn_name)
-        }
-        # I keep declared HashMap helpers (for example std/collections map_put -> HashMap)
-        # on their declared signatures; the generic-map builtin results apply only unbound.
-        if (tc_bound_map_builtin fn_name symbols) {
-            set builtin_type (type_unknown_named fn_name)
-        }
-        # I retain the empty constructor sentinel until a concrete context checks it.
-        if (and (== fn_name "map_new") (< (env_lookup symbols fn_name) 0)) {
-            if (!= call_node.arg_count 0) {
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require zero arguments for the empty map constructor." (Diagnostics.diag_location file_name call_node.line call_node.column)))
-            }
-            return builtin_type
-        }
-        if (!= builtin_type.kind TypeKind.TYPE_UNKNOWN) {
-            return builtin_type
+            return sym.return_type
         } else {
-            /* Check if it's a List<T> function (only for functions starting with "list_") */
-            if (tc_str_starts_with fn_name "list_") {
-                let list_type: NSType = (check_list_function_call fn_name)
-                if (!= list_type.kind TypeKind.TYPE_UNKNOWN) {
-                    return list_type
-                } else { (print "") }
-            } else { (print "") }
+            let mut declaration: int = 0
+            while (< declaration parser.functions_count) {
+                if (== (parser_get_function parser declaration).self_name fn_name) {
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" (+ "I cannot call this lexical function outside its declaration scope: " fn_id_node.name) (Diagnostics.diag_location file_name call_node.line call_node.column)))
+                    break
+                }
+                set declaration (+ declaration 1)
+            }
+            return (type_unknown_named fn_name)
+        }
+    }
+}
 
-            /* Check if it's a user-defined function */
-            if (>= idx 0) {
-                let sym: Symbol = (env_symbol symbols idx)
-                if (tc_generic_function parser sym) {
-                    return (tc_generic_call parser sym call_node.arg_start call_node.arg_count call_node.line call_node.column symbols diags file_name)
-                }
-                if (!= call_node.arg_count sym.param_count) {
-                    let msg: string = (+ "The function `" (+ fn_id_node.name (+ "` expects " (+ (int_to_string sym.param_count) (+ " argument(s), but I see " (+ (int_to_string call_node.arg_count) "."))))))
-                    let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
-                    (Diagnostics.diag_list_add diags diag)
-                } else { (print "") }
-                /* Validate argument types against parameter types */
-                let mut j: int = 0
-                while (< j call_node.arg_count) {
-                    if (< j sym.param_count) {
-                        let arg_ref2: ASTStmtRef = (parser_get_call_arg parser (+ call_node.arg_start j))
-                        let param_t: NSType = (at sym.param_types j)
-                        let mut arg_raw2: NSType = (type_void)
-                        if (tc_record_value_context parser arg_ref2.node_type param_t call_node.line) {
-                            set arg_raw2 (tc_declared_value_context parser arg_ref2.node_id arg_ref2.node_type param_t symbols diags file_name)
+fn check_qualified_call_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let mqc_node: ASTModuleQualifiedCall = (parser_get_module_qualified_call parser node_id)
+    /* Use function_name which contains full qualified name (Module.function) */
+    let qualified_name: string = (mb_lookup (mb_owner mqc_node.line) mqc_node.function_name)
+    let mut arg_index: int = 0
+    while (< arg_index mqc_node.arg_count) {
+        let arg: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start arg_index))
+        (check_expr_node parser arg.node_id arg.node_type symbols diags file_name)
+        set arg_index (+ arg_index 1)
+    }
+    let qualified_index: int = (env_lookup symbols qualified_name)
+    if (>= qualified_index 0) {
+        let sym: Symbol = (env_symbol symbols qualified_index)
+        if (not sym.is_function) {
+            if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
+                return (check_callable_value_call parser sym.sym_type.name mqc_node.function_name mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
+            }
+            if (tc_noncallable_value_kind sym.sym_type.kind) {
+                return (check_noncallable_value_call sym.sym_type mqc_node.function_name mqc_node.line mqc_node.column diags file_name)
+            }
+            return sym.sym_type
+        }
+    }
+    let short_name: string = (module_qualified_suffix qualified_name)
+    /* Allow builtin/mapped helpers for module-qualified calls (e.g., Diagnostics.*) */
+    let mut builtin_type: NSType = (check_builtin_function short_name)
+    if (or (>= (string_stdlib_arity short_name) 0) (and (== short_name "str_trim") (>= qualified_index 0))) {
+        set builtin_type (type_unknown_named qualified_name)
+    }
+    if (and (>= qualified_index 0) (str_starts_with short_name "bstr_")) {
+        set builtin_type (type_unknown_named qualified_name)
+    }
+    if (and (== short_name "string_to_float") (>= qualified_index 0)) {
+        set builtin_type (type_unknown_named qualified_name)
+    }
+    if (and (or (== short_name "array_set") (== short_name "array_push")) (>= qualified_index 0)) {
+        set builtin_type (type_unknown_named qualified_name)
+    }
+    if (!= builtin_type.kind TypeKind.TYPE_UNKNOWN) {
+        return builtin_type
+    } else { (print "") }
+    # I retain the mapped helper fallback, then check callback contracts.
+    let mut idx: int = qualified_index
+    if (< idx 0) { set idx (env_lookup symbols (module_qualified_suffix qualified_name)) }
+    if (>= idx 0) {
+        let sym: Symbol = (env_symbol symbols idx)
+        if sym.is_function {
+            if (tc_generic_function parser sym) {
+                return (tc_generic_call parser sym mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
+            }
+            let mut j: int = 0
+            while (< j mqc_node.arg_count) {
+                if (< j (array_length sym.param_types)) {
+                    let expected: NSType = (at sym.param_types j)
+                    # I require the exact qualified binding before applying a scalar or array contract.
+                    let typed_argument: bool = (and (>= qualified_index 0) (or (== expected.kind TypeKind.TYPE_INT) (or (== expected.kind TypeKind.TYPE_ARRAY) (== (type_to_string expected) "u8"))))
+                    let nominal_argument: bool = (or (or (== expected.kind TypeKind.TYPE_FUNCTION) (== expected.kind TypeKind.TYPE_UNION)) (and (== expected.kind TypeKind.TYPE_STRUCT) (not (tc_is_opaque_name parser expected.name))))
+                    if (or typed_argument nominal_argument) {
+                        let argument: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start j))
+                        let mut raw: NSType = (type_void)
+                        if (tc_record_value_context parser argument.node_type expected mqc_node.line) {
+                            set raw (tc_declared_value_context parser argument.node_id argument.node_type expected symbols diags file_name)
                         } else {
-                            set arg_raw2 (check_expr_node parser arg_ref2.node_id arg_ref2.node_type symbols diags file_name)
+                            set raw (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
                         }
-                        let arg_hint2: NSType = (apply_value_type_hint parser arg_ref2.node_id arg_ref2.node_type arg_raw2 param_t)
-                        let arg_t2: NSType = (check_constructor_argument parser arg_ref2.node_id arg_ref2.node_type arg_hint2 param_t symbols diags file_name)
-                        let widens: bool = (and sym.defined (tc_widens_source_argument arg_t2 param_t))
-                        let opaque_param: bool = (tc_is_opaque_name parser param_t.name)
-                        let mut opaque_null: bool = false
-                        if (and opaque_param (== arg_ref2.node_type ParseNodeType.PNODE_NUMBER)) {
-                            let number_arg: ASTNumber = (parser_get_number parser arg_ref2.node_id)
-                            if (== number_arg.value "0") { set opaque_null true } else { (print "") }
-                        } else { (print "") }
-                        if (and (not opaque_null) (not (or widens (types_equal arg_t2 param_t)))) {
-                            let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to '" (+ fn_id_node.name (+ "': expected " (+ (type_to_string param_t) (+ ", got " (type_to_string arg_t2))))))))
-                            let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
-                            (Diagnostics.diag_list_add diags diag)
-                        } else { (print "") }
-                    } else { (print "") }
-                    set j (+ j 1)
-                }
-                return sym.return_type
-            } else {
-                let mut declaration: int = 0
-                while (< declaration parser.functions_count) {
-                    if (== (parser_get_function parser declaration).self_name fn_name) {
-                        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" (+ "I cannot call this lexical function outside its declaration scope: " fn_id_node.name) (Diagnostics.diag_location file_name call_node.line call_node.column)))
-                        break
-                    }
-                    set declaration (+ declaration 1)
-                }
-                return (type_unknown_named fn_name)
-            }
-        }
-    } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_MODULE_QUALIFIED_CALL) {
-        let mqc_node: ASTModuleQualifiedCall = (parser_get_module_qualified_call parser node_id)
-        /* Use function_name which contains full qualified name (Module.function) */
-        let qualified_name: string = (mb_lookup (mb_owner mqc_node.line) mqc_node.function_name)
-        let mut arg_index: int = 0
-        while (< arg_index mqc_node.arg_count) {
-            let arg: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start arg_index))
-            (check_expr_node parser arg.node_id arg.node_type symbols diags file_name)
-            set arg_index (+ arg_index 1)
-        }
-        let qualified_index: int = (env_lookup symbols qualified_name)
-        if (>= qualified_index 0) {
-            let sym: Symbol = (env_symbol symbols qualified_index)
-            if (not sym.is_function) {
-                if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
-                    return (check_callable_value_call parser sym.sym_type.name mqc_node.function_name mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
-                }
-                if (tc_noncallable_value_kind sym.sym_type.kind) {
-                    return (check_noncallable_value_call sym.sym_type mqc_node.function_name mqc_node.line mqc_node.column diags file_name)
-                }
-                return sym.sym_type
-            }
-        }
-        let short_name: string = (module_qualified_suffix qualified_name)
-        /* Allow builtin/mapped helpers for module-qualified calls (e.g., Diagnostics.*) */
-        let mut builtin_type: NSType = (check_builtin_function short_name)
-        if (or (>= (string_stdlib_arity short_name) 0) (and (== short_name "str_trim") (>= qualified_index 0))) {
-            set builtin_type (type_unknown_named qualified_name)
-        }
-        if (and (>= qualified_index 0) (str_starts_with short_name "bstr_")) {
-            set builtin_type (type_unknown_named qualified_name)
-        }
-        if (and (== short_name "string_to_float") (>= qualified_index 0)) {
-            set builtin_type (type_unknown_named qualified_name)
-        }
-        if (and (or (== short_name "array_set") (== short_name "array_push")) (>= qualified_index 0)) {
-            set builtin_type (type_unknown_named qualified_name)
-        }
-        if (!= builtin_type.kind TypeKind.TYPE_UNKNOWN) {
-            return builtin_type
-        } else { (print "") }
-        # I retain the mapped helper fallback, then check callback contracts.
-        let mut idx: int = qualified_index
-        if (< idx 0) { set idx (env_lookup symbols (module_qualified_suffix qualified_name)) }
-        if (>= idx 0) {
-            let sym: Symbol = (env_symbol symbols idx)
-            if sym.is_function {
-                if (tc_generic_function parser sym) {
-                    return (tc_generic_call parser sym mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
-                }
-                let mut j: int = 0
-                while (< j mqc_node.arg_count) {
-                    if (< j (array_length sym.param_types)) {
-                        let expected: NSType = (at sym.param_types j)
-                        # I require the exact qualified binding before applying a scalar or array contract.
-                        let typed_argument: bool = (and (>= qualified_index 0) (or (== expected.kind TypeKind.TYPE_INT) (or (== expected.kind TypeKind.TYPE_ARRAY) (== (type_to_string expected) "u8"))))
-                        let nominal_argument: bool = (or (or (== expected.kind TypeKind.TYPE_FUNCTION) (== expected.kind TypeKind.TYPE_UNION)) (and (== expected.kind TypeKind.TYPE_STRUCT) (not (tc_is_opaque_name parser expected.name))))
-                        if (or typed_argument nominal_argument) {
-                            let argument: ASTStmtRef = (parser_get_call_arg parser (+ mqc_node.arg_start j))
-                            let mut raw: NSType = (type_void)
-                            if (tc_record_value_context parser argument.node_type expected mqc_node.line) {
-                                set raw (tc_declared_value_context parser argument.node_id argument.node_type expected symbols diags file_name)
-                            } else {
-                                set raw (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
-                            }
-                            let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
-                            let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
-                            let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
-                            if (not (or widens (types_equal actual expected))) {
-                                let message: string = (+ "I require the declared qualified argument type: expected " (+ (type_to_string expected) (+ ", got " (type_to_string actual))))
-                                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
-                            }
+                        let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
+                        let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
+                        let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
+                        if (not (or widens (types_equal actual expected))) {
+                            let message: string = (+ "I require the declared qualified argument type: expected " (+ (type_to_string expected) (+ ", got " (type_to_string actual))))
+                            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
                         }
                     }
-                    set j (+ j 1)
                 }
-                return sym.return_type
-            } else {
-                if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
-                    return (check_callable_value_call parser sym.sym_type.name mqc_node.function_name mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
-                }
-                return sym.sym_type
+                set j (+ j 1)
             }
+            return sym.return_type
         } else {
-            return (type_unknown_named qualified_name)
+            if (== sym.sym_type.kind TypeKind.TYPE_FUNCTION) {
+                return (check_callable_value_call parser sym.sym_type.name mqc_node.function_name mqc_node.arg_start mqc_node.arg_count mqc_node.line mqc_node.column symbols diags file_name)
+            }
+            return sym.sym_type
         }
-    } else { (print "") }
-    if (== node_type ParseNodeType.PNODE_FIELD_ACCESS) {
-        let fa: ASTFieldAccess = (parser_get_field_access parser node_id)
-        if (== fa.object_type ParseNodeType.PNODE_IDENTIFIER) {
-            let receiver: ASTIdentifier = (parser_get_identifier parser fa.object)
-            if (< (env_lookup symbols (tc_bound_name receiver.name receiver.line symbols)) 0) {
-                let qualified: string = (+ receiver.name (+ "." fa.field_name))
-                let resolved: string = (mb_lookup (mb_owner fa.line) qualified)
-                if (!= resolved qualified) {
-                    let value: OptionType = (env_get_type symbols resolved)
-                    if value.has_value { return value.value }
-                }
-                let mut enum_index: int = 0
-                while (< enum_index (parser_get_enum_count parser)) {
-                    let definition: ASTEnum = (parser_get_enum parser enum_index)
-                    if (== definition.name (tc_enum_name receiver.name receiver.line)) {
-                        if (resource_name_in definition.variant_names fa.field_name) {
-                            return (type_from_string_with_parser parser definition.name)
-                        }
-                        (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I cannot find this member in the declared enum." (Diagnostics.diag_location file_name fa.line fa.column)))
-                        return (type_unknown_named "enum member")
+    } else {
+        return (type_unknown_named qualified_name)
+    }
+}
+
+fn check_field_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    let fa: ASTFieldAccess = (parser_get_field_access parser node_id)
+    if (== fa.object_type ParseNodeType.PNODE_IDENTIFIER) {
+        let receiver: ASTIdentifier = (parser_get_identifier parser fa.object)
+        if (< (env_lookup symbols (tc_bound_name receiver.name receiver.line symbols)) 0) {
+            let qualified: string = (+ receiver.name (+ "." fa.field_name))
+            let resolved: string = (mb_lookup (mb_owner fa.line) qualified)
+            if (!= resolved qualified) {
+                let value: OptionType = (env_get_type symbols resolved)
+                if value.has_value { return value.value }
+            }
+            let mut enum_index: int = 0
+            while (< enum_index (parser_get_enum_count parser)) {
+                let definition: ASTEnum = (parser_get_enum parser enum_index)
+                if (== definition.name (tc_enum_name receiver.name receiver.line)) {
+                    if (resource_name_in definition.variant_names fa.field_name) {
+                        return (type_from_string_with_parser parser definition.name)
                     }
-                    set enum_index (+ enum_index 1)
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I cannot find this member in the declared enum." (Diagnostics.diag_location file_name fa.line fa.column)))
+                    return (type_unknown_named "enum member")
                 }
+                set enum_index (+ enum_index 1)
             }
         }
-        let obj_t: NSType = (check_expr_node parser fa.object fa.object_type symbols diags file_name)
-        if (== obj_t.kind TypeKind.TYPE_STRUCT) {
-            let private_record: string = (nb_private_field_record obj_t.name fa.line)
-            if (!= private_record "") {
-                let message: string = (+ "I cannot read fields of private record '" (+ private_record "'."))
-                (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E009" message (Diagnostics.diag_location file_name fa.line fa.column)))
-                return (type_unknown_named obj_t.name)
-            }
-            let field_t: NSType = (lookup_field_type parser obj_t.name fa.field_name)
-            if (== field_t.kind TypeKind.TYPE_UNKNOWN) {
-                return (check_variant_field_type parser obj_t.name fa.field_name obj_t.element_type_name)
-            }
-            return (type_from_string_with_parser parser (type_to_string field_t))
+    }
+    let obj_t: NSType = (check_expr_node parser fa.object fa.object_type symbols diags file_name)
+    if (== obj_t.kind TypeKind.TYPE_STRUCT) {
+        let private_record: string = (nb_private_field_record obj_t.name fa.line)
+        if (!= private_record "") {
+            let message: string = (+ "I cannot read fields of private record '" (+ private_record "'."))
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E009" message (Diagnostics.diag_location file_name fa.line fa.column)))
+            return (type_unknown_named obj_t.name)
+        }
+        let field_t: NSType = (lookup_field_type parser obj_t.name fa.field_name)
+        if (== field_t.kind TypeKind.TYPE_UNKNOWN) {
+            return (check_variant_field_type parser obj_t.name fa.field_name obj_t.element_type_name)
+        }
+        return (type_from_string_with_parser parser (type_to_string field_t))
+    } else {
+        if (== obj_t.kind TypeKind.TYPE_UNION) {
+            return (lookup_field_type parser obj_t.name fa.field_name)
         } else {
-            if (== obj_t.kind TypeKind.TYPE_UNION) {
-                return (lookup_field_type parser obj_t.name fa.field_name)
-            } else {
-                return (type_unknown_named "field_access")
-            }
+            return (type_unknown_named "field_access")
         }
-    } else { (print "") }
+    }
+}
+
+fn check_other_expression(parser: Parser, node_id: int, node_type: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     if (== node_type ParseNodeType.PNODE_ARRAY_LITERAL) {
         let arr: ASTArrayLiteral = (parser_get_array_literal parser node_id)
         if (and (== arr.element_count 0) (== arr.element_type "")) {
@@ -6842,7 +6822,56 @@ fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: Symbol
     return (type_unknown_named "expr")
 }
 
-shadow check_expr_node {
+# I dispatch before allocating the native scratch space for an expression kind.
+fn check_expr_node(parser: Parser, node_id: int, node_type: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    if (== node_type ParseNodeType.PNODE_EFFECT_OP) { return (tc_effect_perform parser (at parser.performs node_id) symbols diags file_name) }
+    if (== node_type ParseNodeType.PNODE_HANDLE_EXPR) { return (tc_effect_handle parser (at parser.handlers node_id) symbols diags file_name) }
+    if (== node_type ParseNodeType.PNODE_BLOCK) {
+        let expected: NSType = (type_from_string_with_parser parser tc_enclosing_return)
+        let checked: CheckedBlock = (check_block_value parser node_id symbols expected diags file_name tc_enclosing_function)
+        return checked.value_type
+    }
+    if (== node_type ParseNodeType.PNODE_NUMBER) { return (type_int) }
+    if (== node_type ParseNodeType.PNODE_STRING) { return (type_string) }
+    if (== node_type ParseNodeType.PNODE_BOOL) { return (type_bool) }
+    if (== node_type ParseNodeType.PNODE_FLOAT) { return (type_float) }
+    if (== node_type ParseNodeType.PNODE_IDENTIFIER) {
+        let id_node: ASTIdentifier = (parser_get_identifier parser node_id)
+        (check_lambda_creation parser id_node symbols diags file_name)
+        let lookup: OptionType = (env_get_type symbols (tc_bound_name id_node.name id_node.line symbols))
+        if lookup.has_value { return lookup.value }
+        if (!= (mb_header_value id_node.name) "") { return (type_int) }
+        let builtin: NSType = (check_builtin_function id_node.name)
+        let named_type: bool = (or (is_enum_name parser id_node.name) (is_union_name parser id_node.name))
+        if (and (not named_type) (== builtin.kind TypeKind.TYPE_UNKNOWN)) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" (+ "I cannot find this name in the current scope: " id_node.name) (Diagnostics.diag_location file_name id_node.line id_node.column)))
+        }
+        return (type_unknown_named id_node.name)
+    }
+    if (== node_type ParseNodeType.PNODE_BINARY_OP) { return (check_binary_expression parser node_id symbols diags file_name) }
+    if (== node_type ParseNodeType.PNODE_CALL) { return (check_call_expression parser node_id symbols diags file_name) }
+    if (== node_type ParseNodeType.PNODE_MODULE_QUALIFIED_CALL) { return (check_qualified_call_expression parser node_id symbols diags file_name) }
+    if (== node_type ParseNodeType.PNODE_FIELD_ACCESS) { return (check_field_expression parser node_id symbols diags file_name) }
+    return (check_other_expression parser node_id node_type symbols diags file_name)
+}
+
+shadow check_field_expression {
+    let parser: Parser = (resource_test_parser "struct Entry{value:int} fn get(item:Entry)->int{return item.value}")
+    let symbol: Symbol = (symbol_new "item" (type_from_string "Entry") false false 0 [] (type_void))
+    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    assert (== (check_field_expression parser 0 (env_scope [symbol]) diags "field.nano").kind TypeKind.TYPE_INT)
+    assert (== (list_CompilerDiagnostic_length diags) 0)
+}
+
+shadow check_other_expression {
+    let parser: Parser = (resource_test_parser "fn f()->array<int>{return [1,2]}")
+    let diags: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+    let result: NSType = (check_other_expression parser 0 ParseNodeType.PNODE_ARRAY_LITERAL (env_scope []) diags "array.nano")
+    assert (== result.kind TypeKind.TYPE_ARRAY)
+    assert (== result.element_type_kind TypeKind.TYPE_INT)
+}
+
+shadow check_binary_expression {
     for source in ["fn f(values:array<float>)->array<float>{return (- values)}", "fn f()->array<float>{return (- [1.5])}", "fn f(values:array<int>)->array<int>{return -values}"] {
         let parsed: Parser = (resource_test_parser source)
         assert (not parsed.has_error)
@@ -6858,7 +6887,9 @@ shadow check_expr_node {
     let negation_diag: CompilerDiagnostic = (list_CompilerDiagnostic_get negation_check.diagnostics 0)
     assert (== negation_diag.code "E0011")
     assert (== negation_diag.message "I require a numeric scalar, an enum, or a flat int or float array for unary negation.")
+}
 
+shadow check_call_expression {
     let math: Parser = (resource_test_parser "fn power()->float{return (pow (sqrt 4.0) 3.0)}")
     assert (not math.has_error)
     assert (not (typecheck_phase math "math.nano").had_error)
@@ -6902,7 +6933,9 @@ shadow check_expr_node {
     assert (typecheck_phase wrong_fill "record-arrays.nano").had_error
     let wrong_slice: Parser = (resource_test_parser "struct First { value: int } struct Second { value: int } fn f(values: array<Second>) -> int { let sliced: array<First> = (array_slice values 0 1) return 0 }")
     assert (typecheck_phase wrong_slice "record-arrays.nano").had_error
+}
 
+shadow check_qualified_call_expression {
     # I check record identity on qualified calls before either backend sees them.
     let nominal_parser: Parser = (resource_test_parser "fn main()->int{return (lib.accept value)}")
     let nominal_return: ASTReturn = (parser_get_return nominal_parser 0)
@@ -6928,7 +6961,9 @@ shadow check_expr_node {
     assert (== (list_CompilerDiagnostic_length qualified_argument_diags) 1)
     let _: NSType = (check_expr_node nominal_parser nominal_return.value nominal_return.value_type (env_scope [qualified_array, byte_array]) qualified_argument_diags "qualified.nano")
     assert (== (list_CompilerDiagnostic_length qualified_argument_diags) 2)
+}
 
+shadow check_expr_node {
     (mb_reset [1])
     (mb_add 0 "chosen" "owned_flag")
     (mb_add 0 "lib.flag" "owned_flag")
