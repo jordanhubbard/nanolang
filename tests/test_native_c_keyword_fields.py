@@ -42,6 +42,7 @@ VM_PARITY = {
         'shapes: [[Shape.Empty, Shape.Small { volatile: 10 }]] }\n'
         'RecordArrays { points: [], shapes: [] }\n'
         'RecordBatch.Items { records: [Choice.Some { item: 8 }, Choice.Some { item: 11 }] }\n'
+        'RecordBatch.Items { records: [Choice.Some { item: 11 }, Choice.Some { item: 8 }] }\n'
     ),
 }
 KEYWORD_FIELDS = ('default', 'static', 'signed', 'volatile', 'register', 'unsigned',
