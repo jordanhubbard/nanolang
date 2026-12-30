@@ -258,8 +258,8 @@ wait_for_release_pr_checks() {
     local pr_url=$1
     local required_contexts=${2:-}
     local default_wait=1800
-    # The #1053 producer can take 730 minutes before the verdict is
-    # created: classifier (5), image (35), two bootstrap stages (270
+    # The #1053 producer can take 745 minutes before the verdict is
+    # created: classifier (20), image (35), two bootstrap stages (270
     # each), and parallel unit shards (150). Allow queue time as well.
     if grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
         default_wait=50400
@@ -303,15 +303,25 @@ wait_for_release_pr_checks() {
 # GitHub accepts a skipped required check for merge. I require the CI
 # sanitizer verdict to finish successfully when it is a live requirement.
 verify_required_sanitizer_verdict() {
-    local pr_url=$1 required_contexts=$2 verdict
+    local pr_url=$1 required_contexts=$2 release_head=$3 verdict
     if ! grep -Fxq 'Memory Sanitizers' <<< "$required_contexts"; then
         return 0
     fi
-    verdict=$(gh pr view "$pr_url" --json statusCheckRollup --jq '
-        .statusCheckRollup
-        | map(select(.name == "Memory Sanitizers" and .workflowName == "CI"))
-        | .[].conclusion') || return 1
-    [[ "$verdict" == SUCCESS ]]
+    verdict=$(gh pr view "$pr_url" --json headRefOid,statusCheckRollup --jq '
+        .headRefOid,
+        (.statusCheckRollup[]
+         | select(.name == "Memory Sanitizers" and .workflowName == "CI")
+         | [.status, .conclusion] | join(" "))') || return 1
+    [[ "$verdict" == "$release_head"$'\nCOMPLETED SUCCESS' ]]
+}
+
+merge_checked_release_pr() {
+    local pr_url=$1 required_contexts=$2 release_head=$3
+    verify_required_sanitizer_verdict "$pr_url" "$required_contexts" "$release_head" \
+        || error "I require a successful Memory Sanitizers verdict from CI for $release_head on $pr_url."
+
+    info "Merging release PR..."
+    gh pr merge "$pr_url" --squash --delete-branch --match-head-commit "$release_head"
 }
 
 # The local release test gate. I default to `test-quick`: the same suite CI
@@ -422,6 +432,8 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     info "Syncing with origin before creating the release PR..."
     git pull --rebase origin main
     git switch -c "$release_branch"
+    local release_head
+    release_head=$(git rev-parse HEAD)
 
     info "Pushing $release_branch..."
     git push --set-upstream origin "$release_branch"
@@ -450,11 +462,7 @@ Co-authored-by: factory-droid[bot] <138933559+factory-droid[bot]@users.noreply.g
     else
         gh pr checks "$pr_url" --watch --fail-fast
     fi
-    verify_required_sanitizer_verdict "$pr_url" "$required_contexts" \
-        || error "I require a successful Memory Sanitizers verdict from CI on $pr_url."
-
-    info "Merging release PR..."
-    gh pr merge "$pr_url" --squash --delete-branch
+    merge_checked_release_pr "$pr_url" "$required_contexts" "$release_head"
 
     # I qualify and tag the exact commit GitHub landed for this release PR.
     local candidate
