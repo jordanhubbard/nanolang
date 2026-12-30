@@ -142,7 +142,7 @@ class NativeCKeywordFields(unittest.TestCase):
         self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
         vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
         native = self.run_checked([binary], timeout=10)
-        self.assertEqual(vm.stdout, '22\n8\n9\n9\n')
+        self.assertEqual(vm.stdout, '32\n21\n9\n9\n')
         self.assertEqual(native.stdout, vm.stdout)
 
 

@@ -1,10 +1,12 @@
 struct Box {
     default: int,
-    extra: int
+    __nl_kw_default: int,
+    nl_kw_default: int,
+    nano_cb_0_field_default: int
 }
 
 union Score {
-    Points { volatile: int },
+    Points { volatile: int, __nl_kw_volatile: int },
     Bonus { register: int }
 }
 
@@ -13,23 +15,27 @@ let __nl_kw_unsigned: int = 5
 fn total(static: Box, signed: int, __nl_kw_signed: int) -> int {
     let mut unsigned: int = signed
     set unsigned (+ unsigned __nl_kw_signed)
-    return (+ (+ static.default static.extra) (+ unsigned __nl_kw_unsigned))
+    let record_total = (+ (+ static.default static.__nl_kw_default)
+                          (+ static.nl_kw_default static.nano_cb_0_field_default))
+    return (+ record_total (+ unsigned __nl_kw_unsigned))
 }
 
 shadow total {
-    assert (== (total Box { default: 2, extra: 3 } 5 7) 22)
+    assert (== (total Box {
+        default: 2, __nl_kw_default: 3, nl_kw_default: 4, nano_cb_0_field_default: 6
+    } 5 7) 32)
 }
 
 fn read_score(switch: Score) -> int {
     match switch {
-        Points(auto) if (> auto.volatile 0) => { return auto.volatile }
+        Points(auto) if (> auto.volatile 0) => { return (+ auto.volatile auto.__nl_kw_volatile) }
         _ => { return 0 }
     }
 }
 
 shadow read_score {
-    assert (== (read_score Score.Points { volatile: 8 }) 8)
-    assert (== (read_score Score.Points { volatile: -1 }) 0)
+    assert (== (read_score Score.Points { volatile: 8, __nl_kw_volatile: 13 }) 21)
+    assert (== (read_score Score.Points { volatile: -1, __nl_kw_volatile: 13 }) 0)
     assert (== (read_score Score.Bonus { register: 9 }) 0)
 }
 
@@ -41,13 +47,15 @@ fn read_bonus(switch: Score) -> int {
 }
 
 shadow read_bonus {
-    assert (== (read_bonus Score.Points { volatile: 8 }) 8)
+    assert (== (read_bonus Score.Points { volatile: 8, __nl_kw_volatile: 13 }) 8)
     assert (== (read_bonus Score.Bonus { register: 9 }) 9)
 }
 
 fn main() -> int {
-    let signed: Box = Box { default: 2, extra: 3 }
-    let typedef: Score = Score.Points { volatile: 8 }
+    let signed: Box = Box {
+        default: 2, __nl_kw_default: 3, nl_kw_default: 4, nano_cb_0_field_default: 6
+    }
+    let typedef: Score = Score.Points { volatile: 8, __nl_kw_volatile: 13 }
     let short: Score = Score.Bonus { register: 9 }
     let inline: int = match short {
         Points(goto) => goto.volatile

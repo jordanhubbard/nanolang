@@ -96,6 +96,14 @@ static const char *cb_local_name(CBCtx *c, const char *name) {
     return "";
 }
 
+/* I place C-keyword fields in a namespace absent from source spellings. */
+static void emit_field_name(CBCtx *c, const char *name) {
+    if (nl_native_c_field_name(name) != name) {
+        fprintf(c->out, "%sfield_", c->prefix);
+    }
+    fputs(name, c->out);
+}
+
 /* Retained type metadata can contain unsupported values below a nominal/callable shell. */
 static bool cb_type_has_kind(const TypeInfo *type, Type kind, unsigned depth);
 static bool cb_signature_has_kind(const FunctionSignature *sig, Type kind, unsigned depth) {
@@ -1525,8 +1533,9 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
                 fprintf(c->out, ", .as.%s = {", variant_name);
                 for (int i = 0; i < node->as.struct_literal.field_count; i++) {
                     if (i > 0) fputs(", ", c->out);
-                    fprintf(c->out, ".%s = ",
-                            nl_native_c_field_name(node->as.struct_literal.field_names[i]));
+                    fputc('.', c->out);
+                    emit_field_name(c, node->as.struct_literal.field_names[i]);
+                    fputs(" = ", c->out);
                     if (emit_expr(c, node->as.struct_literal.field_values[i])) return -1;
                 }
                 fputc('}', c->out);
@@ -1540,8 +1549,9 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
         fprintf(c->out, "(NanoStruct_%s){", node->as.struct_literal.struct_name);
         for (int i = 0; i < node->as.struct_literal.field_count; i++) {
             if (i > 0) fputs(", ", c->out);
-            fprintf(c->out, ".%s = ",
-                    nl_native_c_field_name(node->as.struct_literal.field_names[i]));
+            fputc('.', c->out);
+            emit_field_name(c, node->as.struct_literal.field_names[i]);
+            fputs(" = ", c->out);
             if (emit_expr(c, node->as.struct_literal.field_values[i])) return -1;
         }
         fputc('}', c->out);
@@ -1559,7 +1569,8 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
             return 0;
         }
         if (emit_expr(c, node->as.field_access.object)) return -1;
-        fprintf(c->out, ".%s", nl_native_c_field_name(node->as.field_access.field_name));
+        fputc('.', c->out);
+        emit_field_name(c, node->as.field_access.field_name);
         return 0;
     }
 
@@ -1575,8 +1586,9 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
                     node->as.union_construct.variant_name);
             for (int i = 0; i < node->as.union_construct.field_count; i++) {
                 if (i > 0) fputs(", ", c->out);
-                fprintf(c->out, ".%s = ",
-                        nl_native_c_field_name(node->as.union_construct.field_names[i]));
+                fputc('.', c->out);
+                emit_field_name(c, node->as.union_construct.field_names[i]);
+                fputs(" = ", c->out);
                 if (emit_expr(c, node->as.union_construct.field_values[i]))
                     return -1;
             }
@@ -2085,15 +2097,15 @@ static void emit_struct_def(CBCtx *c, ASTNode *node) {
     fprintf(c->out, "typedef struct {\n");
     for (int i = 0; i < node->as.struct_def.field_count; i++) {
         Type ft = node->as.struct_def.field_types[i];
-        const char *fname = nl_native_c_field_name(node->as.struct_def.field_names[i]);
         fputs("  ", c->out);
         if (ft == TYPE_STRUCT && node->as.struct_def.field_type_names &&
             node->as.struct_def.field_type_names[i]) {
-            fprintf(c->out, "NanoStruct_%s %s;\n",
-                    node->as.struct_def.field_type_names[i], fname);
+            fprintf(c->out, "NanoStruct_%s ", node->as.struct_def.field_type_names[i]);
         } else {
-            fprintf(c->out, "%s %s;\n", c_type(c, ft), fname);
+            fprintf(c->out, "%s ", c_type(c, ft));
         }
+        emit_field_name(c, node->as.struct_def.field_names[i]);
+        fputs(";\n", c->out);
     }
     fprintf(c->out, "} NanoStruct_%s;\n\n", node->as.struct_def.name);
 }
@@ -2131,8 +2143,9 @@ static void emit_union_def(CBCtx *c, ASTNode *node) {
         fprintf(c->out, "typedef struct {\n");
         for (int f = 0; f < fc; f++) {
             Type ft = node->as.union_def.variant_field_types[v][f];
-            const char *field = nl_native_c_field_name(node->as.union_def.variant_field_names[v][f]);
-            fprintf(c->out, "  %s %s;\n", c_type(c, ft), field);
+            fprintf(c->out, "  %s ", c_type(c, ft));
+            emit_field_name(c, node->as.union_def.variant_field_names[v][f]);
+            fputs(";\n", c->out);
         }
         fprintf(c->out, "} %spayload_%d_%d;\n\n", c->prefix, declaration_index, variant_index);
     }
