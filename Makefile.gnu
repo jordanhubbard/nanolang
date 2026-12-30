@@ -8736,3 +8736,9 @@ test-units: test-parser-spread-ownership
 test-units: test-release-scope
 test-release-scope:
 	@$(TIMEOUT_CMD) python3 -m unittest tests.test_release_scope tests.test_check_markdown_links tests.test_document_pair
+
+.PHONY: test-nvm2c-opaque-null
+test-nvm2c-opaque-null: nanoisa_dump nano_vm nvm2c
+	CC="$(CC)" python3 -m unittest -v tests.test_nvm2c_opaque_null
+
+test-units: test-nvm2c-opaque-null
