@@ -5359,3 +5359,4 @@ landed release commit (#1750).
 - [2026-12-30T01:19:46Z] I restore strict native emitter builds, unsafe extern diagnostics, and private record-map allocation refusals for PR #1893. (task:01a2c47b, by:Software Engineer/software_engineer)
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 - [2026-12-30T00:06:21Z] I restore strict native compilation, pinned extern diagnostics, and record-map allocation refusal diagnostics for PR #1893. (task:01a2c43e, by:Software Engineer/software_engineer)
+- [2026-12-30T04:21:05Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c43e, by:Software Engineer/software_engineer)
