@@ -5360,3 +5360,4 @@ landed release commit (#1750).
 - [2026-12-30T01:56:23Z] I give my C seed globals private storage names so SDL headers and NanoLang bindings compile together. (task:01a2c4a5, by:Software Engineer/software_engineer)
 
 - [2026-12-30T05:58:54Z] I add Windows process transports and termination checks for isolated FFI, the VM daemon, and service shadows. (task:01a28e1e, by:Software Engineer/software_engineer)
+- [2026-12-30T06:33:29Z] I preserve my Windows service-shadow timeout after terminating the worker's Job Object. (task:01a28e1e, by:Software Engineer/software_engineer)

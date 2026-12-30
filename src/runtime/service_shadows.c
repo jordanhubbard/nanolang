@@ -297,7 +297,13 @@ static NlServiceShadowReport run_shadows(const NlServiceShadow *suite, size_t co
     /* I remove descendants on successful completion as well as failure. */
     bool kill_failed = kill(-child, SIGKILL) != 0 && errno != ESRCH;
     if (waited != child && waited >= 0) {
+#ifdef _WIN32
+        /* My job includes the worker. TerminateProcess can report access
+         * denied once TerminateJobObject has terminated it. */
+        if (kill_failed) (void)kill(child, SIGKILL);
+#else
         if (kill(child, SIGKILL) && errno != ESRCH) kill_failed = true;
+#endif
         struct timespec cleanup;
         if (clock_gettime(CLOCK_MONOTONIC, &cleanup)) clock_failed = true;
         else for (;;) {

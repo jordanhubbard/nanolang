@@ -698,6 +698,7 @@ checks in that gate.
   - [ ] I start my isolated FFI worker as a Windows process and bound its request and reply transport.
   - [ ] I reap my isolated worker at VM destruction, including repeated standalone execution.
   - [ ] I qualify my Windows daemon endpoint and supervise my service shadows in an owned child.
+  - [ ] I preserve the service-shadow timeout result after terminating my Windows job. In [run 52691205604](https://github.com/jordanhubbard/nanolang/actions/runs/52691205604), my second termination request reported a cleanup failure after the job had already terminated the worker.
   - [ ] I document my transports and test termination and recovery on `windows-11-arm`.
 
 ## My patch release publication handoff (#1280)
