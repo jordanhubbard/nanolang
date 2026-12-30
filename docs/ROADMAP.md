@@ -106,6 +106,14 @@ record the artifact identities and the GA Debian quickstart.
 - [x] I put my checked-array fixture's extern calls inside explicit foreign boundaries. My C seed reproduces the original E037 diagnostics and all five existing checked-array methods pass after the repair.
 - [ ] I verify the corrected hosted retirement and record-map qualification legs at the integrated revision.
 
+## My integration qualification for PR #1893 ([#1894](https://github.com/jordanhubbard/nanolang/issues/1894))
+
+- [x] I compile NanoISA native output with strict Clang warnings when a program prints without displaying record floats. All 12 C-seed native shadow-emitter tests pass with Clang on Linux x64.
+- [x] I keep the pinned #1251 unsafe-extern refusal and the current E037 diagnostic identifier. All 42 pinned bytecode shadow methods and both current C-seed extern context methods pass on Linux x64.
+- [x] I report private native record-map allocation refusals and verify cleanup and retry at all 203 compiler allocation positions on Linux x64.
+- [ ] I verify the hosted NanoVirt extern, Darwin emitter and record-map qualification on the integrated PR head. I track the independent Darwin emitter shadow deadline under #1298.
+- [ ] I verify the required x64 build and strict examples and confirm that PR #1893 merges.
+
 ## My paired One IR compiler-contracts fixtures ([#1870](https://github.com/jordanhubbard/nanolang/issues/1870))
 
 - [x] I restore the artifact-string lifetime assertions with an explicit unsafe `file_write` boundary. My shadow, VM and native runs pass on Ubuntu x64.
