@@ -4514,8 +4514,11 @@ failed:
  * line. This is compatibility selection, not executable authentication. */
 static bool module_assembler_version_supported(const char *version) {
     static const char prefix[] = "GNU assembler (";
+    static const char retained_capture_r1[] =
+        "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210\n";
     static const char *versions[] = {" 2.40", " 2.42"};
     if (!version || strncmp(version, prefix, sizeof(prefix) - 1)) return false;
+    if (!strncmp(version, retained_capture_r1, sizeof(retained_capture_r1) - 1)) return true;
     const char *end = strchr(version, '\n');
     if (!end) return false;
     for (size_t i = 0; i < sizeof(versions) / sizeof(versions[0]); i++) {
