@@ -71,6 +71,9 @@ class ShardTests(unittest.TestCase):
         weights = shard.load_weights(shard.DEFAULT_WEIGHTS)
         shards, loads = shard.plan(deps, "test-units", 6, weights)
         self.assertEqual(sorted(n for s in shards for n in s), sorted(names))
+        for target in names:
+            with self.subTest(target=target):
+                self.assertFalse(shard.closure(deps, target) & {"build", ".stage2.built"})
         biggest = max(sum(shard.estimate(n, weights) for n in g) for g in shard.groups(deps, "test-units"))
         self.assertLessEqual(max(loads) - min(loads), biggest)
 
