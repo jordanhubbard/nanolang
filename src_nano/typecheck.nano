@@ -705,10 +705,7 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
             }
             set i (+ i 1)
         }
-    }
-    if (== node_type ParseNodeType.PNODE_FIELD_ACCESS) {
-        let field: ASTFieldAccess = (parser_get_field_access parser node_id)
-        let owner: string = (resource_value_type parser field.object field.object_type states)
+        let base: string = (base_type_name owner)
         let mut ui: int = 0
         while (< ui (parser_get_union_count parser)) {
             let def: ASTUnion = (parser_get_union parser ui)
@@ -716,7 +713,7 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
             let mut variant: int = 0
             while (< variant def.variant_count) {
                 let count: int = (at def.variant_field_counts variant)
-                if (== (base_type_name owner) (resource_variant_key ui variant)) {
+                if (== base (resource_variant_key ui variant)) {
                     let mut f: int = 0
                     while (< f count) {
                         if (== field.field_name (at def.variant_field_names (+ offset f))) {
@@ -736,10 +733,11 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
         let id: ASTIdentifier = (parser_get_identifier parser node_id)
         let index: int = (resource_find states id.name)
         if (>= index 0) { let state: ResourceState = (at states index) return state.type_name }
+        let target: string = (mb_lookup (mb_owner id.line) id.name)
         let mut fi: int = 0
         while (< fi (parser_get_function_count parser)) {
             let func: ASTFunction = (parser_get_function parser fi)
-            if (== func.name (mb_lookup (mb_owner id.line) id.name)) {
+            if (== func.name target) {
                 let mut signature: string = "fn("
                 let mut pi: int = 0
                 while (< pi func.param_count) {
@@ -786,10 +784,11 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
         }
         if (== call.function_type ParseNodeType.PNODE_IDENTIFIER) {
             let id: ASTIdentifier = (parser_get_identifier parser call.function)
+            let target: string = (mb_lookup (mb_owner id.line) id.name)
             let mut i: int = 0
             while (< i (parser_get_function_count parser)) {
                 let func: ASTFunction = (parser_get_function parser i)
-                if (== func.name (mb_lookup (mb_owner id.line) id.name)) { return (resource_type_identity parser func.return_type func.line) }
+                if (== func.name target) { return (resource_type_identity parser func.return_type func.line) }
                 set i (+ i 1)
             }
         }
@@ -805,9 +804,17 @@ shadow resource_value_type {
     let plain: array<ResourceState> = [ResourceState { role: 0, held_places: [], name: "payload", type_name: "#variant:0:0<int>", moved: false, line: 1, column: 1 }]
     assert (== (resource_value_type parser ret.value ret.value_type owned) "#record:0")
     assert (== (resource_value_type parser ret.value ret.value_type plain) "int")
-    let callbacks: Parser = (resource_test_parser "fn make() -> int { return 7 } fn main() -> int { let factory = make return 0 }")
+    let nested: Parser = (resource_test_parser "resource struct Handle { fd: int } union Box<T> { Some { value: T } } fn probe() -> int { return payload.value.fd }")
+    let access: ASTReturn = (parser_get_return nested 0)
+    assert (== (resource_value_type nested access.value access.value_type owned) "int")
+    assert (== (resource_value_type nested access.value access.value_type plain) "")
+    let callbacks: Parser = (resource_test_parser "fn make() -> int { return 7 } fn main() -> int { let factory = alias return 0 }")
     let binding: ASTLet = (parser_get_let callbacks 0)
+    (mb_reset [1])
+    (mb_add 0 "alias" "make")
     assert (== (resource_value_type callbacks binding.value binding.value_type []) "fn()->int")
+    (mb_reset [])
+    assert (== (resource_value_type callbacks binding.value binding.value_type []) "")
 }
 
 # I keep evaluated argument owners in the same immutable snapshots as locals.

@@ -427,3 +427,46 @@ all 1,332 selected shadows. My seed-derived native compiler passes the
 original symbol-scoping and top-level-constant fixtures and rejects a
 reference to an exited binding with the same E0011 and prior output as the
 baseline compiler.
+
+## My paired replay on 75a6708d5e42
+
+I check both Source 869 ZIP digests and member CRCs from
+[run 52612764853](https://github.com/jordanhubbard/nanolang/actions/runs/52612764853).
+I rehash all five retained bootstrap products per host, the recorded
+compiler providers and all eight JUnit reports. Each report retains the
+original 237 ordered case identities, zero skips and the 120-second compile
+and 60-second execution limits. I verify 17 bootstrap log digests per host
+and all eight passing counterpart reports.
+
+| Host | Source 869 ZIP SHA-256 |
+| --- | --- |
+| [Ubuntu 24.04](https://github.com/jordanhubbard/nanolang/actions/runs/52612764853/artifacts/18188241646) | `2be49b0ff41ddea0342c5717fa2e2a58c9ea46bd45a9821223c193a4678b0e1e` |
+| [Darwin, Xcode 27](https://github.com/jordanhubbard/nanolang/actions/runs/52612764853/artifacts/18193220569) | `0940b3c8e223e54aad1de863a843167a243c949cd03e712bf04236ba44d85670` |
+
+Each C route has 226 passes and 11 verified refusals. Each fresh stage has
+224 passes, one verified refusal and the same 12 unexpected failures in the
+same order as my replay at `44af18573024`. Both corpus steps fail.
+The resource CLI passes its separate gate at the extended budget and
+reaches the original compile deadline in each of the four stage reports.
+
+## My resource value type lookups
+
+My ownership checker resolves a field receiver once before checking record
+and union fields. It resolves a module-bound function spelling once before
+scanning declarations. My Linux NanoVirt seed executes 1,332 shadows.
+The resource value type shadow checks a union payload, a nested record
+field, an absent field, a bound function alias and its unbound spelling.
+
+My original resource checker fixture and its three companion inputs match
+Source 869. Both C routes compile it within 120 seconds and pass its four
+CLI cases within the 60-second execution budget. I observe statuses
+`2/0/1/2`, including the original live-resource diagnostic for the
+ownership refusal.
+
+My seed-derived Clang 21 compiler emits a verified module for the valid
+ownership fixture. NanoVM returns 7. The compiler refuses the unconsumed
+resource fixture with E0036 and preserves that module byte for byte.
+Both the previous and corrected seed-derived Clang 21 `-O0` diagnostic
+drivers reach the 120-second deadline in NSType checking on the original
+CLI source and preserve prior output. I still require passing installed
+stages at the corpus deadline.
