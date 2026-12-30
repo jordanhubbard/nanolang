@@ -4165,27 +4165,39 @@ static void emit_effect_top(Nvm2cBuf *b, const Nvm2cStack *st,
     else nvm2c_printf(b, "    %s = 0;\n", destination);
 }
 
-/* I publish only live operand slots, not stale high-water temporaries. Caller
- * snapshots stay registered while callees run; mutable aggregates are traced
- * from their current contents at collection time. */
+static int is_root_kind(uint8_t kind) {
+    return kind != NVM2C_VK_INT && kind != NVM2C_VK_UNK &&
+           kind != NVM2C_VK_BOOL && kind != NVM2C_VK_FLOAT;
+}
+
+/* I register stable local addresses once after parameter and effect binding.
+ * The collector follows the current values, including after a tail restart. */
+static void emit_local_roots(Nvm2cBuf *b, const NvmFunctionEntry *fn,
+                             const uint8_t *kinds, uint32_t idx) {
+    if (fn->upvalue_count) nvm2c_puts(b, "    nroots.environment = nenv;\n");
+    unsigned count = 0;
+    for (uint16_t i = 0; i < fn->local_count; ++i) {
+        uint8_t kind = fn_local_kind(b, kinds, idx, i);
+        if (!is_root_kind(kind)) continue;
+        if (count++ == 0) nvm2c_puts(b, "    const nroot_ref nlocal_roots[] = {\n");
+        char local[32];
+        local_operand(local, b, kinds, idx, i);
+        nvm2c_printf(b, "        {%u, &%s},\n", kind, local);
+    }
+    if (count) nvm2c_printf(b, "    };\n    nroots.locals = nlocal_roots; nroots.local_count = %u;\n", count);
+}
+
+/* I publish live operand slots at each safepoint. Caller snapshots remain
+ * registered while callees run. */
 static void emit_map_roots(Nvm2cBuf *b, const Nvm2cStack *st,
                            const NvmFunctionEntry *fn, const uint8_t *kinds,
                            uint32_t idx) {
     if (b->has_unwind) emit_effect_top(b, st, fn, kinds, idx, "nfx_top");
     if (!b->has_maps) return;
     nvm2c_puts(b, "    nroot_reset(&nroots.live);\n");
-    if (fn->upvalue_count) nvm2c_puts(b, "    nroot_save(&nroots.live, 4, nenv);\n");
-    for (uint16_t i = 0; i < fn->local_count; ++i) {
-        uint8_t k = fn_local_kind(b, kinds, idx, i);
-        if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
-        char local[32];
-        local_operand(local, b, kinds, idx, i);
-        nvm2c_printf(b, "    nroot_save(&nroots.live, %u, %s%s);\n", k,
-                     k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "", local);
-    }
     for (int i = 0; i < st->sp; ++i) {
         uint8_t k = st->kinds[i];
-        if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
+        if (!is_root_kind(k)) continue;
         nvm2c_printf(b, "    nroot_save(&nroots.live, %u, %s%s[%d]);\n", k,
                      k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "",
                      stack_array_name(k), st->slots[i]);
@@ -4797,6 +4809,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     if (fn->upvalue_count) nvm2c_printf(b, "    if (!nenv || nenv->n != %u) NVM2C_ABORT();\n", fn->upvalue_count);
     if (b->has_unwind) effect_emit_frame(b, mod, idx, kinds);
     size_t declarations_at = b->len;
+    if (b->has_maps) emit_local_roots(b, fn, kinds, idx);
 
     if (fn->code_offset > mod->code_size ||
         fn->code_length > mod->code_size - fn->code_offset) {
@@ -10120,9 +10133,11 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "    if (z > SIZE_MAX - a) NVM2C_ABORT();\n"
                 "    return a + z;\n}\n"
                 "static void nmap_collect(void) {\n    nroot_list work = {0};\n"
-                "    for (nroot_frame *f = nroot_head; f; f = f->prev)\n"
+                "    for (nroot_frame *f = nroot_head; f; f = f->prev) {\n"
+                "        nroot_scan_locals(&work, f);\n"
                 "        for (size_t i = 0; i < f->live.count; ++i)\n"
-                "            nroot_add(&work, f->live.items[i].kind, f->live.items[i].ptr);\n");
+                "            nroot_add(&work, f->live.items[i].kind, f->live.items[i].ptr);\n"
+                "    }\n");
             if (b.global_count) nvm2c_printf(&b,
                 "    for (size_t i = 0; i < %zu; ++i) nroot_value(&work, nglobal[i]);\n", b.global_count);
             nvm2c_puts(&b, "    nroot_trace(&work);\n");

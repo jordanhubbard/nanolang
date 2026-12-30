@@ -922,3 +922,25 @@ NSType checking within 120 seconds but still reaches the deadline.
 The concurrently running baseline is killed. That pair gives no
 matched end-to-end timing. I retain the original deadlines and keep
 qualification of both installed stages open.
+
+## My frame-local root checks
+
+At `e5c3dfcb9719`, I verify the [interrupted Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52853687675/artifacts/18284676936)
+against the Actions digest and check the five completed bootstrap step
+log hashes. Ubuntu stops during Stage 1 native compilation and retains
+the verified Stage 1 NanoISA module, four original 237-case inventories
+and 240 input hashes. It produces zero fresh corpus reports. The paired
+Darwin job runs zero steps.
+
+I translate the same verified Stage 1 module before and after registering
+local addresses once per invocation. My generated C falls from 22,031,015
+to 11,315,065 bytes. At each safepoint I still save live operand slots.
+At collection I read current local values through their declared C
+storage types and trace the closure environment. My sanitizer controls
+check a reassigned string after collection, mutable caller roots, nested
+calls, tail calls and reclamation under allocation churn.
+
+My local Clang 18 `-O0` baseline with rebuilt host libraries reaches
+NSType checking and the 120-second compile deadline for the unchanged
+resource checker. I retain the four original CLI assertions and require
+completed Linux and Darwin reports at the original 120/60-second limits.

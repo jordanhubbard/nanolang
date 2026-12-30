@@ -56,6 +56,9 @@ class NativeMapLifetimes(unittest.TestCase):
         cases = {
             'boxed_local': GET + 'STORE_LOCAL 0\nCALL churn\nLOAD_LOCAL 0\n' + CHECK_TEXT,
             'string_local': 'CALL text_value\nSTORE_LOCAL 0\nCALL churn\nLOAD_LOCAL 0\n' + CHECK_TEXT,
+            'reassigned_string_local': 'CALL text_value\nSTORE_LOCAL 0\nCALL churn\n'
+                                       'CALL text_value\nSTORE_LOCAL 0\nCALL churn\n'
+                                       'LOAD_LOCAL 0\n' + CHECK_TEXT,
             'string_operand': 'CALL text_value\nCALL churn\n' + CHECK_TEXT,
             'boxed_operand': GET + 'CALL churn\n' + CHECK_TEXT,
             'string_global': 'CALL text_value\nSTORE_GLOBAL 0\nCALL churn\nLOAD_GLOBAL 0\n' + CHECK_TEXT,

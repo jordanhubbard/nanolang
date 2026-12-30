@@ -5398,3 +5398,4 @@ landed release commit (#1750).
 
 - [2026-12-30T19:57:28Z] I restore live Matplotlib PNG rendering through my Python bridge on NanoVM and native routes (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T22:31:47Z] I defer native root deduplication to collection and verify the Ubuntu Source 869 receipt after the Matplotlib repair (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-30T23:33:59Z] I register native frame-local roots once and trace their current values during collection (#1081). (task:01a274ef, by:Software Engineer/software_engineer)

@@ -4172,7 +4172,8 @@ static void test_map_helpers_compile_without_safepoints(void) {
     if (!m) return;
     char *c = emit_or_fail(m, "I emit map support without requiring a safepoint");
     if (c) {
-        CHECK(strstr(c, "(void)nroot_reset; (void)nmap_collect_if_needed;") != NULL,
+        CHECK(strstr(c, "(void)nroot_reset;") && strstr(c, "(void)nroot_save;") &&
+              strstr(c, "(void)nmap_collect_if_needed;"),
               "I keep optional root helpers referenced for strict C compilers");
         int status = -1;
         CHECK(compile_and_run(c, &status) == 0 && status == 0,
