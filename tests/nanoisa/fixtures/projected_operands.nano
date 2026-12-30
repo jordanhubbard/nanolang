@@ -1,0 +1,17 @@
+struct Box { value: int }
+struct Wrapper { box: Box }
+
+fn main() -> int {
+    let x: Box = Box { value: 1 }
+    let y: Box = Box { value: 2 }
+    assert (!= x.value y.value)
+    assert (x.value != y.value)
+
+    let left: Wrapper = Wrapper { box: x }
+    let right: Wrapper = Wrapper { box: y }
+    assert (left.box.value < right.box.value)
+    assert (== (left.box.value + right.box.value * y.value) 6)
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

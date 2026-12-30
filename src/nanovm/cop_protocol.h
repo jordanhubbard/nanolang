@@ -198,5 +198,8 @@ bool cop_exchange(int send_fd, int recv_fd, const uint8_t *request, uint32_t siz
                    int timeout_ms, CopMsgType *type, uint8_t **reply, uint32_t *reply_size);
 /* send_fd == -1 receives an already-computed spill reply without sending. */
 int64_t cop_now_ms(void);
+#ifdef _WIN32
+bool cop_init_worker(int send_fd, int recv_fd, const uint8_t *module, uint32_t size);
+#endif
 
 #endif /* NANOVM_COP_PROTOCOL_H */
