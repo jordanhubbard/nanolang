@@ -25,6 +25,8 @@
 #include <unistd.h>
 #include <ffi.h>
 
+extern const char *get_argv(int64_t index);
+
 /* ========================================================================
  * Module Registry (delegates to ffi_loader)
  * ======================================================================== */
@@ -1045,10 +1047,30 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return copied;
     }
 
-    /* I use typed ABI dispatch for C bool results and signatures that need
-     * floating-point registers or array marshaling. */
-    bool typed_abi = imp->return_type == TAG_BOOL ||
-                     imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
+    /* I call my command-line argument lookup through its declared C signature.
+     * The resolved address distinguishes it from same-named providers. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)get_argv) {
+        if (arg_count != 1 || args[0].tag != TAG_INT ||
+            (param_types && param_types[0] != TAG_INT) || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require an integer index and a string result for command-line argument lookup");
+            return false;
+        }
+        const char *text = get_argv(args[0].as.i64);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)(text ? text : ""), TAG_STRING, heap, &copied);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my command-line argument string");
+        }
+        return copied;
+    }
+
+    /* I use typed ABI dispatch for declared foreign signatures so indirect
+     * calls never invoke host functions through mismatched C pointer types. */
+    bool typed_abi = imp->return_type == TAG_VOID || imp->return_type == TAG_INT ||
+                     imp->return_type == TAG_ENUM || imp->return_type == TAG_BOOL ||
+                     imp->return_type == TAG_U8 || imp->return_type == TAG_FLOAT ||
+                     imp->return_type == TAG_STRING || imp->return_type == TAG_BSTRING ||
+                     imp->return_type == TAG_ARRAY || imp->return_type == TAG_OPAQUE;
     for (int i = 0; param_types && i < arg_count && i < desc->param_count; i++)
         if (param_types[i] == TAG_FLOAT || param_types[i] == TAG_ARRAY) typed_abi = true;
     if (arg_count > 10 || typed_abi) {
