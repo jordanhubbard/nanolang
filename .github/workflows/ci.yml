@@ -807,8 +807,8 @@ jobs:
   sanitizers:
     name: Memory Sanitizers
     needs: [changes, sanitizers-stage1, sanitizers-stage2, sanitizers-units]
-    # I report dependency failures even if a producer prevents the shards from starting.
-    if: always() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false')
+    # I report dependency failures in active runs and stop when the workflow is canceled.
+    if: ${{ !cancelled() && (needs.changes.result != 'success' || needs.changes.outputs.code != 'false') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -857,7 +857,7 @@ jobs:
             --weights-out "$RUNNER_TEMP/measured-weights.json" "${reports[@]}"
 
       - name: Retain refreshed shard weights
-        if: always() && steps.require-source.outcome == 'success'
+        if: ${{ !cancelled() && steps.require-source.outcome == 'success' }}
         uses: actions/upload-artifact@v4
         with:
           name: sanitizer-units-weights-${{ github.run_attempt }}
@@ -866,7 +866,7 @@ jobs:
           retention-days: 14
 
       - name: Require successful sanitizer jobs and the Stage 2 receipt
-        if: always() && steps.require-source.outcome == 'success'
+        if: ${{ !cancelled() && steps.require-source.outcome == 'success' }}
         env:
           CLASSIFICATION: ${{ needs.changes.result }}
           CODE_CHANGED: ${{ needs.changes.outputs.code }}

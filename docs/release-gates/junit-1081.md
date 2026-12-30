@@ -153,3 +153,22 @@ UBSan with leak detection. Each pair exits zero, matches stdout and has
 empty stderr. Both seeds refuse the bool operand at `I64_ADD` verification
 and preserve prior output. My 13 native enum methods and 27 runner
 controls pass. The full fresh-stage and platform gates remain open.
+
+## My selected MAC process shadows ([#1901](https://github.com/jordanhubbard/nanolang/issues/1901))
+
+I bind `std/process.exec` through its explicit unsafe declaration
+`nl_os_system(command: string) -> int`. The C ABI is
+`int64_t (const char *)`. My existing `nl_exec_shell` VM and native
+adapters invoke `system()` with the caller's environment, working
+directory, inherited streams, and process privileges. I retain `-1` on
+a `system()` error and the raw POSIX wait status otherwise,
+including `1792` for `exit 7` and `15` for a shell terminated by
+`SIGTERM`. My capture and child wait APIs return decoded exit codes.
+
+I resolve the seven stateful process and pipe imports for selected shadows
+from the owning `std/process` artifact with exact arity, parameter and
+result types. The supervised VM child runs the selected dependency and
+root shadows in one process, so spawn, wait and pipe operations share the
+same child and descriptor tables. My program lowering still refuses
+these seven imports. I retain the launcher and complete corpus under
+#1081.

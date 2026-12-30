@@ -3617,187 +3617,93 @@ shadow is_binary_op {
     assert (== (is_binary_op (token_number)) false)
 }
 
-/* Parse expression with binary operations (left-associative) */
-/* Simple version: primary (op primary)* */
-/* Uses recursive helper for functional style */
-fn parse_expression_recursive(p: Parser, left_parsed: bool) -> Parser {
-    if (parser_has_error p) {
-        return p
-    } else {
-        if (parser_is_at_end p) {
-            return p
-        } else {
-            let tok: LexerToken = (parser_current p)
-            
-            if (is_binary_op tok.token_type) {
-                /* Found binary operator - need left side already parsed */
-                if (not left_parsed) {
-                    /* Parse left side first */
-                    let p1: Parser = (parse_primary p)
-                    return (parse_expression_recursive p1 true)
-                } else {
-                    /* Left side already parsed - save its node ID and type */
-                    let left_id: int = p.last_expr_node_id
-                    let left_type: int = p.last_expr_node_type
-                    let op_type: int = tok.token_type
-                    let p1: Parser = (parser_advance p)  /* consume operator */
-                    
-                    /* Parse right side */
-                    let p2: Parser = (parse_primary p1)
-                    
-                    if (parser_has_error p2) {
-                        return p2
-                    } else {
-                        /* Right side parsed - save its node ID and type */
-                        let right_id: int = p2.last_expr_node_id
-                        let right_type: int = p2.last_expr_node_type
-                        
-                        /* Store binary op node */
-                        let p3: Parser = (parser_store_binary_op p2 op_type left_id right_id left_type right_type tok.line tok.column)
-                        
-                        /* Continue parsing more binary operations */
-                        return (parse_expression_recursive p3 true)
-                    }
-                }
-            } else {
-                /* No more binary operators */
-                if left_parsed {
-                    return p
-                } else {
-                    /* Parse left side first */
-                    let p1: Parser = (parse_primary p)
-                    
-                    /* Handle postfix operators: field access */
-                    let mut p_postfix: Parser = p1
-                    let mut done: bool = false
-                    
-                    while (not done) {
-                        if (parser_is_at_end p_postfix) {
-                            set done true
-                        } else {
-                            let tok_post: LexerToken = (parser_current p_postfix)
-                            
-                            if (== tok_post.token_type (token_dot)) {
-                                /* Field access: obj.field */
-                                let p_dot: Parser = (parser_advance p_postfix)
-                                
-                                if (parser_is_at_end p_dot) {
-                                    set done true
-                                } else {
-                                    let tok_field: LexerToken = (parser_current p_dot)
-                                    
-                                    if (== tok_field.token_type (token_number)) {
-                                        /* Tuple index: t.0 */
-                                        let idx: int = (string_to_int tok_field.value)
-                                        let p_idx: Parser = (parser_advance p_dot)
-                                        let obj_id: int = p_postfix.last_expr_node_id
-                                        let obj_type: int = p_postfix.last_expr_node_type
-                                        set p_postfix (parser_store_tuple_index p_idx obj_id obj_type idx tok_post.line tok_post.column)
-                                    } else {
-                                    if (== tok_field.token_type (token_identifier)) {
-                                        let field_name: string = tok_field.value
-                                        let p_field: Parser = (parser_advance p_dot)
-                                        
-                                        /* Check for union construction: NSType.Variant{...} */
-                                        /* Only treat as union construction if object is a type name (starts with uppercase) */
-                                        if (not (parser_is_at_end p_field)) {
-                                            let tok_brace: LexerToken = (parser_current p_field)
-                                            let obj_id: int = p_postfix.last_expr_node_id
-                                            let obj_type: int = p_postfix.last_expr_node_type
-                                            
-                                            /* Check if this could be a union construction */
-                                            let mut is_union_construct: bool = false
-                                            if (and (== tok_brace.token_type (token_lbrace)) (== obj_type ParseNodeType.PNODE_IDENTIFIER)) {
-                                                let obj_ident: ASTIdentifier = (parser_get_identifier p_postfix obj_id)
-                                                let first_char: int = (char_at obj_ident.name 0)
-                                                /* Union type names start with uppercase (65-90 = A-Z) */
-                                                set is_union_construct (and (>= first_char 65) (<= first_char 90))
-                                            } else {
-                                                (print "")
-                                            }
-                                            
-                                            if is_union_construct {
-                                                /* Union construction with fields */
-                                                let obj_ident: ASTIdentifier = (parser_get_identifier p_postfix obj_id)
-                                                let union_name: string = obj_ident.name
-                                                let p_lbrace: Parser = (parser_advance p_field) /* consume '{' */
-                                                let p_uc: Parser = (parse_union_construct p_lbrace union_name field_name tok_post.line tok_post.column)
-                                                if (parser_has_error p_uc) {
-                                                    return p_uc
-                                                } else {
-                                                    set p_postfix p_uc
-                                                }
-                                            } else {
-                                                /* Regular field access */
-                                                set p_postfix (parser_store_field_access p_field obj_id obj_type field_name tok_post.line tok_post.column)
-                                            }
-                                        } else {
-                                            /* Regular field access (end of file) */
-                                            let obj_id: int = p_postfix.last_expr_node_id
-                                            let obj_type: int = p_postfix.last_expr_node_type
-                                            set p_postfix (parser_store_field_access p_field obj_id obj_type field_name tok_post.line tok_post.column)
-                                        }
-                                    } else {
-                                        set done true
-                                    }
-                                    }
-                                }
-                            } else {
-                                if (== tok_post.token_type (token_pipe)) {
-                                    /* Pipe operator: lhs |> f  desugars to  (f lhs) */
-                                    let p_pipe: Parser = (parser_advance p_postfix)  /* consume |> */
-                                    let lhs_id: int = p_postfix.last_expr_node_id
-                                    let lhs_type: int = p_postfix.last_expr_node_type
-                                    let p_rhs: Parser = (parse_primary p_pipe)
-                                    if (parser_has_error p_rhs) {
-                                        return p_rhs
-                                    } else {
-                                        if (not (== p_rhs.last_expr_node_type ParseNodeType.PNODE_IDENTIFIER)) {
-                                            set p_postfix (parser_with_error p_rhs true)
-                                            set done true
-                                        } else {
-                                            let func_id: int = p_rhs.last_expr_node_id
-                                            let arg_start: int = (list_ASTStmtRef_length p_rhs.call_args)
-                                            let p_arg: Parser = (parser_store_call_arg p_rhs lhs_id lhs_type)
-                                            set p_postfix (parser_store_call p_arg func_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok_post.line tok_post.column)
-                                        }
-                                    }
-                                } else {
-                                if (== tok_post.token_type (token_question)) {
-                                    /* ? postfix: x?  desugars to  (__try__ x) */
-                                    let p_q: Parser = (parser_advance p_postfix)  /* consume ? */
-                                    let inner_id: int = p_postfix.last_expr_node_id
-                                    let inner_type: int = p_postfix.last_expr_node_type
-                                    let p_fn: Parser = (parser_store_identifier p_q "__try__" tok_post.line tok_post.column)
-                                    let try_func_id: int = p_fn.last_expr_node_id
-                                    let arg_start: int = (list_ASTStmtRef_length p_fn.call_args)
-                                    let p_arg: Parser = (parser_store_call_arg p_fn inner_id inner_type)
-                                    set p_postfix (parser_store_call p_arg try_func_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok_post.line tok_post.column)
-                                } else {
-                                    set done true
-                                }
-                                }
-                            }
-                        }
-                    }
+fn parse_projections(p: Parser) -> Parser {
+    let mut cur: Parser = p
+    while (and (not (parser_has_error cur)) (not (parser_is_at_end cur))) {
+        let dot: LexerToken = (parser_current cur)
+        if (!= dot.token_type (token_dot)) { return cur }
+        let after_dot: Parser = (parser_advance cur)
+        if (parser_is_at_end after_dot) { return (parser_with_error after_dot true) }
+        let field: LexerToken = (parser_current after_dot)
+        let obj_id: int = cur.last_expr_node_id
+        let obj_type: int = cur.last_expr_node_type
+        let after_field: Parser = (parser_advance after_dot)
 
-                    return (parse_expression_recursive p_postfix true)
+        if (== field.token_type (token_number)) {
+            set cur (parser_store_tuple_index after_field obj_id obj_type (string_to_int field.value) dot.line dot.column)
+        } else {
+            if (!= field.token_type (token_identifier)) { return (parser_with_error after_dot true) }
+            if (and (== obj_type ParseNodeType.PNODE_IDENTIFIER) (== (parser_current after_field).token_type (token_lbrace))) {
+                let obj: ASTIdentifier = (parser_get_identifier cur obj_id)
+                let first_char: int = (char_at obj.name 0)
+                if (and (>= first_char 65) (<= first_char 90)) {
+                    set cur (parse_union_construct (parser_advance after_field) obj.name field.value dot.line dot.column)
+                    continue
                 }
             }
+            set cur (parser_store_field_access after_field obj_id obj_type field.value dot.line dot.column)
         }
     }
+    return cur
+}
+
+shadow parse_projections {
+    let tokens: List<LexerToken> = (tokenize_string "point.0.value" "projection.nano" (list_CompilerDiagnostic_new))
+    let primary: Parser = (parse_primary (parser_new tokens (list_LexerToken_length tokens) "projection.nano"))
+    let projected: Parser = (parse_projections primary)
+    assert (not (parser_has_error projected))
+    assert (parser_is_at_end projected)
+    assert (== projected.last_expr_node_type ParseNodeType.PNODE_FIELD_ACCESS)
+    let field: ASTFieldAccess = (parser_get_field_access projected projected.last_expr_node_id)
+    assert (== field.field_name "value")
+    assert (== field.object_type ParseNodeType.PNODE_TUPLE_INDEX)
 }
 
 fn parse_expression(p: Parser) -> Parser {
     if (== (parser_current p).token_type (token_if)) {
         return (parse_if_statement p)
     }
-    return (parse_expression_recursive p false)
-}
 
-shadow parse_expression_recursive {
-    /* Tested via integration tests in tokenization and parsing pipeline */
-    assert (== 1 1)
+    let mut cur: Parser = (parse_projections (parse_primary p))
+    while (and (not (parser_has_error cur)) (not (parser_is_at_end cur))) {
+        let tok: LexerToken = (parser_current cur)
+        let left_id: int = cur.last_expr_node_id
+        let left_type: int = cur.last_expr_node_type
+
+        if (== tok.token_type (token_pipe)) {
+            # I desugar `lhs |> f` to `(f lhs)`.
+            let rhs: Parser = (parse_primary (parser_advance cur))
+            if (parser_has_error rhs) { return rhs }
+            if (!= rhs.last_expr_node_type ParseNodeType.PNODE_IDENTIFIER) {
+                return (parser_with_error rhs true)
+            }
+            let arg_start: int = (list_ASTStmtRef_length rhs.call_args)
+            let arg: Parser = (parser_store_call_arg rhs left_id left_type)
+            let call: Parser = (parser_store_call arg rhs.last_expr_node_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok.line tok.column)
+            set cur (parse_projections call)
+        } else {
+            if (== tok.token_type (token_question)) {
+                # I desugar `value?` to `(__try__ value)`.
+                let named: Parser = (parser_store_identifier (parser_advance cur) "__try__" tok.line tok.column)
+                let arg_start: int = (list_ASTStmtRef_length named.call_args)
+                let arg: Parser = (parser_store_call_arg named left_id left_type)
+                let call: Parser = (parser_store_call arg named.last_expr_node_id ParseNodeType.PNODE_IDENTIFIER arg_start 1 tok.line tok.column)
+                set cur (parse_projections call)
+            } else {
+                break
+            }
+        }
+    }
+
+    # I fold infix operators left to right after reading each operand's projections.
+    while (and (not (parser_has_error cur)) (not (parser_is_at_end cur))) {
+        let tok: LexerToken = (parser_current cur)
+        if (not (is_binary_op tok.token_type)) { return cur }
+        let right: Parser = (parse_projections (parse_primary (parser_advance cur)))
+        if (parser_has_error right) { return right }
+        set cur (parser_store_binary_op right tok.token_type cur.last_expr_node_id right.last_expr_node_id cur.last_expr_node_type right.last_expr_node_type tok.line tok.column)
+    }
+    return cur
 }
 
 shadow parse_expression {

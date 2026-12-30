@@ -25,6 +25,8 @@
 #include <unistd.h>
 #include <ffi.h>
 
+extern const char *get_argv(int64_t index);
+
 /* ========================================================================
  * Module Registry (delegates to ffi_loader)
  * ======================================================================== */
@@ -1026,6 +1028,61 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return ok;
     }
 
+    /* I release the buffer returned by my own byte-to-string converter after
+     * taking the VM snapshot. A provider with the same symbol keeps its own
+     * contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_string_from_bytes) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_ARRAY ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require byte-to-string conversion to take an array and return a string");
+            return false;
+        }
+        if (!marshal_args(args, arg_count, imp, param_types, arg_ptrs, &arrays,
+                          error_msg, error_msg_size))
+            goto ffi_array_failure;
+        char *text = vm_string_from_bytes((DynArray *)arg_ptrs[0]);
+        bool ok = finish_foreign_arrays(&arrays, (int64_t)(intptr_t)text, TAG_STRING,
+                                        result, error_msg, error_msg_size);
+        free(text);
+        return ok;
+    }
+
+    /* I release the buffer returned by my own temporary-path helpers after
+     * taking the VM snapshot. A provider with the same symbol keeps its own
+     * contract. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)vm_tmp_dir) {
+        if (arg_count != 0 || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require tmp_dir to take no arguments and return a string");
+            return false;
+        }
+        char *text = vm_tmp_dir();
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my temporary directory path");
+        }
+        return copied;
+    }
+    if (imp->kind == NVM_IMPORT_FFI &&
+        (func_ptr == (void *)vm_mktemp || func_ptr == (void *)vm_mktemp_dir)) {
+        if (arg_count != 1 || !param_types || param_types[0] != TAG_STRING ||
+            imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require temporary path creation to take and return a string");
+            return false;
+        }
+        const char *prefix = args[0].tag == TAG_STRING && args[0].as.string
+            ? vmstring_cstr(args[0].as.string) : "";
+        char *text = ((char *(*)(const char *))func_ptr)(prefix);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
+        free(text);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my temporary path");
+        }
+        return copied;
+    }
+
     /* I call my character constructors through their declared C signature.
      * The resolved address distinguishes them from same-named providers. */
     if (imp->kind == NVM_IMPORT_FFI &&
@@ -1045,10 +1102,30 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         return copied;
     }
 
-    /* I use typed ABI dispatch for C bool results and signatures that need
-     * floating-point registers or array marshaling. */
-    bool typed_abi = imp->return_type == TAG_BOOL ||
-                     imp->return_type == TAG_FLOAT || imp->return_type == TAG_ARRAY;
+    /* I call my command-line argument lookup through its declared C signature.
+     * The resolved address distinguishes it from same-named providers. */
+    if (imp->kind == NVM_IMPORT_FFI && func_ptr == (void *)get_argv) {
+        if (arg_count != 1 || args[0].tag != TAG_INT ||
+            (param_types && param_types[0] != TAG_INT) || imp->return_type != TAG_STRING) {
+            snprintf(error_msg, error_msg_size, "I require an integer index and a string result for command-line argument lookup");
+            return false;
+        }
+        const char *text = get_argv(args[0].as.i64);
+        bool copied;
+        *result = marshal_result((int64_t)(intptr_t)(text ? text : ""), TAG_STRING, heap, &copied);
+        if (!copied) {
+            snprintf(error_msg, error_msg_size, "I could not retain my command-line argument string");
+        }
+        return copied;
+    }
+
+    /* I use typed ABI dispatch for declared foreign signatures so indirect
+     * calls never invoke host functions through mismatched C pointer types. */
+    bool typed_abi = imp->return_type == TAG_VOID || imp->return_type == TAG_INT ||
+                     imp->return_type == TAG_ENUM || imp->return_type == TAG_BOOL ||
+                     imp->return_type == TAG_U8 || imp->return_type == TAG_FLOAT ||
+                     imp->return_type == TAG_STRING || imp->return_type == TAG_BSTRING ||
+                     imp->return_type == TAG_ARRAY || imp->return_type == TAG_OPAQUE;
     for (int i = 0; param_types && i < arg_count && i < desc->param_count; i++)
         if (param_types[i] == TAG_FLOAT || param_types[i] == TAG_ARRAY) typed_abi = true;
     if (arg_count > 10 || typed_abi) {
@@ -1222,10 +1299,88 @@ ffi_array_failure:
  * Co-process lifecycle (shared-memory mailbox fast path)
  * ======================================================================== */
 
+#ifdef _WIN32
+#include <spawn.h>
+#include "../self_exe.h"
+#include "../platform/windows/local_pipe.h"
+#include "../../modules/nanoisa/nanoisa.h"
+
+static bool cop_windows_pipe(int *parent_fd, int *child_fd, bool parent_writes,
+                             SECURITY_ATTRIBUTES *security) {
+    static volatile LONG serial;
+    char name[96];
+    snprintf(name, sizeof name, "\\\\.\\pipe\\nanolang-cop-%lu-%lu",
+             (unsigned long)GetCurrentProcessId(), (unsigned long)InterlockedIncrement(&serial));
+    HANDLE parent = CreateNamedPipeA(name,
+        (parent_writes ? PIPE_ACCESS_OUTBOUND : PIPE_ACCESS_INBOUND) |
+        FILE_FLAG_FIRST_PIPE_INSTANCE | FILE_FLAG_OVERLAPPED,
+        PIPE_TYPE_BYTE | PIPE_READMODE_BYTE | PIPE_WAIT | PIPE_REJECT_REMOTE_CLIENTS,
+        1, 65536, 65536, 0, security);
+    if (parent == INVALID_HANDLE_VALUE) return false;
+    /* Opening my client end completes the connection before either side does I/O. */
+    HANDLE child = CreateFileA(name, parent_writes ? GENERIC_READ : GENERIC_WRITE,
+                               0, NULL, OPEN_EXISTING, SECURITY_SQOS_PRESENT |
+                               SECURITY_IDENTIFICATION, NULL);
+    int parent_mode = parent_writes ? _O_WRONLY : _O_RDONLY;
+    int child_mode = parent_writes ? _O_RDONLY : _O_WRONLY;
+    if (child == INVALID_HANDLE_VALUE) {
+        CloseHandle(parent);
+        return false;
+    }
+    *parent_fd = _open_osfhandle((intptr_t)parent, parent_mode | _O_BINARY | _O_NOINHERIT);
+    *child_fd = _open_osfhandle((intptr_t)child, child_mode | _O_BINARY | _O_NOINHERIT);
+    if (*parent_fd < 0) CloseHandle(parent);
+    if (*child_fd < 0) CloseHandle(child);
+    return *parent_fd >= 0 && *child_fd >= 0;
+}
+
+static bool cop_windows_start(VmState *vm, const NvmModule *module) {
+    char worker[PATH_MAX];
+    if (!nl_self_exe_path(NULL, worker, sizeof worker)) return false;
+    char *name = strrchr(worker, '/');
+    if (!name || (size_t)(name + 1 - worker) + sizeof "nano_cop.exe" > sizeof worker)
+        return false;
+    strcpy(name + 1, "nano_cop.exe");
+
+    uint32_t size;
+    uint8_t *bytes = nanoisa_save_bytes(module, &size, NULL);
+    if (!bytes) return false;
+    int child_in = -1, child_out = -1;
+    pid_t child = -1;
+    posix_spawn_file_actions_t actions;
+    posix_spawn_file_actions_init(&actions);
+    char *sid = nl_win_user_sid(GetCurrentProcess());
+    PSECURITY_DESCRIPTOR acl = sid ? nl_win_user_pipe_acl(sid) : NULL;
+    SECURITY_ATTRIBUTES security = {sizeof security, acl, FALSE};
+    char *argv[] = {worker, NULL};
+    if (acl && size <= COP_MAX_PAYLOAD &&
+        cop_windows_pipe(&vm->cop_in_fd, &child_in, true, &security) &&
+        cop_windows_pipe(&vm->cop_out_fd, &child_out, false, &security) &&
+        !posix_spawn_file_actions_adddup2(&actions, child_in, STDIN_FILENO) &&
+        !posix_spawn_file_actions_adddup2(&actions, child_out, STDOUT_FILENO) &&
+        (_get_osfhandle(STDERR_FILENO) >= 0 ||
+         !posix_spawn_file_actions_addopen(&actions, STDERR_FILENO, "NUL", O_WRONLY, 0)))
+        nl_win_spawn_group(&child, worker, &actions, argv);
+    if (acl) LocalFree(acl);
+    if (sid) LocalFree(sid);
+    posix_spawn_file_actions_destroy(&actions);
+    if (child_in >= 0) close(child_in);
+    if (child_out >= 0) close(child_out);
+    vm->cop_pid = child;
+    bool ready = child > 0 && cop_init_worker(vm->cop_in_fd, vm->cop_out_fd, bytes, size);
+    free(bytes);
+    if (!ready) vm_ffi_cop_stop(vm);
+    return ready;
+}
+#endif
+
 bool vm_ffi_cop_start(VmState *vm, const NvmModule *module) {
     if (nvm_service_execution_pending(module)) return false;
     if (vm->cop_pid > 0) return true;
 
+#ifdef _WIN32
+    return cop_windows_start(vm, module);
+#else
     /* Create the shared-memory mailbox — inherited across fork() */
     size_t mbox_size = sizeof(CopMailbox);
     CopMailbox *mailbox = (CopMailbox *)mmap(NULL, mbox_size,
@@ -1300,11 +1455,10 @@ bool vm_ffi_cop_start(VmState *vm, const NvmModule *module) {
     }
 
     return true;
+#endif
 }
 
 void vm_ffi_cop_stop(VmState *vm) {
-    if (vm->cop_pid <= 0) return;
-
     /* Close the send pipe — child sees EOF and exits cleanly */
     if (vm->cop_sig_send_fd >= 0) {
         close(vm->cop_sig_send_fd);
@@ -1327,14 +1481,19 @@ void vm_ffi_cop_stop(VmState *vm) {
 
     /* Wait up to 50 ms for EOF-driven exit, then kill the owned worker.
      * Foreign code can ignore SIGTERM; it must not defeat the call deadline. */
-    int status;
-    pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
-    if (w == 0) {
-        usleep(50000);
-        w = waitpid(vm->cop_pid, &status, WNOHANG);
+    if (vm->cop_pid > 0) {
+        int status;
+        pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
         if (w == 0) {
-            kill(vm->cop_pid, SIGKILL);
-            waitpid(vm->cop_pid, &status, 0);
+            usleep(50000);
+            w = waitpid(vm->cop_pid, &status, WNOHANG);
+            if (w == 0) {
+#ifdef _WIN32
+                if (kill(-vm->cop_pid, SIGKILL) != 0)
+#endif
+                    kill(vm->cop_pid, SIGKILL);
+                waitpid(vm->cop_pid, &status, 0);
+            }
         }
     }
     vm->cop_pid = -1;
@@ -1351,17 +1510,9 @@ static bool cop_is_alive(VmState *vm) {
     if (vm->cop_pid <= 0) return false;
     int status;
     pid_t w = waitpid(vm->cop_pid, &status, WNOHANG);
-    if (w > 0) {
+    if (w != 0) {
         vm->cop_pid = -1;
-        if (vm->cop_sig_send_fd >= 0) { close(vm->cop_sig_send_fd); vm->cop_sig_send_fd = -1; }
-        if (vm->cop_sig_recv_fd >= 0) { close(vm->cop_sig_recv_fd); vm->cop_sig_recv_fd = -1; }
-        if (vm->cop_in_fd  >= 0) { close(vm->cop_in_fd);  vm->cop_in_fd  = -1; }
-        if (vm->cop_out_fd >= 0) { close(vm->cop_out_fd); vm->cop_out_fd = -1; }
-        if (vm->cop_mailbox) {
-            munmap(vm->cop_mailbox, vm->cop_mailbox_size);
-            vm->cop_mailbox = NULL;
-            vm->cop_mailbox_size = 0;
-        }
+        vm_ffi_cop_stop(vm);
         return false;
     }
     return true;

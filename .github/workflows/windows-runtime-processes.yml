@@ -1,0 +1,58 @@
+name: Windows ARM64 runtime processes
+
+on:
+  push:
+    branches: ['main', 'vteam/nanolang-work*']
+    paths: &runtime_paths
+      - '.github/workflows/windows-runtime-processes.yml'
+      - 'src/nanovm/**'
+      - 'src/platform/windows/**'
+      - 'src/runtime/service_shadows.*'
+      - 'tests/nanovm/*windows*'
+      - 'tests/test_service_shadows.c'
+      - 'tests/windows_runtime_processes.py'
+      - 'Makefile.gnu'
+  pull_request:
+    paths: *runtime_paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle:
+    runs-on: windows-11-arm
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Keep LF line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANGARM64
+          update: false
+          release: true
+          path-type: minimal
+          install: >-
+            make
+            git
+            perl
+            mingw-w64-clang-aarch64-clang
+            mingw-w64-clang-aarch64-python
+            mingw-w64-clang-aarch64-openssl
+            mingw-w64-clang-aarch64-libffi
+            mingw-w64-clang-aarch64-dlfcn
+            mingw-w64-clang-aarch64-libsystre
+            mingw-w64-clang-aarch64-pkgconf
+
+      - name: Test isolated FFI, daemon and service shadows
+        timeout-minutes: 20
+        run: |
+          test "$(clang -dumpmachine)" = aarch64-w64-windows-gnu
+          make -j4 CC=clang AR=llvm-ar test-windows-runtime-processes
