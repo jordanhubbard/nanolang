@@ -477,6 +477,16 @@ class FlatRecordEmitter(unittest.TestCase):
                 self.run_checked("cc", "-std=c11", "-Wall", "-Wextra", "-Werror", source, "-o", binary)
                 self.run_checked(binary)
 
+    def test_nested_array_function_results_use_scalar_c_seed_getters(self):
+        fixture = ROOT / 'tests/nanoisa/fixtures/nested_array_contexts.nano'
+        with tempfile.TemporaryDirectory(prefix='nano-nested-c-seed-') as tmp:
+            native = Path(tmp) / 'nested'
+            self.run_checked(ROOT / 'bin/nanoc_c', fixture, '--keep-c', '-o', native)
+            source = native.with_suffix('.c').read_text()
+            self.assertIn('nl_array_at_float(nl_array_at_array(({ nl_floating_rows(); })', source)
+            self.assertIn('nl_array_at_int(nl_array_at_array(({ nl_integer_rows(); })', source)
+            self.run_checked(native)
+
     def test_nested_array_contexts_execute_in_both_emitters_and_native(self):
         fixture = ROOT / 'tests/nanoisa/fixtures/nested_array_contexts.nano'
         with tempfile.TemporaryDirectory(prefix='nano-nested-contexts-') as tmp:
