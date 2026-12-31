@@ -165,9 +165,13 @@ class SourceSnapshots(unittest.TestCase):
 
     def test_supported_assembler_version_line(self):
         if not sys.platform.startswith("linux"): self.skipTest("I select GNU assembler replay only on Linux")
+        fixed = "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210"
         accepted = ["GNU assembler (GNU Binutils for Debian) 2.40\nCopyright text\n",
-                    "GNU assembler (GNU Binutils for Ubuntu) 2.42\nCopyright text\n"]
-        rejected = ["GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
+                    "GNU assembler (GNU Binutils for Ubuntu) 2.42\nCopyright text\n",
+                    fixed + "\nCopyright text\n"]
+        rejected = [fixed, fixed + " \n", fixed + "0\n", fixed.replace("r1", "r2") + "\n",
+                    fixed.replace("GNU Binutils for NanoLang retained capture r1", "GNU Binutils") + "\n",
+                    "GNU assembler (GNU Binutils) 2.41\n", "GNU assembler (GNU Binutils) 2.43\n",
                     "GNU assembler (GNU Binutils) 2.42.1\n", "GNU assembler (GNU Binutils) 2.420\n",
                     "GNU assembler (GNU Binutils) 2.42", "GNU ld (GNU Binutils) 2.42\n",
                     "GNU assembler (GNU Binutils) 2.45.1\nCopyright text\n",
@@ -177,7 +181,8 @@ class SourceSnapshots(unittest.TestCase):
                     # replay passes the original native-debug provenance methods.
                     "GNU assembler (GNU Binutils for Ubuntu) 2.46\nCopyright text\n",
                     "GNU assembler (GNU Binutils) 2.46\n", "GNU assembler (GNU Binutils) 2.46.0\n",
-                    "GNU assembler (GNU Binutils) 2.460\n", "GNU assembler (GNU Binutils) 2.46",
+                    "GNU assembler (GNU Binutils) 2.46.1\n", "GNU assembler (GNU Binutils) 2.460\n",
+                    "GNU assembler (GNU Binutils) 2.46",
                     "GNU assembler (GNU Binutils) 2.46 \n", "GNU ld (GNU Binutils for Ubuntu) 2.46\n"]
         for banner in accepted + rejected:
             with self.subTest(banner=banner):

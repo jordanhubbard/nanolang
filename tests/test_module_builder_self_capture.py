@@ -125,8 +125,9 @@ class ModuleBuilderSelfCapture(unittest.TestCase):
         assembler = shutil.which(tool) or tool
         banner = subprocess.run([assembler, "--version"], capture_output=True,
                                 text=True, check=True).stdout.splitlines()[0]
-        supported = banner.startswith("GNU assembler (") and \
-            (banner.endswith(") 2.40") or banner.endswith(") 2.42"))
+        fixed = "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210"
+        supported = banner == fixed or (banner.startswith("GNU assembler (") and
+                                        banner.endswith((") 2.40", ") 2.42")))
         with tempfile.TemporaryDirectory(prefix="nano-short-escape-") as tmp:
             module = Path(tmp)
             (module / "input.c").write_text(
@@ -140,6 +141,7 @@ class ModuleBuilderSelfCapture(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("I refuse retained-read capture with unqualified assembler", result.stderr)
             self.assertIn(banner, result.stderr)
+            self.assertIn("I accept GNU assembler 2.40, 2.42, or my exact 2.46-r1 build here", result.stderr)
             self.assertIn("I could not retain compiler and assembler inputs for escape", result.stderr)
             self.assertFalse((module / ".build/current").exists())
 
