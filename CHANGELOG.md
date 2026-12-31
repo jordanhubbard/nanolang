@@ -5384,3 +5384,4 @@ landed release commit (#1750).
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-31T01:50:39Z] I preserve inferred nested-array element types and restore my #1898 changelog entry for PR #1915. (task:01a2c9b9, by:Software Engineer/software_engineer)
+- [2026-12-31T02:16:06Z] I preserve scalar getter types through nested C seed accesses on function results (#1917). (task:01a2c9de, by:Software Engineer/software_engineer)

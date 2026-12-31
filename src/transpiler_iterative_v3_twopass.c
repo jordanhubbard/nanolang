@@ -813,11 +813,20 @@ static const TypeInfo *native_expr_type_info(ASTNode *expr, Environment *env) {
         Symbol *sym = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
         return sym ? sym->type_info : NULL;
     }
-    if (expr->type == AST_CALL && expr->as.call.name &&
-        strcmp(expr->as.call.name, "at") == 0 &&
-        expr->as.call.arg_count == 2) {
-        const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
-        return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+    if (expr->type == AST_CALL && !expr->as.call.func_expr && expr->as.call.name) {
+        const char *name = expr->as.call.name;
+        if (env_get_var_visible_at(env, name, expr->line, expr->column)) return NULL;
+
+        Function *function = env_get_function_at(env, name, expr->line, expr->column);
+        if (function && function->return_type == TYPE_ARRAY && function->return_type_info) {
+            /* I keep the declared element tree when a direct call has no checked signature. */
+            return function->return_type_info;
+        }
+        if (expr->as.call.arg_count == 2 &&
+            (!strcmp(name, "at") || !strcmp(name, "array_get"))) {
+            const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
+            return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+        }
     }
     return NULL;
 }
