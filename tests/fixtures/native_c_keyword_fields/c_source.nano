@@ -1,0 +1,65 @@
+struct Box {
+    default: int,
+    extra: int
+}
+
+union Score {
+    Points { volatile: int },
+    Bonus { register: int }
+}
+
+let __nl_kw_unsigned: int = 5
+
+fn total(static: Box, signed: int, __nl_kw_signed: int) -> int {
+    let mut unsigned: int = signed
+    set unsigned (+ unsigned __nl_kw_signed)
+    return (+ (+ static.default static.extra) (+ unsigned __nl_kw_unsigned))
+}
+
+shadow total {
+    assert (== (total Box { default: 2, extra: 3 } 5 7) 22)
+}
+
+fn read_score(switch: Score) -> int {
+    match switch {
+        Points(auto) if (> auto.volatile 0) => { return auto.volatile }
+        _ => { return 0 }
+    }
+}
+
+shadow read_score {
+    assert (== (read_score Score.Points { volatile: 8 }) 8)
+    assert (== (read_score Score.Points { volatile: -1 }) 0)
+    assert (== (read_score Score.Bonus { register: 9 }) 0)
+}
+
+fn read_bonus(switch: Score) -> int {
+    match switch {
+        Points(goto) => { return goto.volatile }
+        Bonus(short) => { return short.register }
+    }
+}
+
+shadow read_bonus {
+    assert (== (read_bonus Score.Points { volatile: 8 }) 8)
+    assert (== (read_bonus Score.Bonus { register: 9 }) 9)
+}
+
+fn main() -> int {
+    let signed: Box = Box { default: 2, extra: 3 }
+    let typedef: Score = Score.Points { volatile: 8 }
+    let short: Score = Score.Bonus { register: 9 }
+    let inline: int = match short {
+        Points(goto) => goto.volatile
+        Bonus(auto) => auto.register
+    }
+    (println (int_to_string (total signed 5 7)))
+    (println (int_to_string (read_score typedef)))
+    (println (int_to_string (read_bonus short)))
+    (println (int_to_string inline))
+    return 0
+}
+
+shadow main {
+    assert (== (main) 0)
+}

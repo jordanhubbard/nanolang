@@ -275,8 +275,11 @@ static int cb_value(CBCtx *c, ASTNode *n, CBLiftTemp *destination, bool *continu
             c->indent++;ctx_push_scope(c);cb_payload_scope(c,n,i,owner);
             const char *binding=n->as.match_expr.pattern_bindings?n->as.match_expr.pattern_bindings[i]:NULL;
             if(!wildcard && binding && strcmp(binding,"_") && owner->as.union_def.variant_field_counts[index]>0) {
-                emit_indent(c);fprintf(c->out,"%spayload_%d_%d %s = %s.as.%s;\n",c->prefix,declaration,index,binding,scrutinee->name,variant);
-                emit_indent(c);fprintf(c->out,"(void)%s;\n",binding);
+                const char *spelling = cb_local_name(c, binding);
+                emit_indent(c);
+                fprintf(c->out, "%spayload_%d_%d %s = %s.as.%s;\n",
+                        c->prefix, declaration, index, spelling, scrutinee->name, variant);
+                emit_indent(c); fprintf(c->out, "(void)%s;\n", spelling);
             }
             ASTNode *guard=n->as.match_expr.guard_exprs?n->as.match_expr.guard_exprs[i]:NULL;
             bool guard_live=true,opened=false;
