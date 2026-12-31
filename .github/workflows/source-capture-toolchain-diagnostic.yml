@@ -174,9 +174,12 @@ jobs:
             echo 'I refuse the stock Ubuntu GNU assembler banner.' >&2
             exit 1
           fi
+          fallback=tests.test_module_builder_self_capture.ModuleBuilderSelfCapture.test_gcc_short_escape_falls_back_and_names_refused_assembler
+          python3 -m unittest -v "$fallback" 2>&1 | tee "$PROOF/production-stock-fallback.log"
           export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
           test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
           obj/test_module_generation_probe assembler-version "$(cat "$PROOF/fixed-assembler.txt")"
+          python3 -m unittest -v "$fallback" 2>&1 | tee "$PROOF/production-fixed-fallback.log"
           NANO_BUILD_CACHE="$PWD/$PROOF/cache" NANO_AS_CAPTURE_HELPER="$PWD/bin/nano_as_capture.so" \
             NANO_TRACE_BUILD=1 timeout 600s obj/test_module_generation_probe build-info "$PWD/modules/compiler_support" \
             > "$PROOF/capture.stdout" 2> "$PROOF/capture.stderr"

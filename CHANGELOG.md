@@ -5392,3 +5392,4 @@ landed release commit (#1750).
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-30T23:29:49Z] I run the original source-snapshot cohort with production GNU as 2.46-r1 admission in my hosted diagnostic (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-31T01:42:34Z] I record my hosted GNU as 2.46-r1 cold publication and User Guide pass, and link the open Clang and record-map qualification gates (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-31T03:02:32Z] I identify my exact GNU as 2.46-r1 build in the refusal diagnostic and check the GCC fallback with both hosted assemblers (#1157). (task:01a274ef, by:Software Engineer/software_engineer)

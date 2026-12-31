@@ -5009,11 +5009,10 @@ static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModuleP
         module_build_append(command, sizeof(command), " --version 2>/dev/null") &&
         module_tool_output(command, version, sizeof(version));
     if (ok && !module_assembler_version_supported(version)) {
-        /* #1171: I name the refused tool so a capture failure is classifiable.
-         * The supported set itself stays unchanged until #1157 qualifies more. */
+        /* #1171: I name the refused tool so a capture failure is classifiable. */
         size_t banner = strcspn(version, "\n");
         fprintf(stderr, "I refuse retained-read capture with unqualified assembler %s (%.*s); "
-                "I accept only GNU assembler 2.40 or 2.42 here\n",
+                "I accept GNU assembler 2.40, 2.42, or my exact 2.46-r1 build here\n",
                 assembler, (int)(banner > 200 ? 200 : banner), version);
         ok = false;
     }
