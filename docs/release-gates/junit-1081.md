@@ -1051,3 +1051,53 @@ The complete local compiles take 82.55 and 71.57 seconds. Both pass
 the four original CLI assertions at 120/60 seconds, with statuses
 `2/0/1/2` and the exact ownership diagnostic.
 I qualify the installed products separately at the original deadlines.
+
+## My paired replay on `94eb24fe30b0`
+
+I verify each Actions archive digest, five bootstrap products and 17
+successful bootstrap logs per host. Each host's Stage 1 and Stage 2
+NanoISA modules match byte for byte. I rehash all 240 archived inputs and
+check the 237 ordered identities, zero skips and the original 120-second
+compile and 60-second execution limits in each of the eight full reports.
+All eight refusal counterpart reports meet their contract.
+
+| Host | Route | Passes | Verified refusals | Unexpected failures |
+| --- | --- | ---: | ---: | ---: |
+| Ubuntu x64 | C native seed | 226 | 11 | 0 |
+| Ubuntu x64 | C VM seed | 226 | 11 | 0 |
+| Ubuntu x64 | Stage 1 | 235 | 1 | 1 |
+| Ubuntu x64 | Stage 2 | 235 | 1 | 1 |
+| Darwin ARM64 | C native seed | 226 | 11 | 0 |
+| Darwin ARM64 | C VM seed | 226 | 11 | 0 |
+| Darwin ARM64 | Stage 1 | 235 | 1 | 1 |
+| Darwin ARM64 | Stage 2 | 235 | 1 | 1 |
+
+My four unexpected failures are all `test_resource_effect_checker`.
+Each compile exits 124 after the harness reaches the `main` shadow and
+retains its staged C. Stages 1 and 2 retain identical C on each host.
+The Ubuntu C also matches the C from my earlier Linux ARM64 diagnostic
+byte for byte. My separate focused resource step passes on both hosts
+with its 1,800-second compile limit. On Ubuntu the focused Stage 1 and
+Stage 2 cases take 156.036 and 151.826 seconds including execution. I
+keep the 120-second failures open under #1065.
+
+- [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52891742689/artifacts/18301409366) SHA-256 `ace3318d30736e5f49c0e71578b8075df565dc978670efea23dacef4939221c3`
+- [Darwin archive](https://github.com/jordanhubbard/nanolang/actions/runs/52891742689/artifacts/18304340190) SHA-256 `bad03d2530635ebf1d4a7df7e071aef48b8827bfcc8298ea7dfbc43be3233707`
+
+I retranslate the Ubuntu Stage 1 module on Linux ARM64 and bind the
+generated compiler to local host libraries. Under the original
+deadlines it compiles the archived checker in 70.789 seconds and passes
+all four CLI assertions, including the ownership refusal. My local
+trace measures 0.537 seconds in the shadow VM, 5.011 in native
+translation and 19.520 in Clang. I still require hosted measurements and
+passing reports on the original platform products.
+
+My supplemental gates expose two C checker regressions. I lose the
+element type of the inline int and float array negations in #1838 and
+of the extracted Result array in the original std/binary fixture.
+My record-equality check then rejects scalar comparisons. I recover
+the array type from the negated operand and the complete payload type
+from the existing Result contract. My Linux C-seed array, original
+record-variant and binary tests, C typechecker and record-equality
+refusals pass with the original assertions.
+[Ubuntu supplemental archive](https://github.com/jordanhubbard/nanolang/actions/runs/52891742689/artifacts/18303879255)

@@ -383,6 +383,7 @@ static void check_unused_variables(TypeChecker *tc, int start_index) {
 const char *get_struct_type_name(ASTNode *expr, Environment *env);
 static StructDef *canonical_record(Environment *env, const char *name);
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
+static TypeInfo *result_payload_info(TypeInfo *result, const char *name, Environment *env);
 
 static bool unbound_array_removal(const Function *function, const char *name) {
     return (!function || (!function->body && !function->is_extern && !function->params)) &&
@@ -474,6 +475,15 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
         }
     }
     if (expr->type == AST_CALL && expr->as.call.name) {
+        const char *name = expr->as.call.name;
+        if (!expr->as.call.func_expr &&
+            ((expr->as.call.arg_count == 1 &&
+              (!strcmp(name, "result_unwrap") || !strcmp(name, "result_unwrap_err"))) ||
+             (expr->as.call.arg_count == 2 && !strcmp(name, "result_unwrap_or"))) &&
+            !env_get_var_visible_at(env, name, expr->line, expr->column)) {
+            TypeInfo *result = try_get_expr_type_info(expr->as.call.args[0], env);
+            return result_payload_info(result, name, env);
+        }
         if (expr->as.call.arg_count == 3 &&
             !strcmp(env_array_operation(env, expr), "array_slice"))
             return try_get_expr_type_info(expr->as.call.args[0], env);
@@ -483,7 +493,6 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
             TypeInfo *array = try_get_expr_type_info(expr->as.call.args[0], env);
             if (array && array->base_type == TYPE_ARRAY) return array->element_type;
         }
-        const char *name = expr->as.call.name;
         Function *func = env_get_function_at(env, name, expr->line, expr->column);
         if (!expr->as.call.func_expr && expr->as.call.arg_count == 2 &&
             !strcmp(name, "array_push") && (!func || !func->is_extern) &&
@@ -514,6 +523,12 @@ static bool result_union_name(Environment *env, const char *name) {
     if (strcmp(name, "Result") == 0) return true;
     UnionDef *def = env_get_union(env, name);
     return def && def->original_name && strcmp(def->original_name, "Result") == 0;
+}
+
+static TypeInfo *result_payload_info(TypeInfo *result, const char *name, Environment *env) {
+    if (!result || result->base_type != TYPE_UNION || result->type_param_count < 2 ||
+        !result_union_name(env, result->generic_name)) return NULL;
+    return result->type_params[!strcmp(name, "result_unwrap_err") ? 1 : 0];
 }
 
 static Type type_from_typeinfo(TypeInfo *info, const char **out_struct_name) {
@@ -1718,6 +1733,9 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
     if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.has_exact_array_arithmetic_kind)
         return array_expr->as.prefix_op.exact_array_arithmetic_kind;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.op == TOKEN_MINUS &&
+        array_expr->as.prefix_op.arg_count == 1)
+        return infer_array_element_type(array_expr->as.prefix_op.args[0], env);
     if (array_expr->type == AST_IF || array_expr->type == AST_COND || array_expr->type == AST_BLOCK) {
         TypeInfo *info = copy_generic_argument_info(array_expr, env, 0);
         Type element = info && info->base_type == TYPE_ARRAY && info->element_type
@@ -4169,12 +4187,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
 
                 TypeInfo *res_info = try_get_expr_type_info(res_expr, env);
-                if (!res_info || res_info->base_type != TYPE_UNION || !result_union_name(env, res_info->generic_name) || res_info->type_param_count < 2) {
-                    return TYPE_UNKNOWN;
-                }
-
-                int idx = (strcmp(expr->as.call.name, "result_unwrap_err") == 0) ? 1 : 0;
-                TypeInfo *param = res_info->type_params[idx];
+                TypeInfo *param = result_payload_info(res_info, expr->as.call.name, env);
+                if (!param) return TYPE_UNKNOWN;
                 const char *struct_name = NULL;
                 Type out_type = type_from_typeinfo(param, &struct_name);
                 if (out_type == TYPE_STRUCT && struct_name) {

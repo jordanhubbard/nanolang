@@ -5404,3 +5404,4 @@ landed release commit (#1750).
 - [2026-12-31T01:42:57Z] I carry my original JUnit fixes onto the indexed checker and import-prefix parser and retain the Ubuntu deadline receipt (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-31T01:48:03Z] I restore my C-interpreter string split lifetimes for my original compiler shadows (#1081, #1269). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-31T03:08:30Z] I index visited native shape conversions and retain my paired Source 869 reports (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-31T05:04:20Z] I preserve C checker array element types through unary negation and Result extraction and retain my paired Source 869 deadline receipts (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
