@@ -109,6 +109,56 @@ class JsonArtifacts(unittest.TestCase):
                 self.command(ROOT / "bin/nano_vm", module)
                 self.command(self.native(module))
 
+    def test_canonical_json_record_field_vm_and_native(self):
+        source = self.work / "json-record.nano"
+        source.write_text('''from "modules/std/json/json.nano" import new_int, as_int, free
+struct Parsed { ok: bool, value: Json }
+fn parse_value(n: int) -> Parsed {
+    return Parsed { ok: true, value: (new_int n) }
+}
+shadow parse_value {
+    let parsed: Parsed = (parse_value 42)
+    assert parsed.ok
+    assert (== (as_int parsed.value) 42)
+    (free parsed.value)
+}
+fn main() -> int {
+    let parsed: Parsed = (parse_value 73)
+    assert parsed.ok
+    assert (== (as_int parsed.value) 73)
+    (free parsed.value)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        for compiler in self.compilers:
+            with self.subTest(compiler=str(compiler)):
+                module = self.work / (compiler.name + "-json-record.nvm")
+                self.command(compiler, source, "--emit-nvm", "-o", module)
+                self.command(ROOT / "bin/nano_vm", "--verify-only", module)
+                self.command(ROOT / "bin/nano_vm", module)
+                self.command(self.native(module))
+
+    def test_unrelated_json_declaration_refuses_record_publication(self):
+        source = self.work / "unrelated-json-record.nano"
+        source.write_text('''opaque type Json
+struct Parsed { ok: bool, value: Json }
+fn main() -> int {
+    let empty: Json = 0
+    let parsed: Parsed = Parsed { ok: false, value: empty }
+    assert (not parsed.ok)
+    return 0
+}
+shadow main { assert (== (main) 0) }
+''')
+        for compiler in self.compilers[1:]:
+            with self.subTest(compiler=str(compiler)):
+                output = self.work / (compiler.name + "-unrelated-json-record.nvm")
+                output.write_bytes(b"prior\0artifact")
+                result = self.command(compiler, source, "--emit-nvm", "-o", output, success=False)
+                self.assertIn("unsupported local type Parsed", result.stdout + result.stderr)
+                self.assertEqual(output.read_bytes(), b"prior\0artifact")
+
     def test_actual_schema_generator_outputs(self):
         paths = ["src_nano/generated/compiler_schema.nano", "src_nano/generated/compiler_ast.nano",
                  "src_nano/generated/compiler_contracts.nano", "src/generated/compiler_schema.h"]

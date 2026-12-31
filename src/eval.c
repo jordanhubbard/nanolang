@@ -4384,25 +4384,32 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
         if (delim_len == 0) {
             size_t str_len = strlen(str);
             for (size_t i = 0; i < str_len; i++) {
-                char ch[2] = { str[i], '\0' };
+                char *ch = gc_alloc_string(1);
+                if (!ch) goto split_allocation_failed;
+                ch[0] = str[i];
                 dyn_array_push_string(result, ch);
             }
         } else {
             const char *start = str;
-            const char *found;
-            while ((found = strstr(start, delim)) != NULL) {
-                size_t seg_len = (size_t)(found - start);
-                char *seg = malloc(seg_len + 1);
-                if (!seg) break;
+            for (;;) {
+                const char *found = strstr(start, delim);
+                size_t seg_len = found ? (size_t)(found - start) : strlen(start);
+                char *seg = gc_alloc_string(seg_len);
+                if (!seg) goto split_allocation_failed;
                 memcpy(seg, start, seg_len);
-                seg[seg_len] = '\0';
                 dyn_array_push_string(result, seg);
-                free(seg);
+                if (!found) break;
                 start = found + delim_len;
             }
-            dyn_array_push_string(result, start);
         }
         return create_dyn_array(result);
+
+    split_allocation_failed:
+        for (int64_t i = 0; i < dyn_array_length(result); i++) {
+            gc_release(dyn_array_get_string(result, i));
+        }
+        gc_release(result);
+        return create_void();
     }
     if (call_name == EVAL_CALL_str_join) {
         if ((args[0].type != VAL_DYN_ARRAY && args[0].type != VAL_ARRAY) || args[1].type != VAL_STRING) {

@@ -1,5 +1,4 @@
 from "modules/std/json/json.nano" import Json, new_array, new_string, json_array_push, stringify, free
-from "modules/std/fs.nano" import exists
 
 extern fn nl_pybridge_init(_requirements_json: string, _privileged: int) -> int
 extern fn nl_pybridge_import(_module: string) -> int
@@ -11,14 +10,19 @@ extern fn nl_pybridge_ping() -> string
 extern fn nl_pybridge_sysinfo() -> string
 extern fn nl_pybridge_deps() -> string
 extern fn nl_pybridge_shutdown() -> void
+extern fn nl_pybridge_mpl_render_png(_spec_json: string, _inline_base64: int) -> string
+
+pub fn pybridge_render_matplotlib_png(spec_json: string, inline_base64: int) -> string {
+    unsafe {
+        return (nl_pybridge_mpl_render_png spec_json inline_base64)
+    }
+}
+shadow pybridge_render_matplotlib_png {
+    (pybridge_shutdown)
+    assert (>= (str_index_of (pybridge_render_matplotlib_png "{}" 1) "pybridge not initialized") 0)
+}
 
 pub fn pybridge_init(requirements: array<string>, privileged: bool) -> bool {
-    let dylib_path: string = "modules/pybridge/.build/libpybridge.dylib"
-    let so_path: string = "modules/pybridge/.build/libpybridge.so"
-    if (and (not (exists dylib_path)) (not (exists so_path))) {
-        return false
-    }
-
     let arr: Json = (new_array)
     let mut i: int = 0
     while (< i (array_length requirements)) {

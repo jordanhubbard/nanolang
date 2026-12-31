@@ -623,19 +623,19 @@ fn split_lines(s: string) -> array<string> {
 }
 
 shadow split_lines {
-    let lines: array<string> = (split_lines "hello")
-    assert (== (array_length lines) 1)
-    assert (== (at lines 0) "hello")
+    let single: array<string> = (split_lines "hello")
+    assert (== (array_length single) 1)
+    assert (== (at single 0) "hello")
     let empty: array<string> = (split_lines "")
     assert (== (array_length empty) 1)
     assert (== (at empty 0) "")
-    let merged: array<string> = (split_lines "\ncafé\r\n\nlast\n")
-    assert (== (array_length merged) 5)
-    assert (== (at merged 0) "")
-    assert (== (at merged 1) "café\r")
-    assert (== (at merged 2) "")
-    assert (== (at merged 3) "last")
-    assert (== (at merged 4) "")
+    let lines: array<string> = (split_lines "\nπ\r\n\ntail\n")
+    assert (== (array_length lines) 5)
+    assert (== (at lines 0) "")
+    assert (== (at lines 1) "π\r")
+    assert (== (at lines 2) "")
+    assert (== (at lines 3) "tail")
+    assert (== (at lines 4) "")
 }
 
 fn parse_import_path_from_line(line: string) -> string {
@@ -895,15 +895,21 @@ shadow resolve_import_path {
     assert (== (resolve_import_path "tests/main.nano" "missing_probe_211.nano" "/project") "/project/missing_probe_211.nano")
 }
 
+struct CollectedSource {
+    path: string,
+    text: string,
+    line_count: int
+}
+
 struct CollectResult {
     visited: array<string>,
     visited_set: HashMap<string, int>,
-    order: array<string>,
+    order: array<CollectedSource>,
     ok: bool,
     lines_scanned: int
 }
 
-fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, visited_set: HashMap<string, int>, order: array<string>, ok: bool, max_files: int, max_lines: int, max_lines_per_file: int, lines_scanned: int, trace: bool) -> CollectResult {
+fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, visited_set: HashMap<string, int>, order: array<CollectedSource>, ok: bool, max_files: int, max_lines: int, max_lines_per_file: int, lines_scanned: int, trace: bool, root: bool) -> CollectResult {
     if (not ok) {
         return CollectResult { visited: visited, visited_set: visited_set, order: order, ok: false, lines_scanned: lines_scanned }
     } else { (print "") }
@@ -920,7 +926,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
         let mut finished: bool = false
         let mut seen: int = 0
         while (< seen (array_length order)) {
-            if (== (at order seen) norm_path) { set finished true }
+            if (== (at order seen).path norm_path) { set finished true }
             set seen (+ seen 1)
         }
         if (not finished) { (println (+ "I cannot load a cyclic import graph at " norm_path)) }
@@ -940,7 +946,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
         unsafe { set src (file_read norm_path) }
         let lines: array<string> = (split_lines src)
 
-        let mut order2: array<string> = order
+        let mut order2: array<CollectedSource> = order
         let mut ok2: bool = true
         let mut i: int = 0
         let mut lines_scanned2: int = lines_scanned
@@ -970,7 +976,9 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
             } else { (print "") }
             set i (+ i 1)
         }
-        let tokens: List<LexerToken> = (tokenize_string src norm_path (list_CompilerDiagnostic_new))
+        let diagnostics: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
+        let tokens: List<LexerToken> = (tokenize_string src norm_path diagnostics)
+        let lexically_valid: bool = (== (list_CompilerDiagnostic_length diagnostics) 0)
         let parsed: Parser = (parse_program_imports tokens (list_LexerToken_length tokens) norm_path)
         # I retain a malformed source for the merged parser's diagnostic path,
         # which protects already declared companion files before publication.
@@ -985,7 +993,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
                     set ok2 false
                 } else {
                     if (compiler_file_exists dep) {
-                        let res: CollectResult = (collect_files_dfs dep repo_root visited2 visited_set2 order2 ok2 max_files max_lines max_lines_per_file lines_scanned2 trace)
+                        let res: CollectResult = (collect_files_dfs dep repo_root visited2 visited_set2 order2 ok2 max_files max_lines max_lines_per_file lines_scanned2 trace false)
                         set visited2 res.visited
                         set visited_set2 res.visited_set
                         set order2 res.order
@@ -1002,39 +1010,48 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
         }
 
         if ok2 {
-            set order2 (array_push order2 norm_path)
+            # I capture module facts in dependency order from the same tokens I parsed.
+            set ok2 (mi_capture_tokens tokens norm_path lexically_valid root)
+            set order2 (array_push order2 CollectedSource { path: norm_path, text: src, line_count: (array_length lines) })
         } else { (print "") }
         return CollectResult { visited: visited2, visited_set: visited_set2, order: order2, ok: ok2, lines_scanned: lines_scanned2 }
     }
 }
 
 shadow collect_files_dfs {
+    (mi_reset)
     let directory: string = (mktemp_dir "nano_collect_sources_")
     assert (!= directory "")
     if (!= directory "") {
         let path: string = (+ directory "/fixture.nano")
         unsafe { assert (== (file_write path "fn value() -> int { return 1 }") 0) }
-        let result: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false)
+        let result: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false true)
         assert result.ok
         assert (== (array_length result.order) 1)
-        assert (== (at result.order 0) (canonical path))
-        let again: CollectResult = (collect_files_dfs (+ directory "/./fixture.nano") "" result.visited result.visited_set result.order true 10 100 100 0 false)
+        assert (== (at result.order 0).path (canonical path))
+        assert (== (at result.order 0).text "fn value() -> int { return 1 }")
+        let again: CollectResult = (collect_files_dfs (+ directory "/./fixture.nano") "" result.visited result.visited_set result.order true 10 100 100 0 false true)
         assert again.ok
         assert (== (array_length again.order) 1)
         let dependency: string = (+ directory "/dep.nano")
         unsafe {
             assert (== (file_write dependency "module dependency pub fn dep() -> int { return 1 }") 0)
-            assert (== (file_write path "  module\n \"dep.nano\" as dep\nfn value() -> int { return 1 }") 0)
+            assert (== (file_write path "  module\n \"dep.nano\" as dep\nfn value() -> int { return 1 }\n") 0)
         }
-        let graph: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false)
+        let graph: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false true)
         assert graph.ok
         assert (== (array_length graph.order) 2)
-        assert (== (at graph.order 0) (canonical dependency))
+        assert (== (at graph.order 0).path (canonical dependency))
+        assert (== (at graph.order 0).text "module dependency pub fn dep() -> int { return 1 }")
+        assert (mi_public_function (canonical dependency) "dep")
+        assert (== (at graph.order 1).path (canonical path))
+        assert (== (at graph.order 1).line_count 4)
         unsafe { assert (== (file_write dependency "module \"fixture.nano\" as cycle") 0) }
-        let cycle: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false)
+        let cycle: CollectResult = (collect_files_dfs path "" [] (nlc_hashset_new_string) [] true 10 100 100 0 false true)
         assert (not cycle.ok)
         unsafe { assert (== (file_delete dependency) 0) assert (== (file_delete path) 0) assert (== (file_delete directory) 0) }
     }
+    (mi_reset)
 }
 
 struct MergeResult {
@@ -1549,13 +1566,13 @@ fn merge_with_imports(input_file: string) -> MergeResult {
 
     let visited0: array<string> = []
     let visited_set0: HashMap<string, int> = (nlc_hashset_new_string)
-    let order0: array<string> = []
-    let res: CollectResult = (collect_files_dfs start repo_root visited0 visited_set0 order0 true max_files max_lines max_lines_per_file 0 trace)
-    let files: array<string> = res.order
+    let order0: array<CollectedSource> = []
+    let res: CollectResult = (collect_files_dfs start repo_root visited0 visited_set0 order0 true max_files max_lines max_lines_per_file 0 trace true)
     if (not res.ok) {
         return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
     } else { (print "") }
     # I retain source in this invocation; no other compiler can replace it.
+    let mut files: array<string> = []
     let mut parts: array<string> = []
     let mut source_files: array<string> = []
     let mut source_lines: array<int> = []
@@ -1563,29 +1580,17 @@ fn merge_with_imports(input_file: string) -> MergeResult {
     let mut merged_lines: int = 0
     let mut root_line: int = 1
     let mut file_starts: array<int> = []
-    while (< i (array_length files)) {
+    while (< i (array_length res.order)) {
+        let input: CollectedSource = (at res.order i)
+        set files (array_push files input.path)
         set file_starts (array_push file_starts (+ merged_lines 1))
-        if (== i (- (array_length files) 1)) { set root_line (+ merged_lines 1) }
-        let mut src: string = ""
-        unsafe { set src (file_read (at files i)) }
-        if (< i (- (array_length files) 1)) {
-            if (not (mi_capture src (at files i))) {
-                return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
-            }
-        } else {
-            # I retain an explicitly declared root's facts before flattening.
-            if (not (mi_capture_root src (at files i))) {
-                return MergeResult { source: "", files: [], file_starts: [], source_files: [], source_lines: [], repo_root: repo_root, root_line: 0 }
-            }
-        }
-        let lines: array<string> = (split_lines src)
+        if (== i (- (array_length res.order) 1)) { set root_line (+ merged_lines 1) }
+        # Each file contributes its original bytes and a final line separator.
+        set parts (array_push parts (+ input.text "\n"))
+        set merged_lines (+ merged_lines input.line_count)
         let mut j: int = 0
-        while (< j (array_length lines)) {
-            let line: string = (at lines j)
-            # I retain headers, exports and adjacent declarations exactly as parsed.
-            set parts (array_push parts (+ line "\n"))
-            set merged_lines (+ merged_lines 1)
-            set source_files (array_push source_files (at files i))
+        while (< j input.line_count) {
+            set source_files (array_push source_files input.path)
             set source_lines (array_push source_lines (+ j 1))
             set j (+ j 1)
         }
@@ -1601,6 +1606,10 @@ shadow merge_with_imports {
     assert (== result.root_line 1)
     assert (== (array_length result.file_starts) (array_length result.files))
     assert (== (at result.file_starts 0) 1)
+    let mut source: string = ""
+    unsafe { set source (file_read (at result.files 0)) }
+    assert (== result.source (+ source "\n"))
+    assert (== (array_length result.source_lines) (array_length (split_lines source)))
     # An undeclared root gains no identity; an explicitly declared root keeps its inventory.
     assert (== (mi_fact "nl_hello").path "")
     let declared: MergeResult = (merge_with_imports "tests/test_module_introspection.nano")

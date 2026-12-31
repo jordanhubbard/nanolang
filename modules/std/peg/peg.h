@@ -12,9 +12,10 @@ void* nl_peg_compile(const char* pattern);
 int64_t nl_peg_match(void* peg, const char* input);
 
 /* I return copied captures from a fresh full match, an empty array on no
- * match/invalid input, or NULL on capture allocation failure. Native copied
- * string ownership after successful return remains a runtime contract. */
+ * match/invalid input, or NULL on capture allocation failure. My companion
+ * releases an unchanged capture array and its strings after a native copy. */
 DynArray* nl_peg_captures(void* peg, const char* input);
+bool nl_peg_captures__nano_array_release_v1(DynArray* captures);
 
 /* Free compiled PEG. */
 void nl_peg_free(void* peg);

@@ -1,5 +1,6 @@
-"""I qualify the unchanged Source 869 MAC cases and my process host ABI."""
+"""I qualify the unchanged Source 869 MAC and launcher cases and my process ABI."""
 
+import hashlib
 import os
 from pathlib import Path
 import shlex
@@ -99,6 +100,33 @@ shadow main { assert (== (main) 0) }
                               translated, BIN / "nano_aot_runtime.o", "-lm", "-ldl", "-o", native], 120)
                 self.assertEqual(self.command([native], 60), expected)
 
+    def test_original_launcher(self):
+        source = self.work / "test_launcher_capture.nano"
+        source.write_bytes(subprocess.check_output([
+            "git", "show",
+            "869f11634fea9a618416a3173e92d36e3a59aad2:tests/unit/test_launcher_capture.nano",
+        ], cwd=ROOT))
+        self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),
+                         "2b8d2a5a2cc138d2c4d4c42b466d4bbe59ac67379622de823be10e2bf5d19280")
+        for mode, flags, launcher in (
+            ("nvm", ("--emit-nvm",), [BIN / "nano_vm"]),
+            ("native", (), []),
+        ):
+            with self.subTest(mode=mode):
+                output = self.work / f"launcher.{mode}"
+                log = self.compile(source, output, *flags)
+                for dependency in PROCESS_SHADOWS:
+                    self.assertRegex(log, rb"(?m)^I am testing shadow __nano_module_\d+_"
+                                     + dependency.encode() + rb"$")
+                for root in ("exit_status_survives_polling", "poll_captured_child",
+                             "kill_captures_and_reaps", "kill_escalates_to_sigkill",
+                             "kill_stops_descendant", "drain_large_burst",
+                             "tail_keeps_diagnostic", "main"):
+                    self.assertIn(f"I am testing shadow {root}\n".encode(), log)
+                if launcher:
+                    self.command([*launcher, "--verify-only", output], 60)
+                self.assertEqual(self.command([*launcher, output], 60), b"launcher capture OK\n")
+
     def test_unsupported_selected_host_preserves_verified_output(self):
         source = self.work / "refusal.nano"
         module = self.work / "prior.nvm"
@@ -114,7 +142,7 @@ shadow main { assert (== (main) 0) }
             with self.subTest(symbol=symbol, parameter=parameter, result=result):
                 selected = source
                 if symbol == "nl_os_process_spawn":
-                    selected = self.work / "modules/std/process.nano"
+                    selected = self.work / "lookalike/modules/std/process.nano"
                     selected.parent.mkdir(parents=True)
                 selected.write_text(f"""extern fn {symbol}(value: {parameter}) -> {result}
 fn probe() -> int {{ unsafe {{ ({symbol} {argument}) }} return 0 }}
@@ -132,8 +160,27 @@ fn main() -> int {{ return 0 }}
 fn main() -> int { unsafe { return (nl_os_process_spawn "true") } }
 ''')
         log = self.compile(source, module, "--emit-nvm", refused=True)
-        self.assertIn(b"unsupported extern result or symbol nl_os_process_spawn", log)
+        self.assertIn(b"I require my std/process provider for this ABI", log)
         self.assertEqual(module.read_bytes(), prior)
+
+        source.write_text('''extern fn nl_os_process_wait(pid: int) -> string
+fn main() -> int { unsafe { (nl_os_process_wait 1) } return 0 }
+''')
+        log = self.compile(source, module, "--emit-nvm", refused=True)
+        self.assertIn(b"I require the exact artifact result and arity", log)
+        self.assertEqual(module.read_bytes(), prior)
+
+        source.write_text('''module "modules/std/process.nano" as process
+fn main() -> int {
+    let status: int = (process.fd_close (- 0 1))
+    return status
+}
+''')
+        log = self.compile(source, module, "--emit-nvm", refused=True)
+        self.assertIn(b"unsupported extern result or symbol nl_os_fd_close", log)
+        self.assertEqual(module.read_bytes(), prior)
+        self.command([BIN / "nano_vm", "--verify-only", module], 60)
+        self.command([BIN / "nano_vm", module], 60)
 
 
 if __name__ == "__main__":

@@ -75,8 +75,17 @@ int main(void) {
         }
         nsarr_s array = {items, n * 2, NULL};
         nroot_frame frame = {0}; nroot_head = &frame;
+#ifdef NROOT_FRAME_TEST
+        nroot_save(&frame.live, 1, items[0]);
+        nroot_reset(&frame.live);
+        root_probes = 0;
+        for (size_t i = 0; i < n; ++i) nroot_save(&frame.live, 5, &array);
+        nroot_save(&frame.live, 7, map);
+        if (root_probes || frame.live.count != n + 1 || frame.live.slot_count) abort();
+#else
         nroot_add(&frame.live, 5, &array);
         nroot_add(&frame.live, 7, map);
+#endif
         root_probes = 0;
         clock_t begin = clock();
         nmap_collect();
@@ -104,6 +113,8 @@ int main(void) {
 }
 ''')
             flags = ['-DNROOT_INDEX_TEST'] if 'static inline void nroot_reset(' in generated else []
+            if 'static inline void nroot_save(' in generated:
+                flags.append('-DNROOT_FRAME_TEST')
             self.run_checked(['cc', '-std=c11', '-O2', '-g', '-Wall', '-Wextra', '-Werror',
                               '-fsanitize=address,undefined', '-fno-sanitize-recover=all',
                               *flags, source, '-o', binary])
