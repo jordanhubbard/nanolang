@@ -1910,6 +1910,33 @@ void test_eval_string_format_ops(void) {
     run_ctx_free(&ctx);
 }
 
+void test_eval_string_split_lifetime(void) {
+    RunCtx ctx;
+    ASSERT(run_ctx_init(&ctx,
+        "fn fields(suffix: string) -> array<string> {\n"
+        "  let source: string = (+ \"\\nfirst\\r\\n\\n\" suffix)\n"
+        "  return (str_split source \"\\n\")\n"
+        "}\n"
+        "shadow fields {\n"
+        "  let lines: array<string> = (fields \"last\\n\")\n"
+        "  assert (== (array_length lines) 5)\n"
+        "  assert (== (at lines 0) \"\")\n"
+        "  assert (== (at lines 1) \"first\\r\")\n"
+        "  assert (== (at lines 2) \"\")\n"
+        "  assert (== (at lines 3) \"last\")\n"
+        "  assert (== (at lines 4) \"\")\n"
+        "  let remainder: array<string> = (fields \"last\")\n"
+        "  assert (== (at remainder 3) \"last\")\n"
+        "  let bytes: array<string> = (str_split \"ab\" \"\")\n"
+        "  assert (== (array_length bytes) 2)\n"
+        "  assert (== (at bytes 0) \"a\")\n"
+        "  assert (== (at bytes 1) \"b\")\n"
+        "}\n"
+        "fn main() -> int { return 0 }\n"));
+    ASSERT(run_shadow_tests(ctx.program, ctx.env, false));
+    run_ctx_free(&ctx);
+}
+
 void test_eval_array_reverse(void) {
     RunCtx ctx;
     bool ok = run_ctx_init(&ctx,
@@ -4306,6 +4333,7 @@ int main(int argc, char **argv) {
     TEST(eval_array_contains);
     TEST(eval_type_casts);
     TEST(eval_string_format_ops);
+    TEST(eval_string_split_lifetime);
     TEST(eval_array_reverse);
     TEST(eval_array_index_of);
     TEST(eval_array_slice);

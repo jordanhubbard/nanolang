@@ -5402,3 +5402,4 @@ landed release commit (#1750).
 - [2026-12-30T22:31:47Z] I defer native root deduplication to collection and verify the Ubuntu Source 869 receipt after the Matplotlib repair (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T23:33:59Z] I register native frame-local roots once and trace their current values during collection (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-31T01:42:57Z] I carry my original JUnit fixes onto the indexed checker and import-prefix parser and retain the Ubuntu deadline receipt (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-31T01:48:03Z] I restore my C-interpreter string split lifetimes for my original compiler shadows (#1081, #1269). (task:01a274ef, by:Software Engineer/software_engineer)

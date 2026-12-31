@@ -973,3 +973,26 @@ I carry main's #1715 indexed global bindings and import-prefix parser
 alongside my diagnostic capture, row and record spread checks, and
 legacy Result helpers. I require passing full reports at the original
 deadlines on Linux and Darwin.
+
+## My local resource and C-interpreter replay after merging main
+
+I build and verify a new NanoISA seed on Linux ARM64 after integrating
+`533655cdd33c`. My seed executes the byte-identical archived row fixture
+and the archived filesystem fixture through NanoVM. I translate the
+seed to native C with Clang `-O0`. That compiler builds the original
+resource checker at its archived path within 120 seconds and passes all
+four CLI assertions at the 60-second limit. The accepted and refused
+ownership inputs retain their archived bytes and the refusal retains
+its exact diagnostic.
+
+My prior Ubuntu grouped-match component archive records failing
+`split_lines` and `bind_header_lines` shadows in the C producer. I
+reproduce the string split failure in a small C-seed shadow and restore
+my managed segment, empty-delimiter byte and tail lifetimes from the
+[#1269 contract](https://github.com/jordanhubbard/nanolang/issues/1269).
+My corrected C seed builds `bin/nanoc_match_or_source` with the original
+compiler shadows. My evaluator suite and all nine historical lifetime
+cases pass, including a replay with Clang ASan/UBSan on the evaluator
+and leak detection enabled. My paired replay still requires both
+installed stages and all four corpus reports per host.
+[Prior grouped-match logs](https://github.com/jordanhubbard/nanolang/actions/runs/52863044355/artifacts/18290801361)
