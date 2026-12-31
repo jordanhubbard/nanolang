@@ -5383,3 +5383,4 @@ landed release commit (#1750).
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-29T23:20:54Z] I preserve named opaque handle identity in local initializers and reassignments (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)
 - [2026-12-31T08:29:11Z] I resolve qualified and unqualified opaque handle spellings to their declaration when checking local bindings and continuing value arms (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)
+- [2026-12-31T08:39:48Z] I retain the inferred opaque declaration across mixed module qualification and check it on mutable reassignment (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)

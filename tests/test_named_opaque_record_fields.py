@@ -159,6 +159,47 @@ shadow main { assert (== (main) 0) }
                                   "`handles.HandleA`. I got distinct `handles.HandleB`.", diagnostics)
                     self.assertEqual(output, PRIOR)
 
+    def test_reassignment_after_mixed_qualification_inference(self):
+        source = """module "handles.nano" as handles
+
+fn keep(a: HandleA, b: handles.HandleA, c: handles.HandleB, n: int) -> int {{
+    {binding}
+    set raw {replacement}
+    return n
+}}
+shadow keep {{
+    assert (== (keep 0 0 0 1) 1)
+    assert (== (keep 0 0 0 0) 0)
+}}
+
+fn main() -> int {{ return 0 }}
+shadow main {{ assert (== (main) 0) }}
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            (Path(tmp) / "handles.nano").write_text(
+                "module Handles\nopaque type HandleA\nopaque type HandleB\n")
+            for compiler in ("nanoc_c", "nano_virt"):
+                for first, second, expected in (("a", "b", "HandleA"), ("b", "a", "handles.HandleA")):
+                    initializer = f"(cond ((> n 0) {first}) (else {second}))"
+                    bindings = (f"let mut raw = {initializer}",
+                                f"let candidate = {initializer}\n    let mut raw = candidate")
+                    for binding in bindings:
+                        for replacement in (second, "c"):
+                            with self.subTest(compiler=compiler, binding=binding, replacement=replacement):
+                                run, output = self.compile(
+                                    tmp, "inferred", source.format(
+                                        binding=binding, replacement=replacement), compiler)
+                                diagnostics = run.stdout + run.stderr
+                                if replacement == "c":
+                                    self.assertNotEqual(run.returncode, 0, diagnostics)
+                                    self.assertIn(f"I require binding 'raw' to keep its named opaque type "
+                                                  f"`{expected}`. I got distinct `handles.HandleB`.",
+                                                  diagnostics)
+                                    self.assertEqual(output, PRIOR)
+                                else:
+                                    self.assertEqual(run.returncode, 0, diagnostics)
+                                    self.assertNotEqual(output, PRIOR)
+
     def test_unnamed_opaque_and_concrete_generic_locals_stay_accepted(self):
         source = program(
             "let mut empty: opaque = (null_opaque)\n"

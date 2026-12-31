@@ -794,7 +794,13 @@ static void join_record_arms(ASTNode *expr, Environment *env, bool array_element
     }
     StructDef *left = canonical_record(env, join->name);
     StructDef *right = canonical_record(env, name);
-    join->conflict = left && right ? left != right : strcmp(join->name, name) != 0;
+    if (left && right) {
+        join->conflict = left != right;
+    } else if (strcmp(join->name, name) != 0) {
+        /* I keep one spelling when both arms name the same opaque declaration. */
+        const OpaqueTypeDef *opaque = !left && !right ? env_get_opaque_type(env, join->name) : NULL;
+        join->conflict = !opaque || opaque != env_get_opaque_type(env, name);
+    }
 }
 
 static const char *joined_record_name(ASTNode *expr, Environment *env) {
