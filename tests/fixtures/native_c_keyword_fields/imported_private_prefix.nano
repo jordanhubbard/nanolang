@@ -1,0 +1,17 @@
+from "private_prefix_provider.nano" import SharedFields, make_fields
+
+struct ImporterFields {
+    __nl_kw___nl_kw_default: int
+}
+
+fn main() -> int {
+    let shared: SharedFields = (make_fields)
+    let local: ImporterFields = ImporterFields { __nl_kw___nl_kw_default: 37 }
+    (println shared.default)
+    (println shared.__nl_kw_default)
+    (println local.__nl_kw___nl_kw_default)
+    (println shared)
+    return 0
+}
+
+shadow main { assert (== (main) 0) }

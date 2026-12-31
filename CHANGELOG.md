@@ -5383,3 +5383,4 @@ landed release commit (#1750).
 - [2026-12-30T18:48:05Z] I carry the #1898 raw map driver repair into my #1784 sanitizer candidate. (task:01a2a842, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-31T00:34:49Z] I keep keyword and private-prefix struct and union fields distinct in my native C-seed output (#1914). (task:01a2c981, by:Software Engineer/software_engineer)
+- [2026-12-31T00:42:27Z] I keep native C-seed member spellings consistent across providers and importers while preserving C-owned field spellings (#1914). (task:01a2c981, by:Software Engineer/software_engineer)

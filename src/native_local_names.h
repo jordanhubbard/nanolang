@@ -54,7 +54,7 @@
  * raw `default` and `volatile` are not C member names.
  *
  * I use this keyword table to identify fields that need escaping. My native
- * emitter can extend the default prefix to keep source field names distinct.
+ * emitter also escapes source field names that begin with this prefix.
  * I retain source names in diagnostics, to-string labels and reflection strings.
  */
 static inline const char *nl_native_c_field_name(const char *name) {

@@ -4,7 +4,8 @@
 are valid NanoLang records. My C-seed native emitter used to print raw
 `default` and `volatile` as C members, so the C compiler refused the program.
 I now give such fields the same private `__nl_kw_` spelling that #1254 gave
-locals. Member declarations, constructors, field reads and `set` writes,
+locals. I prepend that prefix to source fields that already start with it.
+Member declarations, constructors, field reads and `set` writes,
 spread, destructuring, match payloads, generic unions and the generated
 to-string helpers all use it; labels and source names stay unchanged.
 
@@ -15,6 +16,7 @@ records and fields written out of declaration order (#1704).
 import os
 from pathlib import Path
 import re
+import shlex
 import subprocess
 import tempfile
 import unittest
@@ -91,9 +93,9 @@ class NativeCKeywordFields(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.work = Path(temporary.name)
 
-    def run_checked(self, args, timeout=300):
-        result = subprocess.run([str(a) for a in args], cwd=ROOT, capture_output=True,
-                                text=True, timeout=timeout)
+    def run_checked(self, args, timeout=300, cwd=ROOT, env=None):
+        result = subprocess.run([str(a) for a in args], cwd=cwd, capture_output=True,
+                                text=True, timeout=timeout, env=env)
         self.assertEqual(result.returncode, 0,
                          f'{args}\nstdout:\n{result.stdout}\nstderr:\n{result.stderr}')
         return result
@@ -137,6 +139,60 @@ class NativeCKeywordFields(unittest.TestCase):
                     self.assertIn('v.__nl_kw_default', text)
                     self.assertIn('u.data.Small.__nl_kw_volatile', text)
                     self.assertIn('"default: "', text)
+
+    def test_imported_record_uses_same_c_members_as_provider(self):
+        fixture = FIXTURES / 'imported_private_prefix.nano'
+        binary = self.work / fixture.stem
+        build = self.run_checked([ROOT / 'bin/nanoc_c', fixture, '-o', binary,
+                                  '--keep-c', '--verbose'], cwd=self.work)
+        retained = re.findall(r'^  C source kept at: (.+)$', build.stdout, re.M)
+        self.assertEqual(len(retained), 1, build.stdout)
+        provider = (self.work / retained[0]).read_text()
+        importer = binary.with_suffix('.c').read_text()
+        declaration = re.compile(r'^struct \w*SharedFields \{\n[^}]+\};', re.M)
+        provider_record = declaration.search(provider)
+        importer_record = declaration.search(importer)
+        self.assertIsNotNone(provider_record)
+        self.assertIsNotNone(importer_record)
+        self.assertEqual(provider_record[0], importer_record[0])
+
+        module = binary.with_suffix('.nvm')
+        self.run_checked([ROOT / 'bin/nano_virt', fixture, '-o', module])
+        vm = self.run_checked([ROOT / 'bin/nano_vm', module], timeout=10)
+        native = self.run_checked([binary], timeout=10)
+        self.assertEqual(vm.stdout, '17\n25\n37\nSharedFields { default: 17, __nl_kw_default: 25 }\n')
+        self.assertEqual(native.stdout, vm.stdout)
+
+    def test_extern_records_use_c_member_names(self):
+        header = self.work / 'foreign.h'
+        header.write_text('''#include <stdint.h>
+typedef struct { int64_t __nl_kw_default; } nl_ForeignFields;
+enum { nl_ForeignShape_TAG_Small = 0 };
+typedef struct { int64_t __nl_kw_default; } nl_ForeignShape_Small;
+typedef struct { int tag; union { nl_ForeignShape_Small Small; } data; } nl_ForeignShape;
+''')
+        source = self.work / 'foreign.nano'
+        source.write_text('''extern struct ForeignFields { __nl_kw_default: int }
+extern union ForeignShape { Small { __nl_kw_default: int } }
+
+fn main() -> int {
+    let fields: ForeignFields = ForeignFields { __nl_kw_default: 29 }
+    (println fields.__nl_kw_default)
+    let shape: ForeignShape = ForeignShape.Small { __nl_kw_default: 41 }
+    match shape {
+        Small(payload) => { (println payload.__nl_kw_default) }
+    }
+    return 0
+}
+
+shadow main { assert (== (main) 0) }
+''')
+        env = os.environ.copy()
+        env['NANO_CFLAGS'] = (env.get('NANO_CFLAGS', '') +
+                              ' -D_GNU_SOURCE -include ' + shlex.quote(str(header)))
+        binary = self.work / 'foreign'
+        self.run_checked([ROOT / 'bin/nanoc_c', source, '-o', binary], env=env)
+        self.assertEqual(self.run_checked([binary], timeout=10).stdout, '29\n41\n')
 
     def test_target_c_keyword_bindings_and_fields_match_vm(self):
         fixture = FIXTURES / 'c_source.nano'

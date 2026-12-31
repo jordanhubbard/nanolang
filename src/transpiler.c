@@ -214,10 +214,14 @@ static const char *transpiler_local_name(const char *name) {
     return spelling;
 }
 
-/* I keep source C member names and place keywords beyond their longest prefix. */
+/* I prepend one prefix to keywords and to source names that already start
+ * with it. The spelling depends only on the source name, so isolated native
+ * translation units agree on the members of shared records.
+ */
 static const char *transpiler_field_name(const char *name) {
     const char *keyword = nl_native_c_field_name(name);
-    if (keyword == name || native_field_names->prefix_length == sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1) {
+    if (keyword != name || !name ||
+        strncmp(name, NL_NATIVE_KEYWORD_PREFIX, sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1) != 0) {
         return keyword;
     }
     const char *spelling = nl_native_c_binding_alias(native_field_names, name, false);
@@ -5422,20 +5426,6 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     for (int i = 0; i < program->as.program.count; i++) {
         const ASTNode *item = program->as.program.items[i];
         if (item->type == AST_LET) nl_native_c_reserve_local_prefix(native_local_names, item->as.let.name);
-    }
-    for (int i = 0; i < env->struct_count; ++i) {
-        const StructDef *def = &env->structs[i];
-        for (int field = 0; field < def->field_count; ++field) {
-            nl_native_c_reserve_local_prefix(native_field_names, def->field_names[field]);
-        }
-    }
-    for (int i = 0; i < env->union_count; ++i) {
-        const UnionDef *def = &env->unions[i];
-        for (int variant = 0; variant < def->variant_count; ++variant) {
-            for (int field = 0; field < def->variant_field_counts[variant]; ++field) {
-                nl_native_c_reserve_local_prefix(native_field_names, def->variant_field_names[variant][field]);
-            }
-        }
     }
 
     bool has_closures = false;
