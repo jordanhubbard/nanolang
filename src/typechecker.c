@@ -6916,8 +6916,12 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 if (!stmt->as.let.type_info) {
+                    /* I retain the complete element type for nested projections
+                     * and nominal elements that need more than a base kind. */
                     if (inferred == TYPE_ARRAY &&
-                        (stmt->as.let.element_type == TYPE_UNION || stmt->as.let.element_type == TYPE_ENUM))
+                        (stmt->as.let.element_type == TYPE_ARRAY ||
+                         stmt->as.let.element_type == TYPE_UNION ||
+                         stmt->as.let.element_type == TYPE_ENUM))
                         stmt->as.let.type_info = copy_generic_argument_info(stmt->as.let.value, tc->env, 0);
                     else
                         stmt->as.let.type_info = copy_payload_type_info(

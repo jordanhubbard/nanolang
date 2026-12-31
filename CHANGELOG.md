@@ -5381,4 +5381,6 @@ landed release commit (#1750).
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T18:48:05Z] I carry the #1898 raw map driver repair into my #1784 sanitizer candidate. (task:01a2a842, by:Software Engineer/software_engineer)
+- [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
+- [2026-12-31T01:50:39Z] I preserve inferred nested-array element types and restore my #1898 changelog entry for PR #1915. (task:01a2c9b9, by:Software Engineer/software_engineer)
