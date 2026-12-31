@@ -48,16 +48,14 @@
     if (strcmp(name, #kw) == 0) return NL_NATIVE_KEYWORD_PREFIX #kw;
 
 /*
- * I return the C member spelling for a NanoLang struct or union field
+ * I return the default C member spelling for a NanoLang struct or union field
  * (issue #1632). `struct Box { default: int }` and
  * `union Shape { Small { volatile: int } }` are legal NanoLang records, but
  * raw `default` and `volatile` are not C member names.
  *
- * Fields use the same keyword table and the same `__nl_kw_` prefix as locals,
- * so one pure function of the name decides the spelling for every member
- * declaration, field read and write, constructor designator, match payload
- * and generated helper. I retain source names in diagnostics, to-string labels
- * and reflection strings.
+ * I use this keyword table to identify fields that need escaping. My native
+ * emitter can extend the default prefix to keep source field names distinct.
+ * I retain source names in diagnostics, to-string labels and reflection strings.
  */
 static inline const char *nl_native_c_field_name(const char *name) {
     if (!name) return name;

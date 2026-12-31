@@ -24,6 +24,12 @@ FIXTURES = ROOT / 'tests/fixtures/native_c_keyword_fields'
 VM_PARITY = {
     'records.nano': '4\nhi\ntrue\n7\n4\n40\nhi\n54\n40\n',
     'generics.nano': '5\nodd\ndirect\n',
+    'private_prefix.nano': (
+        '17\n25\n37\n'
+        'Box { default: 17, __nl_kw_default: 25, __nl_kw___nl_kw_default: 37 }\n'
+        '41\n53\n'
+        'Shape.Small { default: 41, __nl_kw_default: 53 }\n'
+    ),
     # main asserts every keyword field and NanoVirt's borrow profile (#1691)
     # admits only straight-line scalar main, so the exit status is the check.
     'resource_fields.nano': '',

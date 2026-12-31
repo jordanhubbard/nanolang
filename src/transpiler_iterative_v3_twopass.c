@@ -3195,7 +3195,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             /* Regular field access */
             build_expr(list, expr->as.field_access.object, env);
             emit_literal(list, ".");
-            emit_literal(list, nl_native_c_field_name(expr->as.field_access.field_name));
+            emit_literal(list, transpiler_field_name(expr->as.field_access.field_name));
             break;
         }
             
@@ -3217,7 +3217,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 emit_literal(list, "return _nl_try_r;");
             }
             emit_formatted(list, " _nl_try_r.data.Ok.%s; })",
-                           nl_native_c_field_name(expr->as.try_op.ok_field_name));
+                           transpiler_field_name(expr->as.try_op.ok_field_name));
             break;
         }
 
@@ -3279,7 +3279,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                                 emit_formatted(list, ", .data.%s = {", variant_name);
                                 for (int i = 0; i < field_count; i++) {
                                     if (i > 0) emit_literal(list, ", ");
-                                    emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.struct_literal.field_names[i]));
+                                    emit_formatted(list, ".%s = ", transpiler_field_name(expr->as.struct_literal.field_names[i]));
                                     build_expr(list, expr->as.struct_literal.field_values[i], env);
                                 }
                                 emit_literal(list, "}");
@@ -3347,7 +3347,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             }
             for (int i = 0; i < field_count; i++) {
                 if (i > 0) emit_literal(list, ", ");
-                emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.struct_literal.field_names[i]));
+                emit_formatted(list, ".%s = ", transpiler_field_name(expr->as.struct_literal.field_names[i]));
                 if ((spread && sdef) || byte_fields) emit_formatted(list, "__nl_arg_%u_%d", override_id, i);
                 else build_expr(list, expr->as.struct_literal.field_values[i], env);
             }
@@ -3360,8 +3360,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                             overridden = true;
                     if (overridden) continue;
                     if (emitted++) emit_literal(list, ", ");
-                    emit_formatted(list, ".%s = %s.%s", nl_native_c_field_name(sdef->field_names[i]), spread_name,
-                                   nl_native_c_field_name(sdef->field_names[i]));
+                    emit_formatted(list, ".%s = %s.%s", transpiler_field_name(sdef->field_names[i]), spread_name,
+                                   transpiler_field_name(sdef->field_names[i]));
                 }
             }
             emit_literal(list, "}");
@@ -3418,7 +3418,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 emit_formatted(list, ", .data.%s = {", variant_name);
                 for (int i = 0; i < expr->as.union_construct.field_count; i++) {
                     if (i > 0) emit_literal(list, ", ");
-                    emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.union_construct.field_names[i]));
+                    emit_formatted(list, ".%s = ", transpiler_field_name(expr->as.union_construct.field_names[i]));
                     build_expr(list, expr->as.union_construct.field_values[i], env);
                 }
                 emit_literal(list, "}");
@@ -4363,7 +4363,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                                 emit_formatted(list, ", .data.%s = {", variant_name);
                                 for (int i = 0; i < uc->as.union_construct.field_count; i++) {
                                     if (i > 0) emit_literal(list, ", ");
-                                    emit_formatted(list, ".%s = ", nl_native_c_field_name(uc->as.union_construct.field_names[i]));
+                                    emit_formatted(list, ".%s = ", transpiler_field_name(uc->as.union_construct.field_names[i]));
                                     build_expr(list, uc->as.union_construct.field_values[i], env);
                                 }
                                 emit_literal(list, "}");
@@ -4399,7 +4399,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                                             emit_formatted(list, ", .data.%s = {", variant_name);
                                             for (int i = 0; i < field_count; i++) {
                                                 if (i > 0) emit_literal(list, ", ");
-                                                emit_formatted(list, ".%s = ", nl_native_c_field_name(sl->as.struct_literal.field_names[i]));
+                                                emit_formatted(list, ".%s = ", transpiler_field_name(sl->as.struct_literal.field_names[i]));
                                                 build_expr(list, sl->as.struct_literal.field_values[i], env);
                                             }
                                             emit_literal(list, "}");
@@ -4554,7 +4554,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                 emit_indent_item(list, indent);
                 emit_literal(list, native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
                 emit_literal(list, "->");
-                emit_literal(list, nl_native_c_field_name(stmt->as.set.field_name));
+                emit_literal(list, transpiler_field_name(stmt->as.set.field_name));
                 emit_literal(list, " = ");
                 build_expr(list, stmt->as.set.value, env);
                 emit_literal(list, ";\n");
