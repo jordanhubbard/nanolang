@@ -1,4 +1,4 @@
-"""#1197: I reject distinct named opaque handles at declared record fields.
+"""I preserve named opaque identity at record fields (#1197) and locals (#1711).
 
 Named opaque handles flatten to TYPE_STRUCT, so a bare base-type comparison
 accepted `Set { raw: hm.raw }`. I compare the declared names at every
@@ -80,6 +80,139 @@ class NamedOpaqueRecordFields(unittest.TestCase):
                     run, output = self.compile(tmp, form, program(body.format(v="b", t="HandleB")))
                     self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                     self.assertNotIn("Unused variable 'b'", run.stdout + run.stderr)
+                    self.assertNotEqual(output, PRIOR)
+
+    def test_annotated_locals_and_mutable_assignments_preserve_identity(self):
+        bodies = {
+            "initializer": "let raw: HandleB = {v}.raw",
+            "if_block": (
+                "let raw: HandleB = if (> n 0) {{ b.raw }} else {{\n"
+                "            let candidate = (cond ((== n 0) b.raw) (else {v}.raw))\n"
+                "            candidate\n"
+                "        }}"
+            ),
+            "cond_alias": (
+                "let candidate = (cond ((> n 0) b.raw) (else {v}.raw))\n"
+                "        let raw: HandleB = candidate"
+            ),
+            "match": "let raw: HandleB = match n {{ 0 => b.raw, _ => {v}.raw }}",
+            "assignment": "let mut raw: HandleB = b.raw\n        set raw {v}.raw",
+            "assignment_inferred": (
+                "let mut raw = b.raw\n"
+                "        set raw (cond ((> n 0) b.raw) (else {v}.raw))"
+            ),
+        }
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            for form, body in bodies.items():
+                for compiler in ("nanoc_c", "nano_virt"):
+                    for receiver in ("a", "b"):
+                        with self.subTest(form=form, compiler=compiler, receiver=receiver):
+                            source = program(body.format(v=receiver) + "\n        return Bw { raw: raw }")
+                            run, output = self.compile(tmp, form, source, compiler)
+                            diagnostics = run.stdout + run.stderr
+                            if receiver == "a":
+                                self.assertNotEqual(run.returncode, 0, diagnostics)
+                                self.assertIn("I require binding 'raw' to keep its named opaque type "
+                                              "`HandleB`. I got distinct `HandleA`.", diagnostics)
+                                self.assertEqual(output, PRIOR)
+                            else:
+                                self.assertEqual(run.returncode, 0, diagnostics)
+                                self.assertNotEqual(output, PRIOR)
+
+    def test_local_initializer_ignores_exiting_arm(self):
+        source = program("let raw: HandleB = if (> n 0) { return b } else { b.raw }\n"
+                         "        return Bw { raw: raw }")
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            for compiler in ("nanoc_c", "nano_virt"):
+                with self.subTest(compiler=compiler):
+                    run, output = self.compile(tmp, "early_return", source, compiler)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotEqual(output, PRIOR)
+
+    def test_module_qualified_local_handles_use_declaration_identity(self):
+        source = """module "handles.nano" as handles
+
+fn keep(a: HandleA, b: handles.HandleA, c: handles.HandleB, n: int) -> int {
+    let mut raw: handles.HandleA = a
+    let plain: HandleA = b
+    set raw (cond ((> n 0) plain) ((== n 0) b) (else {last}))
+    return n
+}
+shadow keep { assert (== (keep 0 0 0 1) 1) }
+
+fn main() -> int { return 0 }
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            (Path(tmp) / "handles.nano").write_text(
+                "module Handles\nopaque type HandleA\nopaque type HandleB\n")
+            for compiler in ("nanoc_c", "nano_virt"):
+                with self.subTest(compiler=compiler, last="a"):
+                    run, output = self.compile(tmp, "qualified", source.replace("{last}", "a"), compiler)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotEqual(output, PRIOR)
+                with self.subTest(compiler=compiler, last="c"):
+                    run, output = self.compile(tmp, "qualified", source.replace("{last}", "c"), compiler)
+                    diagnostics = run.stdout + run.stderr
+                    self.assertNotEqual(run.returncode, 0, diagnostics)
+                    self.assertIn("I require binding 'raw' to keep its named opaque type "
+                                  "`handles.HandleA`. I got distinct `handles.HandleB`.", diagnostics)
+                    self.assertEqual(output, PRIOR)
+
+    def test_reassignment_after_mixed_qualification_inference(self):
+        source = """module "handles.nano" as handles
+
+fn keep(a: HandleA, b: handles.HandleA, c: handles.HandleB, n: int) -> int {{
+    {binding}
+    set raw {replacement}
+    return n
+}}
+shadow keep {{
+    assert (== (keep 0 0 0 1) 1)
+    assert (== (keep 0 0 0 0) 0)
+}}
+
+fn main() -> int {{ return 0 }}
+shadow main {{ assert (== (main) 0) }}
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            (Path(tmp) / "handles.nano").write_text(
+                "module Handles\nopaque type HandleA\nopaque type HandleB\n")
+            for compiler in ("nanoc_c", "nano_virt"):
+                for first, second, expected in (("a", "b", "HandleA"), ("b", "a", "handles.HandleA")):
+                    initializer = f"(cond ((> n 0) {first}) (else {second}))"
+                    bindings = (f"let mut raw = {initializer}",
+                                f"let candidate = {initializer}\n    let mut raw = candidate")
+                    for binding in bindings:
+                        for replacement in (second, "c"):
+                            with self.subTest(compiler=compiler, binding=binding, replacement=replacement):
+                                run, output = self.compile(
+                                    tmp, "inferred", source.format(
+                                        binding=binding, replacement=replacement), compiler)
+                                diagnostics = run.stdout + run.stderr
+                                if replacement == "c":
+                                    self.assertNotEqual(run.returncode, 0, diagnostics)
+                                    self.assertIn(f"I require binding 'raw' to keep its named opaque type "
+                                                  f"`{expected}`. I got distinct `handles.HandleB`.",
+                                                  diagnostics)
+                                    self.assertEqual(output, PRIOR)
+                                else:
+                                    self.assertEqual(run.returncode, 0, diagnostics)
+                                    self.assertNotEqual(output, PRIOR)
+
+    def test_unnamed_opaque_and_concrete_generic_locals_stay_accepted(self):
+        source = program(
+            "let mut empty: opaque = (null_opaque)\n"
+            "        set empty (null_opaque)\n"
+            "        let wrapped: GenericBox<int> = GenericBox<int>.Wrapped { raw: b.raw, value: 1 }\n"
+            "        let raw: HandleB = match wrapped { Wrapped(item) => item.raw }\n"
+            "        return Bw { raw: raw }"
+        )
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            for compiler in ("nanoc_c", "nano_virt"):
+                with self.subTest(compiler=compiler):
+                    run, output = self.compile(tmp, "unnamed_and_generic", source, compiler)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                     self.assertNotEqual(output, PRIOR)
 
     def test_nested_values_and_inferred_aliases(self):
