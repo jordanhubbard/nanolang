@@ -4,8 +4,8 @@ name: Emitter deadline qualification
 # (bin/nanoc_c tests/selfhost_shadow_emitter.nano) at its original 10-second
 # shadow limit and 300-second setup budget on Linux and the macOS xcode-27
 # leg, then run every native shadow-emitter assertion through the C-seed
-# route and retain the receipt. The default two-compiler suite also qualifies
-# Stage 2 and has a separate setup failure tracked under #1298.
+# route and retain the receipt. Under #1715 I dispatch a separate receipt
+# that bootstraps Stage 2 and runs the default two-compiler suite.
 
 on:
   push:
@@ -22,6 +22,11 @@ on:
       - 'tests/selfhost_shadow_emitter.nano'
       - 'tests/test_native_shadow_emitter.py'
   workflow_dispatch:
+    inputs:
+      stage2:
+        description: 'I qualify Stage 2 and both compiler routes under #1715'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,17 +67,25 @@ jobs:
           printf 'CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
           printf 'NANO_NATIVE_TEST_CC=%s/bin/clang\n' "$(brew --prefix llvm)" >> "$GITHUB_ENV"
 
+      - name: Record Darwin capture tool selection for my bootstrap
+        id: capture
+        if: ${{ inputs.stage2 && runner.os == 'macOS' }}
+        continue-on-error: true
+        run: python3 scripts/ci_select_capture_clang.py
+
       - name: Record source identity
         run: |
           mkdir -p .test_output/emitter-deadline
           git rev-parse HEAD > .test_output/emitter-deadline/revision.txt
           git diff --exit-code HEAD
           uname -a > .test_output/emitter-deadline/host.txt
+          echo "capture-selection: ${{ steps.capture.outcome }}" >> .test_output/emitter-deadline/host.txt
           "${CC:-cc}" --version > .test_output/emitter-deadline/compiler.txt 2>&1
           sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize >> .test_output/emitter-deadline/host.txt 2>/dev/null \
             || nproc >> .test_output/emitter-deadline/host.txt
 
       - name: Build C seed and emitter test tools
+        if: ${{ !inputs.stage2 }}
         timeout-minutes: 30
         run: |
           set -o pipefail
@@ -80,7 +93,22 @@ jobs:
           make -f Makefile.gnu -j2 CC="${CC:-cc}" bin/nanoc_c nanoisa_dump nano_vm nvm2c nvm2c-runtime \
             2>&1 | tee .test_output/emitter-deadline/build.log
 
-      - name: Qualify C-seed emitter setup and the native shadow-emitter suite at the original deadline
+      - name: Bootstrap both compiler generations
+        if: ${{ inputs.stage2 }}
+        timeout-minutes: 180
+        env:
+          BOOTSTRAP_NANOISA_TIMEOUT: '5400'
+          NANO_SHADOW_TIMEOUT_SECONDS: '120'
+        run: |
+          set -o pipefail
+          python3 -c 'import yaml' || python3 -m pip install --break-system-packages --user pyyaml
+          make -f Makefile.gnu -j2 CC="${CC:-cc}" bootstrap3 \
+            2>&1 | tee .test_output/emitter-deadline/bootstrap.log
+          cmp bin/nanoc_stage1.nvm bin/nanoc_stage2.nvm
+          cp bin/nanoc_bootstrap.json .test_output/emitter-deadline/
+
+      - name: Qualify my C-seed emitter at the original deadlines
+        if: ${{ !inputs.stage2 }}
         timeout-minutes: 60
         run: |
           set -o pipefail
@@ -88,10 +116,18 @@ jobs:
             python3 scripts/emitter_deadline_receipt.py --out .test_output/emitter-deadline \
             2>&1 | tee .test_output/emitter-deadline/qualification.log
 
+      - name: Qualify my Stage 2 setup and both compiler routes at the original deadlines
+        if: ${{ inputs.stage2 }}
+        timeout-minutes: 60
+        run: |
+          set -o pipefail
+          python3 scripts/emitter_deadline_receipt.py --stage2 --out .test_output/emitter-deadline \
+            2>&1 | tee .test_output/emitter-deadline/qualification.log
+
       - name: Upload receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: emitter-deadline-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: emitter-deadline-${{ inputs.stage2 && 'stage2-' || '' }}${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: .test_output/emitter-deadline
           retention-days: 30

@@ -279,6 +279,12 @@ shadow prop_base_is_constant { assert (prop_base_is_constant) }
         started = re.findall(r'"event":"shadow-complete","name":"(\w+)"', proc.stderr)
         self.assertEqual(started, ["helper", "inner", "outer", "main"])
 
+    def test_nested_array_fills_in_main_shadow(self):
+        fixture = ROOT / "tests/fixtures/interpreter_nested_array_fills.nano"
+        proc = self.run_nano(str(fixture), env={"NANO_SHADOW_TRACE": "1"})
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+        self.assertIn('"event":"shadow-complete","name":"main"', proc.stderr)
+
     def test_failing_shadow_refuses_to_run_main(self):
         proc = self.run_nano("refused.nano")
         self.assertNotEqual(proc.returncode, 0)
