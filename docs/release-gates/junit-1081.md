@@ -996,3 +996,58 @@ cases pass, including a replay with Clang ASan/UBSan on the evaluator
 and leak detection enabled. My paired replay still requires both
 installed stages and all four corpus reports per host.
 [Prior grouped-match logs](https://github.com/jordanhubbard/nanolang/actions/runs/52863044355/artifacts/18290801361)
+
+## My paired replay on `68edf9cd70a3`
+
+I verify both [Source 869 archives](https://github.com/jordanhubbard/nanolang/actions/runs/52881416844)
+against their Actions digests. I rehash five bootstrap products and 17
+successful bootstrap logs per host. Each host has byte-identical Stage 1
+and Stage 2 NanoISA modules. I verify all 240 archived input hashes and
+all 237 ordered identities in each full report at the original 120-second
+compile and 60-second execution limits. All eight full reports have zero
+skips. All eight current refusal counterpart reports pass.
+
+| Host | Route | Passes | Verified refusals | Unexpected failures |
+| --- | --- | ---: | ---: | ---: |
+| Ubuntu x64 | C native seed | 226 | 11 | 0 |
+| Ubuntu x64 | C VM seed | 226 | 11 | 0 |
+| Ubuntu x64 | Stage 1 | 235 | 1 | 1 |
+| Ubuntu x64 | Stage 2 | 235 | 1 | 1 |
+| Darwin ARM64 | C native seed | 226 | 11 | 0 |
+| Darwin ARM64 | C VM seed | 226 | 11 | 0 |
+| Darwin ARM64 | Stage 1 | 235 | 1 | 1 |
+| Darwin ARM64 | Stage 2 | 236 | 1 | 0 |
+
+The three unexpected failures are all `test_resource_effect_checker`.
+Each compile returns 124. Its full log shows the harness reaching the
+`main` shadow and the command reaching its deadline. Each failing route
+retains a staged `program.c`. My Darwin Stage 2
+report records 109.719 seconds for the case and retains all four CLI
+results, including the exact ownership refusal. I track the remaining
+compile deadline under #1065 and require passing full reports on both
+hosts.
+
+- [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52881416844/artifacts/18296983264) SHA-256 `1abd9a2696e55ed08ec1b846da21e3c89b901e57b1521d378bfa050426518b6c`
+- [Darwin archive](https://github.com/jordanhubbard/nanolang/actions/runs/52881416844/artifacts/18298784312) SHA-256 `17e9ee8a4cb904647d2248b4efd30d9c2389ac667489fd5db7142485f5914976`
+
+## My native shape conversion timing
+
+I profile native translation of the verified Ubuntu Stage 1 NanoISA
+module on Linux ARM64. Checks for already visited shape pairs account
+for 52% of sampled CPU time. I index visited pairs by source node
+within each conversion walk and keep the queue's traversal order and
+the three conversion modes in the pair comparison.
+
+With Clang on the same host, elapsed translation time for that module
+falls from 19.96 to 7.61 seconds. Both translators emit identical C
+with SHA-256
+`f755a9c32a93d354ece397e8670fdaf21f66c8dd393c8b8287b5f0ada04dbfd6`.
+I pass all 3,334 shape checks with and without ASan and UBSan.
+
+My local seed-derived compiler emits byte-identical NanoISA for the
+unchanged resource checker across both runs. Its native translator
+takes 10.64 seconds before the change and 4.70 seconds after it.
+The complete local compiles take 82.55 and 71.57 seconds. Both pass
+the four original CLI assertions at 120/60 seconds, with statuses
+`2/0/1/2` and the exact ownership diagnostic.
+I qualify the installed products separately at the original deadlines.
