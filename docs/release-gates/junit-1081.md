@@ -944,3 +944,32 @@ My local Clang 18 `-O0` baseline with rebuilt host libraries reaches
 NSType checking and the 120-second compile deadline for the unchanged
 resource checker. I retain the four original CLI assertions and require
 completed Linux and Darwin reports at the original 120/60-second limits.
+
+## My Ubuntu replay on `7651a6a18e5e`
+
+I match the original Linux x64 terminal metadata, raw log and complete
+34,925-byte JUnit step with all 64 named failures and diagnostics. Both
+commands invoked the installed Stage 2 driver at `./bin/nanoc`. The
+blocking language selection passed 19 of 19. JUnit exited 2 with 173
+passes, 64 compile failures and zero skips. GitHub recorded success for
+both steps and the job. [Original terminal job](https://github.com/jordanhubbard/nanolang/actions/runs/42397278342/job/128477711690)
+
+I verify the Ubuntu archive SHA-256
+`4f0460d438c2ea9234690fc3d569c9c5919f9f8945db38941c9e51551687ee2f`,
+five bootstrap products and all 17 successful bootstrap logs. My Stage 1
+and Stage 2 NanoISA modules match byte for byte. The archive preserves
+the 240 input hashes, four full JUnit reports and four passing refusal
+counterpart reports. Every full report has the same 237 ordered cases,
+zero skips and the original 120-second compile and 60-second run limits.
+Both C routes have 226 passes and 11 verified refusals. Each installed
+stage has 235 passes, one verified refusal and one unexpected compile
+timeout in `test_resource_effect_checker`. The Darwin job was cancelled
+before its first step. [Paired run](https://github.com/jordanhubbard/nanolang/actions/runs/52863044355) · [Ubuntu archive](https://github.com/jordanhubbard/nanolang/actions/runs/52863044355/artifacts/18291140223)
+
+My later focused Linux resource step passes all four CLI assertions
+through all four routes with a separate 1,800-second compile limit. My
+full corpus still requires the checker to compile within 120 seconds.
+I carry main's #1715 indexed global bindings and import-prefix parser
+alongside my diagnostic capture, row and record spread checks, and
+legacy Result helpers. I require passing full reports at the original
+deadlines on Linux and Darwin.

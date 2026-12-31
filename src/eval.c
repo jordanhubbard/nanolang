@@ -1406,12 +1406,15 @@ static Value builtin_array_new(Value *args) {
         return create_void();
     }
     
-    ValueType elem_type = args[1].type;
+    ValueType elem_type = args[1].type == VAL_DYN_ARRAY ? VAL_ARRAY : args[1].type;
     Value arr = create_array(elem_type, size, size);
     
     /* Initialize all elements with default value */
     for (long long i = 0; i < size; i++) {
         switch (elem_type) {
+            case VAL_ARRAY:
+                ((Value *)arr.as.array_val->data)[i] = args[1];
+                break;
             case VAL_FUNCTION:
                 ((Value *)arr.as.array_val->data)[i] = copy_function_value(args[1]);
                 break;
@@ -4053,6 +4056,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
      * and builtins whose ownership I model. */
     bool consumes_arrays = (named_func && named_func->body && !named_func->is_async) ||
         call_name == EVAL_CALL_at || call_name == EVAL_CALL_array_get ||
+        call_name == EVAL_CALL_array_new ||
         call_name == EVAL_CALL_array_length || call_name == EVAL_CALL_str_join ||
         call_name == EVAL_CALL_map || call_name == EVAL_CALL_array_map ||
         call_name == EVAL_CALL_filter || call_name == EVAL_CALL_array_filter ||
@@ -4588,6 +4592,8 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     if (call_name == EVAL_CALL_array_new) {
         Value result = builtin_array_new(args);
         if (fresh_args[1]) free_function_value(args[1]);
+        if (result.type == VAL_ARRAY && result.as.array_val->element_type == VAL_ARRAY)
+            eval_array_temps_add(arrays, result.as.array_val);
         return result;
     }
     if (call_name == EVAL_CALL_array_set) {

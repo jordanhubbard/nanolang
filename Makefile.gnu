@@ -549,7 +549,7 @@ $(OBJ_DIR)/eval.o: src/runtime/binary64_parse.h $(NANOISA_DIR)/binary64_parse.h
 $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval_clock_test.o $(OBJ_DIR)/eval_frame_metadata_test.o: src/eval/call_arguments.h
 $(OBJ_DIR)/eval.o $(OBJ_DIR)/tracing.o: src/tracing.h
 $(OBJ_DIR)/parser.o $(OBJ_DIR)/c_backend.o $(OBJ_DIR)/eval.o $(OBJ_DIR)/eval_clock_test.o: src/string_literal_decode.h
-$(OBJ_DIR)/c_backend.o: src/binary64_format.h src/c_backend_values.inc
+$(OBJ_DIR)/c_backend.o: src/binary64_format.h src/c_backend_values.inc src/native_local_names.h
 $(OBJ_DIR)/nanovm/vm.o: $(NANOISA_DIR)/binary64_parse.h
 $(OBJ_DIR)/nanoisa/nvm2c.o: src/binary64_arithmetic_source.h $(NANOISA_DIR)/binary64_parse_source.h $(NANOISA_DIR)/nvm2c_owned.h $(NANOISA_DIR)/managed_native_source.h $(NANOISA_DIR)/nvm2c_map_private.h $(NANOISA_DIR)/nvm2c_map_private.inc
 

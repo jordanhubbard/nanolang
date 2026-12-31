@@ -979,7 +979,7 @@ fn collect_files_dfs(path: string, repo_root: string, visited: array<string>, vi
         let diagnostics: List<CompilerDiagnostic> = (list_CompilerDiagnostic_new)
         let tokens: List<LexerToken> = (tokenize_string src norm_path diagnostics)
         let lexically_valid: bool = (== (list_CompilerDiagnostic_length diagnostics) 0)
-        let parsed: Parser = (parse_program tokens (list_LexerToken_length tokens) norm_path)
+        let parsed: Parser = (parse_program_imports tokens (list_LexerToken_length tokens) norm_path)
         # I retain a malformed source for the merged parser's diagnostic path,
         # which protects already declared companion files before publication.
         set i 0

@@ -5395,8 +5395,10 @@ landed release commit (#1750).
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
+- [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-30T18:53:02Z] I restore the original Python bridge smoke and full fixtures through my source driver and release owned response text after copying it. (task:01a274ef, by:Software Engineer/software_engineer)
 
 - [2026-12-30T19:57:28Z] I restore live Matplotlib PNG rendering through my Python bridge on NanoVM and native routes (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T22:31:47Z] I defer native root deduplication to collection and verify the Ubuntu Source 869 receipt after the Matplotlib repair (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
 - [2026-12-30T23:33:59Z] I register native frame-local roots once and trace their current values during collection (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-31T01:42:57Z] I carry my original JUnit fixes onto the indexed checker and import-prefix parser and retain the Ubuntu deadline receipt (#1081). (task:01a274ef, by:Software Engineer/software_engineer)
