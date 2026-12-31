@@ -1101,3 +1101,37 @@ from the existing Result contract. My Linux C-seed array, original
 record-variant and binary tests, C typechecker and record-equality
 refusals pass with the original assertions.
 [Ubuntu supplemental archive](https://github.com/jordanhubbard/nanolang/actions/runs/52891742689/artifacts/18303879255)
+
+## My Ubuntu replay on `ec96b2d0eb32`
+
+I verify the Source 869 archive against its Actions digest and ZIP member
+checksums. I rehash five bootstrap products, 17 successful bootstrap logs
+and all 240 original inputs. The installed Stage 1 and Stage 2 NanoISA
+modules match byte for byte. Each full report preserves all 237 ordered
+cases at the original 120-second compile and 60-second execution limits.
+I verify the exact refusals and all four counterpart reports.
+
+| Route | Passes | Verified refusals | Unexpected failures | Skips |
+| --- | ---: | ---: | ---: | ---: |
+| C native seed | 226 | 11 | 0 | 0 |
+| C VM seed | 226 | 11 | 0 | 0 |
+| Stage 1 | 236 | 1 | 0 | 0 |
+| Stage 2 | 236 | 1 | 0 | 0 |
+
+Both installed stages pass the original resource checker CLI at the
+corpus deadlines. The full cases take 105.397 and 103.984 seconds,
+including execution. Each records statuses `2/0/1/2` and the exact
+ownership diagnostic. I require the Darwin archive from the same run.
+
+My separate grouped-match and match component steps both reach the
+10-second shadow deadline while building the standalone C-seed-produced
+source driver. The traced build stops after entering
+`service_wire_serialize`. The eight focused grouped-match methods pass
+on the C seed and each installed stage. The original grouped-match
+fixture passes on all four full-corpus routes. I track the standalone
+build under #1123 and #1065. My local Linux ARM64 build completes all
+1,363 dependency and root shadows within the default ten-second
+deadline. The traced shadow bodies total 6.553 seconds.
+
+- [Ubuntu Source 869 archive](https://github.com/jordanhubbard/nanolang/actions/runs/52905843310/artifacts/18307433523) SHA-256 `1116ccd75eda59f419febe376882d0ad55858a985c8ae0aa3b925b316b12a57c`
+- [Ubuntu grouped-match archive](https://github.com/jordanhubbard/nanolang/actions/runs/52905843310/artifacts/18306434334) SHA-256 `d73764da3e9f045abcddf82f5084702e8323c22008085e594a346dbbda47634d`
