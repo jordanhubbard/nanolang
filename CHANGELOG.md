@@ -5391,3 +5391,4 @@ landed release commit (#1750).
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-30T23:29:49Z] I run the original source-snapshot cohort with production GNU as 2.46-r1 admission in my hosted diagnostic (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
+- [2026-12-31T01:42:34Z] I record my hosted GNU as 2.46-r1 cold publication and User Guide pass, and link the open Clang and record-map qualification gates (#1157). (task:01a274ef, by:Software Engineer/software_engineer)
