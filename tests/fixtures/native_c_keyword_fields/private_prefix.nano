@@ -1,0 +1,33 @@
+# I keep keyword fields distinct from source fields with my native C prefix (#1914).
+
+struct Box {
+    default: int,
+    __nl_kw_default: int,
+    __nl_kw___nl_kw_default: int
+}
+
+union Shape {
+    Small { default: int, __nl_kw_default: int }
+}
+
+fn main() -> int {
+    let box: Box = Box {
+        __nl_kw___nl_kw_default: 37, __nl_kw_default: 25, default: 17
+    }
+    (println box.default)
+    (println box.__nl_kw_default)
+    (println box.__nl_kw___nl_kw_default)
+    (println box)
+
+    let shape: Shape = Shape.Small { __nl_kw_default: 53, default: 41 }
+    match shape {
+        Small(payload) => {
+            (println payload.default)
+            (println payload.__nl_kw_default)
+        }
+    }
+    (println shape)
+    return 0
+}
+
+shadow main { assert (== (main) 0) }
