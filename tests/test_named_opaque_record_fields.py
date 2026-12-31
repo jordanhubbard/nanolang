@@ -129,6 +129,36 @@ class NamedOpaqueRecordFields(unittest.TestCase):
                     self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
                     self.assertNotEqual(output, PRIOR)
 
+    def test_module_qualified_local_handles_use_declaration_identity(self):
+        source = """module "handles.nano" as handles
+
+fn keep(a: HandleA, b: handles.HandleA, c: handles.HandleB, n: int) -> int {
+    let mut raw: handles.HandleA = a
+    let plain: HandleA = b
+    set raw (cond ((> n 0) plain) ((== n 0) b) (else {last}))
+    return n
+}
+shadow keep { assert (== (keep 0 0 0 1) 1) }
+
+fn main() -> int { return 0 }
+shadow main { assert (== (main) 0) }
+"""
+        with tempfile.TemporaryDirectory(prefix="nano-1711-") as tmp:
+            (Path(tmp) / "handles.nano").write_text(
+                "module Handles\nopaque type HandleA\nopaque type HandleB\n")
+            for compiler in ("nanoc_c", "nano_virt"):
+                with self.subTest(compiler=compiler, last="a"):
+                    run, output = self.compile(tmp, "qualified", source.replace("{last}", "a"), compiler)
+                    self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+                    self.assertNotEqual(output, PRIOR)
+                with self.subTest(compiler=compiler, last="c"):
+                    run, output = self.compile(tmp, "qualified", source.replace("{last}", "c"), compiler)
+                    diagnostics = run.stdout + run.stderr
+                    self.assertNotEqual(run.returncode, 0, diagnostics)
+                    self.assertIn("I require binding 'raw' to keep its named opaque type "
+                                  "`handles.HandleA`. I got distinct `handles.HandleB`.", diagnostics)
+                    self.assertEqual(output, PRIOR)
+
     def test_unnamed_opaque_and_concrete_generic_locals_stay_accepted(self):
         source = program(
             "let mut empty: opaque = (null_opaque)\n"

@@ -1532,9 +1532,9 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
-/* Two distinct opaque names and one other name suffice for every named opaque
- * comparison. I retain these names for inferred bindings after their arms
- * leave scope. Unnamed values contribute no name. */
+/* I retain one spelling each for up to two opaque declarations, plus one
+ * other name, for inferred bindings after their arms leave scope. Unnamed
+ * values contribute no name. */
 typedef struct OpaqueFieldNames {
     const char *opaque;
     const char *distinct_opaque;
@@ -1543,11 +1543,12 @@ typedef struct OpaqueFieldNames {
 
 static void add_opaque_field_name(Environment *env, OpaqueFieldNames *names, const char *name) {
     if (!name) return;
-    if (!env_get_opaque_type(env, name)) {
+    const OpaqueTypeDef *declaration = env_get_opaque_type(env, name);
+    if (!declaration) {
         if (!names->other) names->other = name;
     } else if (!names->opaque) {
         names->opaque = name;
-    } else if (!names->distinct_opaque && strcmp(names->opaque, name)) {
+    } else if (!names->distinct_opaque && env_get_opaque_type(env, names->opaque) != declaration) {
         names->distinct_opaque = name;
     }
 }
@@ -1596,8 +1597,9 @@ static void collect_opaque_field_names(Environment *env, ASTNode *value, OpaqueF
 static const char *named_opaque_mismatch(Environment *env, const char *expected, ASTNode *value) {
     OpaqueFieldNames names = {0};
     collect_opaque_field_names(env, value, &names);
-    if (!env_get_opaque_type(env, expected)) return names.opaque;
-    if (names.opaque && strcmp(names.opaque, expected)) return names.opaque;
+    const OpaqueTypeDef *declaration = env_get_opaque_type(env, expected);
+    if (!declaration) return names.opaque;
+    if (names.opaque && env_get_opaque_type(env, names.opaque) != declaration) return names.opaque;
     if (names.distinct_opaque) return names.distinct_opaque;
     return names.other;
 }

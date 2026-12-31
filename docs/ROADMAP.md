@@ -1039,6 +1039,7 @@ Before I reconcile the translator base, PR #1168 selects `c88e85d600` with the #
 - [x] Under #1197 I compile and run `tests/test_hashmap_set_advanced.nano` through `nanoc_c` and through `nano_virt` with `nano_vm` on Ubuntu x64 with GNU as 2.42. I track GNU as 2.46 qualification under #1157.
 - [ ] Under #1127 I qualify both HashMap/Set swaps through the installed self-hosted producer. My pure seed on `vteam/nanolang-work` refuses the swaps and a same-handle control in the imported `map_new` shadow with `unsupported local type HashMap`. With `--root-shadows-only`, it publishes both swaps. I require the distinct-handle diagnostic and prior-output preservation alongside a passing same-handle control.
 - [x] Under [#1711](https://github.com/jordanhubbard/nanolang/issues/1711) I check named opaque identity in each continuing arm of an annotated local initializer and on reassignment to a named opaque local. `make test-named-opaque-record-fields` checks 12 refusals across `nanoc_c` and `nano_virt --emit-nvm`, each preserving prior output. I accept same-declaration handles, early exits, unnamed nulls under their existing rules, and the concrete generic control.
+- [x] Under #1711 I recognize the same opaque declaration when a local uses both module-qualified and unqualified spellings. `make test-named-opaque-record-fields` checks both C producers for successful publication and for refusal with prior output intact when a later assignment arm supplies a distinct handle.
 
 ## My declared collection results through standard-root re-exports (#1199)
 
