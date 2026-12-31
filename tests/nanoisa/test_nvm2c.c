@@ -220,6 +220,53 @@ static void test_record_result_crosses_direct_call(void) {
     nvm_module_free(m);
 }
 
+static void test_local_record_return(void) {
+    const char *source =
+        ".entry 1\n"
+        ".function make_record 1 2 0 struct 1\n"
+        "  PUSH_I64 7\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 1\n"
+        "  LOAD_LOCAL 0\n"
+        "  JMP_FALSE deferred\n"
+        "  LOAD_LOCAL 1\n"
+        "  RET\n"
+        "deferred:\n"
+        "  LOAD_LOCAL 1\n"
+        "  PUSH_I64 9\n"
+        "  AGG_PACK 0 0 0 1\n"
+        "  STORE_LOCAL 1\n"
+        "  LOAD_LOCAL 0\n"
+        "  JMP_FALSE joined\n"
+        "  POP\n"
+        "  LOAD_LOCAL 1\n"
+        "joined:\n"
+        "  RET\n"
+        ".end\n"
+        ".function main 0 0 0 int 1\n"
+        "  PUSH_BOOL 1\n"
+        "  CALL make_record\n"
+        "  AGG_GET 0\n"
+        "  PUSH_BOOL 0\n"
+        "  CALL make_record\n"
+        "  AGG_GET 0\n"
+        "  I64_ADD\n"
+        "  RET\n"
+        ".end\n";
+    NvmModule *m = assemble_ok(source, "local record return");
+    if (!m) return;
+    char *c = emit_or_fail(m, "I emit immediate and joined local record returns");
+    if (c) {
+        CHECK(strstr(c, "*nresult = rl[0];") && strstr(c, "*nresult = r["),
+              "I return the immediate local and retain the operand snapshot at the join");
+        int status = -1;
+        CHECK(compile_and_run(c, &status) == 0 && status == 14,
+              "I copy both returned records by value and preserve the earlier load across a store");
+        free(c);
+    }
+    nvm_module_free(m);
+}
+
 static void test_add_is_structured_c_and_runs(void) {
     const char *src =
         ".entry 1\n"
@@ -3695,9 +3742,15 @@ static void test_projected_string_call_storage(void) {
             }
         }
     }
-    const char *invalid[] = {"PUSH_I64 7", "PUSH_BOOL 0", "LOAD_GLOBAL 1", "ARR_NEW 1",
-        "HM_NEW 5 5\nPUSH_STR key\nHM_GET"};
-    for (size_t v = 0; v < sizeof invalid / sizeof invalid[0]; ++v) {
+    const struct { const char *value, *consumer; int rejects; } checked[] = {
+        {"PUSH_I64 7", "STR_LEN", 1},
+        {"PUSH_BOOL 0", "STR_LEN", 1},
+        {"LOAD_GLOBAL 1", "STR_LEN", 1},
+        {"ARR_NEW 1", "STR_LEN", 1},
+        {"HM_NEW 5 5\nPUSH_STR key\nHM_GET", "STR_LEN", 1},
+        {"ARR_NEW 1", "ARR_LEN", 0},
+    };
+    for (size_t v = 0; v < sizeof checked / sizeof checked[0]; ++v) {
         for (int taken = 0; taken < 2; ++taken) {
             char source[3072];
             snprintf(source, sizeof source,
@@ -3707,14 +3760,16 @@ static void test_projected_string_call_storage(void) {
                 "done:\nPUSH_I64 0\nRET\n.end\n"
                 ".function project 1 2 0 int 1\nLOAD_LOCAL 0\nAGG_GET 0\nSTORE_LOCAL 1\n"
                 "LOAD_LOCAL 1\nAGG_GET 0\nCALL length\nRET\n.end\n"
-                ".function length 1 1 0 int 1\nLOAD_LOCAL 0\nSTR_LEN\nRET\n.end\n", invalid[v], taken);
-            NvmModule *m = assemble_ok(source, "checked projected string consumption");
+                ".function length 1 1 0 int 1\nLOAD_LOCAL 0\n%s\nRET\n.end\n",
+                checked[v].value, taken, checked[v].consumer);
+            NvmModule *m = assemble_ok(source, "checked projected consumption");
             if (!m) continue;
-            char *c = emit_or_fail(m, "I retain runtime checks for a projected string parameter");
+            char *c = emit_or_fail(m, "I retain runtime checks for a projected parameter");
             if (c) {
                 int status = 0;
-                CHECK(compile_and_run(c, &status) == 0 && (taken ? status != 0 : status == 0),
-                      "I reject wrong or absent tags only when the string consumer executes");
+                CHECK(compile_and_run(c, &status) == 0 &&
+                      ((taken && checked[v].rejects) ? status != 0 : status == 0),
+                      "I check the projected global tag when its consumer executes");
                 free(c);
             }
             nvm_module_free(m);
@@ -6941,6 +6996,7 @@ int main(int argc, char **argv) {
     test_1024_locals_compile_and_run();
     test_arity_exceeding_locals_is_refused();
     test_local_record_projection();
+    test_local_record_return();
     test_record_result_crosses_direct_call();
     test_add_is_structured_c_and_runs();
     test_store_load_local();

@@ -18,6 +18,7 @@
 #include "binary64_arithmetic_source.h"
 #include "binary64_bits.h"
 #include "binary64_format.h"
+#include "native_local_names.h"
 #include "string_literal_decode.h"
 #include <stdlib.h>
 #include <string.h>
@@ -59,6 +60,7 @@ typedef struct {
     const CBSourceGraph *graph;
     bool        planning;
     char        prefix[64];
+    NativeLocalNames local_names;
     size_t      operand_slots;
     size_t      string_slots;
     size_t      match_labels;
@@ -85,6 +87,13 @@ typedef struct {
 
 static void ctx_error(CBCtx *c, const char *message) {
     if (!c->error) c->error = message;
+}
+
+static const char *cb_local_name(CBCtx *c, const char *name) {
+    const char *spelling = nl_native_c_local_name(&c->local_names, name);
+    if (spelling) return spelling;
+    ctx_error(c, "I cannot allocate a C source binding name.");
+    return "";
 }
 
 /* Retained type metadata can contain unsupported values below a nominal/callable shell. */
@@ -498,11 +507,19 @@ static bool ctx_union_match_complete(CBCtx *c, ASTNode *node) {
     return true;
 }
 
-static bool ctx_has_binding(CBCtx *c, const char *name) {
-    if (!name) return false;
+static int ctx_binding_index(CBCtx *c, const char *name) {
+    if (!name) return -1;
     for (int i = c->sym_count - 1; i >= 0; --i)
-        if (strcmp(c->syms[i].name, name) == 0) return true;
-    return false;
+        if (strcmp(c->syms[i].name, name) == 0) return i;
+    return -1;
+}
+
+static bool ctx_has_binding(CBCtx *c, const char *name) {
+    return ctx_binding_index(c, name) >= 0;
+}
+
+static bool ctx_has_local_binding(CBCtx *c, const char *name) {
+    return c->scope_depth > 0 && ctx_binding_index(c, name) >= c->scope_marks[0];
 }
 
 /* I preserve declaration identity rather than guessing an aggregate ABI. */
@@ -563,8 +580,12 @@ static void emit_declaration_name(CBCtx *c, ASTNode *node) {
     else fputs(node->as.function.name, c->out);
 }
 
-static void emit_function_name(CBCtx *c, const char *name, bool lexical) {
-    ASTNode *declaration = name && (!lexical || !ctx_has_binding(c, name)) ? ctx_function(c, name) : NULL;
+static void emit_lexical_name(CBCtx *c, const char *name) {
+    if (ctx_has_local_binding(c, name)) {
+        fputs(cb_local_name(c, name), c->out);
+        return;
+    }
+    ASTNode *declaration = name && !ctx_has_binding(c, name) ? ctx_function(c, name) : NULL;
     if (declaration) emit_declaration_name(c, declaration);
     else if (name) fputs(name, c->out);
 }
@@ -1196,7 +1217,7 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
 
     case AST_IDENTIFIER:
         if (c->graph && node->checked_global) emit_global_name(c, node->checked_global);
-        else emit_function_name(c, node->as.identifier, true);
+        else emit_lexical_name(c, node->as.identifier);
         return 0;
 
     case AST_PREFIX_OP: {
@@ -1425,7 +1446,7 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
             if (emit_expr(c, node->as.call.func_expr)) return -1;
             fputc(')', c->out);
         } else if (name) {
-            emit_function_name(c, name, true);
+            emit_lexical_name(c, name);
         } else {
             ctx_error(c, "I require a named or expression callee.");
             return -1;
@@ -1504,7 +1525,8 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
                 fprintf(c->out, ", .as.%s = {", variant_name);
                 for (int i = 0; i < node->as.struct_literal.field_count; i++) {
                     if (i > 0) fputs(", ", c->out);
-                    fprintf(c->out, ".%s = ", node->as.struct_literal.field_names[i]);
+                    fprintf(c->out, ".%s = ",
+                            nl_native_c_field_name(node->as.struct_literal.field_names[i]));
                     if (emit_expr(c, node->as.struct_literal.field_values[i])) return -1;
                 }
                 fputc('}', c->out);
@@ -1518,7 +1540,8 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
         fprintf(c->out, "(NanoStruct_%s){", node->as.struct_literal.struct_name);
         for (int i = 0; i < node->as.struct_literal.field_count; i++) {
             if (i > 0) fputs(", ", c->out);
-            fprintf(c->out, ".%s = ", node->as.struct_literal.field_names[i]);
+            fprintf(c->out, ".%s = ",
+                    nl_native_c_field_name(node->as.struct_literal.field_names[i]));
             if (emit_expr(c, node->as.struct_literal.field_values[i])) return -1;
         }
         fputc('}', c->out);
@@ -1536,7 +1559,7 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
             return 0;
         }
         if (emit_expr(c, node->as.field_access.object)) return -1;
-        fprintf(c->out, ".%s", node->as.field_access.field_name);
+        fprintf(c->out, ".%s", nl_native_c_field_name(node->as.field_access.field_name));
         return 0;
     }
 
@@ -1553,7 +1576,7 @@ static int emit_expr(CBCtx *c, ASTNode *node) {
             for (int i = 0; i < node->as.union_construct.field_count; i++) {
                 if (i > 0) fputs(", ", c->out);
                 fprintf(c->out, ".%s = ",
-                        node->as.union_construct.field_names[i]);
+                        nl_native_c_field_name(node->as.union_construct.field_names[i]));
                 if (emit_expr(c, node->as.union_construct.field_values[i]))
                     return -1;
             }
@@ -1605,10 +1628,11 @@ static int emit_guarded_union_match(CBCtx *c, ASTNode *node) {
         const char *binding = node->as.match_expr.pattern_bindings ? node->as.match_expr.pattern_bindings[i] : NULL;
         if (!wildcard && binding && *binding && strcmp(binding, "_") != 0 &&
             owner->as.union_def.variant_field_counts[variant_index] > 0) {
+            const char *spelling = cb_local_name(c, binding);
             emit_indent(c);
             fprintf(c->out, "%spayload_%d_%d %s = %smatch_value.as.%s;\n",
-                    c->prefix, declaration_index, variant_index, binding, c->prefix, variant);
-            emit_indent(c); fprintf(c->out, "(void)%s;\n", binding);
+                    c->prefix, declaration_index, variant_index, spelling, c->prefix, variant);
+            emit_indent(c); fprintf(c->out, "(void)%s;\n", spelling);
             ctx_add_nominal(c, binding, TYPE_STRUCT, name, variant);
             if (c->error) goto failed;
         }
@@ -1659,15 +1683,16 @@ static int emit_stmt(CBCtx *c, ASTNode *node) {
             !ctx_require_union_value(c, node->as.let.value, ctx_result_union(c, node->as.let.type_name)))
             return -1;
         ctx_add_nominal(c, node->as.let.name, t, node->as.let.type_name, NULL);
+        const char *spelling = cb_local_name(c, node->as.let.name);
 
         if (t == TYPE_STRUCT && node->as.let.type_name) {
             fprintf(c->out, "NanoStruct_%s %s", node->as.let.type_name,
-                    node->as.let.name);
+                    spelling);
         } else if (t == TYPE_UNION && node->as.let.type_name) {
             fprintf(c->out, "NanoUnion_%s %s", node->as.let.type_name,
-                    node->as.let.name);
+                    spelling);
         } else {
-            fprintf(c->out, "%s %s", c_type(c, t), node->as.let.name);
+            fprintf(c->out, "%s %s", c_type(c, t), spelling);
         }
         if (node->as.let.value) {
             fputs(" = ", c->out);
@@ -1686,7 +1711,10 @@ static int emit_stmt(CBCtx *c, ASTNode *node) {
             }
         }
         if (c->graph && node->checked_global) emit_global_name(c, node->checked_global);
-        else fputs(node->as.set.name, c->out);
+        else {
+            const char *name = node->as.set.name;
+            fputs(ctx_has_local_binding(c, name) ? cb_local_name(c, name) : name, c->out);
+        }
         fputs(" = ", c->out);
         if (emit_expr(c, node->as.set.value)) return -1;
         fputs(";\n", c->out);
@@ -1893,12 +1921,12 @@ static int emit_stmt(CBCtx *c, ASTNode *node) {
                 node->as.match_expr.pattern_bindings[i][0] &&
                 strcmp(node->as.match_expr.pattern_bindings[i], "_") != 0 &&
                 declaration->as.union_def.variant_field_counts[variant_index] > 0) {
+                const char *spelling = cb_local_name(c, node->as.match_expr.pattern_bindings[i]);
                 emit_indent(c);
                 fprintf(c->out, "%spayload_%d_%d %s = %smatch_value.as.%s;\n",
-                        c->prefix, declaration_index, variant_index,
-                        node->as.match_expr.pattern_bindings[i], c->prefix,
+                        c->prefix, declaration_index, variant_index, spelling, c->prefix,
                         node->as.match_expr.pattern_variants[i]);
-                emit_indent(c); fprintf(c->out, "(void)%s;\n", node->as.match_expr.pattern_bindings[i]);
+                emit_indent(c); fprintf(c->out, "(void)%s;\n", spelling);
                 ctx_add_nominal(c, node->as.match_expr.pattern_bindings[i], TYPE_STRUCT,
                                 utype, node->as.match_expr.pattern_variants[i]);
             }
@@ -2057,7 +2085,7 @@ static void emit_struct_def(CBCtx *c, ASTNode *node) {
     fprintf(c->out, "typedef struct {\n");
     for (int i = 0; i < node->as.struct_def.field_count; i++) {
         Type ft = node->as.struct_def.field_types[i];
-        const char *fname = node->as.struct_def.field_names[i];
+        const char *fname = nl_native_c_field_name(node->as.struct_def.field_names[i]);
         fputs("  ", c->out);
         if (ft == TYPE_STRUCT && node->as.struct_def.field_type_names &&
             node->as.struct_def.field_type_names[i]) {
@@ -2103,7 +2131,7 @@ static void emit_union_def(CBCtx *c, ASTNode *node) {
         fprintf(c->out, "typedef struct {\n");
         for (int f = 0; f < fc; f++) {
             Type ft = node->as.union_def.variant_field_types[v][f];
-            const char *field = node->as.union_def.variant_field_names[v][f];
+            const char *field = nl_native_c_field_name(node->as.union_def.variant_field_names[v][f]);
             fprintf(c->out, "  %s %s;\n", c_type(c, ft), field);
         }
         fprintf(c->out, "} %spayload_%d_%d;\n\n", c->prefix, declaration_index, variant_index);
@@ -2165,6 +2193,16 @@ static int emit_staged_body(CBCtx *c, FILE *body, FILE *destination) {
     return 0;
 }
 
+static void emit_parameter(CBCtx *c, const Parameter *p) {
+    if (p->type == TYPE_STRUCT && p->struct_type_name)
+        fprintf(c->out, "NanoStruct_%s", p->struct_type_name);
+    else if (p->type == TYPE_UNION && p->struct_type_name)
+        fprintf(c->out, "NanoUnion_%s", p->struct_type_name);
+    else
+        fputs(c_type(c, p->type), c->out);
+    fprintf(c->out, " %s", cb_local_name(c, p->name));
+}
+
 static int emit_function(CBCtx *c, ASTNode *node) {
     if (node->as.function.is_extern) return 0;
 
@@ -2177,14 +2215,7 @@ static int emit_function(CBCtx *c, ASTNode *node) {
     fputc('(', c->out);
     for (int i = 0; i < node->as.function.param_count; i++) {
         if (i > 0) fputs(", ", c->out);
-        Parameter *p = &node->as.function.params[i];
-        if (p->type == TYPE_STRUCT && p->struct_type_name) {
-            fprintf(c->out, "NanoStruct_%s %s", p->struct_type_name, p->name);
-        } else if (p->type == TYPE_UNION && p->struct_type_name) {
-            fprintf(c->out, "NanoUnion_%s %s", p->struct_type_name, p->name);
-        } else {
-            fprintf(c->out, "%s %s", c_type(c, p->type), p->name);
-        }
+        emit_parameter(c, &node->as.function.params[i]);
     }
     if (node->as.function.param_count == 0) fputs("void", c->out);
     fputs(") {\n", c->out);
@@ -2263,13 +2294,7 @@ static void emit_forward_decls(CBCtx *c, ASTNode *root) {
         fputc('(', c->out);
         for (int j = 0; j < n->as.function.param_count; j++) {
             if (j > 0) fputs(", ", c->out);
-            Parameter *p = &n->as.function.params[j];
-            if (p->type == TYPE_STRUCT && p->struct_type_name)
-                fprintf(c->out, "NanoStruct_%s %s", p->struct_type_name, p->name);
-            else if (p->type == TYPE_UNION && p->struct_type_name)
-                fprintf(c->out, "NanoUnion_%s %s", p->struct_type_name, p->name);
-            else
-                fprintf(c->out, "%s %s", c_type(c, p->type), p->name);
+            emit_parameter(c, &n->as.function.params[j]);
         }
         if (n->as.function.param_count == 0) fputs("void", c->out);
         fputs(");\n", c->out);
@@ -2325,6 +2350,17 @@ static int emit_program(CBCtx *c, ASTNode *root) {
     } else {
         items = &root;
         count = 1;
+    }
+
+    /* I reserve the source spellings that can appear outside lexical scopes. */
+    for (int i = 0; i < count; i++) {
+        ASTNode *item = items[i];
+        if (!item) continue;
+        bool source_name = !c->graph || c->graph->declarations[i].owner == c->graph->entry_owner;
+        if (item->type == AST_LET && source_name)
+            nl_native_c_reserve_local_prefix(&c->local_names, item->as.let.name);
+        if (item->type == AST_FUNCTION && (source_name || item->as.function.is_extern))
+            nl_native_c_reserve_local_prefix(&c->local_names, item->as.function.name);
     }
 
     /* Pass 1: type definitions */
@@ -2393,6 +2429,7 @@ static int render_source(ASTNode *root, FILE *out, const char *source_file,
     CBCtx c;
     memset(&c, 0, sizeof(c));
     c.out = out;
+    c.local_names.prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
     c.root = root;
     c.graph = graph;
     c.owner = graph ? graph->entry_owner : root;
@@ -2460,6 +2497,7 @@ static int render_source(ASTNode *root, FILE *out, const char *source_file,
     }
     if (ferror(out)) ctx_error(&c, "I could not write staged C source.");
     free_call_slots(&c);
+    nl_native_c_free_local_names(&c.local_names);
     if (c.error) {
         fprintf(stderr, "[c_backend] %s\n", c.error);
         return 1;

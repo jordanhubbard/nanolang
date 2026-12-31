@@ -1,7 +1,13 @@
-"""I retain a finite bootstrap shadow deadline on every CI build mode."""
+"""I retain finite CI shadow deadlines and their results."""
+import os
 from pathlib import Path
+import sys
+import tempfile
 import unittest
+from unittest.mock import patch
 import yaml
+
+from scripts import emitter_deadline_receipt
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +31,37 @@ class CiShadowTimeout(unittest.TestCase):
             with self.subTest(job=job_name):
                 commands = "\n".join(step.get("run", "") for step in jobs[job_name]["steps"])
                 self.assertRegex(commands, rf"(?m)^\s*make {target}(?:\s|$)")
+
+
+@unittest.skipUnless(os.name == "posix", "I qualify the receipt on Linux and macOS.")
+class EmitterReceiptTimeout(unittest.TestCase):
+    def test_descendant_output_descriptor_does_not_extend_successful_command(self):
+        child = "import time; time.sleep(4)"
+        parent = (
+            "import subprocess, sys; "
+            f"subprocess.Popen([sys.executable, '-c', {child!r}]); "
+            "print('[phase] finished', flush=True)"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            receipt = emitter_deadline_receipt.run(
+                [sys.executable, "-c", parent], os.environ, 2,
+                Path(directory) / "trace.log", observe_phases=True,
+            )
+        self.assertEqual(receipt["returncode"], 0)
+        self.assertFalse(receipt["timed_out"])
+        self.assertEqual([phase["message"] for phase in receipt["phases"]], ["[phase] finished"])
+
+    def test_denied_group_signal_retains_timeout(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            emitter_deadline_receipt.os, "killpg", side_effect=PermissionError("denied"),
+        ):
+            receipt = emitter_deadline_receipt.run(
+                [sys.executable, "-c", "import time; time.sleep(4)"], os.environ, 0.2,
+                Path(directory) / "trace.log", observe_phases=True,
+            )
+        self.assertLess(receipt["returncode"], 0)
+        self.assertTrue(receipt["timed_out"])
+        self.assertEqual(receipt["process_group_cleanup_error"], "denied")
 
 
 if __name__ == "__main__":

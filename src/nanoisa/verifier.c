@@ -67,10 +67,11 @@ static bool instruction_index_at(const VmDecodedFunction *decoded,
  * the deepest height reached -- the value a v2 module declares and a loader
  * confirms. It is only written on success: there is no honest maximum for code
  * that does not verify. */
-static NvmVerifyResult verify_stack_heights(const NvmModule *mod,
+static NvmVerifyResult measure_stack_heights(const NvmModule *mod,
                                             const VmDecodedFunction *decoded,
                                             uint32_t fn_idx,
-                                            uint16_t *out_max_stack) {
+                                            uint16_t *out_max_stack,
+                                            int32_t **out_heights) {
     int32_t *heights = malloc((decoded->instruction_count + 1) * sizeof(*heights));
     uint32_t *work = malloc((decoded->instruction_count + 1) * sizeof(*work));
     if (!heights || !work) {
@@ -347,27 +348,37 @@ static NvmVerifyResult verify_stack_heights(const NvmModule *mod,
             }
         }
     }
-    free(heights);
     free(work);
     free(owed);
     /* Frame depth: a call reserves this function's locals plus the operand
      * depth just proven. Both are u16 individually, so only their sum can
      * exceed what a frame can address -- and a frame that wrapped would
      * overlap its caller's. */
-    if ((uint32_t)mod->functions[fn_idx].local_count + (uint32_t)max_depth > UINT16_MAX)
+    if ((uint32_t)mod->functions[fn_idx].local_count + (uint32_t)max_depth > UINT16_MAX) {
+        free(heights);
         return fail("function[%u] frame needs %u slots (%u locals + operand depth %d), "
                     "more than a frame can address",
                     fn_idx,
                     (uint32_t)mod->functions[fn_idx].local_count + (uint32_t)max_depth,
                     mod->functions[fn_idx].local_count, max_depth);
-
-    if (out_max_stack) {
-        if (max_depth > UINT16_MAX)
-            return fail("function[%u] maximum operand depth %d exceeds %u",
-                        fn_idx, max_depth, (unsigned)UINT16_MAX);
-        *out_max_stack = (uint16_t)max_depth;
     }
+
+    if (out_max_stack) *out_max_stack = (uint16_t)max_depth;
+    if (out_heights) *out_heights = heights;
+    else free(heights);
     return ok_result();
+}
+
+static NvmVerifyResult verify_stack_heights(const NvmModule *mod,
+                                            const VmDecodedFunction *decoded,
+                                            uint32_t fn_idx, uint16_t *out_max_stack) {
+    return measure_stack_heights(mod, decoded, fn_idx, out_max_stack, NULL);
+}
+
+NvmVerifyResult nvm_compiler_stack_heights(const NvmModule *mod, uint32_t fn_idx,
+                                            const VmDecodedFunction *decoded,
+                                            int32_t **out_heights) {
+    return measure_stack_heights(mod, decoded, fn_idx, NULL, out_heights);
 }
 
 /* ========================================================================

@@ -4,8 +4,12 @@ extern fn get_argc() -> int
 extern fn get_argv(index: int) -> string
 
 fn main() -> int {
-    if (< (get_argc) 2) { return 0 }
-    let connection: int = (ws.connect (get_argv 1))
+    let mut url: string = ""
+    unsafe {
+        if (< (get_argc) 2) { return 0 }
+        set url (get_argv 1)
+    }
+    let connection: int = (ws.connect url)
     assert (> connection 0)
     assert (ws.is_connected connection)
     assert (== (ws.send connection "hello") 0)

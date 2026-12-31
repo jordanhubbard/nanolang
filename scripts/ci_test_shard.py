@@ -238,7 +238,7 @@ def summarize(reports, weights_out, limit, expected_shards=None):
         else:
             try:
                 value = read_verified_report(path)
-            except (OSError, ValueError, OverflowError) as error:
+            except (OSError, ValueError, OverflowError, RecursionError) as error:
                 incomplete.append(f'{path}: invalid timing report: {error}')
                 continue
         label, planned, rows = value['label'], value['planned'], value['results']

@@ -1406,12 +1406,15 @@ static Value builtin_array_new(Value *args) {
         return create_void();
     }
     
-    ValueType elem_type = args[1].type;
+    ValueType elem_type = args[1].type == VAL_DYN_ARRAY ? VAL_ARRAY : args[1].type;
     Value arr = create_array(elem_type, size, size);
     
     /* Initialize all elements with default value */
     for (long long i = 0; i < size; i++) {
         switch (elem_type) {
+            case VAL_ARRAY:
+                ((Value *)arr.as.array_val->data)[i] = args[1];
+                break;
             case VAL_FUNCTION:
                 ((Value *)arr.as.array_val->data)[i] = copy_function_value(args[1]);
                 break;
@@ -4053,6 +4056,7 @@ static Value eval_call_impl(ASTNode *node, Environment *env, const char *bound_n
      * and builtins whose ownership I model. */
     bool consumes_arrays = (named_func && named_func->body && !named_func->is_async) ||
         call_name == EVAL_CALL_at || call_name == EVAL_CALL_array_get ||
+        call_name == EVAL_CALL_array_new ||
         call_name == EVAL_CALL_array_length || call_name == EVAL_CALL_str_join ||
         call_name == EVAL_CALL_map || call_name == EVAL_CALL_array_map ||
         call_name == EVAL_CALL_filter || call_name == EVAL_CALL_array_filter ||
@@ -4588,6 +4592,8 @@ static Value eval_dispatch_call(ASTNode *node, Environment *env, const char *nam
     if (call_name == EVAL_CALL_array_new) {
         Value result = builtin_array_new(args);
         if (fresh_args[1]) free_function_value(args[1]);
+        if (result.type == VAL_ARRAY && result.as.array_val->element_type == VAL_ARRAY)
+            eval_array_temps_add(arrays, result.as.array_val);
         return result;
     }
     if (call_name == EVAL_CALL_array_set) {
@@ -6646,31 +6652,31 @@ static Value eval_expression_with_string_owner(ASTNode *expr, Environment *env,
         }
 
         case AST_TRY_OP: {
-            /* Desugar expr? in the interpreter:
-             * evaluate operand; if Err variant, propagate as return; else return Ok's first field. */
             Value inner = eval_expression(expr->as.try_op.operand, env);
-            if (inner.is_return) return inner;
+            if (inner.is_return || inner.is_break || inner.is_continue) return inner;
             if (inner.type != VAL_UNION || !inner.as.union_val) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator requires a union value\n",
-                        expr->line, expr->column);
+                fprintf(stderr, "I require a result union value for '?'.\n");
                 return create_void();
             }
             UnionValue *uv = inner.as.union_val;
             if (strcmp(uv->variant_name, "Err") == 0) {
-                /* Propagate the Err as a return value */
                 inner.is_return = true;
                 inner.return_target = g_eval_return_target;
-                inner.is_break = false;
-                inner.is_continue = false;
                 return inner;
             }
-            /* Ok variant: return the first field value */
-            if (uv->field_count == 0) {
-                fprintf(stderr, "Error at line %d, column %d: '?' operator: Ok variant has no fields\n",
-                        expr->line, expr->column);
-                return create_void();
+
+            /* I select the declared field even when a constructor lists it last. */
+            for (int i = 0; i < uv->field_count; ++i) {
+                if (strcmp(uv->field_names[i], expr->as.try_op.ok_field_name) != 0) continue;
+                Value field = uv->field_values[i];
+                if (field.type == VAL_STRING) {
+                    if (owned_string) *owned_string = true;
+                    return create_string(field.as.string_val);
+                }
+                return field;
             }
-            return uv->field_values[0];
+            fprintf(stderr, "I cannot find the checked Ok field for '?'.\n");
+            return create_void();
         }
         case AST_AWAIT: {
             /*

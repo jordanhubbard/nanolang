@@ -202,76 +202,25 @@ static bool conflicts_with_runtime(const char *name) {
 static _Thread_local uint32_t native_declared_letters;
 static _Thread_local Environment *native_type_environment;
 
-typedef struct NativeBindingAlias {
-    struct NativeBindingAlias *next;
-    bool global;
-    char spelling[];
-} NativeBindingAlias;
+static _Thread_local NativeLocalNames *native_local_names;
 
-typedef struct {
-    NativeBindingAlias *aliases;
-    size_t prefix_length;
-} NativeBindingNames;
-
-static _Thread_local NativeBindingNames *native_binding_names;
-
-/* I place generated locals beyond prefixes used by globals and foreign functions. */
-static void reserve_native_binding_prefix(const char *name) {
-    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
-    size_t length = 0;
-    while (name && strncmp(name + length, NL_NATIVE_KEYWORD_PREFIX, width) == 0) {
-        length += width;
-    }
-    if (length >= native_binding_names->prefix_length) {
-        native_binding_names->prefix_length = length + width;
-    }
-}
-
-/* I keep my generated storage names alive until this emission finishes. */
-static const char *native_binding_alias(const char *name, bool global) {
-    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
-    const char global_marker[] = "global_";
-    size_t marker_length = global ? sizeof(global_marker) - 1 : 0;
-    size_t prefix_length = native_binding_names->prefix_length + marker_length;
-
-    for (NativeBindingAlias *alias = native_binding_names->aliases; alias; alias = alias->next) {
-        if (alias->global == global && strcmp(alias->spelling + prefix_length, name) == 0)
-            return alias->spelling;
-    }
-
-    size_t length = strlen(name) + 1;
-    NativeBindingAlias *alias = NULL;
-    if (length <= SIZE_MAX - sizeof(*alias) - prefix_length) {
-        alias = malloc(sizeof(*alias) + prefix_length + length);
-    }
-    if (!alias) {
+static const char *transpiler_local_name(const char *name) {
+    const char *spelling = nl_native_c_local_name(native_local_names, name);
+    if (name && !spelling) {
         fprintf(stderr, "I cannot allocate a native binding name.\n");
         exit(1);
     }
-    alias->global = global;
-    for (size_t offset = 0; offset < native_binding_names->prefix_length; offset += width) {
-        memcpy(alias->spelling + offset, NL_NATIVE_KEYWORD_PREFIX, width);
-    }
-    memcpy(alias->spelling + native_binding_names->prefix_length, global_marker, marker_length);
-    memcpy(alias->spelling + prefix_length, name, length);
-    alias->next = native_binding_names->aliases;
-    native_binding_names->aliases = alias;
-    return alias->spelling;
-}
-
-/* I escape keywords and source locals that start with my generated prefix. */
-static const char *nl_native_c_local_name(const char *name) {
-    const size_t width = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1;
-    const char *keyword = nl_native_c_keyword_name(name);
-    if (keyword == name && (!name || strncmp(name, NL_NATIVE_KEYWORD_PREFIX, width) != 0))
-        return name;
-    if (keyword != name && native_binding_names->prefix_length == width) return keyword;
-    return native_binding_alias(name, false);
+    return spelling;
 }
 
 /* I keep NanoLang globals in private C storage so headers can keep their own names. */
 static const char *native_global_name(const char *name) {
-    return native_binding_alias(name, true);
+    const char *spelling = nl_native_c_binding_alias(native_local_names, name, true);
+    if (!spelling) {
+        fprintf(stderr, "I cannot allocate a native binding name.\n");
+        exit(1);
+    }
+    return spelling;
 }
 
 /* Get prefixed type name for user-defined types */
@@ -938,7 +887,7 @@ static void emit_contextual_header(StringBuilder *sb, const ASTNode *orig,
         emit_contextual_type(sb, env, registry, sig->param_types[i],
             sig->param_struct_names ? sig->param_struct_names[i] : NULL,
             info, info ? info->fn_sig : NULL);
-        sb_appendf(sb, " %s", nl_native_c_local_name(orig->as.function.params[i].name));
+        sb_appendf(sb, " %s", transpiler_local_name(orig->as.function.params[i].name));
     }
     if (!sig->param_count) sb_append(sb, "void");
     sb_append(sb, ")");
@@ -981,8 +930,8 @@ static void emit_generic_forward_decl(StringBuilder *sb, const ASTNode *orig,
         Type pt = orig->as.function.params[j].type;
         const char *ps = orig->as.function.params[j].struct_type_name;
         const char *pname = resolve_generic_param_c(pt, ps, inst);
-        if (pname) sb_appendf(sb, "%s %s", pname, nl_native_c_local_name(orig->as.function.params[j].name));
-        else        sb_appendf(sb, "%s %s", type_to_c(pt), nl_native_c_local_name(orig->as.function.params[j].name));
+        if (pname) sb_appendf(sb, "%s %s", pname, transpiler_local_name(orig->as.function.params[j].name));
+        else        sb_appendf(sb, "%s %s", type_to_c(pt), transpiler_local_name(orig->as.function.params[j].name));
     }
     sb_append(sb, ");\n");
     (void)env;
@@ -1262,6 +1211,9 @@ static void collect_tuple_types_from_expr(ASTNode *expr, TupleTypeRegistry *reg)
             for (int i = 0; i < expr->as.tuple_literal.element_count; i++) {
                 collect_tuple_types_from_expr(expr->as.tuple_literal.elements[i], reg);
             }
+            break;
+        case AST_TRY_OP:
+            collect_tuple_types_from_expr(expr->as.try_op.operand, reg);
             break;
         case AST_PREFIX_OP:
             for (int i = 0; i < expr->as.prefix_op.arg_count; i++) {
@@ -3745,7 +3697,7 @@ static void generate_module_function_declarations(StringBuilder *sb, ASTNode *pr
                     sb_append(sb, type_to_c(param->type));
                 }
                 if (param->name) {
-                    sb_appendf(sb, " %s", nl_native_c_local_name(param->name));
+                    sb_appendf(sb, " %s", transpiler_local_name(param->name));
                 } else {
                     sb_appendf(sb, " param%d", p);
                 }
@@ -3903,12 +3855,12 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                     /* Function parameter: use typedef */
                     const char *typedef_name = register_function_signature(fn_registry, 
                                                                           item->as.function.params[j].fn_sig);
-                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", typedef_name, transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_LIST_GENERIC && item->as.function.params[j].struct_type_name) {
                     /* Generic list parameter: List<ElementType> -> List_ElementType* */
                     sb_appendf(sb, "List_%s* %s",
                               item->as.function.params[j].struct_type_name,
-                              nl_native_c_local_name(item->as.function.params[j].name));
+                              transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_HASHMAP) {
                     if (item->as.function.params[j].type_info &&
                         item->as.function.params[j].type_info->generic_name &&
@@ -3920,25 +3872,25 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                                 item->as.function.params[j].type_info->generic_name,
                                 item->as.function.params[j].type_info->type_params,
                                 item->as.function.params[j].type_info->type_param_count)) {
-                            sb_appendf(sb, "%s* %s", monomorphized_name, nl_native_c_local_name(item->as.function.params[j].name));
+                            sb_appendf(sb, "%s* %s", monomorphized_name, transpiler_local_name(item->as.function.params[j].name));
                         } else {
-                            sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                            sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                         }
                     } else {
-                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if ((item->as.function.params[j].type == TYPE_BORROW_SHARED || item->as.function.params[j].type == TYPE_BORROW_MUT)) {
-                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), transpiler_local_name(item->as.function.params[j].name));
                 } else if ((item->as.function.params[j].type == TYPE_STRUCT || item->as.function.params[j].type == TYPE_ENUM) && item->as.function.params[j].struct_type_name) {
                     /* Check if this is an opaque type */
                     OpaqueTypeDef *opaque = env_get_opaque_type(env, item->as.function.params[j].struct_type_name);
                     if (opaque) {
                         /* Opaque types are stored as void* */
-                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                     } else {
                         /* Use prefixed type name for regular structs */
                         const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION &&
                            item->as.function.params[j].type_info &&
@@ -3951,23 +3903,23 @@ static void generate_program_function_declarations(StringBuilder *sb, ASTNode *p
                             item->as.function.params[j].type_info->generic_name,
                             item->as.function.params[j].type_info->type_params,
                             item->as.function.params[j].type_info->type_param_count)) {
-                        sb_appendf(sb, "int64_t %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "int64_t %s", transpiler_local_name(item->as.function.params[j].name));
                     } else {
                         const char *prefixed_name = get_prefixed_type_name(monomorphized_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION && item->as.function.params[j].struct_type_name) {
                     /* Use prefixed union name */
                     const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                    sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_TUPLE && item->as.function.params[j].type_info) {
                     /* Tuple parameter: use typedef name */
                     const char *typedef_name = register_tuple_type(tuple_registry, item->as.function.params[j].type_info);
-                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", typedef_name, transpiler_local_name(item->as.function.params[j].name));
                 } else {
                     sb_appendf(sb, "%s %s",
                               type_to_c(item->as.function.params[j].type),
-                              nl_native_c_local_name(item->as.function.params[j].name));
+                              transpiler_local_name(item->as.function.params[j].name));
                 }
             }
             sb_append(sb, ");\n");
@@ -4083,8 +4035,8 @@ static void emit_generic_implementation(StringBuilder *sb, const ASTNode *orig,
         Type pt = orig->as.function.params[j].type;
         const char *ps = orig->as.function.params[j].struct_type_name;
         const char *pname = resolve_generic_param_c(pt, ps, inst);
-        if (pname) sb_appendf(sb, "%s %s", pname, nl_native_c_local_name(orig->as.function.params[j].name));
-        else        sb_appendf(sb, "%s %s", type_to_c(pt), nl_native_c_local_name(orig->as.function.params[j].name));
+        if (pname) sb_appendf(sb, "%s %s", pname, transpiler_local_name(orig->as.function.params[j].name));
+        else        sb_appendf(sb, "%s %s", type_to_c(pt), transpiler_local_name(orig->as.function.params[j].name));
     }
     sb_append(sb, ") ");
 
@@ -4348,12 +4300,12 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                     /* Function parameter: use typedef */
                     const char *typedef_name = register_function_signature(fn_registry, 
                                                                           item->as.function.params[j].fn_sig);
-                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", typedef_name, transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_LIST_GENERIC && item->as.function.params[j].struct_type_name) {
                     /* Generic list parameter: List<ElementType> -> List_ElementType* */
                     sb_appendf(sb, "List_%s* %s",
                               item->as.function.params[j].struct_type_name,
-                              nl_native_c_local_name(item->as.function.params[j].name));
+                              transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_HASHMAP) {
                     if (item->as.function.params[j].type_info &&
                         item->as.function.params[j].type_info->generic_name &&
@@ -4365,25 +4317,25 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                                 item->as.function.params[j].type_info->generic_name,
                                 item->as.function.params[j].type_info->type_params,
                                 item->as.function.params[j].type_info->type_param_count)) {
-                            sb_appendf(sb, "%s* %s", monomorphized_name, nl_native_c_local_name(item->as.function.params[j].name));
+                            sb_appendf(sb, "%s* %s", monomorphized_name, transpiler_local_name(item->as.function.params[j].name));
                         } else {
-                            sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                            sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                         }
                     } else {
-                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if ((item->as.function.params[j].type == TYPE_BORROW_SHARED || item->as.function.params[j].type == TYPE_BORROW_MUT)) {
-                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s%s* %s", item->as.function.params[j].type == TYPE_BORROW_SHARED ? "const " : "", get_prefixed_type_name(item->as.function.params[j].struct_type_name), transpiler_local_name(item->as.function.params[j].name));
                 } else if ((item->as.function.params[j].type == TYPE_STRUCT || item->as.function.params[j].type == TYPE_ENUM) && item->as.function.params[j].struct_type_name) {
                     /* Check if this is an opaque type */
                     OpaqueTypeDef *opaque = env_get_opaque_type(env, item->as.function.params[j].struct_type_name);
                     if (opaque) {
                         /* Opaque types are stored as void* */
-                        sb_appendf(sb, "void* %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "void* %s", transpiler_local_name(item->as.function.params[j].name));
                     } else {
                         /* Use prefixed type name for regular structs */
                         const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION &&
                            item->as.function.params[j].type_info &&
@@ -4396,23 +4348,23 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                             item->as.function.params[j].type_info->generic_name,
                             item->as.function.params[j].type_info->type_params,
                             item->as.function.params[j].type_info->type_param_count)) {
-                        sb_appendf(sb, "int64_t %s", nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "int64_t %s", transpiler_local_name(item->as.function.params[j].name));
                     } else {
                         const char *prefixed_name = get_prefixed_type_name(monomorphized_name);
-                        sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                        sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                     }
                 } else if (item->as.function.params[j].type == TYPE_UNION && item->as.function.params[j].struct_type_name) {
                     /* Use prefixed union name */
                     const char *prefixed_name = get_prefixed_type_name(item->as.function.params[j].struct_type_name);
-                    sb_appendf(sb, "%s %s", prefixed_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", prefixed_name, transpiler_local_name(item->as.function.params[j].name));
                 } else if (item->as.function.params[j].type == TYPE_TUPLE && item->as.function.params[j].type_info) {
                     /* Tuple parameter: use typedef name */
                     const char *typedef_name = register_tuple_type(tuple_registry, item->as.function.params[j].type_info);
-                    sb_appendf(sb, "%s %s", typedef_name, nl_native_c_local_name(item->as.function.params[j].name));
+                    sb_appendf(sb, "%s %s", typedef_name, transpiler_local_name(item->as.function.params[j].name));
                 } else {
                     sb_appendf(sb, "%s %s",
                               type_to_c(item->as.function.params[j].type),
-                              nl_native_c_local_name(item->as.function.params[j].name));
+                              transpiler_local_name(item->as.function.params[j].name));
                 }
             }
             sb_append(sb, ") ");
@@ -4499,7 +4451,7 @@ static void generate_function_implementations(StringBuilder *sb, ASTNode *progra
                     sb_append(sb, "    ");
                     emit_signature_type(sb, env, capture->type, NULL, capture->type_info);
                     sb_appendf(sb, " %s = ((const __nl_env_%s *)__nl_lexical_%u)->field_%d;\n",
-                               nl_native_c_local_name(capture->name), item->as.function.name,
+                               transpiler_local_name(capture->name), item->as.function.name,
                                lexical_parameter, j);
                 }
             }
@@ -5144,7 +5096,7 @@ static void generate_module_extern_declarations(StringBuilder *sb, ASTNode *prog
                     sb_append(sb, type_to_c(func->params[j].type));
                 }
                 
-                sb_appendf(sb, " %s", nl_native_c_local_name(func->params[j].name));
+                sb_appendf(sb, " %s", transpiler_local_name(func->params[j].name));
             }
             sb_append(sb, ");\n");
         }
@@ -5364,7 +5316,7 @@ static void generate_extern_declarations(StringBuilder *sb, ASTNode *program, En
             } else { \
                 sb_append(sb, type_to_c((_params)[j].type)); \
             } \
-            sb_appendf(sb, " %s", nl_native_c_local_name((_params)[j].name)); \
+            sb_appendf(sb, " %s", transpiler_local_name((_params)[j].name)); \
         } \
         sb_append(sb, ");\n"); \
         extern_decl_set_add(&emitted, &emitted_count, &emitted_capacity, func_name); \
@@ -5443,18 +5395,18 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
     for (int i = 0; i < env->symbol_count; i++) {
         const Symbol *symbol = &env->symbols[i];
         if (symbol->is_global || symbol->from_c_header) {
-            reserve_native_binding_prefix(symbol->name);
+            nl_native_c_reserve_local_prefix(native_local_names, symbol->name);
         }
     }
     for (int i = 0; i < env->function_count; i++) {
         const Function *function = &env->functions[i];
         if (!function->is_extern) continue;
-        reserve_native_binding_prefix(function->name);
-        reserve_native_binding_prefix(function->alias_of);
+        nl_native_c_reserve_local_prefix(native_local_names, function->name);
+        nl_native_c_reserve_local_prefix(native_local_names, function->alias_of);
     }
     for (int i = 0; i < program->as.program.count; i++) {
         const ASTNode *item = program->as.program.items[i];
-        if (item->type == AST_LET) reserve_native_binding_prefix(item->as.let.name);
+        if (item->type == AST_LET) nl_native_c_reserve_local_prefix(native_local_names, item->as.let.name);
     }
 
     bool has_closures = false;
@@ -5708,9 +5660,9 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
 
 /* I retain no borrowed declaration pointer and restore context on every exit. */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file) {
-    NativeBindingNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
-    NativeBindingNames *previous_names = native_binding_names;
-    native_binding_names = &names;
+    NativeLocalNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
+    NativeLocalNames *previous_names = native_local_names;
+    native_local_names = &names;
     Environment *previous_environment = native_type_environment;
     native_type_environment = env;
     uint32_t previous = native_declared_letters;
@@ -5726,12 +5678,8 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
             native_declared_letters |= UINT32_C(1) << (name[0] - 'A');
     }
     char *result = transpile_to_c_impl(program, env, input_file);
-    while (names.aliases) {
-        NativeBindingAlias *alias = names.aliases;
-        names.aliases = alias->next;
-        free(alias);
-    }
-    native_binding_names = previous_names;
+    nl_native_c_free_local_names(&names);
+    native_local_names = previous_names;
     native_declared_letters = previous;
     native_type_environment = previous_environment;
     return result;

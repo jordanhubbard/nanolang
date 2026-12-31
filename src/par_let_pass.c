@@ -27,6 +27,8 @@ static bool expr_refs_name(ASTNode *node, const char *name) {
     switch (node->type) {
         case AST_IDENTIFIER:
             return strcmp(node->as.identifier, name) == 0;
+        case AST_TRY_OP:
+            return expr_refs_name(node->as.try_op.operand, name);
         case AST_PREFIX_OP:
             for (int i = 0; i < node->as.prefix_op.arg_count; i++)
                 if (expr_refs_name(node->as.prefix_op.args[i], name)) return true;
