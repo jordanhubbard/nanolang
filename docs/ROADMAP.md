@@ -2843,6 +2843,10 @@ their individual acceptance evidence closes them.
 
 ## Active Execution Queue
 
+- [ ] Under [#1921](https://github.com/jordanhubbard/nanolang/issues/1921) I land [integration PR #1920](https://github.com/jordanhubbard/nanolang/pull/1920). My test merge at `a16b21a2` drops changelog entries from main.
+  - [x] I restore the missing history and verify that my candidate merge retains all 5,422 lines from main and all 5,395 lines from the PR head in their original order.
+  - [ ] I verify the promoted test merge, both required hosted checks, and GitHub's merge record.
+
 - [ ] Under [#1919](https://github.com/jordanhubbard/nanolang/issues/1919) I land [integration PR #1918](https://github.com/jordanhubbard/nanolang/pull/1918) after preserving both incoming changelog histories. My test merge at `8c3e0c02` drops two entries from main.
   - [x] I restore both entries and verify that each incoming changelog remains a subsequence of the candidate. I retain both placements of the sanitizer cancellation entry because the inputs record it in different orders.
   - [x] I carry the qualified repair onto my isolated task branch. I verify both incoming changelog histories and read my [isolated Alpine artifact](https://github.com/jordanhubbard/nanolang/actions/runs/53042891035/artifacts/18362484012) from repair `1eabb599`. Its digest matches GitHub and its ZIP includes the staged bootstrap logs and manifest.
