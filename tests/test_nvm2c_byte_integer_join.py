@@ -9,8 +9,9 @@ checked writes with `nvalue_require_byte_integer`.
 
 Each fixture runs through the C producer (`nano_virt`) and, when built, the
 NanoLang producer (`nanoisa_emit.nano` compiled by `nanoc_c`), in NanoVM and as
-native C, and must print the same lines. An INT|FLOAT join written to the same
-integer array keeps its refusal.
+native C, and must print the same lines. A module with exact writes compiles
+with strict unused-function diagnostics and omits the widened helper. An
+INT|FLOAT join written to the same integer array keeps its refusal.
 """
 import os
 from pathlib import Path
@@ -88,7 +89,8 @@ class ByteIntegerJoin(unittest.TestCase):
         self.ok([BIN / 'nvm2c', module, '-o', c_file])
         exe = module.with_suffix('.exe')
         cc = shlex.split(os.environ.get('NANO_NATIVE_TEST_CC', 'cc'))
-        self.ok([*cc, '-std=c11', '-O0', c_file, BIN / 'nano_aot_runtime.o', '-lm',
+        self.ok([*cc, '-std=c11', '-O0', '-Werror=unused-function',
+                 c_file, BIN / 'nano_aot_runtime.o', '-lm',
                  *native_link_flags(), '-o', exe], build=True)
         return c_file.read_text(), self.ok([exe], timeout=300)
 
@@ -103,6 +105,16 @@ class ByteIntegerJoin(unittest.TestCase):
                     if producer == 'c':
                         self.assertEqual(widened, WIDENED[name])
                     self.assertNotIn('nvalue_require_byte_integer(f[', generated)
+
+    def test_exact_writes_omit_widened_helper(self):
+        for producer, module in self.modules('exact_writes'):
+            with self.subTest(producer=producer):
+                expected = '42\n17\n'
+                self.assertEqual(self.ok([BIN / 'nano_vm', module]), expected)
+                generated, native = self.native(module)
+                self.assertEqual(native, expected)
+                self.assertIn('nvalue_require_int(', generated)
+                self.assertNotIn('nvalue_require_byte_integer', generated)
 
     def test_integer_float_join_keeps_refusal(self):
         module = next(self.modules('gather'))[1]

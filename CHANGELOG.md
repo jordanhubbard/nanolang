@@ -5380,7 +5380,7 @@ landed release commit (#1750).
 - [2026-12-30T16:29:42Z] I carry my verified Windows service-shadow job cleanup onto my current integration base (#1716, #1908). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
-- [2026-12-29T21:12:06Z] I preserve the declared record context in direct-call `cond` arguments (#1146). (task:01a2871d, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:15Z] I test strict native compilation of exact integer-array writes and verify that only marked INT/U8 writes need the widening helper (#1148). (task:01a286ac, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-29T23:20:54Z] I preserve named opaque handle identity in local initializers and reassignments (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)
 - [2026-12-31T08:29:11Z] I resolve qualified and unqualified opaque handle spellings to their declaration when checking local bindings and continuing value arms (#1711). (task:01a28cf7, by:Software Engineer/software_engineer)

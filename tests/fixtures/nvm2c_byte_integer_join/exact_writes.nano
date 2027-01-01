@@ -1,0 +1,10 @@
+fn main() -> int {
+    let ints: HashMap<string, int> = (map_new)
+    (map_put ints "value" 42)
+    let mut values: array<int> = [0]
+    set values (array_push values 17)
+    (array_set values 0 (map_get ints "value"))
+    (println (at values 0))
+    (println (at values 1))
+    return 0
+}
