@@ -3,6 +3,7 @@ import json
 import os
 import pathlib
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -20,6 +21,53 @@ class CIWorkflowTests(unittest.TestCase):
     def setUpClass(cls):
         workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text())
         cls.jobs = workflow["jobs"]
+
+    @unittest.skipUnless(sys.platform == "linux", "My Alpine staging step runs on a Linux host.")
+    def test_alpine_bootstrap_evidence_staging(self):
+        workflow = yaml.safe_load((ROOT / ".github/workflows/stage2-prefix-install.yml").read_text())
+        steps = workflow["jobs"]["alpine-stage2-prefix-install"]["steps"]
+        stage, upload = steps[-2:]
+        self.assertEqual(stage["name"], "Stage Alpine bootstrap evidence for the runner")
+        self.assertEqual(stage["if"], "always()")
+        self.assertEqual(stage["shell"], "bash")
+        self.assertEqual(upload["if"], "always()")
+        self.assertTrue(upload["uses"].startswith("actions/upload-artifact@"))
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/alpine-stage2-prefix-install")
+
+        with tempfile.TemporaryDirectory() as directory:
+            work = pathlib.Path(directory)
+            runner_temp = work / "runner temp"
+            evidence = runner_temp / "alpine-stage2-prefix-install"
+            evidence.mkdir(parents=True)
+            (evidence / "qualification.log").write_bytes(b"qualified\n")
+            expected = {"qualification.log": b"qualified\n"}
+
+            # I exercise the real find and tar pipelines without requiring sudo in my unit suite.
+            command = ["bash", "-eo", "pipefail", "-c", 'sudo() { "$@"; }\n' + stage["run"]]
+            env = dict(os.environ, RUNNER_TEMP=str(runner_temp))
+            subprocess.run(command, cwd=work, env=env, check=True)
+            self.assertEqual(list(evidence.iterdir()), [evidence / "qualification.log"])
+
+            bootstrap = pathlib.Path("obj/bootstrap-nanoisa/run with spaces")
+            (work / bootstrap).mkdir(parents=True)
+            for name, contents in {
+                "00-seed.log": b"seed\n",
+                "manifest.json": b"{}\n",
+                "compiler.nvm": b"excluded",
+            }.items():
+                relative = bootstrap / name
+                (work / relative).write_bytes(contents)
+                if name != "compiler.nvm":
+                    expected[relative.as_posix()] = contents
+
+            for attempt in (1, 2):
+                with self.subTest(attempt=attempt):
+                    subprocess.run(command, cwd=work, env=env, check=True)
+                    self.assertEqual(
+                        {path.relative_to(evidence).as_posix(): path.read_bytes()
+                         for path in evidence.rglob("*") if path.is_file()},
+                        expected,
+                    )
 
     def test_proposed_merge_contexts_have_pr_producers(self):
         workflows = ROOT / ".github/workflows"
