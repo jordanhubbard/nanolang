@@ -1,0 +1,14 @@
+pub struct SharedFields {
+    default: int,
+    __nl_kw_default: int
+}
+
+pub fn make_fields() -> SharedFields {
+    return SharedFields { __nl_kw_default: 25, default: 17 }
+}
+
+shadow make_fields {
+    let fields: SharedFields = (make_fields)
+    assert (== fields.default 17)
+    assert (== fields.__nl_kw_default 25)
+}

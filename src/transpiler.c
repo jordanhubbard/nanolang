@@ -203,11 +203,30 @@ static _Thread_local uint32_t native_declared_letters;
 static _Thread_local Environment *native_type_environment;
 
 static _Thread_local NativeLocalNames *native_local_names;
+static _Thread_local NativeLocalNames *native_field_names;
 
 static const char *transpiler_local_name(const char *name) {
     const char *spelling = nl_native_c_local_name(native_local_names, name);
     if (name && !spelling) {
         fprintf(stderr, "I cannot allocate a native binding name.\n");
+        exit(1);
+    }
+    return spelling;
+}
+
+/* I prepend one prefix to keywords and to source names that already start
+ * with it. The spelling depends only on the source name, so isolated native
+ * translation units agree on the members of shared records.
+ */
+static const char *transpiler_field_name(const char *name) {
+    const char *keyword = nl_native_c_field_name(name);
+    if (keyword != name || !name ||
+        strncmp(name, NL_NATIVE_KEYWORD_PREFIX, sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1) != 0) {
+        return keyword;
+    }
+    const char *spelling = nl_native_c_binding_alias(native_field_names, name, false);
+    if (!spelling) {
+        fprintf(stderr, "I cannot allocate a native field name.\n");
         exit(1);
     }
     return spelling;
@@ -2137,7 +2156,7 @@ static void __attribute__((unused)) generate_struct_definitions(Environment *env
             } else {
                 sb_append(sb, type_to_c(sdef->field_types[j]));
             }
-            sb_appendf(sb, " %s;\n", nl_native_c_field_name(sdef->field_names[j]));
+            sb_appendf(sb, " %s;\n", transpiler_field_name(sdef->field_names[j]));
         }
         sb_appendf(sb, "} %s;\n", prefixed_name);
         sb_append(sb, "#endif\n\n");
@@ -2185,7 +2204,7 @@ static void __attribute__((unused)) generate_union_definitions(Environment *env,
                     } else {
                         sb_append(sb, type_to_c(ft));
                     }
-                    sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
+                    sb_appendf(sb, " %s;\n", transpiler_field_name(udef->variant_field_names[j][k]));
                 }
                 sb_appendf(sb, "} %s;\n\n", variant_struct);
             }
@@ -2352,7 +2371,7 @@ static void __attribute__((unused)) generate_union_definitions(Environment *env,
                             }
                         }
                         
-                        sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
+                        sb_appendf(sb, " %s;\n", transpiler_field_name(udef->variant_field_names[j][k]));
                     }
                     sb_appendf(sb, "} %s;\n\n", variant_struct);
                 }
@@ -2485,7 +2504,7 @@ static void emit_struct_definition_single(Environment *env, StringBuilder *sb, S
         } else {
             sb_append(sb, type_to_c(sdef->field_types[j]));
         }
-        sb_appendf(sb, " %s;\n", nl_native_c_field_name(sdef->field_names[j]));
+        sb_appendf(sb, " %s;\n", transpiler_field_name(sdef->field_names[j]));
     }
     sb_append(sb, "};\n");
     sb_append(sb, "#endif\n\n");
@@ -2530,7 +2549,7 @@ static void emit_union_definition_single(Environment *env, StringBuilder *sb, Un
                 } else {
                     sb_append(sb, type_to_c(ft));
                 }
-                sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
+                sb_appendf(sb, " %s;\n", transpiler_field_name(udef->variant_field_names[j][k]));
             }
             sb_appendf(sb, "} %s;\n\n", variant_struct);
         }
@@ -2597,7 +2616,7 @@ static void emit_generic_union_instantiation(Environment *env, StringBuilder *sb
             if (payload) {
                 emit_native_type_info(env, sb, payload);
                 free_payload_type_info(payload);
-                sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
+                sb_appendf(sb, " %s;\n", transpiler_field_name(udef->variant_field_names[j][k]));
                 continue;
             }
 
@@ -2648,7 +2667,7 @@ static void emit_generic_union_instantiation(Environment *env, StringBuilder *sb
                 }
             }
 
-            sb_appendf(sb, " %s;\n", nl_native_c_field_name(udef->variant_field_names[j][k]));
+            sb_appendf(sb, " %s;\n", transpiler_field_name(udef->variant_field_names[j][k]));
         }
 
         sb_appendf(sb, "} %s;\n\n", variant_struct);
@@ -3212,7 +3231,7 @@ static void generate_array_field_display(Environment *env, StringBuilder *sb, co
         sb_appendf(sb, "%snl_fmt_sb_append_cstr(&sb, nl_to_string_array(", indent);
     if (variant) sb_appendf(sb, "u.data.%s.", variant);
     else sb_append(sb, "v.");
-    sb_append(sb, nl_native_c_field_name(field));
+    sb_append(sb, transpiler_field_name(field));
     if (concrete) {
         sb_appendf(sb, ", %u, sizeof(%s), nl_fmt_record_slot_%s);\n",
                    depth, get_prefixed_type_name(concrete), concrete);
@@ -3282,7 +3301,7 @@ static void generate_union_display(Environment *env, StringBuilder *sb, UnionDef
             }
             if (formatter)
                 sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(u.data.%s.%s));\n",
-                           formatter, variant, nl_native_c_field_name(field_name));
+                           formatter, variant, transpiler_field_name(field_name));
             else
                 sb_appendf(sb, "            nl_fmt_sb_append_cstr(&sb, \"%s\");\n", fallback);
             free(monomorphized);
@@ -3388,22 +3407,22 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
 
             Type ft = sdef->field_types[j];
             if (ft == TYPE_INT || ft == TYPE_U8) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", transpiler_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_FLOAT) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_float(v.%s));\n", transpiler_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_BOOL) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_bool(v.%s));\n", transpiler_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_STRING) {
-                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_string(v.%s));\n", transpiler_field_name(sdef->field_names[j]));
             } else if (ft == TYPE_ARRAY) {
                 const TypeInfo *info = sdef->field_type_info ? sdef->field_type_info[j] : NULL;
                 generate_array_field_display(env, sb, info, NULL, sdef->field_names[j]);
             } else if (ft == TYPE_ENUM) {
                 if (sdef->field_type_names && sdef->field_type_names[j]) {
                     sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                               sdef->field_type_names[j], nl_native_c_field_name(sdef->field_names[j]));
+                               sdef->field_type_names[j], transpiler_field_name(sdef->field_names[j]));
                 } else {
-                    sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", nl_native_c_field_name(sdef->field_names[j]));
+                    sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_int(v.%s));\n", transpiler_field_name(sdef->field_names[j]));
                 }
             } else if (ft == TYPE_STRUCT || ft == TYPE_UNION || ft == TYPE_GENERIC) {
                 char *field_type = native_record_field_name(env, sdef, j);
@@ -3418,7 +3437,7 @@ static void generate_to_string_helpers(Environment *env, StringBuilder *sb) {
                             sb_append(sb, "    nl_fmt_sb_append_cstr(&sb, \"<extern>\");\n");
                         } else {
                             sb_appendf(sb, "    nl_fmt_sb_append_cstr(&sb, nl_to_string_%s(v.%s));\n",
-                                       field_type, nl_native_c_field_name(sdef->field_names[j]));
+                                       field_type, transpiler_field_name(sdef->field_names[j]));
                         }
                     }
                 } else {
@@ -5661,8 +5680,11 @@ static char *transpile_to_c_impl(ASTNode *program, Environment *env, const char 
 /* I retain no borrowed declaration pointer and restore context on every exit. */
 char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file) {
     NativeLocalNames names = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
+    NativeLocalNames fields = { .prefix_length = sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1 };
     NativeLocalNames *previous_names = native_local_names;
+    NativeLocalNames *previous_fields = native_field_names;
     native_local_names = &names;
+    native_field_names = &fields;
     Environment *previous_environment = native_type_environment;
     native_type_environment = env;
     uint32_t previous = native_declared_letters;
@@ -5679,7 +5701,9 @@ char *transpile_to_c(ASTNode *program, Environment *env, const char *input_file)
     }
     char *result = transpile_to_c_impl(program, env, input_file);
     nl_native_c_free_local_names(&names);
+    nl_native_c_free_local_names(&fields);
     native_local_names = previous_names;
+    native_field_names = previous_fields;
     native_declared_letters = previous;
     native_type_environment = previous_environment;
     return result;

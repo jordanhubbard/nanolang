@@ -630,6 +630,23 @@ static const Nvm2cHost artifact_adapters[] = {
 /* I keep exact heterogeneous artifact signatures separate from string-only hosts. */
 typedef struct { Nvm2cHost host; uint8_t parameters[6]; } Nvm2cTypedHost;
 static const Nvm2cTypedHost typed_artifact_adapters[] = {
+    {{"nl_pybridge_init", "nhost_pybridge", 2, TAG_VOID, TAG_INT}, {TAG_STRING, TAG_INT}},
+    {{"nl_pybridge_import", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"nl_pybridge_call", "nhost_pybridge", 4, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING, TAG_STRING, TAG_STRING}},
+    {{"nl_pybridge_get", "nhost_pybridge", 2, TAG_VOID, TAG_STRING}, {TAG_INT, TAG_STRING}},
+    {{"nl_pybridge_mpl_render_png", "nhost_pybridge", 2, TAG_VOID, TAG_STRING}, {TAG_STRING, TAG_INT}},
+    {{"nl_pybridge_set", "nhost_pybridge", 3, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING, TAG_STRING}},
+    {{"nl_pybridge_release", "nhost_pybridge", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
+    {{"nl_pybridge_ping", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_sysinfo", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_deps", "nhost_pybridge", 0, TAG_VOID, TAG_STRING}, {TAG_VOID}},
+    {{"nl_pybridge_shutdown", "nhost_pybridge", 0, TAG_VOID, TAG_VOID}, {TAG_VOID}},
+    {{"nl_os_process_spawn", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"nl_os_process_is_running", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
+    {{"nl_os_process_wait", "nhost_launcher_process", 1, TAG_VOID, TAG_INT}, {TAG_INT}},
+    {{"rl_read_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_write_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
+    {{"rl_stifle_history_wrapper", "nhost_readline_history", 1, TAG_VOID, TAG_VOID}, {TAG_INT}},
     {{"nl_hm_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
     {{"nl_hm_put", "nhost_collection", 3, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING, TAG_STRING}},
     {{"nl_hm_has", "nhost_collection", 2, TAG_VOID, TAG_BOOL}, {TAG_OPAQUE, TAG_STRING}},
@@ -648,6 +665,15 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
     {{"nl_set_remove", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
     {{"nl_set_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_set_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_sb_new", "nhost_collection", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
+    {{"nl_sb_with_capacity", "nhost_collection", 1, TAG_VOID, TAG_OPAQUE}, {TAG_INT}},
+    {{"nl_sb_append", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_sb_append_char", "nhost_collection", 2, TAG_VOID, TAG_VOID}, {TAG_OPAQUE, TAG_INT}},
+    {{"nl_sb_clear", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
+    {{"nl_sb_length", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_sb_capacity", "nhost_collection", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
+    {{"nl_sb_to_string", "nhost_collection", 1, TAG_VOID, TAG_STRING}, {TAG_OPAQUE}},
+    {{"nl_sb_free", "nhost_collection", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_file_product_new", "nhost_file_product", 3, TAG_VOID, TAG_OPAQUE}, {TAG_STRING, TAG_STRING, TAG_INT}},
     {{"nl_file_product_websocket", "nhost_file_product", 3, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_INT, TAG_STRING}},
     {{"nl_file_product_valid", "nhost_file_product", 1, TAG_VOID, TAG_INT}, {TAG_OPAQUE}},
@@ -695,6 +721,10 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
     {{"nl_json_new_null", "nhost_json", 0, TAG_VOID, TAG_OPAQUE}, {TAG_VOID}},
     {{"nl_json_object_set", "nhost_json", 3, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_STRING, TAG_OPAQUE}},
     {{"nl_json_array_push", "nhost_json", 2, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_OPAQUE}},
+    {{"nl_peg_compile", "nhost_peg", 1, TAG_VOID, TAG_OPAQUE}, {TAG_STRING}},
+    {{"nl_peg_match", "nhost_peg", 2, TAG_VOID, TAG_INT}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_captures", "nhost_peg", 2, TAG_VOID, TAG_ARRAY}, {TAG_OPAQUE, TAG_STRING}},
+    {{"nl_peg_free", "nhost_peg", 1, TAG_VOID, TAG_VOID}, {TAG_OPAQUE}},
     {{"nl_ws_connect", "nhost_websocket", 1, TAG_VOID, TAG_INT}, {TAG_STRING}},
     {{"nl_ws_send", "nhost_websocket", 2, TAG_VOID, TAG_INT}, {TAG_INT, TAG_STRING}},
     {{"nl_ws_receive", "nhost_websocket", 1, TAG_VOID, TAG_STRING}, {TAG_INT}},
@@ -731,16 +761,21 @@ static const Nvm2cTypedHost typed_artifact_adapters[] = {
 static int json_artifact_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_json");
 }
+static bool peg_artifact_adapter(const Nvm2cHost *host) {
+    return host && !strcmp(host->c_name, "nhost_peg");
+}
 static bool context_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
+    return json_artifact_adapter(host) || peg_artifact_adapter(host) || (host && (!strcmp(host->c_name, "nhost_source_inputs") ||
         !strcmp(host->c_name, "nhost_file_product")));
 }
 static bool collection_artifact_adapter(const Nvm2cHost *host) {
     return host && !strcmp(host->c_name, "nhost_collection");
 }
 static bool typed_artifact_adapter(const Nvm2cHost *host) {
-    return json_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
-        (!strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
+    return json_artifact_adapter(host) || peg_artifact_adapter(host) || collection_artifact_adapter(host) || (host &&
+        (!strcmp(host->c_name, "nhost_launcher_process") || !strcmp(host->c_name, "nhost_readline_history") ||
+         !strcmp(host->c_name, "nhost_pybridge") ||
+         !strcmp(host->c_name, "nhost_sqlite") || !strcmp(host->c_name, "nhost_websocket") || !strcmp(host->c_name, "nhost_source_inputs") ||
          !strcmp(host->c_name, "nhost_file_catalog") || !strcmp(host->c_name, "nhost_file_product")));
 }
 /* I bind the nine declared std/regex runtime exports by exact signature only (#1187). */
@@ -4130,28 +4165,40 @@ static void emit_effect_top(Nvm2cBuf *b, const Nvm2cStack *st,
     else nvm2c_printf(b, "    %s = 0;\n", destination);
 }
 
-/* I publish only live operand slots, not stale high-water temporaries. Caller
- * snapshots stay registered while callees run; mutable aggregates are traced
- * from their current contents at collection time. */
+static int is_root_kind(uint8_t kind) {
+    return kind != NVM2C_VK_INT && kind != NVM2C_VK_UNK &&
+           kind != NVM2C_VK_BOOL && kind != NVM2C_VK_FLOAT;
+}
+
+/* I register stable local addresses once after parameter and effect binding.
+ * The collector follows the current values, including after a tail restart. */
+static void emit_local_roots(Nvm2cBuf *b, const NvmFunctionEntry *fn,
+                             const uint8_t *kinds, uint32_t idx) {
+    if (fn->upvalue_count) nvm2c_puts(b, "    nroots.environment = nenv;\n");
+    unsigned count = 0;
+    for (uint16_t i = 0; i < fn->local_count; ++i) {
+        uint8_t kind = fn_local_kind(b, kinds, idx, i);
+        if (!is_root_kind(kind)) continue;
+        if (count++ == 0) nvm2c_puts(b, "    const nroot_ref nlocal_roots[] = {\n");
+        char local[32];
+        local_operand(local, b, kinds, idx, i);
+        nvm2c_printf(b, "        {%u, &%s},\n", kind, local);
+    }
+    if (count) nvm2c_printf(b, "    };\n    nroots.locals = nlocal_roots; nroots.local_count = %u;\n", count);
+}
+
+/* I publish live operand slots at each safepoint. Caller snapshots remain
+ * registered while callees run. */
 static void emit_map_roots(Nvm2cBuf *b, const Nvm2cStack *st,
                            const NvmFunctionEntry *fn, const uint8_t *kinds,
                            uint32_t idx) {
     if (b->has_unwind) emit_effect_top(b, st, fn, kinds, idx, "nfx_top");
     if (!b->has_maps) return;
     nvm2c_puts(b, "    nroot_reset(&nroots.live);\n");
-    if (fn->upvalue_count) nvm2c_puts(b, "    nroot_add(&nroots.live, 4, nenv);\n");
-    for (uint16_t i = 0; i < fn->local_count; ++i) {
-        uint8_t k = fn_local_kind(b, kinds, idx, i);
-        if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
-        char local[32];
-        local_operand(local, b, kinds, idx, i);
-        nvm2c_printf(b, "    nroot_add(&nroots.live, %u, %s%s);\n", k,
-                     k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "", local);
-    }
     for (int i = 0; i < st->sp; ++i) {
         uint8_t k = st->kinds[i];
-        if (k == NVM2C_VK_INT || k == NVM2C_VK_BOOL || k == NVM2C_VK_FLOAT) continue;
-        nvm2c_printf(b, "    nroot_add(&nroots.live, %u, %s%s[%d]);\n", k,
+        if (!is_root_kind(k)) continue;
+        nvm2c_printf(b, "    nroot_save(&nroots.live, %u, %s%s[%d]);\n", k,
                      k == NVM2C_VK_REC || k == NVM2C_VK_VALUE || k == NVM2C_VK_FUNC ? "&" : "",
                      stack_array_name(k), st->slots[i]);
     }
@@ -4762,6 +4809,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
     if (fn->upvalue_count) nvm2c_printf(b, "    if (!nenv || nenv->n != %u) NVM2C_ABORT();\n", fn->upvalue_count);
     if (b->has_unwind) effect_emit_frame(b, mod, idx, kinds);
     size_t declarations_at = b->len;
+    if (b->has_maps) emit_local_roots(b, fn, kinds, idx);
 
     if (fn->code_offset > mod->code_size ||
         fn->code_length > mod->code_size - fn->code_offset) {
@@ -6727,7 +6775,7 @@ static void emit_function_body(Nvm2cBuf *b, const NvmModule *mod, uint32_t idx,
                 nvm2c_fail(b, "I require resolved targets and arguments for native indirect dispatch"); goto done;
             }
             emit_map_roots(b, &st, fn, kinds, idx);
-            nvm2c_printf(b, "    nroot_value(&nroots.live, v[%d]);\n", callable);
+            nvm2c_printf(b, "    nroot_save(&nroots.live, %u, &v[%d]);\n", NVM2C_VK_FUNC, callable);
             if (b->has_owned_strings || b->has_owned_aggregates)
                 nvm2c_puts(b, "    nmap_collect_if_needed();\n");
             int argument_slots[NVM2C_MAX_LOCALS];
@@ -8506,6 +8554,9 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
     for (uint32_t i = 0; i < mod->import_count; ++i) {
         const Nvm2cHost *host = import_host(mod, i);
         if (!typed_artifact_adapter(host) || host->result == TAG_ARRAY) continue;
+        const bool owned_text = host->result == TAG_STRING &&
+            (context_artifact_adapter(host) || !strcmp(host->name, "nl_sb_to_string") ||
+             !strcmp(host->c_name, "nhost_pybridge"));
         char parameters[192] = "", types[128] = "", arguments[192] = "";
         for (uint8_t p = 0; p < host->argc; ++p) {
             uint8_t tag = host_parameter(host, p);
@@ -8523,13 +8574,13 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             artifact_native_type(host->result, 1), host->c_name, i, host->argc ? parameters : "void");
         nvm2c_printf(b, "    static void *library;\n    static %s (*function)(%s);\n",
             result, host->argc ? types : "void");
-        if (host->result == TAG_STRING && context_artifact_adapter(host)) nvm2c_puts(b, "    static void (*release)(const char *);\n");
+        if (owned_text) nvm2c_puts(b, "    static void (*release)(const char *);\n");
         nvm2c_puts(b, "    if (!library) {\n        library = nvm2c_open_artifact(");
         emit_artifact_path(b, mod, i);
         nvm2c_puts(b, ");\n        if (!library) NVM2C_ABORT();\n");
         nvm2c_printf(b, "        function = (%s (*)(%s))dlsym(library, \"%s\");\n        if (!function) NVM2C_ABORT();\n",
             result, host->argc ? types : "void", host->name);
-        if (host->result == TAG_STRING && context_artifact_adapter(host)) {
+        if (owned_text) {
             nvm2c_printf(b, "        release = (void (*)(const char *))dlsym(library, \"%s__nano_string_release_v1\");\n", host->name);
             nvm2c_puts(b, "        Dl_info producer, companion;\n"
                 "        if (!release || !dladdr((void *)function, &producer) || !dladdr((void *)release, &companion) ||\n"
@@ -8540,7 +8591,7 @@ static void emit_typed_artifact_adapters(Nvm2cBuf *b, const NvmModule *mod) {
         else {
             nvm2c_printf(b, "    %s value = function(%s);\n", result, arguments);
             if (host->result == TAG_OPAQUE) nvm2c_puts(b, "    return (nmap_value){14, 0, (char *)value};\n");
-            else if (host->result == TAG_STRING) nvm2c_puts(b, context_artifact_adapter(host) ?
+            else if (host->result == TAG_STRING) nvm2c_puts(b, owned_text ?
                 "    return nstr_copy_release(value, release);\n" : "    return nstr_copy(value);\n");
             else nvm2c_puts(b, "    return value;\n");
         }
@@ -8712,9 +8763,11 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             emit_dyn_array_abi(b);
         }
         bool collection = collection_artifact_adapter(host);
-        bool opaque = collection || json_artifact_adapter(host);
+        bool peg = peg_artifact_adapter(host);
+        bool owned_snapshot = collection || peg;
+        bool opaque = owned_snapshot || json_artifact_adapter(host);
         bool process = !strcmp(host->name, "vm_process_run");
-        if ((collection || process) && !collection_emitted) {
+        if ((owned_snapshot || process) && !collection_emitted) {
             emit_collection_snapshot_copy(b);
             collection_emitted = true;
         }
@@ -8726,11 +8779,13 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
                 "}\n", i);
             continue;
         }
-        const char *parameters = opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
-        const char *types = opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
-        char collection_release[96];
-        snprintf(collection_release, sizeof collection_release, "%s__nano_array_release_v1", host->name);
-        const char *release_name = collection ? collection_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
+        const char *parameters = peg ? "nmap_value root, const char *input" :
+            opaque ? "nmap_value root" : host->argc == 2 ? "const char *root, const char *extension" : "const char *root";
+        const char *types = peg ? "void *, const char *" :
+            opaque ? "void *" : host->argc == 2 ? "const char *, const char *" : "const char *";
+        char snapshot_release[96];
+        snprintf(snapshot_release, sizeof snapshot_release, "%s__nano_array_release_v1", host->name);
+        const char *release_name = owned_snapshot ? snapshot_release : json_artifact_adapter(host) ? "nl_json_object_keys_release" : !strcmp(host->name, "fs_walkdir") ? "fs_walkdir_release" : "nl_fs_list_release";
         nvm2c_printf(b, "static inline nsarr_t nhost_walk_%u(%s) {\n", i, parameters);
         nvm2c_puts(b, "    static void *library;\n");
         nvm2c_printf(b, "    static DynArray *(*walk)(%s);\n", types);
@@ -8756,8 +8811,9 @@ static void emit_walk_adapters(Nvm2cBuf *b, const NvmModule *mod) {
             "            producer.dli_fbase != marker.dli_fbase ||\n"
             "            producer.dli_fbase != companion.dli_fbase) NVM2C_ABORT();\n"
             "    }\n");
-        if (collection) {
-            nvm2c_puts(b, "    return nhost_collection_snapshot(walk(nvalue_require_opaque(root)), release);\n}\n");
+        if (owned_snapshot) {
+            nvm2c_printf(b, "    return nhost_collection_snapshot(walk(nvalue_require_opaque(root)%s), release);\n}\n",
+                peg ? ", input" : "");
             continue;
         }
         nvm2c_printf(b, "    DynArray *foreign = walk(%s);\n", opaque ? "nvalue_require_opaque(root)" : host->argc == 2 ? "root, extension" : "root");
@@ -10085,9 +10141,11 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
                 "    if (z > SIZE_MAX - a) NVM2C_ABORT();\n"
                 "    return a + z;\n}\n"
                 "static void nmap_collect(void) {\n    nroot_list work = {0};\n"
-                "    for (nroot_frame *f = nroot_head; f; f = f->prev)\n"
+                "    for (nroot_frame *f = nroot_head; f; f = f->prev) {\n"
+                "        nroot_scan_locals(&work, f);\n"
                 "        for (size_t i = 0; i < f->live.count; ++i)\n"
-                "            nroot_add(&work, f->live.items[i].kind, f->live.items[i].ptr);\n");
+                "            nroot_add(&work, f->live.items[i].kind, f->live.items[i].ptr);\n"
+                "    }\n");
             if (b.global_count) nvm2c_printf(&b,
                 "    for (size_t i = 0; i < %zu; ++i) nroot_value(&work, nglobal[i]);\n", b.global_count);
             nvm2c_puts(&b, "    nroot_trace(&work);\n");
@@ -10241,7 +10299,7 @@ static char *nvm2c_emit_core(const NvmModule *mod, char *err, size_t err_len
             "    (void)nvalue_compare;\n"
             "    (void)nvalue_require_int_array; (void)nvalue_array_len; (void)nvalue_array_get; (void)nvalue_array_set; (void)nvalue_array_push;\n"
             "    (void)nmap_has; (void)nmap_len; (void)nmap_delete; (void)nmap_collect;\n"
-            "    (void)nroot_reset; (void)nmap_collect_if_needed;\n");
+            "    (void)nroot_reset; (void)nroot_save; (void)nmap_collect_if_needed;\n");
         if (module_uses_host(mod, "nhost_array_sort")) nvm2c_puts(&b, "    (void)nhost_array_sort;\n");
         if (need_byte_integer) nvm2c_puts(&b, "    (void)nvalue_require_byte_integer;\n");
         if (b.has_owned_aggregates) nvm2c_puts(&b,

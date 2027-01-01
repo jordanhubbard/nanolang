@@ -49,7 +49,11 @@ int main(void) {
     nl_peg_free(peg);
     assert(!strcmp(dyn_array_get_string(a, 0), "word"));
     release_copies(a);
-    a = nl_peg_captures(NULL, NULL); assert(a && a->length == 0); release_copies(a);
+    a = nl_peg_captures(NULL, NULL); assert(a && a->length == 0);
+    assert(nl_peg_captures__nano_array_release_v1(a));
+    a = dyn_array_new(ELEM_STRING);
+    assert(!nl_peg_captures__nano_array_release_v1(a));
+    gc_release(a);
     peg = nl_peg_compile("([a-z])+");
     assert(peg);
     for (int fail = 1; fail <= 2; ++fail) {
@@ -59,7 +63,8 @@ int main(void) {
         assert(gc_get_stats().num_objects == 0);
     }
     a = nl_peg_captures(peg, "abcdefghijklmnop");
-    assert(a && a->length == 16); release_copies(a);
+    assert(a && a->length == 16);
+    assert(nl_peg_captures__nano_array_release_v1(a));
     a = nl_peg_captures(peg, "123"); assert(a && a->length == 0); release_copies(a);
     nl_peg_free(peg);
     assert(gc_get_stats().num_objects == 0);

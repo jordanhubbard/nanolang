@@ -383,6 +383,7 @@ static void check_unused_variables(TypeChecker *tc, int start_index) {
 const char *get_struct_type_name(ASTNode *expr, Environment *env);
 static StructDef *canonical_record(Environment *env, const char *name);
 static FunctionSignature *function_result_signature(ASTNode *call, Environment *env);
+static TypeInfo *result_payload_info(TypeInfo *result, const char *name, Environment *env);
 
 static bool unbound_array_removal(const Function *function, const char *name) {
     return (!function || (!function->body && !function->is_extern && !function->params)) &&
@@ -474,6 +475,15 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
         }
     }
     if (expr->type == AST_CALL && expr->as.call.name) {
+        const char *name = expr->as.call.name;
+        if (!expr->as.call.func_expr &&
+            ((expr->as.call.arg_count == 1 &&
+              (!strcmp(name, "result_unwrap") || !strcmp(name, "result_unwrap_err"))) ||
+             (expr->as.call.arg_count == 2 && !strcmp(name, "result_unwrap_or"))) &&
+            !env_get_var_visible_at(env, name, expr->line, expr->column)) {
+            TypeInfo *result = try_get_expr_type_info(expr->as.call.args[0], env);
+            return result_payload_info(result, name, env);
+        }
         if (expr->as.call.arg_count == 3 &&
             !strcmp(env_array_operation(env, expr), "array_slice"))
             return try_get_expr_type_info(expr->as.call.args[0], env);
@@ -483,7 +493,6 @@ static TypeInfo *try_get_expr_type_info(ASTNode *expr, Environment *env) {
             TypeInfo *array = try_get_expr_type_info(expr->as.call.args[0], env);
             if (array && array->base_type == TYPE_ARRAY) return array->element_type;
         }
-        const char *name = expr->as.call.name;
         Function *func = env_get_function_at(env, name, expr->line, expr->column);
         if (!expr->as.call.func_expr && expr->as.call.arg_count == 2 &&
             !strcmp(name, "array_push") && (!func || !func->is_extern) &&
@@ -514,6 +523,12 @@ static bool result_union_name(Environment *env, const char *name) {
     if (strcmp(name, "Result") == 0) return true;
     UnionDef *def = env_get_union(env, name);
     return def && def->original_name && strcmp(def->original_name, "Result") == 0;
+}
+
+static TypeInfo *result_payload_info(TypeInfo *result, const char *name, Environment *env) {
+    if (!result || result->base_type != TYPE_UNION || result->type_param_count < 2 ||
+        !result_union_name(env, result->generic_name)) return NULL;
+    return result->type_params[!strcmp(name, "result_unwrap_err") ? 1 : 0];
 }
 
 static Type type_from_typeinfo(TypeInfo *info, const char **out_struct_name) {
@@ -794,7 +809,13 @@ static void join_record_arms(ASTNode *expr, Environment *env, bool array_element
     }
     StructDef *left = canonical_record(env, join->name);
     StructDef *right = canonical_record(env, name);
-    join->conflict = left && right ? left != right : strcmp(join->name, name) != 0;
+    if (left && right) {
+        join->conflict = left != right;
+    } else if (strcmp(join->name, name) != 0) {
+        /* I keep one spelling when both arms name the same opaque declaration. */
+        const OpaqueTypeDef *opaque = !left && !right ? env_get_opaque_type(env, join->name) : NULL;
+        join->conflict = !opaque || opaque != env_get_opaque_type(env, name);
+    }
 }
 
 static const char *joined_record_name(ASTNode *expr, Environment *env) {
@@ -1532,9 +1553,9 @@ const char *get_struct_type_name(ASTNode *expr, Environment *env) {
     }
 }
 
-/* Two distinct opaque names and one other name suffice for every field
- * comparison. I retain these names for inferred bindings after their arms
- * leave scope. Unnamed values contribute no name. */
+/* I retain one spelling each for up to two opaque declarations, plus one
+ * other name, for inferred bindings after their arms leave scope. Unnamed
+ * values contribute no name. */
 typedef struct OpaqueFieldNames {
     const char *opaque;
     const char *distinct_opaque;
@@ -1543,11 +1564,12 @@ typedef struct OpaqueFieldNames {
 
 static void add_opaque_field_name(Environment *env, OpaqueFieldNames *names, const char *name) {
     if (!name) return;
-    if (!env_get_opaque_type(env, name)) {
+    const OpaqueTypeDef *declaration = env_get_opaque_type(env, name);
+    if (!declaration) {
         if (!names->other) names->other = name;
     } else if (!names->opaque) {
         names->opaque = name;
-    } else if (!names->distinct_opaque && strcmp(names->opaque, name)) {
+    } else if (!names->distinct_opaque && env_get_opaque_type(env, names->opaque) != declaration) {
         names->distinct_opaque = name;
     }
 }
@@ -1592,12 +1614,13 @@ static void collect_opaque_field_names(Environment *env, ASTNode *value, OpaqueF
     add_opaque_field_name(env, names, get_struct_type_name(value, env));
 }
 
-/* I compare the declared field name with all continuing named values. */
-static const char *named_opaque_field_mismatch(Environment *env, const char *expected, ASTNode *value) {
+/* I compare the declared name with all continuing named values. */
+static const char *named_opaque_mismatch(Environment *env, const char *expected, ASTNode *value) {
     OpaqueFieldNames names = {0};
     collect_opaque_field_names(env, value, &names);
-    if (!env_get_opaque_type(env, expected)) return names.opaque;
-    if (names.opaque && strcmp(names.opaque, expected)) return names.opaque;
+    const OpaqueTypeDef *declaration = env_get_opaque_type(env, expected);
+    if (!declaration) return names.opaque;
+    if (names.opaque && env_get_opaque_type(env, names.opaque) != declaration) return names.opaque;
     if (names.distinct_opaque) return names.distinct_opaque;
     return names.other;
 }
@@ -1606,7 +1629,7 @@ static const char *named_opaque_field_mismatch(Environment *env, const char *exp
 static bool check_named_opaque_field(Environment *env, const char *record, const char *field,
                                      const char *expected, ASTNode *value) {
     if (!expected) return true;
-    const char *actual = named_opaque_field_mismatch(env, expected, value);
+    const char *actual = named_opaque_mismatch(env, expected, value);
     if (!actual) return true;
     char message[384];
     snprintf(message, sizeof(message),
@@ -1616,6 +1639,20 @@ static bool check_named_opaque_field(Environment *env, const char *record, const
                        (int)safe_strlen(field), message,
                        "Use a handle with the field's declared type.");
     return false;
+}
+
+static void check_named_opaque_binding(TypeChecker *tc, const char *binding,
+                                       Type declared_type, const char *expected, ASTNode *value) {
+    if (declared_type != TYPE_STRUCT || !env_get_opaque_type(tc->env, expected)) return;
+    const char *actual = named_opaque_mismatch(tc->env, expected, value);
+    if (!actual) return;
+    char message[384];
+    snprintf(message, sizeof(message),
+             "I require binding '%s' to keep its named opaque type `%s`. I got distinct `%s`.",
+             binding, expected, actual);
+    emit_context_error("E001 TYPE MISMATCH", value->line, value->column, 1, message,
+                       "Supply a handle with the binding's declared type.");
+    tc->has_error = true;
 }
 
 static const OpaqueFieldNames *retain_inferred_opaque_field_names(Environment *env, ASTNode *value) {
@@ -1718,6 +1755,9 @@ static Type infer_array_element_type(ASTNode *array_expr, Environment *env) {
     if (!array_expr) return TYPE_UNKNOWN;
     if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.has_exact_array_arithmetic_kind)
         return array_expr->as.prefix_op.exact_array_arithmetic_kind;
+    if (array_expr->type == AST_PREFIX_OP && array_expr->as.prefix_op.op == TOKEN_MINUS &&
+        array_expr->as.prefix_op.arg_count == 1)
+        return infer_array_element_type(array_expr->as.prefix_op.args[0], env);
     if (array_expr->type == AST_IF || array_expr->type == AST_COND || array_expr->type == AST_BLOCK) {
         TypeInfo *info = copy_generic_argument_info(array_expr, env, 0);
         Type element = info && info->base_type == TYPE_ARRAY && info->element_type
@@ -4169,12 +4209,8 @@ static Type check_expression_impl(ASTNode *expr, Environment *env,
                 }
 
                 TypeInfo *res_info = try_get_expr_type_info(res_expr, env);
-                if (!res_info || res_info->base_type != TYPE_UNION || !result_union_name(env, res_info->generic_name) || res_info->type_param_count < 2) {
-                    return TYPE_UNKNOWN;
-                }
-
-                int idx = (strcmp(expr->as.call.name, "result_unwrap_err") == 0) ? 1 : 0;
-                TypeInfo *param = res_info->type_params[idx];
+                TypeInfo *param = result_payload_info(res_info, expr->as.call.name, env);
+                if (!param) return TYPE_UNKNOWN;
                 const char *struct_name = NULL;
                 Type out_type = type_from_typeinfo(param, &struct_name);
                 if (out_type == TYPE_STRUCT && struct_name) {
@@ -6916,8 +6952,12 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                     }
                 }
                 if (!stmt->as.let.type_info) {
+                    /* I retain the complete element type for nested projections
+                     * and nominal elements that need more than a base kind. */
                     if (inferred == TYPE_ARRAY &&
-                        (stmt->as.let.element_type == TYPE_UNION || stmt->as.let.element_type == TYPE_ENUM))
+                        (stmt->as.let.element_type == TYPE_ARRAY ||
+                         stmt->as.let.element_type == TYPE_UNION ||
+                         stmt->as.let.element_type == TYPE_ENUM))
                         stmt->as.let.type_info = copy_generic_argument_info(stmt->as.let.value, tc->env, 0);
                     else
                         stmt->as.let.type_info = copy_payload_type_info(
@@ -7005,6 +7045,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
             
             /* Now check the expression - the specialized functions are registered */
             Type value_type = check_binding_value(tc->env, stmt);
+            if (!stmt->as.let.inferred_record_binding)
+                check_named_opaque_binding(tc, stmt->as.let.name, declared_type,
+                    stmt->as.let.type_name, stmt->as.let.value);
             check_record_binding_identity(tc, stmt, value_type);
             /* A projected concrete union retains its complete annotation; I
              * do not accept a different instantiation merely because both are unions. */
@@ -7359,6 +7402,9 @@ static Type check_statement_impl(TypeChecker *tc, ASTNode *stmt) {
                 tc->env, sym->type, sym->struct_type_name, sym->type_info, &set_nominal);
             Type value_type = check_expression_with_context(stmt->as.set.value, tc->env,
                 set_context, 0);
+            if (!sym->is_global)
+                check_named_opaque_binding(tc, stmt->as.set.name, sym->type,
+                    sym->struct_type_name, stmt->as.set.value);
             if (sym->type == TYPE_TUPLE && !check_tuple_contract(tc->env,sym->type_info,stmt->as.set.value))
                 tc->has_error = true;
             if(sym->is_global && sym->type==TYPE_UNION &&

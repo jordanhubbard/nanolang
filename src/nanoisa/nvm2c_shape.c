@@ -384,7 +384,16 @@ static int propagate_array_writes(NvmShapeGraph *g) {
     return !g->error;
 }
 
-typedef struct { NvmShapeId source, target; int exact, alias_view, optional_payload; } FlowPair;
+typedef struct {
+    NvmShapeId source, target;
+    int exact, alias_view, optional_payload;
+    size_t next_seen;
+} FlowPair;
+
+typedef struct {
+    size_t *heads;
+    size_t capacity;
+} FlowSeen;
 
 int nvm_shape_array_read(NvmShapeGraph *g, NvmShapeId element, NvmShapeId result) {
     if (!nvm_shape_root(g, element) || !nvm_shape_root(g, result)) return 0;
@@ -431,7 +440,8 @@ static int flow_kind(NvmShapeGraph *g, NvmShapeId target, NvmShapeKind kind, int
     return 1;
 }
 
-static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *changed, int final) {
+static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *changed,
+                    int final, FlowSeen *seen) {
     size_t count = 0, capacity = 0, cursor = 0;
     FlowPair *queue = grow(g, NULL, &capacity, 1, sizeof *queue);
     if (!queue) return 0;
@@ -454,7 +464,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         }
         if (!producer) { free(queue); return 0; }
     }
-    queue[count++] = (FlowPair){producer, conversion.target, extract, conversion.alias_view, 0};
+    queue[count++] = (FlowPair){producer, conversion.target, extract, conversion.alias_view, 0, 0};
     while (cursor < count && !g->error) {
         FlowPair pair = queue[cursor++];
         NvmShapeId source = nvm_shape_root(g, pair.source), target = nvm_shape_root(g, pair.target);
@@ -464,16 +474,27 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
         queue[cursor - 1].source = source;
         queue[cursor - 1].target = target;
         if (source == target) continue;
-        int seen = 0;
-        for (size_t i = 0; i + 1 < cursor; ++i) {
-            if (queue[i].source == source && queue[i].target == target &&
-                queue[i].exact == pair.exact && queue[i].alias_view == pair.alias_view &&
-                queue[i].optional_payload == pair.optional_payload) {
-                seen = 1;
+        if (source > seen->capacity) {
+            size_t old_capacity = seen->capacity;
+            size_t *heads = grow(g, seen->heads, &seen->capacity, g->count, sizeof *heads);
+            if (!heads) break;
+            memset(heads + old_capacity, 0, (seen->capacity - old_capacity) * sizeof *heads);
+            seen->heads = heads;
+        }
+        /* I index only pairs already visited in this walk. I retain the
+         * queue order for propagation and all three modes in the identity. */
+        size_t prior = seen->heads[source - 1];
+        for (; prior; prior = queue[prior - 1].next_seen) {
+            const FlowPair *entry = &queue[prior - 1];
+            if (entry->target == target && entry->exact == pair.exact &&
+                entry->alias_view == pair.alias_view &&
+                entry->optional_payload == pair.optional_payload) {
                 break;
             }
         }
-        if (seen) continue;
+        if (prior) continue;
+        queue[cursor - 1].next_seen = seen->heads[source - 1];
+        seen->heads[source - 1] = cursor;
         uint16_t tags = g->nodes[source - 1].value_tags;
         if (tags & ~g->nodes[target - 1].value_tags) {
             g->nodes[target - 1].value_tags |= tags;
@@ -503,7 +524,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             NvmShapeId payload = nvm_shape_child(g, source, 0);
             FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
             if (!next || !payload) break;
-            queue = next; queue[count++] = (FlowPair){payload, target, 1, pair.alias_view, 0};
+            queue = next; queue[count++] = (FlowPair){payload, target, 1, pair.alias_view, 0, 0};
             continue;
         }
         if (!pair.exact && from == NVM_SHAPE_OPTIONAL &&
@@ -529,7 +550,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             if (payload && nvm_shape_kind(g, payload) == NVM_SHAPE_VARIANT_RECORD) {
                 FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
                 if (!next) break;
-                queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0};
+                queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0, 0};
                 continue;
             }
         }
@@ -542,7 +563,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
             NvmShapeId payload = nvm_shape_child(g, target, 0);
             FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
             if (!next || !payload) break;
-            queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0};
+            queue = next; queue[count++] = (FlowPair){source, payload, 1, pair.alias_view, 0, 0};
             continue;
         }
         /* I widen an inferred boxed payload to its producer's finite set.
@@ -604,7 +625,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 NvmShapeId member = nvm_shape_child(g, target, from == NVM_SHAPE_RECORD ? 0 : from == NVM_SHAPE_ARRAY ? 1 : 2);
                 FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
                 if (!next || !member) break;
-                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0, 0};
                 continue;
             }
             continue;
@@ -624,7 +645,7 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 NvmShapeId member = nvm_shape_child(g, target, 0);
                 FlowPair *next = grow(g, queue, &capacity, count + 1, sizeof *queue);
                 if (!next || !member) break;
-                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0};
+                queue = next; queue[count++] = (FlowPair){source, member, pair.exact, pair.alias_view, 0, 0};
                 continue;
             }
         }
@@ -682,7 +703,13 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
                 pair.exact || from == NVM_SHAPE_OPTIONAL || from == NVM_SHAPE_MAP,
                 pair.alias_view || (from == NVM_SHAPE_ARRAY &&
                     nvm_shape_kind(g, child_source) == NVM_SHAPE_RECORD),
-                from == NVM_SHAPE_OPTIONAL};
+                from == NVM_SHAPE_OPTIONAL, 0};
+        }
+    }
+    if (!g->error) {
+        for (size_t i = 0; i < cursor; ++i) {
+            if (queue[i].source != queue[i].target)
+                seen->heads[queue[i].source - 1] = 0;
         }
     }
     free(queue);
@@ -690,20 +717,25 @@ static int flow_one(NvmShapeGraph *g, NvmShapeConversion conversion, int *change
 }
 
 int nvm_shape_solve_conversions(NvmShapeGraph *g) {
+    FlowSeen seen = {0};
+    int success = 0;
     int changed;
     do {
         changed = 0;
         size_t prior_writes = g->array_write_count, prior_aliases = g->array_alias_count;
-        if (!solve_array_reads(g, &changed)) return 0;
+        if (!solve_array_reads(g, &changed)) goto done;
         for (size_t i = 0; i < g->conversion_count && !g->error; ++i)
-            if (!flow_one(g, g->conversions[i], &changed, 0)) return 0;
-        if (!propagate_array_writes(g)) return 0;
+            if (!flow_one(g, g->conversions[i], &changed, 0, &seen)) goto done;
+        if (!propagate_array_writes(g)) goto done;
         if (prior_writes != g->array_write_count || prior_aliases != g->array_alias_count) changed = 1;
     } while (changed && !g->error);
     /* Unknown sources may resolve on a later conversion pass. Only after
      * convergence do I require evidence for explicit scalar-set injection.
      * Missing record edges never enter this worklist and remain unconstrained. */
     for (size_t i = 0; i < g->conversion_count && !g->error; ++i)
-        if (!flow_one(g, g->conversions[i], &changed, 1)) return 0;
-    return !g->error;
+        if (!flow_one(g, g->conversions[i], &changed, 1, &seen)) goto done;
+    success = !g->error;
+done:
+    free(seen.heads);
+    return success;
 }

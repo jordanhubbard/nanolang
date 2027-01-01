@@ -4514,8 +4514,11 @@ failed:
  * line. This is compatibility selection, not executable authentication. */
 static bool module_assembler_version_supported(const char *version) {
     static const char prefix[] = "GNU assembler (";
+    static const char retained_capture_r1[] =
+        "GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210\n";
     static const char *versions[] = {" 2.40", " 2.42"};
     if (!version || strncmp(version, prefix, sizeof(prefix) - 1)) return false;
+    if (!strncmp(version, retained_capture_r1, sizeof(retained_capture_r1) - 1)) return true;
     const char *end = strchr(version, '\n');
     if (!end) return false;
     for (size_t i = 0; i < sizeof(versions) / sizeof(versions[0]); i++) {
@@ -5006,11 +5009,10 @@ static uint64_t module_gcc_read_capture(ModuleBuildMetadata *meta, const ModuleP
         module_build_append(command, sizeof(command), " --version 2>/dev/null") &&
         module_tool_output(command, version, sizeof(version));
     if (ok && !module_assembler_version_supported(version)) {
-        /* #1171: I name the refused tool so a capture failure is classifiable.
-         * The supported set itself stays unchanged until #1157 qualifies more. */
+        /* #1171: I name the refused tool so a capture failure is classifiable. */
         size_t banner = strcspn(version, "\n");
         fprintf(stderr, "I refuse retained-read capture with unqualified assembler %s (%.*s); "
-                "I accept only GNU assembler 2.40 or 2.42 here\n",
+                "I accept GNU assembler 2.40, 2.42, or my exact 2.46-r1 build here\n",
                 assembler, (int)(banner > 200 ? 200 : banner), version);
         ok = false;
     }

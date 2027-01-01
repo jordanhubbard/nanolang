@@ -37,7 +37,7 @@ class NativeMapLifetimes(unittest.TestCase):
             self.run_checked([translator, module, '-o', source])
             generated = source.read_text()
             self.assertIn('    nmap_release_owned();', generated)
-            self.assertNotIn('nroot_add(&nroots.live, 11,', generated)
+            self.assertNotIn('nroot_save(&nroots.live, 11,', generated)
             # I bound bytes across batching, not merely an eventual process exit.
             # The 64 KiB floor plus 4 KiB covers retained fixture roots and one allocation.
             generated = generated.replace('    nmap_release_owned();',
@@ -56,6 +56,9 @@ class NativeMapLifetimes(unittest.TestCase):
         cases = {
             'boxed_local': GET + 'STORE_LOCAL 0\nCALL churn\nLOAD_LOCAL 0\n' + CHECK_TEXT,
             'string_local': 'CALL text_value\nSTORE_LOCAL 0\nCALL churn\nLOAD_LOCAL 0\n' + CHECK_TEXT,
+            'reassigned_string_local': 'CALL text_value\nSTORE_LOCAL 0\nCALL churn\n'
+                                       'CALL text_value\nSTORE_LOCAL 0\nCALL churn\n'
+                                       'LOAD_LOCAL 0\n' + CHECK_TEXT,
             'string_operand': 'CALL text_value\nCALL churn\n' + CHECK_TEXT,
             'boxed_operand': GET + 'CALL churn\n' + CHECK_TEXT,
             'string_global': 'CALL text_value\nSTORE_GLOBAL 0\nCALL churn\nLOAD_GLOBAL 0\n' + CHECK_TEXT,

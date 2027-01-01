@@ -530,9 +530,18 @@ static const NvmCallDescriptor *vm_ffi_resolve_descriptor(
             supported = supported || (desc->param_count == 3 && desc->param_types &&
                 desc->param_types[0] == TAG_OPAQUE && desc->param_types[1] == TAG_INT &&
                 desc->param_types[2] == TAG_INT);
+            const uint8_t *types = desc->param_types;
+            supported = supported || (types && desc->param_count == 2 &&
+                !strcmp(func_name, "nl_pybridge_get") && types[0] == TAG_INT && types[1] == TAG_STRING);
+            supported = supported || (types && desc->param_count == 2 &&
+                !strcmp(func_name, "nl_pybridge_mpl_render_png") &&
+                types[0] == TAG_STRING && types[1] == TAG_INT);
+            supported = supported || (types && desc->param_count == 4 &&
+                !strcmp(func_name, "nl_pybridge_call") && types[0] == TAG_INT &&
+                types[1] == TAG_STRING && types[2] == TAG_STRING && types[3] == TAG_STRING);
             if (!supported) {
                 desc->state = NVM_CALL_FAILED;
-                snprintf(error_msg, error_msg_size, "I require strings or an opaque context with zero or two integer indices for provider string cleanup");
+                snprintf(error_msg, error_msg_size, "I require a reviewed signature for provider string cleanup");
                 return NULL;
             }
         }
@@ -949,45 +958,14 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
     }
 
     if (desc->string_release) {
-        const char *text = NULL;
-        bool opaque_input = (arg_count == 1 || arg_count == 3) && param_types && param_types[0] == TAG_OPAQUE;
-        if (opaque_input) {
-            bool null = args[0].tag == TAG_INT && args[0].as.i64 == 0;
-            if (args[0].tag != TAG_OPAQUE && !null) {
-                snprintf(error_msg, error_msg_size, "I require an opaque value or zero null for provider string cleanup");
+        for (int i = 0; i < arg_count; ++i) {
+            const uint8_t tag = param_types[i];
+            const bool null_opaque = tag == TAG_OPAQUE && args[i].tag == TAG_INT && args[i].as.i64 == 0;
+            if ((args[i].tag != tag && !null_opaque) || (tag == TAG_STRING && !args[i].as.string)) {
+                snprintf(error_msg, error_msg_size, "I require the declared arguments for provider string cleanup");
                 return false;
             }
-            void *context = null ? NULL : args[0].as.obj;
-            if (arg_count == 3) {
-                if (args[1].tag != TAG_INT || args[2].tag != TAG_INT) {
-                    snprintf(error_msg, error_msg_size, "I require integer indices for provider string cleanup");
-                    return false;
-                }
-                text = ((const char *(*)(void *, int64_t, int64_t))func_ptr)(context, args[1].as.i64, args[2].as.i64);
-            } else text = ((const char *(*)(void *))func_ptr)(context);
-        } else {
-            const char *arguments[2] = {NULL, NULL};
-            for (int i = 0; i < arg_count; ++i) {
-                if (args[i].tag != TAG_STRING || !args[i].as.string) {
-                    snprintf(error_msg, error_msg_size, "I require string values for provider string cleanup");
-                    return false;
-                }
-                arguments[i] = vmstring_cstr(args[i].as.string);
-            }
-            text = arg_count == 0 ? ((const char *(*)(void))func_ptr)() :
-                arg_count == 1 ? ((const char *(*)(const char *))func_ptr)(arguments[0]) :
-                ((const char *(*)(const char *, const char *))func_ptr)(arguments[0], arguments[1]);
         }
-        bool copied = false;
-        bool has_text = text != NULL;
-        NanoValue snapshot = marshal_result((int64_t)(intptr_t)text, TAG_STRING, heap, &copied);
-        desc->string_release(text);
-        if (!copied || !has_text) {
-            snprintf(error_msg, error_msg_size, "I could not retain the provider string result");
-            return false;
-        }
-        *result = snapshot;
-        return true;
     }
 
     /* I check pointer arguments before any of the ordinary ABI paths. */
@@ -1186,6 +1164,17 @@ static bool vm_ffi_call_checked(const NvmModule *module, uint32_t import_idx,
         else if (imp->return_type == TAG_ARRAY || imp->return_type == TAG_STRING ||
                  imp->return_type == TAG_BSTRING || imp->return_type == TAG_OPAQUE)
             raw = (int64_t)(intptr_t)returned.pointer;
+        if (desc->string_release) {
+            bool copied = false;
+            NanoValue snapshot = marshal_result(raw, TAG_STRING, heap, &copied);
+            desc->string_release(returned.pointer);
+            if (!copied || !raw) {
+                snprintf(error_msg, error_msg_size, "I could not retain the provider string result");
+                return false;
+            }
+            *result = snapshot;
+            return true;
+        }
         return finish_foreign_arrays(&arrays, raw, imp->return_type, result, error_msg, error_msg_size);
     }
 

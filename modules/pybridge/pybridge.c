@@ -37,8 +37,10 @@ static PyBridgeState g_pybridge = {0};
 
 static const char* pybridge_strdup_or_empty(const char* s) {
     if (!s) s = "";
-    char* out = strdup(s);
-    return out ? out : strdup("");
+    size_t size = strlen(s) + 1;
+    char *out = cJSON_malloc(size);
+    if (out) memcpy(out, s, size);
+    return out;
 }
 
 static void pybridge_log_line(const char* prefix, const char* payload) {
@@ -290,7 +292,7 @@ static int pybridge_spawn_helper(const char* python_bin, const char* helper_path
         close(stdout_pipe[1]);
 
         setenv("PYTHONUNBUFFERED", "1", 1);
-        if (g_pybridge.log_enabled) setenv("PYBRIDGE_LOG", "1", 1);
+        if (g_pybridge.log_enabled) setenv("PYBRIDGE_LOG", "1", 0);
         if (privileged) setenv("PYBRIDGE_PRIVILEGED", "1", 1);
 
         execl(python_bin, python_bin, "-u", helper_path, "--protocol", "1", (char*)NULL);
@@ -372,6 +374,21 @@ const char* nl_pybridge_request(const char* op, const char* params_json) {
     cJSON_Delete(response);
     if (!payload) return pybridge_strdup_or_empty("");
     return payload;
+}
+
+const char* nl_pybridge_mpl_render_png(const char* spec_json, int64_t inline_base64) {
+    const char *spec = (spec_json && spec_json[0]) ? spec_json : "null";
+    const char *inline_json = inline_base64 ? "true" : "false";
+    const char *format = "{\"spec\":%s,\"inline\":%s}";
+    int length = snprintf(NULL, 0, format, spec, inline_json);
+    if (length < 0) return pybridge_strdup_or_empty("");
+    size_t size = (size_t)length + 1;
+    char *params = malloc(size);
+    if (!params) return pybridge_strdup_or_empty("");
+    snprintf(params, size, format, spec, inline_json);
+    const char *response = nl_pybridge_request("mpl_render_png", params);
+    free(params);
+    return response;
 }
 
 static int64_t pybridge_extract_handle(cJSON* response) {
@@ -516,4 +533,28 @@ void nl_pybridge_shutdown(void) {
     g_pybridge.stdin_fd = -1;
     g_pybridge.stdout_fd = -1;
     g_pybridge.log_enabled = 0;
+}
+
+void nl_pybridge_call__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_get__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_mpl_render_png__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_ping__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_sysinfo__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
+}
+
+void nl_pybridge_deps__nano_string_release_v1(const char *text) {
+    cJSON_free((void *)text);
 }

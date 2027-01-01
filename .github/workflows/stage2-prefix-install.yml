@@ -134,12 +134,22 @@ jobs:
             2>&1 | tee /evidence/qualification.log
           ALPINE
 
+      - name: Stage Alpine bootstrap evidence for the runner
+        if: always()
+        shell: bash
+        run: |
+          if [[ -d obj/bootstrap-nanoisa ]]; then
+            evidence="$RUNNER_TEMP/alpine-stage2-prefix-install"
+            mkdir -p "$evidence"
+            # I copy only evidence files out of the container's private run directories.
+            sudo find obj/bootstrap-nanoisa -type f \( -name '*.log' -o -name manifest.json \) -print0 \
+              | sudo tar --create --file=- --null --files-from=- \
+              | tar --extract --file=- --no-same-owner --no-same-permissions -C "$evidence"
+          fi
+
       - name: Retain the Alpine capture, bootstrap, and installed loader evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stage2-prefix-install-alpine-x86-64
-          path: |
-            ${{ runner.temp }}/alpine-stage2-prefix-install
-            obj/bootstrap-nanoisa/**/*.log
-            obj/bootstrap-nanoisa/**/manifest.json
+          path: ${{ runner.temp }}/alpine-stage2-prefix-install

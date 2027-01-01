@@ -719,10 +719,7 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
             }
             set i (+ i 1)
         }
-    }
-    if (== node_type ParseNodeType.PNODE_FIELD_ACCESS) {
-        let field: ASTFieldAccess = (parser_get_field_access parser node_id)
-        let owner: string = (resource_value_type parser field.object field.object_type states)
+        let base: string = (base_type_name owner)
         let mut ui: int = 0
         while (< ui (parser_get_union_count parser)) {
             let def: ASTUnion = (parser_get_union parser ui)
@@ -730,7 +727,7 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
             let mut variant: int = 0
             while (< variant def.variant_count) {
                 let count: int = (at def.variant_field_counts variant)
-                if (== (base_type_name owner) (resource_variant_key ui variant)) {
+                if (== base (resource_variant_key ui variant)) {
                     let mut f: int = 0
                     while (< f count) {
                         if (== field.field_name (at def.variant_field_names (+ offset f))) {
@@ -750,10 +747,11 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
         let id: ASTIdentifier = (parser_get_identifier parser node_id)
         let index: int = (resource_find states id.name)
         if (>= index 0) { let state: ResourceState = (at states index) return state.type_name }
+        let target: string = (mb_lookup (mb_owner id.line) id.name)
         let mut fi: int = 0
         while (< fi (parser_get_function_count parser)) {
             let func: ASTFunction = (parser_get_function parser fi)
-            if (== func.name (mb_lookup (mb_owner id.line) id.name)) {
+            if (== func.name target) {
                 let mut signature: string = "fn("
                 let mut pi: int = 0
                 while (< pi func.param_count) {
@@ -800,10 +798,11 @@ fn resource_value_type(parser: Parser, node_id: int, node_type: int, states: arr
         }
         if (== call.function_type ParseNodeType.PNODE_IDENTIFIER) {
             let id: ASTIdentifier = (parser_get_identifier parser call.function)
+            let target: string = (mb_lookup (mb_owner id.line) id.name)
             let mut i: int = 0
             while (< i (parser_get_function_count parser)) {
                 let func: ASTFunction = (parser_get_function parser i)
-                if (== func.name (mb_lookup (mb_owner id.line) id.name)) { return (resource_type_identity parser func.return_type func.line) }
+                if (== func.name target) { return (resource_type_identity parser func.return_type func.line) }
                 set i (+ i 1)
             }
         }
@@ -819,9 +818,17 @@ shadow resource_value_type {
     let plain: array<ResourceState> = [ResourceState { role: 0, held_places: [], name: "payload", type_name: "#variant:0:0<int>", moved: false, line: 1, column: 1 }]
     assert (== (resource_value_type parser ret.value ret.value_type owned) "#record:0")
     assert (== (resource_value_type parser ret.value ret.value_type plain) "int")
-    let callbacks: Parser = (resource_test_parser "fn make() -> int { return 7 } fn main() -> int { let factory = make return 0 }")
+    let nested: Parser = (resource_test_parser "resource struct Handle { fd: int } union Box<T> { Some { value: T } } fn probe() -> int { return payload.value.fd }")
+    let access: ASTReturn = (parser_get_return nested 0)
+    assert (== (resource_value_type nested access.value access.value_type owned) "int")
+    assert (== (resource_value_type nested access.value access.value_type plain) "")
+    let callbacks: Parser = (resource_test_parser "fn make() -> int { return 7 } fn main() -> int { let factory = alias return 0 }")
     let binding: ASTLet = (parser_get_let callbacks 0)
+    (mb_reset [1])
+    (mb_add 0 "alias" "make")
     assert (== (resource_value_type callbacks binding.value binding.value_type []) "fn()->int")
+    (mb_reset [])
+    assert (== (resource_value_type callbacks binding.value binding.value_type []) "")
 }
 
 # I keep evaluated argument owners in the same immutable snapshots as locals.
@@ -3239,18 +3246,14 @@ shadow extract_list_element_type {
 
 /* Check if string starts with prefix */
 pub fn tc_str_starts_with(s: string, prefix: string) -> bool {
-    let prefix_len: int = (str_length prefix)
-    if (> prefix_len (str_length s)) {
-        return false
-    } else {
-        let sub: string = (str_substring s 0 prefix_len)
-        return (== sub prefix)
-    }
+    return (str_starts_with s prefix)
 }
 
 shadow tc_str_starts_with {
     assert (tc_str_starts_with "list_int_new" "list_")
     assert (not (tc_str_starts_with "hello" "list_"))
+    assert (tc_str_starts_with "hello" "")
+    assert (not (tc_str_starts_with "" "list_"))
 }
 
 /* Find last occurrence of character in string */
@@ -3352,131 +3355,131 @@ fn is_builtin_function(fn_name: string) -> bool {
     if (== fn_name "format") { return true }
     if (>= (string_stdlib_arity fn_name) 0) { return true }
     /* Core */
-    if (== fn_name "range") { return true } else { (print "") }
-    if (== fn_name "print") { return true } else { (print "") }
-    if (== fn_name "println") { return true } else { (print "") }
-    if (== fn_name "assert") { return true } else { (print "") }
+    if (== fn_name "range") { return true }
+    if (== fn_name "print") { return true }
+    if (== fn_name "println") { return true }
+    if (== fn_name "assert") { return true }
     
     /* Math */
-    if (== fn_name "abs") { return true } else { (print "") }
-    if (== fn_name "min") { return true } else { (print "") }
-    if (== fn_name "max") { return true } else { (print "") }
-    if (== fn_name "sqrt") { return true } else { (print "") }
-    if (== fn_name "pow") { return true } else { (print "") }
-    if (== fn_name "floor") { return true } else { (print "") }
-    if (== fn_name "ceil") { return true } else { (print "") }
-    if (== fn_name "round") { return true } else { (print "") }
+    if (== fn_name "abs") { return true }
+    if (== fn_name "min") { return true }
+    if (== fn_name "max") { return true }
+    if (== fn_name "sqrt") { return true }
+    if (== fn_name "pow") { return true }
+    if (== fn_name "floor") { return true }
+    if (== fn_name "ceil") { return true }
+    if (== fn_name "round") { return true }
     
     /* String operations */
-    if (== fn_name "str_concat") { return true } else { (print "") }
+    if (== fn_name "str_concat") { return true }
     if (== fn_name "str_trim") { return true }
-    if (== fn_name "str_equals") { return true } else { (print "") }
-    if (== fn_name "char_at") { return true } else { (print "") }
-    if (== fn_name "string_from_char") { return true } else { (print "") }
-    if (== fn_name "str_starts_with") { return true } else { (print "") }
-    if (== fn_name "str_ends_with") { return true } else { (print "") }
-    if (== fn_name "tc_str_ends_with") { return true } else { (print "") }
-    if (== fn_name "str_index_of") { return true } else { (print "") }
-    if (== fn_name "str_last_index_of") { return true } else { (print "") }
+    if (== fn_name "str_equals") { return true }
+    if (== fn_name "char_at") { return true }
+    if (== fn_name "string_from_char") { return true }
+    if (== fn_name "str_starts_with") { return true }
+    if (== fn_name "str_ends_with") { return true }
+    if (== fn_name "tc_str_ends_with") { return true }
+    if (== fn_name "str_index_of") { return true }
+    if (== fn_name "str_last_index_of") { return true }
     
     /* NSType conversions */
-    if (== fn_name "int_to_string") { return true } else { (print "") }
+    if (== fn_name "int_to_string") { return true }
     if (== fn_name "string_to_int") { return true }
-    if (== fn_name "string_to_float") { return true } else { (print "") }
-    if (== fn_name "cast_int") { return true } else { (print "") }
+    if (== fn_name "string_to_float") { return true }
+    if (== fn_name "cast_int") { return true }
     if (or (== fn_name "float_from_bits") (== fn_name "float_to_bits")) { return true }
-    if (== fn_name "cast_float") { return true } else { (print "") }
-    if (== fn_name "cast_bool") { return true } else { (print "") }
-    if (== fn_name "cast_string") { return true } else { (print "") }
-    if (== fn_name "to_string") { return true } else { (print "") }
+    if (== fn_name "cast_float") { return true }
+    if (== fn_name "cast_bool") { return true }
+    if (== fn_name "cast_string") { return true }
+    if (== fn_name "to_string") { return true }
     
     /* Array operations */
-    if (== fn_name "at") { return true } else { (print "") }
-    if (== fn_name "array_get") { return true } else { (print "") }
-    if (== fn_name "array_length") { return true } else { (print "") }
-    if (== fn_name "array_new") { return true } else { (print "") }
-    if (== fn_name "array_set") { return true } else { (print "") }
-    if (== fn_name "array_push") { return true } else { (print "") }
-    if (== fn_name "array_slice") { return true } else { (print "") }
-    if (== fn_name "array_sort") { return true } else { (print "") }
-    if (== fn_name "array_reverse") { return true } else { (print "") }
-    if (== fn_name "array_contains") { return true } else { (print "") }
-    if (== fn_name "array_index_of") { return true } else { (print "") }
-    if (== fn_name "map") { return true } else { (print "") }
-    if (== fn_name "reduce") { return true } else { (print "") }
+    if (== fn_name "at") { return true }
+    if (== fn_name "array_get") { return true }
+    if (== fn_name "array_length") { return true }
+    if (== fn_name "array_new") { return true }
+    if (== fn_name "array_set") { return true }
+    if (== fn_name "array_push") { return true }
+    if (== fn_name "array_slice") { return true }
+    if (== fn_name "array_sort") { return true }
+    if (== fn_name "array_reverse") { return true }
+    if (== fn_name "array_contains") { return true }
+    if (== fn_name "array_index_of") { return true }
+    if (== fn_name "map") { return true }
+    if (== fn_name "reduce") { return true }
     
     /* OS operations */
-    if (== fn_name "getcwd") { return true } else { (print "") }
-    if (== fn_name "getenv") { return true } else { (print "") }
-    if (== fn_name "exit") { return true } else { (print "") }
-    if (== fn_name "system") { return true } else { (print "") }
+    if (== fn_name "getcwd") { return true }
+    if (== fn_name "getenv") { return true }
+    if (== fn_name "exit") { return true }
+    if (== fn_name "system") { return true }
     
     /* File I/O operations */
-    if (== fn_name "file_read") { return true } else { (print "") }
-    if (== fn_name "file_read_bytes") { return true } else { (print "") }
-    if (== fn_name "file_write") { return true } else { (print "") }
-    if (== fn_name "file_append") { return true } else { (print "") }
-    if (== fn_name "file_remove") { return true } else { (print "") }
-    if (== fn_name "file_rename") { return true } else { (print "") }
-    if (== fn_name "file_exists") { return true } else { (print "") }
-    if (== fn_name "file_size") { return true } else { (print "") }
+    if (== fn_name "file_read") { return true }
+    if (== fn_name "file_read_bytes") { return true }
+    if (== fn_name "file_write") { return true }
+    if (== fn_name "file_append") { return true }
+    if (== fn_name "file_remove") { return true }
+    if (== fn_name "file_rename") { return true }
+    if (== fn_name "file_exists") { return true }
+    if (== fn_name "file_size") { return true }
 
     /* Self-hosting helpers: diagnostics list queries (used heavily during bootstrap) */
-    if (== fn_name "diag_list_count") { return true } else { (print "") }
-    if (== fn_name "diag_list_has_errors") { return true } else { (print "") }
+    if (== fn_name "diag_list_count") { return true }
+    if (== fn_name "diag_list_has_errors") { return true }
     
     /* Directory operations */
-    if (== fn_name "dir_create") { return true } else { (print "") }
-    if (== fn_name "dir_remove") { return true } else { (print "") }
-    if (== fn_name "dir_list") { return true } else { (print "") }
-    if (== fn_name "dir_exists") { return true } else { (print "") }
-    if (== fn_name "chdir") { return true } else { (print "") }
+    if (== fn_name "dir_create") { return true }
+    if (== fn_name "dir_remove") { return true }
+    if (== fn_name "dir_list") { return true }
+    if (== fn_name "dir_exists") { return true }
+    if (== fn_name "chdir") { return true }
     
     /* Path operations */
-    if (== fn_name "path_isfile") { return true } else { (print "") }
-    if (== fn_name "path_isdir") { return true } else { (print "") }
-    if (== fn_name "path_join") { return true } else { (print "") }
-    if (== fn_name "path_basename") { return true } else { (print "") }
-    if (== fn_name "path_dirname") { return true } else { (print "") }
+    if (== fn_name "path_isfile") { return true }
+    if (== fn_name "path_isdir") { return true }
+    if (== fn_name "path_join") { return true }
+    if (== fn_name "path_basename") { return true }
+    if (== fn_name "path_dirname") { return true }
     
     /* Temp helpers */
-    if (== fn_name "tmp_dir") { return true } else { (print "") }
-    if (== fn_name "mktemp") { return true } else { (print "") }
-    if (== fn_name "mktemp_dir") { return true } else { (print "") }
+    if (== fn_name "tmp_dir") { return true }
+    if (== fn_name "mktemp") { return true }
+    if (== fn_name "mktemp_dir") { return true }
     
     /* Character classification */
-    if (== fn_name "is_digit") { return true } else { (print "") }
-    if (== fn_name "is_alpha") { return true } else { (print "") }
-    if (== fn_name "is_alnum") { return true } else { (print "") }
-    if (== fn_name "is_whitespace") { return true } else { (print "") }
-    if (== fn_name "is_upper") { return true } else { (print "") }
-    if (== fn_name "is_lower") { return true } else { (print "") }
-    if (== fn_name "digit_value") { return true } else { (print "") }
-    if (== fn_name "char_to_lower") { return true } else { (print "") }
-    if (== fn_name "char_to_upper") { return true } else { (print "") }
+    if (== fn_name "is_digit") { return true }
+    if (== fn_name "is_alpha") { return true }
+    if (== fn_name "is_alnum") { return true }
+    if (== fn_name "is_whitespace") { return true }
+    if (== fn_name "is_upper") { return true }
+    if (== fn_name "is_lower") { return true }
+    if (== fn_name "digit_value") { return true }
+    if (== fn_name "char_to_lower") { return true }
+    if (== fn_name "char_to_upper") { return true }
     
     if (str_starts_with fn_name "bstr_") { return (!= (bstring_builtin_result fn_name) "") }
     
     /* Bytes operations */
-    if (== fn_name "bytes_from_string") { return true } else { (print "") }
-    if (== fn_name "string_from_bytes") { return true } else { (print "") }
+    if (== fn_name "bytes_from_string") { return true }
+    if (== fn_name "string_from_bytes") { return true }
     
     /* Math operations (trig) */
-    if (== fn_name "sin") { return true } else { (print "") }
-    if (== fn_name "cos") { return true } else { (print "") }
-    if (== fn_name "tan") { return true } else { (print "") }
-    if (== fn_name "atan2") { return true } else { (print "") }
+    if (== fn_name "sin") { return true }
+    if (== fn_name "cos") { return true }
+    if (== fn_name "tan") { return true }
+    if (== fn_name "atan2") { return true }
 
     /* Checked arithmetic module helpers */
-    if (== fn_name "checked_add") { return true } else { (print "") }
-    if (== fn_name "checked_sub") { return true } else { (print "") }
-    if (== fn_name "checked_mul") { return true } else { (print "") }
-    if (== fn_name "checked_div") { return true } else { (print "") }
-    if (== fn_name "checked_mod") { return true } else { (print "") }
+    if (== fn_name "checked_add") { return true }
+    if (== fn_name "checked_sub") { return true }
+    if (== fn_name "checked_mul") { return true }
+    if (== fn_name "checked_div") { return true }
+    if (== fn_name "checked_mod") { return true }
     
     /* Additional type casts */
-    if (== fn_name "cast_bstring") { return true } else { (print "") }
-    if (== fn_name "null_opaque") { return true } else { (print "") }
+    if (== fn_name "cast_bstring") { return true }
+    if (== fn_name "null_opaque") { return true }
     
     return false
 }
@@ -3560,73 +3563,73 @@ fn check_builtin_function(fn_name: string) -> NSType {
     }
     if (>= (string_stdlib_arity fn_name) 0) { return (type_from_string (string_stdlib_result fn_name)) }
     /* Core functions */
-    if (== fn_name "print") { return (type_void) } else { (print "") }
-    if (== fn_name "println") { return (type_void) } else { (print "") }
-    if (== fn_name "assert") { return (type_void) } else { (print "") }
+    if (== fn_name "print") { return (type_void) }
+    if (== fn_name "println") { return (type_void) }
+    if (== fn_name "assert") { return (type_void) }
     
     /* Arithmetic operators */
-    if (== fn_name "+") { return (type_int) } else { (print "") }
-    if (== fn_name "-") { return (type_int) } else { (print "") }
-    if (== fn_name "*") { return (type_int) } else { (print "") }
-    if (== fn_name "/") { return (type_int) } else { (print "") }
-    if (== fn_name "%") { return (type_int) } else { (print "") }
+    if (== fn_name "+") { return (type_int) }
+    if (== fn_name "-") { return (type_int) }
+    if (== fn_name "*") { return (type_int) }
+    if (== fn_name "/") { return (type_int) }
+    if (== fn_name "%") { return (type_int) }
     
     /* Comparison operators */
-    if (== fn_name "==") { return (type_bool) } else { (print "") }
-    if (== fn_name "!=") { return (type_bool) } else { (print "") }
-    if (== fn_name "<") { return (type_bool) } else { (print "") }
-    if (== fn_name "<=") { return (type_bool) } else { (print "") }
-    if (== fn_name ">") { return (type_bool) } else { (print "") }
-    if (== fn_name ">=") { return (type_bool) } else { (print "") }
+    if (== fn_name "==") { return (type_bool) }
+    if (== fn_name "!=") { return (type_bool) }
+    if (== fn_name "<") { return (type_bool) }
+    if (== fn_name "<=") { return (type_bool) }
+    if (== fn_name ">") { return (type_bool) }
+    if (== fn_name ">=") { return (type_bool) }
     
     /* Logical operators */
-    if (== fn_name "and") { return (type_bool) } else { (print "") }
-    if (== fn_name "or") { return (type_bool) } else { (print "") }
-    if (== fn_name "not") { return (type_bool) } else { (print "") }
+    if (== fn_name "and") { return (type_bool) }
+    if (== fn_name "or") { return (type_bool) }
+    if (== fn_name "not") { return (type_bool) }
     
     /* Math functions */
-    if (== fn_name "abs") { return (type_int) } else { (print "") }
-    if (== fn_name "min") { return (type_int) } else { (print "") }
-    if (== fn_name "max") { return (type_int) } else { (print "") }
-    if (== fn_name "sqrt") { return (type_float) } else { (print "") }
-    if (== fn_name "pow") { return (type_float) } else { (print "") }
-    if (== fn_name "floor") { return (type_float) } else { (print "") }
-    if (== fn_name "ceil") { return (type_float) } else { (print "") }
-    if (== fn_name "round") { return (type_float) } else { (print "") }
+    if (== fn_name "abs") { return (type_int) }
+    if (== fn_name "min") { return (type_int) }
+    if (== fn_name "max") { return (type_int) }
+    if (== fn_name "sqrt") { return (type_float) }
+    if (== fn_name "pow") { return (type_float) }
+    if (== fn_name "floor") { return (type_float) }
+    if (== fn_name "ceil") { return (type_float) }
+    if (== fn_name "round") { return (type_float) }
     
     /* String operations */
-    if (== fn_name "str_concat") { return (type_string) } else { (print "") }
+    if (== fn_name "str_concat") { return (type_string) }
     if (== fn_name "str_trim") { return (type_string) }
-    if (== fn_name "str_equals") { return (type_bool) } else { (print "") }
-    if (== fn_name "char_at") { return (type_int) } else { (print "") }
-    if (== fn_name "string_from_char") { return (type_string) } else { (print "") }
-    if (== fn_name "str_starts_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "str_ends_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "tc_str_ends_with") { return (type_bool) } else { (print "") }
-    if (== fn_name "str_index_of") { return (type_int) } else { (print "") }
-    if (== fn_name "str_last_index_of") { return (type_int) } else { (print "") }
+    if (== fn_name "str_equals") { return (type_bool) }
+    if (== fn_name "char_at") { return (type_int) }
+    if (== fn_name "string_from_char") { return (type_string) }
+    if (== fn_name "str_starts_with") { return (type_bool) }
+    if (== fn_name "str_ends_with") { return (type_bool) }
+    if (== fn_name "tc_str_ends_with") { return (type_bool) }
+    if (== fn_name "str_index_of") { return (type_int) }
+    if (== fn_name "str_last_index_of") { return (type_int) }
     
     /* NSType conversions */
-    if (== fn_name "int_to_string") { return (type_string) } else { (print "") }
+    if (== fn_name "int_to_string") { return (type_string) }
     if (== fn_name "string_to_int") { return (type_int) }
-    if (== fn_name "string_to_float") { return (type_float) } else { (print "") }
-    if (== fn_name "cast_int") { return (type_int) } else { (print "") }
+    if (== fn_name "string_to_float") { return (type_float) }
+    if (== fn_name "cast_int") { return (type_int) }
     if (== fn_name "float_from_bits") { return (type_float) }
     if (== fn_name "float_to_bits") { return (type_int) }
-    if (== fn_name "cast_float") { return (type_float) } else { (print "") }
-    if (== fn_name "cast_bool") { return (type_bool) } else { (print "") }
-    if (== fn_name "cast_string") { return (type_string) } else { (print "") }
-    if (== fn_name "to_string") { return (type_string) } else { (print "") }
+    if (== fn_name "cast_float") { return (type_float) }
+    if (== fn_name "cast_bool") { return (type_bool) }
+    if (== fn_name "cast_string") { return (type_string) }
+    if (== fn_name "to_string") { return (type_string) }
     
     /* Array operations */
-    if (== fn_name "array_length") { return (type_int) } else { (print "") }
-    if (== fn_name "array_set") { return (type_void) } else { (print "") }
-    if (== fn_name "array_push") { return (type_array 0 "") } else { (print "") }
-    if (== fn_name "array_reverse") { return (type_array 0 "") } else { (print "") }
-    if (== fn_name "array_contains") { return (type_bool) } else { (print "") }
-    if (== fn_name "array_index_of") { return (type_int) } else { (print "") }
-    if (== fn_name "at") { return (type_unknown_named "array_elem") } else { (print "") }
-    if (== fn_name "array_get") { return (type_unknown_named "array_elem") } else { (print "") }
+    if (== fn_name "array_length") { return (type_int) }
+    if (== fn_name "array_set") { return (type_void) }
+    if (== fn_name "array_push") { return (type_array 0 "") }
+    if (== fn_name "array_reverse") { return (type_array 0 "") }
+    if (== fn_name "array_contains") { return (type_bool) }
+    if (== fn_name "array_index_of") { return (type_int) }
+    if (== fn_name "at") { return (type_unknown_named "array_elem") }
+    if (== fn_name "array_get") { return (type_unknown_named "array_elem") }
 
     /* HashMap operations */
     /* map_new return type is inferred from the declared variable type at the call site.
@@ -3641,91 +3644,91 @@ fn check_builtin_function(fn_name: string) -> NSType {
      * so it unifies with both HashMap<string,int> and HashMap<string,string> on the lhs.
      * The actual C-level type safety is enforced by the transpiler dispatch (nl_map_* vs
      * nl_hm_*) which reads the variable's declared type from the genenv, not this return. */
-    if (== fn_name "map_new") { return (type_unknown_named "HashMap") } else { (print "") }
-    if (== fn_name "map_put") { return (type_void) } else { (print "") }
-    if (== fn_name "map_has") { return (type_bool) } else { (print "") }
-    if (== fn_name "map_get") { return (type_unknown_named "map_value") } else { (print "") }
-    if (== fn_name "map_set") { return (type_void) } else { (print "") }
-    if (== fn_name "map_size") { return (type_int) } else { (print "") }
-    if (== fn_name "map_length") { return (type_int) } else { (print "") }
+    if (== fn_name "map_new") { return (type_unknown_named "HashMap") }
+    if (== fn_name "map_put") { return (type_void) }
+    if (== fn_name "map_has") { return (type_bool) }
+    if (== fn_name "map_get") { return (type_unknown_named "map_value") }
+    if (== fn_name "map_set") { return (type_void) }
+    if (== fn_name "map_size") { return (type_int) }
+    if (== fn_name "map_length") { return (type_int) }
 
     /* OS operations */
-    if (== fn_name "getcwd") { return (type_string) } else { (print "") }
-    if (== fn_name "getenv") { return (type_string) } else { (print "") }
-    if (== fn_name "exit") { return (type_void) } else { (print "") }
-    if (== fn_name "system") { return (type_int) } else { (print "") }
+    if (== fn_name "getcwd") { return (type_string) }
+    if (== fn_name "getenv") { return (type_string) }
+    if (== fn_name "exit") { return (type_void) }
+    if (== fn_name "system") { return (type_int) }
     
     /* File I/O operations */
-    if (== fn_name "file_read") { return (type_string) } else { (print "") }
-    if (== fn_name "file_read_bytes") { return (type_u8_array) } else { (print "") }
-    if (== fn_name "file_write") { return (type_int) } else { (print "") }
-    if (== fn_name "file_append") { return (type_int) } else { (print "") }
-    if (== fn_name "file_remove") { return (type_void) } else { (print "") }
-    if (== fn_name "file_rename") { return (type_void) } else { (print "") }
-    if (== fn_name "file_exists") { return (type_bool) } else { (print "") }
-    if (== fn_name "file_size") { return (type_int) } else { (print "") }
+    if (== fn_name "file_read") { return (type_string) }
+    if (== fn_name "file_read_bytes") { return (type_u8_array) }
+    if (== fn_name "file_write") { return (type_int) }
+    if (== fn_name "file_append") { return (type_int) }
+    if (== fn_name "file_remove") { return (type_void) }
+    if (== fn_name "file_rename") { return (type_void) }
+    if (== fn_name "file_exists") { return (type_bool) }
+    if (== fn_name "file_size") { return (type_int) }
     
     /* Directory operations */
-    if (== fn_name "dir_create") { return (type_void) } else { (print "") }
-    if (== fn_name "dir_remove") { return (type_void) } else { (print "") }
-    if (== fn_name "dir_list") { return (type_array TypeKind.TYPE_STRING "string") } else { (print "") }
-    if (== fn_name "dir_exists") { return (type_bool) } else { (print "") }
-    if (== fn_name "chdir") { return (type_void) } else { (print "") }
+    if (== fn_name "dir_create") { return (type_void) }
+    if (== fn_name "dir_remove") { return (type_void) }
+    if (== fn_name "dir_list") { return (type_array TypeKind.TYPE_STRING "string") }
+    if (== fn_name "dir_exists") { return (type_bool) }
+    if (== fn_name "chdir") { return (type_void) }
     
     /* Path operations */
-    if (== fn_name "path_isfile") { return (type_bool) } else { (print "") }
-    if (== fn_name "path_isdir") { return (type_bool) } else { (print "") }
-    if (== fn_name "path_join") { return (type_string) } else { (print "") }
-    if (== fn_name "path_basename") { return (type_string) } else { (print "") }
-    if (== fn_name "path_dirname") { return (type_string) } else { (print "") }
+    if (== fn_name "path_isfile") { return (type_bool) }
+    if (== fn_name "path_isdir") { return (type_bool) }
+    if (== fn_name "path_join") { return (type_string) }
+    if (== fn_name "path_basename") { return (type_string) }
+    if (== fn_name "path_dirname") { return (type_string) }
     
     /* Temp helpers */
-    if (== fn_name "tmp_dir") { return (type_string) } else { (print "") }
-    if (== fn_name "mktemp") { return (type_string) } else { (print "") }
-    if (== fn_name "mktemp_dir") { return (type_string) } else { (print "") }
+    if (== fn_name "tmp_dir") { return (type_string) }
+    if (== fn_name "mktemp") { return (type_string) }
+    if (== fn_name "mktemp_dir") { return (type_string) }
     
     /* Character classification */
     let character: string = (character_builtin_result fn_name)
     if (!= character "") { return (type_from_string character) }
     
     /* Bytes operations */
-    if (== fn_name "bytes_from_string") { return (type_u8_array) } else { (print "") }
-    if (== fn_name "string_from_bytes") { return (type_string) } else { (print "") }
+    if (== fn_name "bytes_from_string") { return (type_u8_array) }
+    if (== fn_name "string_from_bytes") { return (type_string) }
     
     /* Math operations (trig) */
-    if (== fn_name "sin") { return (type_float) } else { (print "") }
-    if (== fn_name "cos") { return (type_float) } else { (print "") }
-    if (== fn_name "tan") { return (type_float) } else { (print "") }
-    if (== fn_name "atan2") { return (type_float) } else { (print "") }
+    if (== fn_name "sin") { return (type_float) }
+    if (== fn_name "cos") { return (type_float) }
+    if (== fn_name "tan") { return (type_float) }
+    if (== fn_name "atan2") { return (type_float) }
 
     /* Checked arithmetic module helpers - return union type, not struct */
-    if (== fn_name "checked_add") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_sub") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_mul") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_div") { return (type_union "Result") } else { (print "") }
-    if (== fn_name "checked_mod") { return (type_union "Result") } else { (print "") }
+    if (== fn_name "checked_add") { return (type_union "Result") }
+    if (== fn_name "checked_sub") { return (type_union "Result") }
+    if (== fn_name "checked_mul") { return (type_union "Result") }
+    if (== fn_name "checked_div") { return (type_union "Result") }
+    if (== fn_name "checked_mod") { return (type_union "Result") }
     
     /* Additional type casts */
-    if (== fn_name "cast_bstring") { return (type_string) } else { (print "") }
-    if (== fn_name "null_opaque") { return (type_int) } else { (print "") }
+    if (== fn_name "cast_bstring") { return (type_string) }
+    if (== fn_name "null_opaque") { return (type_int) }
 
     /* Collections: HashMap */
-    if (== fn_name "map_new") { return (type_from_string "HashMap<string,string>") } else { (print "") }
-    if (== fn_name "map_put") { return (type_from_string "HashMap<string,string>") } else { (print "") }
-    if (== fn_name "map_has") { return (type_bool) } else { (print "") }
-    if (== fn_name "map_get") { return (type_string) } else { (print "") }
+    if (== fn_name "map_new") { return (type_from_string "HashMap<string,string>") }
+    if (== fn_name "map_put") { return (type_from_string "HashMap<string,string>") }
+    if (== fn_name "map_has") { return (type_bool) }
+    if (== fn_name "map_get") { return (type_string) }
     
     /* Diagnostics module functions (workaround for module qualification) */
-    if (== fn_name "diag_typecheck_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_backend_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_nanoisa_error") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_location") { return (type_from_string "CompilerSourceLocation") } else { (print "") }
-    if (== fn_name "diag_list_new") { return (type_from_string "List<CompilerDiagnostic>") } else { (print "") }
-    if (== fn_name "list_CompilerDiagnostic_new") { return (type_from_string "List<CompilerDiagnostic>") } else { (print "") }
-    if (== fn_name "diag_list_add") { return (type_void) } else { (print "") }
-    if (== fn_name "diag_list_count") { return (type_int) } else { (print "") }
-    if (== fn_name "diag_list_get") { return (type_from_string "CompilerDiagnostic") } else { (print "") }
-    if (== fn_name "diag_list_has_errors") { return (type_bool) } else { (print "") }
+    if (== fn_name "diag_typecheck_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_backend_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_nanoisa_error") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_location") { return (type_from_string "CompilerSourceLocation") }
+    if (== fn_name "diag_list_new") { return (type_from_string "List<CompilerDiagnostic>") }
+    if (== fn_name "list_CompilerDiagnostic_new") { return (type_from_string "List<CompilerDiagnostic>") }
+    if (== fn_name "diag_list_add") { return (type_void) }
+    if (== fn_name "diag_list_count") { return (type_int) }
+    if (== fn_name "diag_list_get") { return (type_from_string "CompilerDiagnostic") }
+    if (== fn_name "diag_list_has_errors") { return (type_bool) }
     
     /* Default: unknown */
     return (type_unknown_named "builtin")
@@ -3739,6 +3742,7 @@ shadow check_builtin_function {
     assert (== (check_builtin_function "float_from_bits").kind TypeKind.TYPE_FLOAT)
     assert (== (check_builtin_function "float_to_bits").kind TypeKind.TYPE_INT)
     assert (== (check_builtin_function "string_to_float").kind TypeKind.TYPE_FLOAT)
+    assert (== (check_builtin_function "my_custom_function").kind TypeKind.TYPE_UNKNOWN)
     let t1: NSType = (check_builtin_function "println")
     assert (== t1.kind TypeKind.TYPE_VOID)
     
@@ -4032,6 +4036,10 @@ shadow env_copy_symbols {
     assert (== (env_symbol inner 1).sym_type.kind TypeKind.TYPE_BOOL)
     assert (== (env_count original) 1)
     assert (== (env_count inner) 2)
+    let copied_locals: array<Symbol> = (env_copy_symbols inner).locals
+    (array_set copied_locals 0 global)
+    assert (== (at copied_locals 0).sym_type.kind TypeKind.TYPE_INT)
+    assert (== (env_symbol inner 1).sym_type.kind TypeKind.TYPE_BOOL)
 }
 
 fn env_count(symbols: SymbolScope) -> int {
@@ -4125,25 +4133,25 @@ shadow module_qualified_suffix {
 }
 
 fn tc_str_ends_with(s: string, suffix: string) -> bool {
-    let n: int = (str_length s)
-    let m: int = (str_length suffix)
-    if (> m n) {
-        return false
-    } else {
-        if (== m 0) {
-            return true
-        } else {
-            let start: int = (- n m)
-            let tail: string = (str_substring s start m)
-            return (== tail suffix)
-        }
-    }
+    return (str_ends_with s suffix)
 }
 
 shadow tc_str_ends_with {
     assert (tc_str_ends_with "list_Point_new" "_new")
     assert (not (tc_str_ends_with "list_Point_new" "_get"))
     assert (tc_str_ends_with "" "")
+    assert (not (tc_str_ends_with "" "_new"))
+}
+
+shadow env_lookup {
+    let outer: Symbol = (symbol_new "name" (type_int) false false 0 (empty_param_types) (type_void))
+    let inner: Symbol = (symbol_new "name" (type_bool) false false 0 (empty_param_types) (type_void))
+    let other: Symbol = (symbol_new "other" (type_int) false false 0 (empty_param_types) (type_void))
+    let symbols: SymbolScope = (env_add_symbol (env_scope [outer, other]) inner)
+    assert (== (env_lookup symbols "name") 2)
+    assert (== (env_lookup symbols "other") 1)
+    assert (== (env_lookup symbols "missing") -1)
+    assert (== (env_lookup (env_scope []) "name") -1)
 }
 
 /* Check if symbol exists */
@@ -4565,7 +4573,18 @@ shadow check_array_literal_context {
     assert (not (types_equal bad_alias expected))
 }
 
-fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+fn tc_spread_node(parser: Parser, id: int, kind: int) -> bool {
+    if (!= kind ParseNodeType.PNODE_STRUCT_LITERAL) { return false }
+    let literal: ASTStructLiteral = (parser_get_struct_literal parser id)
+    return (and (> literal.field_count 0) (== (at literal.field_names 0) ".."))
+}
+shadow tc_spread_node {
+    let parser: Parser = (resource_test_parser "struct P{x:int} fn f(p:P)->P{return {..p}}")
+    assert (tc_spread_node parser 0 ParseNodeType.PNODE_STRUCT_LITERAL)
+    assert (not (tc_spread_node parser 0 ParseNodeType.PNODE_IDENTIFIER))
+}
+
+fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, destination: string, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let source: NSType = (check_expr_node parser (at literal.field_value_ids 0) (at literal.field_value_types 0) symbols diags file_name)
     let mut record_index: int = -1
     let mut r: int = 0
@@ -4577,7 +4596,30 @@ fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: SymbolSc
         (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require a declared record source for a spread." (Diagnostics.diag_location file_name literal.line literal.column)))
         return (type_unknown_named "spread")
     }
-    let record: ASTStruct = (parser_get_struct_def parser record_index)
+    let base: ASTStruct = (parser_get_struct_def parser record_index)
+    let mut record: ASTStruct = base
+    if (and (!= destination "") (!= destination source.name)) {
+        let identity: string = (resource_type_identity parser destination literal.line)
+        set r 0
+        while (< r parser.structs_count) {
+            if (== identity (+ "#record:" (int_to_string r))) { set record (parser_get_struct_def parser r) break }
+            set r (+ r 1)
+        }
+        if (or (!= record.name destination) (or base.is_extern (or record.is_extern (or base.is_resource record.is_resource)))) {
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require ordinary declared records for a spread across record types." (Diagnostics.diag_location file_name literal.line literal.column)))
+            return (type_unknown_named "spread")
+        }
+        for field in (range 0 record.field_count) {
+            let name: string = (at record.field_names field)
+            if (not (resource_name_in literal.field_names name)) {
+                let inherited: OptionType = (lookup_declared_field_type parser base.name name)
+                let expected: NSType = (type_from_string_with_parser parser (at record.field_types field))
+                if (or (not inherited.has_value) (!= (type_to_string inherited.value) (type_to_string expected))) {
+                    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" (+ "I require the spread source to supply the declared type for field " name) (Diagnostics.diag_location file_name literal.line literal.column)))
+                }
+            }
+        }
+    }
     let mut i: int = 1
     while (< i literal.field_count) {
         let name: string = (at literal.field_names i)
@@ -4607,7 +4649,8 @@ fn tc_record_spread(parser: Parser, literal: ASTStructLiteral, symbols: SymbolSc
         if (not found) { (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0001" "I require a declared field name for a spread override." (Diagnostics.diag_location file_name literal.line literal.column))) }
         set i (+ i 1)
     }
-    return source
+    if (== record.name base.name) { return source }
+    return (type_from_string_with_parser parser record.name)
 }
 shadow tc_record_spread {
     let good: Parser = (resource_test_parser "struct Point{x:int,y:int} fn main()->int{let p:Point=Point{x:1,y:2} let q={..p,x:7} return q.x}")
@@ -4615,6 +4658,10 @@ shadow tc_record_spread {
     assert (not (typecheck_phase good "spread.nano").had_error)
     let bad: Parser = (resource_test_parser "struct Point{x:int} fn main()->int{let p:Point=Point{x:1} let q={..p,x:true} return 7}")
     assert (typecheck_phase bad "spread.nano").had_error
+    let reordered: Parser = (resource_test_parser "struct A{x:int,y:string} struct B{y:string,x:int,z:bool} fn f(a:A)->B{return {..a,z:true}}")
+    assert (not (typecheck_phase reordered "spread.nano").had_error)
+    let missing: Parser = (resource_test_parser "struct A{x:int,y:string} struct B{y:string,z:bool} fn f(a:A)->B{return {..a}}")
+    assert (typecheck_phase missing "spread.nano").had_error
 }
 
 # I check callable storage fields even when their containing function is unused.
@@ -4894,7 +4941,7 @@ shadow tc_declared_value_context {
 fn check_anonymous_record_context(parser: Parser, node_id: int, actual: NSType, expected: NSType, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let literal: ASTStructLiteral = (parser_get_struct_literal parser node_id)
     if (!= literal.struct_name "") { return actual }
-    if (and (> literal.field_count 0) (== (at literal.field_names 0) "..")) { return actual }
+    if (and (> literal.field_count 0) (== (at literal.field_names 0) "..")) { return (tc_record_spread parser literal expected.name symbols diags file_name) }
     let identity: string = (resource_type_identity parser expected.name literal.line)
     let mut selected: int = -1
     let mut r: int = 0
@@ -4963,6 +5010,35 @@ shadow check_anonymous_record_context {
     assert (not (types_equal rejected expected))
     assert (== (parser_get_struct_literal bad 0).struct_name "")
     assert (> (list_CompilerDiagnostic_length diags) 0)
+}
+
+fn tc_open_row_argument(parser: Parser, actual: NSType, expected: NSType, line: int) -> bool {
+    if (or (!= actual.kind TypeKind.TYPE_STRUCT) (!= (nb_private_field_record actual.name line) "")) { return false }
+    let row: RowTypeFields = (parser_row_field_types expected.name)
+    if (not row.is_open) { return false }
+    if (== actual.name expected.name) { return true }
+    for i in (range 0 parser.structs_count) {
+        let record: ASTStruct = (parser_get_struct_def parser i)
+        if (== record.name actual.name) {
+            if (or record.is_extern record.is_resource) { return false }
+            for field in (range 0 (array_length row.names)) {
+                let mut candidate: int = 0
+                while (< candidate record.field_count) {
+                    if (== (at record.field_names candidate) (at row.names field)) { break }
+                    set candidate (+ candidate 1)
+                }
+                if (or (>= candidate record.field_count) (!= (at record.field_types candidate) (at row.types field))) { return false }
+            }
+            return true
+        }
+    }
+    return false
+}
+shadow tc_open_row_argument {
+    let parser: Parser = (resource_test_parser "struct Person{age:int,name:string} struct Wrong{name:int}")
+    assert (tc_open_row_argument parser (type_from_string "Person") (type_from_string "{name:string|r}") 1)
+    assert (not (tc_open_row_argument parser (type_from_string "Wrong") (type_from_string "{name:string|r}") 1))
+    assert (not (tc_open_row_argument parser (type_from_string "Person") (type_from_string "{name:string}") 1))
 }
 
 fn check_constructor_argument(parser: Parser, node_id: int, node_type: int, actual: NSType, expected: NSType, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
@@ -5444,6 +5520,7 @@ shadow tc_bound_name {
     let function: Symbol = (symbol_new "answer" (type_int) false true 0 [] (type_int))
     assert (== (tc_bound_name "answer" 1 (env_scope [function])) "owned_answer")
     (mb_reset [])
+    assert (== (tc_bound_name "answer" 1 (env_scope [])) "answer")
 }
 
 fn reduce_type_known(parser: Parser, value: NSType) -> bool {
@@ -6180,6 +6257,50 @@ shadow check_numeric_builtin {
     }
 }
 
+pub fn legacy_result_union_index(parser: Parser, identity: string) -> int {
+    if (!= (array_length (tc_generic_arguments identity)) 2) { return -1 }
+    let index: int = (resource_union_index parser identity)
+    if (< index 0) { return -1 }
+    let definition: ASTUnion = (parser_get_union parser index)
+    if (or (== definition.name "Result")
+        (== (mb_lookup (mb_owner definition.line) "#type:Result") definition.name)) { return index }
+    return -1
+}
+shadow legacy_result_union_index {
+    let parser: Parser = (resource_test_parser "union Result<T,E> { Ok { value: T } Err { error: E } } union Choice<T,E> { Ok { value: T } Err { error: E } }")
+    assert (== (legacy_result_union_index parser "Result<array<int>,string>") 0)
+    assert (== (legacy_result_union_index parser "Result<int>") -1)
+    assert (== (legacy_result_union_index parser "Choice<int,string>") -1)
+}
+
+fn check_result_helper(parser: Parser, call: ASTCall, name: string, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
+    if (== call.arg_count 1) {
+        let argument: ASTStmtRef = (parser_get_call_arg parser call.arg_start)
+        let actual: NSType = (check_expr_node parser argument.node_id argument.node_type symbols diags file_name)
+        if (== actual.kind TypeKind.TYPE_UNION) {
+            let identity: string = (type_to_string actual)
+            let index: int = (legacy_result_union_index parser identity)
+            if (>= index 0) {
+                if (!= name "result_unwrap") { return (type_bool) }
+                let definition: ASTUnion = (parser_get_union parser index)
+                let payload: NSType = (check_variant_field_type parser (+ definition.name ".Ok") "value" identity)
+                if (!= payload.kind TypeKind.TYPE_UNKNOWN) { return payload }
+            }
+        }
+    }
+    (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require one concrete Result for this result helper." (Diagnostics.diag_location file_name call.line call.column)))
+    return (type_unknown_named name)
+}
+shadow check_result_helper {
+    let result_type: string = "union Result<T,E> { Ok { value: T } Err { error: E } } "
+    let valid: Parser = (resource_test_parser (+ result_type "fn read_first(v: Result<array<int>,string>)->int { let values = (result_unwrap v) return (at values 0) }"))
+    assert (not (parser_has_error valid))
+    assert (not (typecheck_phase valid "result.nano").had_error)
+    let invalid: Parser = (resource_test_parser (+ result_type "fn check_value(v: int)->bool { return (result_is_ok v) }"))
+    assert (not (parser_has_error invalid))
+    assert (typecheck_phase invalid "result.nano").had_error
+}
+
 fn check_binary_expression(parser: Parser, node_id: int, symbols: SymbolScope, diags: List<CompilerDiagnostic>, file_name: string) -> NSType {
     let binop: ASTBinaryOp = (parser_get_binary_op parser node_id)
     if binop.is_unary {
@@ -6328,6 +6449,9 @@ fn check_call_expression(parser: Parser, node_id: int, symbols: SymbolScope, dia
     if (and (< idx 0) (!= (mb_header_value fn_id_node.name) "")) {
         (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" "I require a function value for a bound call." (Diagnostics.diag_location file_name call_node.line call_node.column)))
         return (type_unknown_named fn_name)
+    }
+    if (and (< idx 0) (or (== fn_name "result_unwrap") (or (== fn_name "result_is_ok") (== fn_name "result_is_err")))) {
+        return (check_result_helper parser call_node fn_name symbols diags file_name)
     }
     if (and (== fn_name "map_get") (and (== call_node.arg_count 2) (< idx 0))) {
         let receiver: ASTStmtRef = (parser_get_call_arg parser call_node.arg_start)
@@ -6564,7 +6688,8 @@ fn check_call_expression(parser: Parser, node_id: int, symbols: SymbolScope, dia
                         let number_arg: ASTNumber = (parser_get_number parser arg_ref2.node_id)
                         if (== number_arg.value "0") { set opaque_null true } else { (print "") }
                     } else { (print "") }
-                    if (and (not opaque_null) (not (or widens (types_equal arg_t2 param_t)))) {
+                    let row_matches: bool = (and (str_starts_with param_t.name "{") (tc_open_row_argument parser arg_t2 param_t call_node.line))
+                    if (and (not opaque_null) (not (or row_matches (or widens (types_equal arg_t2 param_t))))) {
                         let msg: string = (+ "Argument " (+ (int_to_string (+ j 1)) (+ " to '" (+ fn_id_node.name (+ "': expected " (+ (type_to_string param_t) (+ ", got " (type_to_string arg_t2))))))))
                         let diag: CompilerDiagnostic = (Diagnostics.diag_typecheck_error "E0010" msg (Diagnostics.diag_location file_name call_node.line call_node.column))
                         (Diagnostics.diag_list_add diags diag)
@@ -6655,7 +6780,8 @@ fn check_qualified_call_expression(parser: Parser, node_id: int, symbols: Symbol
                         let hinted: NSType = (apply_value_type_hint parser argument.node_id argument.node_type raw expected)
                         let actual: NSType = (check_constructor_argument parser argument.node_id argument.node_type hinted expected symbols diags file_name)
                         let widens: bool = (and typed_argument (and sym.defined (tc_widens_source_argument actual expected)))
-                        if (not (or widens (types_equal actual expected))) {
+                        let row_matches: bool = (and (str_starts_with expected.name "{") (tc_open_row_argument parser actual expected mqc_node.line))
+                        if (not (or row_matches (or widens (types_equal actual expected)))) {
                             let message: string = (+ "I require the declared qualified argument type: expected " (+ (type_to_string expected) (+ ", got " (type_to_string actual))))
                             (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0010" message (Diagnostics.diag_location file_name mqc_node.line mqc_node.column)))
                         }
@@ -6708,6 +6834,14 @@ fn check_field_expression(parser: Parser, node_id: int, symbols: SymbolScope, di
             (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E009" message (Diagnostics.diag_location file_name fa.line fa.column)))
             return (type_unknown_named obj_t.name)
         }
+        if (str_starts_with obj_t.name "{") {
+            let row: RowTypeFields = (parser_row_field_types obj_t.name)
+            for i in (range 0 (array_length row.names)) {
+                if (== (at row.names i) fa.field_name) { return (type_from_string_with_parser parser (at row.types i)) }
+            }
+            (Diagnostics.diag_list_add diags (Diagnostics.diag_typecheck_error "E0011" "I require the field to be declared in the record row." (Diagnostics.diag_location file_name fa.line fa.column)))
+            return (type_unknown_named fa.field_name)
+        }
         let field_t: NSType = (lookup_field_type parser obj_t.name fa.field_name)
         if (== field_t.kind TypeKind.TYPE_UNKNOWN) {
             return (check_variant_field_type parser obj_t.name fa.field_name obj_t.element_type_name)
@@ -6749,7 +6883,7 @@ fn check_other_expression(parser: Parser, node_id: int, node_type: int, symbols:
     } else { (print "") }
     if (== node_type ParseNodeType.PNODE_STRUCT_LITERAL) {
         let sl: ASTStructLiteral = (parser_get_struct_literal parser node_id)
-        if (and (> sl.field_count 0) (== (at sl.field_names 0) "..")) { return (tc_record_spread parser sl symbols diags file_name) }
+        if (and (> sl.field_count 0) (== (at sl.field_names 0) "..")) { return (tc_record_spread parser sl "" symbols diags file_name) }
         (check_record_callable_fields parser sl symbols diags file_name)
         return NSType {
             kind: TypeKind.TYPE_STRUCT,
@@ -7310,6 +7444,8 @@ fn check_let_statement_named(parser: Parser, let_node: ASTLet, node_id: int, sym
             }
         } else if (tc_record_value_context parser let_node.value_type declared_type let_node.line) {
             set init_type_raw (tc_declared_value_context parser let_node.value let_node.value_type declared_type symbols diags file_name)
+        } else if (and (== declared_type.kind TypeKind.TYPE_STRUCT) (tc_spread_node parser let_node.value let_node.value_type)) {
+            set init_type_raw declared_type
         } else {
             set init_type_raw (check_expr_node parser let_node.value let_node.value_type symbols diags file_name)
         }
@@ -7467,6 +7603,8 @@ fn check_return_statement(parser: Parser, ret_node: ASTReturn, expected_type: NS
             }
         } else if (tc_record_value_context parser ret_node.value_type expected_type ret_node.line) {
             set expr_t_raw (tc_declared_value_context parser ret_node.value ret_node.value_type expected_type symbols diags file_name)
+        } else if (and (== expected_type.kind TypeKind.TYPE_STRUCT) (tc_spread_node parser ret_node.value ret_node.value_type)) {
+            set expr_t_raw expected_type
         } else {
             set expr_t_raw (check_expr_node parser ret_node.value ret_node.value_type symbols diags file_name)
         }

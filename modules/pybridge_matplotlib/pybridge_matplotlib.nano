@@ -1,3 +1,28 @@
-extern fn mpl_init(_privileged: int) -> int
-extern fn mpl_render_png(_spec_json: string, _inline: int) -> string
-extern fn mpl_shutdown() -> void
+module "modules/pybridge/pybridge.nano" as Bridge
+
+pub fn mpl_init(privileged: int) -> int {
+    if (Bridge.pybridge_init ["matplotlib"] (!= privileged 0)) { return 1 }
+    return 0
+}
+shadow mpl_init {
+    let started: int = (mpl_init 0)
+    assert (or (== started 0) (== started 1))
+    (mpl_shutdown)
+}
+
+pub fn mpl_render_png(spec_json: string, inline_base64: int) -> string {
+    return (Bridge.pybridge_render_matplotlib_png spec_json inline_base64)
+}
+shadow mpl_render_png {
+    (mpl_shutdown)
+    assert (>= (str_index_of (mpl_render_png "{}" 1) "pybridge not initialized") 0)
+}
+
+pub fn mpl_shutdown() -> void {
+    (Bridge.pybridge_shutdown)
+}
+shadow mpl_shutdown {
+    (mpl_shutdown)
+    (mpl_shutdown)
+    assert (>= (str_index_of (mpl_render_png "{}" 1) "pybridge not initialized") 0)
+}

@@ -163,6 +163,19 @@ def valid_report_counts(root, rows):
             and not any(row.find('error') is not None for row in rows))
 
 
+def report_exceptions(cases, verified_refusals):
+    unexpected_failures = []
+    skipped_cases = []
+    for case in cases:
+        identity = dict(classname=case.attrib['classname'], name=case.attrib['name'])
+        if case.find('error') is not None or (
+                case.find('failure') is not None and case.attrib['name'] not in verified_refusals):
+            unexpected_failures.append(identity)
+        if case.find('skipped') is not None:
+            skipped_cases.append(identity)
+    return dict(unexpected_failures=unexpected_failures, skipped_cases=skipped_cases)
+
+
 def prepare(output):
     audit = json.loads(git('show', f'{ARCHIVE}:{EVIDENCE}/selection-and-async-audit.json'))
     pin = audit['source_pin']
@@ -497,6 +510,7 @@ def run_routes(output, plans, inputs, *, archived=False, compile_timeout=120):
                 ]
             row['verified_extern_refusals'] = [name for name in verified if name in EXTERN_CONTEXT]
             row['verified_private_record_refusals'] = [name for name in verified if name == PRIVATE_RECORD]
+            row.update(report_exceptions(cases, verified))
             row['matches_contract'] = (
                 row['exact_selection']
                 and row['valid_report_counts']

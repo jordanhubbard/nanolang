@@ -1,5 +1,11 @@
 name: Source capture selected-tool diagnostics
 on:
+  workflow_dispatch:
+    inputs:
+      promoted_cold:
+        description: Check cold capture and source snapshots on the dispatched revision with production admission
+        type: boolean
+        default: false
   push:
     branches: [fix/5.1-platform-qualification]
     paths:
@@ -11,6 +17,7 @@ permissions:
   contents: read
 jobs:
   selected-tools:
+    if: github.event_name == 'push'
     strategy:
       fail-fast: false
       matrix:
@@ -102,5 +109,301 @@ jobs:
           name: source-capture-tools-${{ matrix.os }}
           path: .test_output/source-capture-diagnostic/
           include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14
+  gcc15-fixed-as246:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      DRAFT_REVISION: ff3b217bd2a460f6e557ab573938b6fd537db0e1
+      PROOF: .test_output/issue-1157
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.promoted_cold && github.sha || env.DRAFT_REVISION }}
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify the hosted GCC and retained qualification inputs
+        env:
+          PROMOTED_COLD: ${{ inputs.promoted_cold }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PROOF" "$RUNNER_TEMP/issue-1157"
+          git rev-parse HEAD | tee "$PROOF/revision.txt"
+          expected_revision="$DRAFT_REVISION"
+          if test "$PROMOTED_COLD" = true; then expected_revision="$GITHUB_SHA"; fi
+          test "$(cat "$PROOF/revision.txt")" = "$expected_revision"
+          { cat /etc/os-release; cc --version; clang --version; ld --version; } > "$PROOF/host.txt"
+          gcc="$(realpath "$(command -v cc)")"
+          clang="$(realpath "$(command -v clang)")"
+          stock="$(realpath "$(command -v "$(cc -print-prog-name=as)")")"
+          test "$gcc" = /usr/bin/x86_64-linux-gnu-gcc-15
+          "$stock" --version | tee "$PROOF/stock-assembler.txt"
+          test "$(head -n 1 "$PROOF/stock-assembler.txt")" = 'GNU assembler (GNU Binutils for Ubuntu) 2.46'
+          archive=https://raw.githubusercontent.com/jordanhubbard/nanolang/3337d0e8800919f2132a49eaf9a65a29e51d83c5/docs/evidence/capture-complete-hosted-20261122/inputs
+          fixed_hash=7e9edb4b7fc0c7ce97fbcdd4ecb63e3eb1c1663e2452cd32ce0249110b253bf5
+          curl --retry 2 -fsSL "$archive/$fixed_hash.gz" -o "$PROOF/as.gz"
+          gzip -dc "$PROOF/as.gz" > "$PROOF/as"
+          printf '%s  %s\n' "$fixed_hash" "$PROOF/as" | sha256sum -c
+          fixed="$RUNNER_TEMP/issue-1157/as"
+          install -m 700 "$PROOF/as" "$fixed"
+          COMPILER_PATH="$(dirname "$fixed")" cc -print-prog-name=as | tee "$PROOF/fixed-selection.txt"
+          test "$(cat "$PROOF/fixed-selection.txt")" = "$fixed"
+          "$fixed" --version > "$PROOF/fixed-assembler.txt"
+          test "$(head -n 1 "$PROOF/fixed-assembler.txt")" = 'GNU assembler (GNU Binutils for NanoLang retained capture r1) 2.46.0.20260210'
+          sha256sum "$gcc" "$clang" "$stock" "$fixed" > "$PROOF/inputs.sha256"
+          if test "$PROMOTED_COLD" != true; then
+            patch_hash=67179756f76fe69c6ac2c693d42167577c80ba18eaebef79d65a1c28c70ea433
+            curl --retry 2 -fsSL "$archive/$patch_hash.gz" -o "$PROOF/private.patch.gz"
+            gzip -dc "$PROOF/private.patch.gz" > "$PROOF/private.patch"
+            printf '%s  %s\n' "$patch_hash" "$PROOF/private.patch" | tee -a "$PROOF/inputs.sha256" | sha256sum -c
+          fi
+      - name: Check the exact production admission and cold capture
+        if: inputs.promoted_cold
+        run: |
+          set -euo pipefail
+          make -f Makefile.gnu -j2 obj/test_module_generation_probe bin/nano_as_capture.so CC=cc 2>&1 | tee "$PROOF/production-build.log"
+          cp obj/test_module_generation_probe "$PROOF/production-probe"
+          cp bin/nano_as_capture.so "$PROOF/real-capture-helper.so"
+          python3 -m unittest -v tests.test_gnu_tool_queries tests.test_source_snapshots.SourceSnapshots.test_supported_assembler_version_line 2>&1 | tee "$PROOF/production-controls.log"
+          if obj/test_module_generation_probe assembler-version "$(cat "$PROOF/stock-assembler.txt")"; then
+            echo 'I refuse the stock Ubuntu GNU assembler banner.' >&2
+            exit 1
+          fi
+          fallback=tests.test_module_builder_self_capture.ModuleBuilderSelfCapture.test_gcc_short_escape_falls_back_and_names_refused_assembler
+          python3 -m unittest -v "$fallback" 2>&1 | tee "$PROOF/production-stock-fallback.log"
+          export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
+          test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
+          obj/test_module_generation_probe assembler-version "$(cat "$PROOF/fixed-assembler.txt")"
+          python3 -m unittest -v "$fallback" 2>&1 | tee "$PROOF/production-fixed-fallback.log"
+          NANO_BUILD_CACHE="$PWD/$PROOF/cache" NANO_AS_CAPTURE_HELPER="$PWD/bin/nano_as_capture.so" \
+            NANO_TRACE_BUILD=1 timeout 600s obj/test_module_generation_probe build-info "$PWD/modules/compiler_support" \
+            > "$PROOF/capture.stdout" 2> "$PROOF/capture.stderr"
+          shopt -s nullglob
+          libraries=("$PROOF"/cache/*/current/libcompiler_support.so)
+          test "${#libraries[@]}" = 1
+          test -s "${libraries[0]}"
+          cp "${libraries[0]}" "$PROOF/libcompiler_support.so"
+          sha256sum "$PROOF/libcompiler_support.so" | tee "$PROOF/library.sha256"
+      - name: Run the original source cohort with production admission
+        if: inputs.promoted_cold
+        run: |
+          set -euo pipefail
+          export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
+          test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$DRAFT_REVISION"
+          git show "$DRAFT_REVISION:tests/test_source_snapshots.py" > "$PROOF/draft-source-snapshots.py"
+          sha256sum src/module_builder.c tests/test_module_generation_probe.c tests/test_source_snapshots.py \
+            obj/test_module_generation_probe bin/nano_as_capture.so > "$PROOF/production-sources.sha256"
+          timeout 1500s python3 -u - <<'PY' 2>&1 | tee "$PROOF/source-snapshots.log"
+          import ast
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import unittest
+
+          from tests.test_source_snapshots import SourceSnapshots
+
+          proof = Path(os.environ['PROOF'])
+          draft = ast.parse((proof / 'draft-source-snapshots.py').read_text())
+          original_class, = (node for node in draft.body
+                             if isinstance(node, ast.ClassDef) and node.name == 'SourceSnapshots')
+          original = {node.name for node in original_class.body
+                      if isinstance(node, ast.FunctionDef) and node.name.startswith('test_')}
+          loader = unittest.defaultTestLoader
+          methods = set(loader.getTestCaseNames(SourceSnapshots))
+          assert len(original) == 128 and original <= methods, (len(original), original - methods)
+          (proof / 'original-methods.json').write_text(json.dumps(sorted(original), indent=2) + '\n')
+
+          result = unittest.TextTestRunner(verbosity=2).run(loader.loadTestsFromTestCase(SourceSnapshots))
+          skipped = {case.id().rsplit('.', 1)[-1]: reason for case, reason in result.skipped}
+          required = {
+              'test_assembler_instruction_and_location_provenance',
+              'test_equals_path_native_debug_identity',
+              'test_gcc_macro_argument_replays_captured_reads',
+              'test_supported_assembler_version_line',
+              'test_response_grammar_follows_each_real_driver',
+              'test_response_unclassified_driver_keeps_the_original_path',
+          }
+          report = dict(original=len(original), added=sorted(methods - original), discovered=len(methods),
+                        ran=result.testsRun, errors=len(result.errors),
+                        failures=len(result.failures), skipped=skipped)
+          (proof / 'source-snapshots.json').write_text(json.dumps(report, indent=2) + '\n')
+          sys.exit(0 if result.wasSuccessful() and result.testsRun == len(methods)
+                   and required <= methods and required.isdisjoint(skipped) else 1)
+          PY
+      - name: Fetch the pinned response-grammar candidate
+        if: '!inputs.promoted_cold'
+        run: |
+          set -euo pipefail
+          # I derive the private #1158 delta from the reconciled PR #1665 commits.
+          response_base=228564ca04af385bacc356898674560771ea8a79
+          response_head=47a21323500ae4b5434e33ac131528ec70ca7643
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$response_base" "$response_head"
+          printf '%s\n' "$response_base" "$response_head" > "$PROOF/response-revisions.txt"
+          git diff --no-ext-diff --no-textconv --binary --full-index --no-color \
+            "$response_base" "$response_head" -- src/module_builder.c \
+            tests/test_module_generation_probe.c tests/test_source_snapshots.py > "$PROOF/response-grammar.patch"
+          test -s "$PROOF/response-grammar.patch"
+          sha256sum "$PROOF/response-revisions.txt" "$PROOF/response-grammar.patch" >> "$PROOF/inputs.sha256"
+          sha256sum -c "$PROOF/inputs.sha256"
+      - name: Check production refusal with stock and source-fixed GNU as
+        if: '!inputs.promoted_cold'
+        run: |
+          set -euo pipefail
+          make -f Makefile.gnu -j2 obj/test_module_generation_probe bin/nano_as_capture.so CC=cc 2>&1 | tee "$PROOF/production-build.log"
+          cp obj/test_module_generation_probe "$PROOF/production-probe"
+          cp bin/nano_as_capture.so "$PROOF/real-capture-helper.so"
+          python3 -m unittest -v tests.test_gnu_tool_queries tests.test_source_snapshots.SourceSnapshots.test_supported_assembler_version_line 2>&1 | tee "$PROOF/production-controls.log"
+          python3 - <<'PY' > "$PROOF/original-methods.json"
+          import json
+          import unittest
+
+          from tests.test_source_snapshots import SourceSnapshots
+
+          methods = unittest.defaultTestLoader.getTestCaseNames(SourceSnapshots)
+          assert len(methods) == 128, methods
+          print(json.dumps(methods, indent=2))
+          PY
+          python3 scripts/ci_source_capture_linux.py
+          mv .test_output/source-capture-diagnostic/linux-capture "$PROOF/stock-cold"
+          export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
+          python3 scripts/ci_source_capture_linux.py
+          mv .test_output/source-capture-diagnostic/linux-capture "$PROOF/fixed-production-cold"
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          proof = Path(os.environ['PROOF'])
+          for name in ('stock-cold', 'fixed-production-cold'):
+              directory = proof / name
+              observation = json.loads((directory / 'observation.json').read_text())
+              assert observation['supported_version_decision'] == observation['returncode'] == 1, observation
+              assert not list(directory.glob('cache/**/current/libcompiler_support.so'))
+          PY
+      - name: Run the original source cohort and actual cold candidate capture
+        if: '!inputs.promoted_cold'
+        run: |
+          set -euo pipefail
+          export COMPILER_PATH="$RUNNER_TEMP/issue-1157"
+          test "$(cc -print-prog-name=as)" = "$COMPILER_PATH/as"
+          git apply --check "$PROOF/private.patch"
+          git apply "$PROOF/private.patch"
+          trap 'git apply -R "$PROOF/applied.patch" && git diff --exit-code HEAD' EXIT
+          git diff --binary HEAD > "$PROOF/applied.patch"
+          git apply "$PROOF/response-grammar.patch"
+          git diff --binary HEAD > "$PROOF/applied.patch"
+          sha256sum src/module_builder.c tests/test_module_generation_probe.c tests/test_source_snapshots.py > "$PROOF/candidate-sources.sha256"
+          make -f Makefile.gnu -j2 obj/test_module_generation_probe bin/nano_as_capture.so CC=cc 2>&1 | tee "$PROOF/candidate-build.log"
+          cp obj/test_module_generation_probe "$PROOF/candidate-probe"
+          cmp bin/nano_as_capture.so "$PROOF/real-capture-helper.so"
+
+          # I record cold publication and the full cohort even when one fails.
+          cold_status=0
+          python3 scripts/ci_source_capture_linux.py || cold_status=$?
+          if test -d .test_output/source-capture-diagnostic/linux-capture; then
+            mv .test_output/source-capture-diagnostic/linux-capture "$PROOF/candidate-cold"
+          fi
+          python3 - <<'PY' || cold_status=$?
+          import json
+          import os
+          from pathlib import Path
+          import shutil
+          import subprocess
+
+          proof = Path(os.environ['PROOF'])
+          banner = (proof / 'fixed-assembler.txt').read_text().splitlines()[0]
+          controls = {
+              banner + '\nCopyright text\n': 0,
+              banner: 1,
+              banner + ' \n': 1,
+              banner + '0\n': 1,
+              banner.replace('r1', 'r2') + '\n': 1,
+              'GNU assembler (GNU Binutils for Ubuntu) 2.46\n': 1,
+              'GNU assembler (GNU Binutils) 2.46\n': 1,
+              'GNU assembler (GNU Binutils) 2.46.1\n': 1,
+              'GNU ld (GNU Binutils) 2.46\n': 1,
+          }
+          decisions = []
+          probe = proof / 'candidate-probe'
+          for text, expected in controls.items():
+              result = subprocess.run([probe, 'assembler-version', text],
+                                      capture_output=True, text=True, timeout=10)
+              decisions.append(dict(banner=text, expected=expected, actual=result.returncode,
+                                    stdout=result.stdout, stderr=result.stderr))
+          (proof / 'candidate-banners.json').write_text(json.dumps(decisions, indent=2) + '\n')
+          assert all(item['actual'] == item['expected'] for item in decisions), decisions
+
+          directory = proof / 'candidate-cold'
+          observation = json.loads((directory / 'observation.json').read_text())
+          assert observation['supported_version_decision'] == observation['returncode'] == 0, observation
+          libraries = list(directory.glob('cache/**/current/libcompiler_support.so'))
+          assert len(libraries) == 1 and libraries[0].stat().st_size > 0, libraries
+          shutil.copy2(libraries[0], proof / 'libcompiler_support.so')
+          PY
+          timeout 1500s python3 -u - <<'PY' 2>&1 | tee "$PROOF/source-snapshots.log"
+          import json
+          import os
+          from pathlib import Path
+          import sys
+          import unittest
+
+          from tests.test_source_snapshots import SourceSnapshots
+
+          proof = Path(os.environ['PROOF'])
+          suite = unittest.defaultTestLoader.loadTestsFromName('tests.test_source_snapshots')
+          discovered = suite.countTestCases()
+          original = set(json.loads((proof / 'original-methods.json').read_text()))
+          methods = set(unittest.defaultTestLoader.getTestCaseNames(SourceSnapshots))
+          added = {
+              'test_response_grammar_follows_each_real_driver',
+              'test_response_unclassified_driver_keeps_the_original_path',
+          }
+          assert original.isdisjoint(added) and methods == original | added, methods ^ (original | added)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          skipped = {case.id().rsplit('.', 1)[-1]: reason for case, reason in result.skipped}
+          required = {
+              'test_assembler_instruction_and_location_provenance',
+              'test_equals_path_native_debug_identity',
+              'test_gcc_macro_argument_replays_captured_reads',
+              'test_supported_assembler_version_line',
+          } | added
+          report = dict(original=len(original), added=sorted(added), discovered=discovered,
+                        ran=result.testsRun, errors=len(result.errors),
+                        failures=len(result.failures), skipped=skipped)
+          (proof / 'source-snapshots.json').write_text(json.dumps(report, indent=2) + '\n')
+          sys.exit(0 if result.wasSuccessful() and discovered == result.testsRun == len(methods)
+                   and len(skipped) == 24 and required.isdisjoint(skipped) else 1)
+          PY
+          test "$cold_status" = 0
+      - name: Verify source and tool continuity
+        if: always()
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD
+          if test -f "$PROOF/inputs.sha256"; then sha256sum -c "$PROOF/inputs.sha256"; fi
+          if test -f "$PROOF/production-sources.sha256"; then sha256sum -c "$PROOF/production-sources.sha256"; fi
+      - name: Archive evidence
+        if: always()
+        run: |
+          set -euo pipefail
+          test -d "$PROOF"
+          (
+            cd "$PROOF"
+            find . -type f ! -name evidence.sha256 -print0 | sort -z | xargs -0 -r sha256sum > evidence.sha256
+            sha256sum -c evidence.sha256
+          )
+          tar -czf "$RUNNER_TEMP/issue-1157-evidence.tar.gz" -C "$PROOF" .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: issue-1157-gcc15-fixed-as246
+          path: ${{ runner.temp }}/issue-1157-evidence.tar.gz
           if-no-files-found: error
           retention-days: 14

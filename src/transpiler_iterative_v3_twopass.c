@@ -813,11 +813,20 @@ static const TypeInfo *native_expr_type_info(ASTNode *expr, Environment *env) {
         Symbol *sym = env_get_var_visible_at(env, expr->as.identifier, expr->line, expr->column);
         return sym ? sym->type_info : NULL;
     }
-    if (expr->type == AST_CALL && expr->as.call.name &&
-        strcmp(expr->as.call.name, "at") == 0 &&
-        expr->as.call.arg_count == 2) {
-        const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
-        return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+    if (expr->type == AST_CALL && !expr->as.call.func_expr && expr->as.call.name) {
+        const char *name = expr->as.call.name;
+        if (env_get_var_visible_at(env, name, expr->line, expr->column)) return NULL;
+
+        Function *function = env_get_function_at(env, name, expr->line, expr->column);
+        if (function && function->return_type == TYPE_ARRAY && function->return_type_info) {
+            /* I keep the declared element tree when a direct call has no checked signature. */
+            return function->return_type_info;
+        }
+        if (expr->as.call.arg_count == 2 &&
+            (!strcmp(name, "at") || !strcmp(name, "array_get"))) {
+            const TypeInfo *array = native_expr_type_info(expr->as.call.args[0], env);
+            return array && array->base_type == TYPE_ARRAY ? array->element_type : NULL;
+        }
     }
     return NULL;
 }
@@ -830,6 +839,29 @@ static const char *native_record_display_type(ASTNode *expr, Environment *env, c
         if (build_monomorphized_name_from_typeinfo_iter(concrete, 256, type)) return concrete;
     }
     return get_struct_type_name(expr, env);
+}
+
+/* I keep references to C-owned member declarations on their existing spelling. */
+static const char *native_member_reference(const char *name, bool foreign_record) {
+    return foreign_record ? nl_native_c_field_name(name) : transpiler_field_name(name);
+}
+
+static bool native_extern_field_receiver(ASTNode *receiver, Environment *env) {
+    const char *type_name = get_struct_type_name(receiver, env);
+    if (!type_name) return false;
+    StructDef *record = env_get_struct(env, type_name);
+    if (record) return record->is_extern;
+
+    const char *variant = strrchr(type_name, '.');
+    if (!variant) return false;
+    char *union_name = strndup(type_name, (size_t)(variant - type_name));
+    if (!union_name) {
+        fprintf(stderr, "I cannot allocate a native payload type name.\n");
+        exit(1);
+    }
+    UnionDef *sum = env_get_union(env, union_name);
+    free(union_name);
+    return sum && sum->is_extern && !sum->generic_param_count;
 }
 
 static Type resolved_array_element(Type element, const char *name, Environment *env) {
@@ -3193,9 +3225,12 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             }
             
             /* Regular field access */
+            const char *field = expr->as.field_access.field_name;
+            bool foreign = strncmp(field, NL_NATIVE_KEYWORD_PREFIX, sizeof(NL_NATIVE_KEYWORD_PREFIX) - 1) == 0 &&
+                native_extern_field_receiver(expr->as.field_access.object, env);
             build_expr(list, expr->as.field_access.object, env);
             emit_literal(list, ".");
-            emit_literal(list, nl_native_c_field_name(expr->as.field_access.field_name));
+            emit_literal(list, native_member_reference(field, foreign));
             break;
         }
             
@@ -3206,6 +3241,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
 
         case AST_TRY_OP: {
             const char *name = expr->as.try_op.union_type_name;
+            UnionDef *sum = env_get_union(env, name);
             emit_literal(list, "({ __auto_type _nl_try_r = ");
             build_expr(list, expr->as.try_op.operand, env);
             emit_formatted(list, "; if (_nl_try_r.tag == %s) ",
@@ -3217,7 +3253,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 emit_literal(list, "return _nl_try_r;");
             }
             emit_formatted(list, " _nl_try_r.data.Ok.%s; })",
-                           nl_native_c_field_name(expr->as.try_op.ok_field_name));
+                           native_member_reference(expr->as.try_op.ok_field_name, sum && sum->is_extern));
             break;
         }
 
@@ -3240,7 +3276,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                         union_name_buf[union_len] = '\0';
                         const char *variant_name = dot + 1;
 
-                        if (env_get_union(env, union_name_buf)) {
+                        UnionDef *sum = env_get_union(env, union_name_buf);
+                        if (sum) {
                             const char *prefixed_union;
                             char monomorphized_name[256];
                             bool is_generic = false;
@@ -3279,7 +3316,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                                 emit_formatted(list, ", .data.%s = {", variant_name);
                                 for (int i = 0; i < field_count; i++) {
                                     if (i > 0) emit_literal(list, ", ");
-                                    emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.struct_literal.field_names[i]));
+                                    emit_formatted(list, ".%s = ", native_member_reference(
+                                        expr->as.struct_literal.field_names[i], sum->is_extern && !is_generic));
                                     build_expr(list, expr->as.struct_literal.field_values[i], env);
                                 }
                                 emit_literal(list, "}");
@@ -3347,7 +3385,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
             }
             for (int i = 0; i < field_count; i++) {
                 if (i > 0) emit_literal(list, ", ");
-                emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.struct_literal.field_names[i]));
+                emit_formatted(list, ".%s = ", native_member_reference(
+                    expr->as.struct_literal.field_names[i], sdef && sdef->is_extern));
                 if ((spread && sdef) || byte_fields) emit_formatted(list, "__nl_arg_%u_%d", override_id, i);
                 else build_expr(list, expr->as.struct_literal.field_values[i], env);
             }
@@ -3360,8 +3399,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                             overridden = true;
                     if (overridden) continue;
                     if (emitted++) emit_literal(list, ", ");
-                    emit_formatted(list, ".%s = %s.%s", nl_native_c_field_name(sdef->field_names[i]), spread_name,
-                                   nl_native_c_field_name(sdef->field_names[i]));
+                    const char *field = native_member_reference(sdef->field_names[i], sdef->is_extern);
+                    emit_formatted(list, ".%s = %s.%s", field, spread_name, field);
                 }
             }
             emit_literal(list, "}");
@@ -3397,6 +3436,7 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
 
             /* Get variant index */
             int variant_idx = env_get_union_variant_index(env, union_name, variant_name);
+            UnionDef *sum = env_get_union(env, union_name);
             if (variant_idx < 0) {
                 fprintf(stderr, "Error: Unknown variant '%s' in union '%s'\n", variant_name, union_name);
                 emit_literal(list, "/* ERROR: unknown variant */");
@@ -3418,7 +3458,8 @@ static void build_expr(WorkList *list, ASTNode *expr, Environment *env) {
                 emit_formatted(list, ", .data.%s = {", variant_name);
                 for (int i = 0; i < expr->as.union_construct.field_count; i++) {
                     if (i > 0) emit_literal(list, ", ");
-                    emit_formatted(list, ".%s = ", nl_native_c_field_name(expr->as.union_construct.field_names[i]));
+                    emit_formatted(list, ".%s = ", native_member_reference(
+                        expr->as.union_construct.field_names[i], sum && sum->is_extern && !is_generic));
                     build_expr(list, expr->as.union_construct.field_values[i], env);
                 }
                 emit_literal(list, "}");
@@ -4363,7 +4404,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                                 emit_formatted(list, ", .data.%s = {", variant_name);
                                 for (int i = 0; i < uc->as.union_construct.field_count; i++) {
                                     if (i > 0) emit_literal(list, ", ");
-                                    emit_formatted(list, ".%s = ", nl_native_c_field_name(uc->as.union_construct.field_names[i]));
+                                    emit_formatted(list, ".%s = ", transpiler_field_name(uc->as.union_construct.field_names[i]));
                                     build_expr(list, uc->as.union_construct.field_values[i], env);
                                 }
                                 emit_literal(list, "}");
@@ -4399,7 +4440,7 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
                                             emit_formatted(list, ", .data.%s = {", variant_name);
                                             for (int i = 0; i < field_count; i++) {
                                                 if (i > 0) emit_literal(list, ", ");
-                                                emit_formatted(list, ".%s = ", nl_native_c_field_name(sl->as.struct_literal.field_names[i]));
+                                                emit_formatted(list, ".%s = ", transpiler_field_name(sl->as.struct_literal.field_names[i]));
                                                 build_expr(list, sl->as.struct_literal.field_values[i], env);
                                             }
                                             emit_literal(list, "}");
@@ -4551,10 +4592,13 @@ static void build_stmt(WorkList *list, ScopeStack *scopes, ASTNode *stmt, int in
         case AST_SET: {
             Symbol *imported = native_imported_global(env, stmt->checked_global);
             if (stmt->as.set.field_name && !stmt->as.set.qualified_global) {
+                Symbol *owner = env_get_var_visible_at(env, stmt->as.set.name, stmt->line, stmt->column);
+                StructDef *record = owner && owner->struct_type_name
+                    ? env_get_struct(env, owner->struct_type_name) : NULL;
                 emit_indent_item(list, indent);
                 emit_literal(list, native_storage_name(list, env, stmt->as.set.name, stmt->line, stmt->column));
                 emit_literal(list, "->");
-                emit_literal(list, nl_native_c_field_name(stmt->as.set.field_name));
+                emit_literal(list, native_member_reference(stmt->as.set.field_name, record && record->is_extern));
                 emit_literal(list, " = ");
                 build_expr(list, stmt->as.set.value, env);
                 emit_literal(list, ";\n");
