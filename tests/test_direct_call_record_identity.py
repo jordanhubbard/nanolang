@@ -5,7 +5,8 @@ pass the C checker, which compared only the TYPE_STRUCT category. The C seed
 then failed in the C compiler on generated code, and `nano_virt` published a
 module. I refuse before any C or NanoISA artifact is written, and I keep
 accepted imported forwarding, lexical-owner records, anonymous literals,
-opaque null and generic calls working.
+opaque null and generic calls working. I give every continuing `cond` arm
+the declared record context and check their joined identity.
 
 When `NANOLANG_SOURCE_COMPILER` names a NanoLang producer that writes NanoISA
 for `<source> -o <output>` (for example a script running
@@ -41,6 +42,13 @@ REFUSALS = {
     'imported_to_local': 'let left: l.Record = l.Record { value: 9 } assert (== (take_own left) 9)',
     'sibling_import': 'let other: r.Record = r.Record { value: 9 } assert (== (take_left other) 9)',
 }
+CONDITIONAL_REFUSALS = {
+    'distinct_clause': ('let other: r.Record = r.Record { value: 9 } '
+                        'assert (== (b.forward (cond (true l.Record { value: 9 }) (false other) '
+                        '(else l.Record { value: 9 }))).value 9)'),
+    'distinct_else': ('let other: r.Record = r.Record { value: 9 } '
+                      'assert (== (b.forward (cond (true l.Record { value: 9 }) (else other))).value 9)'),
+}
 TAIL = ' return 0 }\nshadow main { assert (== (main) 0) }\n'
 VALID = HEADER + '''opaque type Handle
 fn handle_value(token: Handle) -> int { return 5 }
@@ -62,6 +70,17 @@ shadow main { assert (== (main) 0) }
 '''
 # The NanoLang parser has no anonymous record literal; I keep the same total.
 VALID_NAMED = VALID.replace('(take_own { value: 1 })', '(take_own Record { value: 1 })')
+VALID_CONDITIONAL = HEADER + '''fn main() -> int {
+    let value: l.Record = l.Record { value: 7 }
+    let forwarded: l.Record = (b.forward (cond (false l.Record { value: 99 }) (else value)))
+    let own: Record = Record { value: 8 }
+    let locals: int = (take_own (cond (true own) (else Record { value: 99 })))
+    let anonymous: int = (take_own (cond (true { value: 20 }) (else Record { value: 99 })))
+    (println (+ (+ forwarded.value locals) anonymous))
+    return 0
+}
+shadow main { assert (== (main) 0) }
+'''
 PRODUCERS = [('c', ROOT / 'bin/nanoc_c', []), ('vm', ROOT / 'bin/nano_virt', ['--emit-nvm'])]
 PRIOR = b'I retain this prior product.\0'
 
@@ -76,12 +95,12 @@ class DirectCallRecordIdentity(unittest.TestCase):
     def compile(self, producer, flags, source, output):
         return run_captured([producer, source, *flags, '-o', output], build=True, timeout=600, cwd=ROOT)
 
-    def refuse(self, producers, expected):
+    def refuse(self, producers, expected, cases=REFUSALS):
         with tempfile.TemporaryDirectory(prefix='call-identity-') as directory:
             root = Path(directory)
             write_modules(root)
             source, output = root / 'main.nano', root / 'prior'
-            for case, body in REFUSALS.items():
+            for case, body in cases.items():
                 source.write_text(HEADER + 'fn main() -> int { ' + body + TAIL)
                 for name, producer, flags in producers:
                     with self.subTest(case=case, producer=name):
@@ -96,6 +115,9 @@ class DirectCallRecordIdentity(unittest.TestCase):
 
     def test_distinct_record_arguments_refuse_before_publication(self):
         self.refuse(PRODUCERS, 'I require the declared nominal record argument')
+
+    def test_distinct_record_cond_arms_refuse_before_publication(self):
+        self.refuse(PRODUCERS, 'I require the declared nominal record argument', CONDITIONAL_REFUSALS)
 
     @unittest.skipUnless(os.environ.get('NANOLANG_SOURCE_COMPILER'), 'NANOLANG_SOURCE_COMPILER is not set')
     def test_nanolang_producer_refuses_before_publication(self):
@@ -115,17 +137,24 @@ class DirectCallRecordIdentity(unittest.TestCase):
             run = run_captured([ROOT / 'bin/nano_vm', module], timeout=60, cwd=ROOT)
             self.assertEqual((run.returncode, run.stdout.decode()), (0, '35\n'))
 
-    def test_accepted_forwarding_and_adjacent_controls_execute(self):
-        with tempfile.TemporaryDirectory(prefix='call-identity-') as directory:
+    def accept_c_routes(self, valid):
+        with self.subTest(producer='c'), tempfile.TemporaryDirectory(prefix='call-identity-') as directory:
             root = Path(directory)
             write_modules(root)
             source, native = root / 'main.nano', root / 'main'
-            source.write_text(VALID)
+            source.write_text(valid)
             result = self.compile(ROOT / 'bin/nanoc_c', [], source, native)
             self.assertEqual(result.returncode, 0, (result.stdout + result.stderr).decode(errors='replace'))
             run = run_captured([native], timeout=60, cwd=root)
             self.assertEqual((run.returncode, run.stdout.decode()), (0, '35\n'))
-        self.accept(ROOT / 'bin/nano_virt', ['--emit-nvm'])
+        with self.subTest(producer='vm'):
+            self.accept(ROOT / 'bin/nano_virt', ['--emit-nvm'], valid)
+
+    def test_accepted_forwarding_and_adjacent_controls_execute(self):
+        self.accept_c_routes(VALID)
+
+    def test_same_record_cond_arguments_execute(self):
+        self.accept_c_routes(VALID_CONDITIONAL)
 
 
 if __name__ == '__main__':
