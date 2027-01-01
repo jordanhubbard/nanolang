@@ -5423,3 +5423,4 @@ landed release commit (#1750).
 - [2027-01-01T04:27:19Z] I independently verify both changelog histories and guard my Alpine evidence staging for PR #1918. (task:01a2cf7e, by:Software Engineer/software_engineer)
 - [2027-01-01T09:42:14Z] I preserve both incoming changelog histories for integration PR #1920 (#1921). (task:01a2d09f, by:Software Engineer/software_engineer)
 - [2027-01-01T10:44:34Z] I verify and carry both changelog histories for integration PR #1920 (#1921). (task:01a2d0d8, by:Software Engineer/software_engineer)
+- [2027-01-01T11:29:43Z] I independently verify both incoming changelog histories and both sanitizer-cancellation placements for integration PR #1920 (#1921). (task:01a2d101, by:Software Engineer/software_engineer)

@@ -2845,6 +2845,7 @@ their individual acceptance evidence closes them.
 
 - [ ] Under [#1921](https://github.com/jordanhubbard/nanolang/issues/1921) I land [integration PR #1920](https://github.com/jordanhubbard/nanolang/pull/1920). My test merge at `a16b21a2` drops changelog entries from main.
   - [x] I restore the missing history and verify that my candidate merge retains all 5,422 lines from main and all 5,395 lines from the PR head in their original order.
+  - [x] I independently reproduce the 28 missing main lines in the original test merge. Against main at `d99e53eb`, I verify that Git's proposed repair merge retains both incoming changelogs byte for byte in order, including both sanitizer-cancellation placements and my strict integer-array write entry (#1148).
   - [ ] I verify the promoted test merge, both required hosted checks, and GitHub's merge record.
 
 - [ ] Under [#1919](https://github.com/jordanhubbard/nanolang/issues/1919) I land [integration PR #1918](https://github.com/jordanhubbard/nanolang/pull/1918) after preserving both incoming changelog histories. My test merge at `8c3e0c02` drops two entries from main.
