@@ -5398,6 +5398,7 @@ landed release commit (#1750).
 - [2026-12-30T16:34:34Z] I share one second between draining my Windows service-shadow job and reaping its worker (#1716). (task:01a2c796, by:Software Engineer/software_engineer)
 - [2026-12-30T18:48:05Z] I carry the #1898 raw map driver repair into my #1784 sanitizer candidate. (task:01a2a842, by:Software Engineer/software_engineer)
 - [2026-12-30T18:52:08Z] I put my raw record-map publication driver extern calls inside explicit unsafe blocks (#1898). (task:01a2c554, by:Software Engineer/software_engineer)
+- [2026-12-29T21:05:15Z] I test strict native compilation of exact integer-array writes and verify that only marked INT/U8 writes need the widening helper (#1148). (task:01a286ac, by:Software Engineer/software_engineer)
 - [2026-12-30T22:26:36Z] I retain nested float and int array fills in my C interpreter and check them in a CLI shadow (#1912). (task:01a2c90c, by:Software Engineer/software_engineer)
 - [2026-12-30T18:53:02Z] I restore the original Python bridge smoke and full fixtures through my source driver and release owned response text after copying it. (task:01a274ef, by:Software Engineer/software_engineer)
 
@@ -5420,3 +5421,6 @@ landed release commit (#1750).
 - [2026-12-31T21:41:21Z] I preserve both changelog histories for PR #1918 and restore my Alpine bootstrap evidence upload (#1919, #1876). (task:01a2ce0a, by:Software Engineer/software_engineer)
 - [2026-12-31T22:42:32Z] I carry my changelog and Alpine evidence repair for PR #1918 through my isolated integration branch (#1919). (task:01a2ce43, by:Software Engineer/software_engineer)
 - [2027-01-01T04:27:19Z] I independently verify both changelog histories and guard my Alpine evidence staging for PR #1918. (task:01a2cf7e, by:Software Engineer/software_engineer)
+- [2027-01-01T09:42:14Z] I preserve both incoming changelog histories for integration PR #1920 (#1921). (task:01a2d09f, by:Software Engineer/software_engineer)
+- [2027-01-01T10:44:34Z] I verify and carry both changelog histories for integration PR #1920 (#1921). (task:01a2d0d8, by:Software Engineer/software_engineer)
+- [2027-01-01T11:29:43Z] I independently verify both incoming changelog histories and both sanitizer-cancellation placements for integration PR #1920 (#1921). (task:01a2d101, by:Software Engineer/software_engineer)
